@@ -6,7 +6,7 @@ proposal must still survive the existing native all-frame ray/geometry tests.
 import math
 import numpy as np
 
-def fit(scene,cam,actors,spec,sample_pose,n,candidates,seed=None):
+def fit(scene,cam,actors,spec,sample_pose,n,candidates,seed=None,frame=None):
     from film_interaction import head_points
     from film_direction import face_points
     from film_behaviour import action_at
@@ -146,5 +146,43 @@ def fit(scene,cam,actors,spec,sample_pose,n,candidates,seed=None):
         if c in seen:continue
         seen.add(c);out.append(c)
         if len(out)>=24:break
+    # A search model is not the renderer. Compare its predicted bounds
+    # against the actual Blender camera, including the locked pan, roll,
+    # sensor fit and optical offsets. Fail closed on model disagreement:
+    # discard the analytic proposals, retain the original native shortlist.
+    if out and frame is not None:
+        from mathutils import Vector
+        from film_behaviour import camera_calibrated
+        from library_camera import project as native_project
+        c=out[0];lens=float(c[3])
+        source=measure(c,lens,sample)
+        oldroll=p.get("static_roll_deg")
+        oldcam=(cam.location.copy(),cam.rotation_euler.copy(),cam.data.lens,cam.data.shift_x,cam.data.shift_y)
+        try:
+            p["static_roll_deg"]=c[10];cam.data.shift_x=c[7];cam.data.shift_y=c[8]
+            state=dict(position=Vector(c[1]),target=Vector(c[2]),lens=lens,selected_angle=c[4],probes=[])
+            lo=np.full(2,np.inf);hi=np.full(2,-np.inf);smallest=1e9
+            for j in sample:
+                sample_pose(j)
+                camera_calibrated(scene,cam,actors,spec,frame,state,j,n)
+                for k in required:
+                    b=native_project(scene,cam,head_points(actors[k]))
+                    lo=np.minimum(lo,[b[0],b[2]]);hi=np.maximum(hi,[b[1],b[3]])
+                    f=native_project(scene,cam,face_points(actors[k]))
+                    smallest=min(smallest,f[3]-f[2])
+            shift=np.array((c[7]*xshift,c[8]*yshift))
+            if source is None:err=float("inf")
+            else:err=max(float(np.max(np.abs(source["lo"]+shift-lo))),float(np.max(np.abs(source["hi"]+shift-hi))),abs(source["min_face"]-smallest))
+            print("R12_SWEPT_OPTICS_NATIVE_CALIBRATION",err,flush=True)
+            if not np.isfinite(err) or err>0.0001:
+                print("R12_SWEPT_OPTICS_DISCARDED: native projection disagrees with proposal model",flush=True)
+                out=[]
+        finally:
+            if oldroll is None:p.pop("static_roll_deg",None)
+            else:p["static_roll_deg"]=oldroll
+            cam.location,cam.rotation_euler,cam.data.lens,cam.data.shift_x,cam.data.shift_y=oldcam
+            import bpy
+            bpy.context.view_layer.update()
+            sample_pose(0)
     print("R12_SWEPT_OPTICS_PROPOSALS",len(out),"best_drift_aware_ratio",best_ratio,flush=True)
     return out
