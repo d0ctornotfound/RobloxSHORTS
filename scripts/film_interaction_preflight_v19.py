@@ -391,11 +391,12 @@ def v19_candidates(t,old,older):
         if not bad or not all(z.get("standing_sole_outside_xy_max",0)>0 and z.get("standing_support_other_actor_pairs",0)==0 and z.get("standing_support_well_pairs",0)==0 and z.get("standing_support_fixture_pairs",0)==0 and z.get("seat_support_pass",True) for z in bad):continue
         support.append(q)
     support.sort(key=lambda q:max(z.get("seat_support",{}).get("standing_sole_outside_xy_max",0) for z in q["physical_precheck"]))
+    physical=sorted([q for q in records if q.get("rejected_task") and q.get("physical_precheck") and all(z.get("inter_actor")==0 and z.get("actor_well")==0 and z.get("gap",0)>=.30 and z.get("head3d",0)>=.55 for z in q["physical_precheck"])],key=lambda q:(max(z.get("seat_support",{}).get("standing_support_fixture_pairs",0) for z in q["physical_precheck"]),-min(z.get("head3d",0) for z in q["physical_precheck"])))
     focal=sorted([q for q in records if q.get("rejected_task") and q.get("focal_precheck")],key=lambda q:-q["focal_precheck"].get("readable_ratio",0))
     rendered=[q for q in records if q.get("task") and q.get("physical_clearance_all_frames")]
     rendered.sort(key=lambda q:(not q.get("framing_pass"),not q.get("full_head_safe"),-q.get("readable_focal_feasibility_ratio",0)))
     seeds=[];seen=set()
-    for q in support[:6]+rendered[:4]+focal[:6]:
+    for q in support[:6]+physical[:8]+rendered[:4]+focal[:6]:
         u=q.get("rejected_task",q.get("task"));p=u["stage"]["behaviour"]["composition"]
         sig=json.dumps([p["marks"],p["root_yaws"],p.get("support"),p.get("seat_staging")],sort_keys=True)
         if sig in seen:continue
