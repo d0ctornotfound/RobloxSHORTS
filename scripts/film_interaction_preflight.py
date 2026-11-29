@@ -1,0 +1,85 @@
+"""Round 12 role-aware native still gate. Preserve all unsuccessful trials."""
+import argparse,collections,copy,json,subprocess
+from pathlib import Path
+from film_timeline import read,write,sha
+from film_composition_preflight import units,motion_lock
+from film_direction_pilot import tasks
+from film_interaction import stage_pair
+
+def assess(m,t,require_three=True):
+    rows=m["rows"];b=t["stage"]["behaviour"];p=b["composition"];h,l=p["pair"];mode=p["interaction_mode"];single=mode.endswith("single")
+    focus=l if mode=="listener_single" else h
+    def face(k,minimum):
+        q=[r["direction"]["actors"][k] for r in rows];e=[r["actor_qc"][k]["face_external"] for r in rows]
+        return {"min_height":min(x["face_height"] for x in q),"safe":all(x["face_safe"] for x in q),"external_max":max(x["blocked"] for x in e),"pass":all(x["face_safe"] and x["face_height"]>=minimum for x in q) and all(x["blocked"]==0 for x in e)}
+    faces={h:face(h,.24),l:face(l,.24 if focus==l and single else .18)}
+    axis=all(r["interaction"]["pass"] for r in rows);a=[r["interaction"]["camera_axis_dot"] for r in rows]
+    camera_pass=all(abs(x)<=.35 for x in a) if mode in ("profile","wide") else all(x>=.38 for x in a) if mode in ("ots_listener","speaker_single") else all(x<=-.38 for x in a) if mode in ("ots_speaker","listener_single") else all(abs(x)<=.55 for x in a)
+    ratio=min(min(r["direction"]["actors"][h]["face_height"],r["direction"]["actors"][l]["face_height"])/max(1e-8,r["direction"]["actors"][h]["face_height"],r["direction"]["actors"][l]["face_height"]) for r in rows)
+    if single:
+        other=l if focus==h else h
+        framing=faces[focus]["pass"] and all(r["direction"]["actors"][other]["face_height"]<.08 or not r["direction"]["actors"][other]["face_safe"] for r in rows)
+        framing=framing and all(r["direction"]["actors"][focus]["face_facing_dot"]>=.35 for r in rows)
+    else:
+        framing=all(q["pass"] for q in faces.values()) and ratio>=.55
+        if mode.startswith("ots"):
+            far=h if mode=="ots_listener" else l
+            framing=framing and all(r["direction"]["actors"][far]["face_facing_dot"]>=.35 for r in rows)
+    samples=[{"frame":r["frame"],"screen":r["interaction"]["landmark_screen"]} for r in rows if "landmark_screen" in r["interaction"]]
+    pix={r["frame"]:r.get("landmark_pixels",{}) for r in m["rendered"]}
+    for s in samples:s["pixels"]=pix.get(s["frame"],{})
+    recognized=len(samples)==3 and all(s["screen"]["pass"] and s["pixels"].get("pass",False) for s in samples)
+    darkness=max(r["near_black_percent"] for r in m["rendered"])
+    backdrop=all(r["composition"]["backdrop"]["pass"] for r in rows)
+    return {"key":t.get("key"),"mode":mode,"class":p["class"],"trial":p["trial"],"frames":len(rows),"faces":faces,"face_ratio_min":ratio,"framing_pass":framing,"axis_pass":axis,"min_head_to_partner":min(x["head_to_partner_dot"] for r in rows for x in r["interaction"]["actors"].values()),"min_body_to_partner":min(x["body_to_partner_dot"] for r in rows for x in r["interaction"]["actors"].values()),"camera_axis_dot_range":[min(a),max(a)],"camera_axis_pass":camera_pass,"landmark_samples":samples,"landmark_recognition_proxy_pass":recognized,"backdrop_pass":backdrop,"max_near_black":darkness,"pass":axis and camera_pass and framing and backdrop and darkness<=2 and (mode!="wide" or recognized)}
+def gate(chosen,classes):
+    wide=[q for q in chosen if q["mode"]=="wide"]
+    paired=[q for q in chosen if not q["mode"].endswith("single")]
+    g={"all_11":len(chosen)==11,"angle_rotation":all(a!=b for a,b in zip(classes,classes[1:])) and max(collections.Counter(classes).values())<=3,"interaction_axis":all(q["axis_pass"] and q["camera_axis_pass"] for q in chosen),"role_appropriate_framing":all(q["framing_pass"] for q in chosen),"paired_listener_scale":len(paired)==9 and all(min(x["min_height"] for x in q["faces"].values())>=.18 and q["face_ratio_min"]>=.55 for q in paired),"well_majority":sum(q["landmark_recognition_proxy_pass"] for q in chosen)>=6,"wides_well":len(wide)==2 and all(q["landmark_recognition_proxy_pass"] for q in wide),"square_backdrop":all(q["backdrop_pass"] for q in chosen),"darkness":all(q["max_near_black"]<=2 for q in chosen)}
+    return g
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument("mode",choices=["plan","preflight","gate"]);p.add_argument("--config",required=True);p.add_argument("--task");p.add_argument("--map");p.add_argument("--out",default="preflight");p.add_argument("--inputs");a=p.parse_args();c=read(a.config)
+    classes=motion_lock(c,read("stories/saying_hi_round10_pilot.json"))
+    # In addition to Round 10 track comparison, preserve the full Round 11
+    # rotated pose bases, actor dictionaries and exact cut/timing/grade settings.
+    old=units(read("stories/saying_hi_round11_pilot.json"));new=units(c)
+    for x,y in zip(old,new):
+        assert x["stage"]["behaviour"]["actors"]==y["stage"]["behaviour"]["actors"]
+    if a.mode=="plan":
+        print(json.dumps({"include":[{"key":t["key"],"task":json.dumps(t,separators=(",",":"))} for t in new]},separators=(",",":")));return
+    out=Path(a.out);out.mkdir(parents=True,exist_ok=True)
+    if a.mode=="preflight":
+        t=json.loads(a.task);trials=[]
+        for i in range(4):
+            u=stage_pair(t,i);d=out/f"trial-{i}";d.mkdir(exist_ok=True)
+            with (d/"render.log").open("w") as f:
+                proc=subprocess.run(["timeout","--kill-after=20s","12m","blender","-b","--python-exit-code","1","--python","scripts/render_film_unit.py","--","--config",a.config,"--task",json.dumps(u),"--map",a.map,"--output",str(d),"--preflight"],stdout=f,stderr=subprocess.STDOUT)
+            if proc.returncode or not (d/"manifest.json").exists():
+                trials.append({"trial":i,"error":"native preflight failed","returncode":proc.returncode});continue
+            m=read(d/"manifest.json");assert len(m["rows"])==t["end"]-t["start"] and len(m["rendered"])==3
+            q=assess(m,u);q["still_sha256"]={x.name:sha(x) for x in d.glob("frame_*.png")};assert len(q["still_sha256"])==3
+            q["task"]=u;q["camera_fit"]=m["rows"][0]["composition"]["camera_fit"];trials.append(q)
+            if q["pass"] and q["landmark_recognition_proxy_pass"]:break
+        valid=[x for x in trials if "task" in x]
+        best=min(valid,key=lambda x:(not x["pass"],not x["landmark_recognition_proxy_pass"],not x["framing_pass"],-sum(s["screen"]["coverage"] for s in x["landmark_samples"]))) if valid else None
+        write(out/"selection.json",{"key":t["key"],"trials":trials,"selected":best});return
+    sel=[read(x) for x in sorted(Path(a.inputs).glob("*/selection.json"))];chosen=[x["selected"] for x in sel if x["selected"] is not None];g=gate(chosen,classes)
+    report={"pass":all(g.values()),"gates":g,"selections":sel,"motion_lock":True,"semantic_visual_review_required":True,"well_proxy_pass_compositions":sum(q["landmark_recognition_proxy_pass"] for q in chosen)}
+    write(out/"composition_preflight.json",report)
+    # Exact selected stills form a separate sheet, including failed selections.
+    from PIL import Image,ImageDraw
+    sheet=Image.new("RGB",(648,410*max(1,len(chosen))),(28,28,28));draw=ImageDraw.Draw(sheet)
+    for i,q in enumerate(chosen):
+        d=Path(a.inputs)/("composition-"+q["key"])/("trial-"+str(q["trial"]))
+        for j,path in enumerate(sorted(d.glob("frame_*.png"))):
+            sheet.paste(Image.open(path).convert("RGB").resize((216,384)),(j*216,i*410))
+            draw.text((j*216+3,i*410+386),q["key"]+" "+q["mode"],fill="white")
+    sheet.save(out/"frame_sheet.png")
+    if not report["pass"]:return
+    by={q["key"]:q for q in chosen};matrix=[]
+    for t in tasks(c):
+        q=by[f'{t["shot"]}-{t["unit_start"]}'];st=copy.deepcopy(q["task"]["stage"]);st["behaviour"]["composition"]["locked_camera"]=q["camera_fit"]
+        t={**t,"stage":st};matrix.append({"key":t["key"],"task":json.dumps(t,separators=(",",":"))})
+    write(out/"matrix.json",{"include":matrix})
+if __name__=="__main__":main()

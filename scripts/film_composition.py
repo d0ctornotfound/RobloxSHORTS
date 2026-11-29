@@ -45,6 +45,9 @@ def fit(scene,cam,actors,spec,frame):
     if p.get("locked_camera"):
         f=p["locked_camera"]
         return dict(position=Vector(f["position"]),target=Vector(f["target"]),lens=f["lens"],selected_angle=f["azimuth_offset"],probes=probes,composition_fit=f)
+    if p.get("interaction_mode"):
+        from film_interaction import fit as interaction_fit
+        return interaction_fit(scene,cam,actors,spec,frame)
     faces=[face_points(a) for a in aa];mid=center([x for q in faces for x in q])
     hp=faces[0];ax=Vector(p["camera_axis"]);ax.z=0;ax.normalize()
     well=bpy.data.objects.get(p["landmark_object"]);wm=meshes(well) if well else []

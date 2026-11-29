@@ -97,6 +97,10 @@ def main():
         d=DiagramDriver(scene,cam,cast,spec,conf,task)
     else:
         base=resolve(spec.get("driver",conf["default_driver"]));d=make_driver(base,conf,task,scene,cam,cast,stage,a.map)
+    interaction=spec.get("behaviour",{}).get("composition",{})
+    if interaction.get("interaction_mode"):
+        from film_interaction import build_landmark
+        build_landmark(interaction)
     if idle:d.film_idle_calibrated=True
     actor_points=resolve(conf["actor_points"]);frame=resolve(conf["camera_function"])
     grade=apply_grade(scene,conf["grade_preset"]) if conf.get("grade_preset") else None
@@ -219,6 +223,11 @@ def main():
         if behaviour and behaviour.get("composition"):
             from film_composition import backdrop
             row["composition"]={"angle_class":behaviour["composition"]["class"],"pose_variant":behaviour["actors"][behaviour["principal"]].get("composition_pose"),"placement_trial":behaviour["composition"].get("trial"),"backdrop":backdrop(scene,cam,behaviour["composition"]),"camera_fit":camera_state.get("composition_fit",{})}
+        if interaction.get("interaction_mode"):
+            from film_interaction import axis_measure,landmark_screen
+            row["interaction"]=axis_measure(d.actors,cam,interaction)
+            if gf in (unit_start,(unit_start+unit_end)//2,unit_end-1):
+                row["interaction"]["landmark_screen"]=landmark_screen(scene,cam,interaction)
         if behaviour_records is not None:
             row["behaviour"]={"actors":behaviour_records,"camera":behaviour_camera_record,"cut_cue":behaviour["cut_cue"],"principal":behaviour["principal"]}
         if idle_records is not None and "direction" in row:
@@ -233,6 +242,9 @@ def main():
             bpy.ops.render.render(write_still=True)
             pix=np.asarray(Image.open(path).convert("RGB"))
             render={"frame":gf,"render_seconds":time.monotonic()-clock,"near_black_percent":100*float(np.mean(np.max(pix,axis=2)<=24))}
+            if row.get("interaction",{}).get("landmark_screen"):
+                from film_interaction import pixel_check
+                render["landmark_pixels"]=pixel_check(pix,row["interaction"]["landmark_screen"])
             rendered.append(render)
             print("SMOKE_PASS" if gf==first else "FRAME_DONE",gf,flush=True)
         if not a.preflight or gf==end-1:dump(out/"partial.json",{"rendered":rendered,"rows":rows})
