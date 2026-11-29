@@ -115,7 +115,7 @@ def main():
     if interaction.get("interaction_mode"):
         from film_interaction import build_landmark,build_interaction_support,build_seated_foot_support
         build_landmark(interaction)
-        build_interaction_support(interaction)
+        build_interaction_support(interaction,d.actors)
         build_seated_foot_support(interaction,d.actors,d.static)
     if idle:d.film_idle_calibrated=True
     actor_points=resolve(conf["actor_points"]);frame=resolve(conf["camera_function"])
