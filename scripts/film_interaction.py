@@ -843,7 +843,7 @@ def fit_sequence_v7(scene,cam,actors,spec,frame,sample_pose,n):
         if mode in ("profile","wide"):return max(0,abs(a)-.33)
         if mode=="open_two":return max(0,abs(a)-.53)
         return max(0,.40-a*(1 if mode in ("ots_listener","speaker_single") else -1))
-    candidates=[];best_feas=0.;best_readable_feas=0.
+    candidates=[];best_feas=0.;best_readable_feas=0.;best_readable_proof=None
     roll_options=p.get("static_fit_options",{}).get("rolls",[p.get("static_roll_deg",0.)])
     assert roll_options and all(abs(float(r))<=32 for r in roll_options)
     dynamic_roll="rolls" in p.get("static_fit_options",{})
@@ -901,7 +901,11 @@ def fit_sequence_v7(scene,cam,actors,spec,frame,sample_pose,n):
                                 toward=pos-face.mean(axis=0);toward/=np.linalg.norm(toward)
                                 min_dot=min(min_dot,float(normal@toward))
                         if min_dot>=(.35 if single or mode.startswith("ots") else .12):
-                            best_readable_feas=max(best_readable_feas,maxlens/minlens)
+                            feasible_ratio=maxlens/minlens
+                            if feasible_ratio>best_readable_feas:
+                                best_readable_feas=feasible_ratio
+                                if exact_finalists:
+                                    best_readable_proof={"offset_deg":off,"distance":dist,"elevation":elev,"roll_deg":roll_deg,"position":list(map(float,pos)),"target":list(map(float,target)),"max_head_safe_lens":float(maxlens),"min_face_scale_lens":float(minlens),"limiting_axis":"horizontal" if ub[1]-ub[0]>=ub[3]-ub[2] else "vertical","union_width_at_min_face_lens":float((ub[1]-ub[0])*minlens),"union_height_at_min_face_lens":float((ub[3]-ub[2])*minlens),"min_camera_face_dot":float(min_dot),"per_actor_min_face_height_at_min_lens":{k:float(min(v)*minlens) for k,v in unit.items()}}
                         if maxlens/minlens<1.0:continue
                         wv=view(wp,pos,right,up,forward);ov=view(op,pos,right,up,forward)
                         if wv is None or ov is None:continue
@@ -934,7 +938,12 @@ def fit_sequence_v7(scene,cam,actors,spec,frame,sample_pose,n):
                                 candidates.append((score,tuple(pos),tuple(target),float(lens),off,elev,dist,float(sx),float(sy),cy,float(roll_deg)))
     if not candidates or (not single and best_readable_feas<1.0):
         import json
-        print("R12_FOCAL_REJECT "+json.dumps({"max_ratio":best_feas,"readable_ratio":best_readable_feas,"required_readable_ratio":1.0}),flush=True)
+        proof={"max_ratio":best_feas,"readable_ratio":best_readable_feas,"required_readable_ratio":1.0}
+        if exact_finalists:
+            proof["best_readable_camera"]=best_readable_proof
+            proof["world_head_envelopes"]={k:{"min":v.min(axis=0).tolist(),"max":v.max(axis=0).tolist()} for k,v in hc.items()}
+            proof["sampled_face_centres"]=[{k:s[k]["face"].mean(axis=0).tolist() for k in (h,l)} for s in snaps]
+        print("R12_FOCAL_REJECT "+json.dumps(proof),flush=True)
         raise RuntimeError("no readable head-safe focal envelope at the required 1.0 ratio")
     print("R12_ENVELOPE_FEASIBILITY",best_feas,flush=True)
     # Diverse shortlist: retain different elevations/azimuths before filling
