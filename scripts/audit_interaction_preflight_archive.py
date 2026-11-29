@@ -51,7 +51,35 @@ def main():
     metrics["min_head_dot"]=min((x["min_head_to_partner"] for x in chosen),default=None)
     metrics["min_body_dot"]=min((x["min_body_to_partner"] for x in chosen),default=None)
     metrics["max_near_black_percent"]=max((x["max_near_black"] for x in chosen),default=None)
+    # In addition to the selected-evidence audit, independently compare every
+    # published trial file (including rejected attempts and manifests) against
+    # the exact publication tree, not the mutable checkout. No renderer runs.
+    tree={}
+    for entry in git("ls-tree","-r","-z",a.evidence_commit,"--",base).split(b"\0"):
+        if not entry:continue
+        meta,name=entry.split(b"\t",1);mode,kind,sha1=meta.decode().split()
+        assert kind=="blob" and name.decode().startswith(base+"/")
+        tree[name.decode()[len(base)+1:]]=sha1
+    all_files={}
+    total_bytes=0
+    for s in report["selections"]:
+        name="composition-"+s["key"]
+        for f in sorted((root/name).rglob("*")):
+            if not f.is_file():continue
+            rel=f.relative_to(root).as_posix()
+            b=f.read_bytes()
+            assert tree.get(rel)==blob(b),(rel,"archive vs publication tree mismatch")
+            all_files[rel]=(digest(b),len(b));total_bytes+=len(b)
+    for name in ("composition_preflight.json","frame_sheet.png","matrix.json"):
+        f=gate/name
+        if not f.exists():continue
+        b=f.read_bytes();assert tree.get(name)==blob(b),(name,"gate archive mismatch")
+        all_files[name]=(digest(b),len(b));total_bytes+=len(b)
+    assert set(all_files)==set(tree),("archive/tree file inventory mismatch",sorted(set(all_files)-set(tree)),sorted(set(tree)-set(all_files)))
+    aggregate=digest("".join(f"{all_files[k][0]} {all_files[k][1]} {k}\n" for k in sorted(all_files)).encode())
     out={"iteration":a.iteration,"run_id":a.run,"trigger_source_commit":a.source_commit,
+      "all_archive_files_verified":len(all_files),"all_archive_bytes_verified":total_bytes,
+      "all_archive_inventory_sha256":aggregate,"all_archive_tree_exact_match":True,
       "evidence_commit":a.evidence_commit,"verification":"Separate runner downloaded terminal workflow archives; computed SHA-256 for every selected native PNG and git blob SHA-1 for all selected files plus gate report and sheet, matched against immutable publication tree.",
       "verified_files":len(files),"verified_stills":stills,"metrics":metrics,"gates":report["gates"],
       "passing_compositions":[x["key"] for x in chosen if x["pass"]],
