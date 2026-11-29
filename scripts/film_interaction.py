@@ -932,7 +932,7 @@ def fit_sequence_v7(scene,cam,actors,spec,frame,sample_pose,n):
                                         facing=max(facing,max(0,(.42 if single or mode.startswith("ots") else .15)-float(normal@to)))
                                 score=6000*hs+3000*fs+2500*ad+500*scale_def+850*other_pen+2800*facing+180*well_def+15*abs(sx)+6*abs(sy)+(0.45*abs(roll_deg) if dynamic_roll else 0.)
                                 candidates.append((score,tuple(pos),tuple(target),float(lens),off,elev,dist,float(sx),float(sy),cy,float(roll_deg)))
-    if not candidates or best_readable_feas<1.0:
+    if not candidates or (not single and best_readable_feas<1.0):
         import json
         print("R12_FOCAL_REJECT "+json.dumps({"max_ratio":best_feas,"readable_ratio":best_readable_feas,"required_readable_ratio":1.0}),flush=True)
         raise RuntimeError("no readable head-safe focal envelope at the required 1.0 ratio")
