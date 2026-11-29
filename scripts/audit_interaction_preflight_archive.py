@@ -45,6 +45,8 @@ def main():
     if report["pass"]:check(gate/"matrix.json","composition-gate-report","matrix.json")
     metrics={k:sum(bool(x[k]) for x in chosen) for k in ("axis_pass","camera_axis_pass","full_head_safe","framing_pass","physical_clearance_pass","physical_clearance_all_frames","landmark_recognition_proxy_pass","backdrop_pass","camera_face_clear")}
     metrics["wide_landmark"]=sum(x["mode"]=="wide" and x["landmark_recognition_proxy_pass"] for x in chosen)
+    metrics["readable_focal_pass"]=sum(bool(x.get("readable_focal_pass",x.get("camera_fit",{}).get("readable_feasibility_max_lens_ratio",0.)>=1.0)) for x in chosen)
+    metrics["min_readable_focal_ratio"]=min((x.get("readable_focal_feasibility_ratio",x.get("camera_fit",{}).get("readable_feasibility_max_lens_ratio",0.)) for x in chosen),default=None)
     metrics["min_head_dot"]=min((x["min_head_to_partner"] for x in chosen),default=None)
     metrics["min_body_dot"]=min((x["min_body_to_partner"] for x in chosen),default=None)
     metrics["max_near_black_percent"]=max((x["max_near_black"] for x in chosen),default=None)
