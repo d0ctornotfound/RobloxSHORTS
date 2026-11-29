@@ -15,9 +15,9 @@ def main():
     if a.command!="assemble":return
     c=read(a.config);out=Path(c["output_dir"]);report=read(out/"behaviour_qc.json")
     if report["missing_chunks"]:return
-    groups={};source_hashes=[]
+    groups={};source_hashes=[];source_frame_names=[]
     for t in tasks(c):
-        d=Path(a.chunks)/t["key"];source_hashes.extend(read(d/"source_hashes.json").values())
+        d=Path(a.chunks)/t["key"];source_manifest=read(d/"source_hashes.json");source_hashes.extend(source_manifest.values());source_frame_names.extend(source_manifest.keys())
         m=read(d/"manifest.json");k=(t["shot"],t["unit_start"],t["unit_end"])
         g=groups.setdefault(k,{"task":m["task"],"rows":[],"rendered":[]});g["rows"].extend(m["rows"]);g["rendered"].extend(m["rendered"])
     q=[assess(g,g["task"]) for g in groups.values()]
@@ -25,8 +25,9 @@ def main():
     report["round11_legacy_geometry_gates"]=report["calibration_gates"]
     active={k:report["calibration_gates"][k] for k in ("frame_diff","global_shift","listener_budget","cut_count","pose_variety","darkness")}
     active.update(gate(q,classes))
-    report["native_source_frame_count"]=len(source_hashes);report["distinct_native_source_hashes"]=len(set(source_hashes))
-    active["distinct_native_samples"]=len(source_hashes)==len(set(source_hashes))==479
+    expected_names={f"frame_{i:05d}.png" for i in range(1609,2088)}
+    report["native_source_frame_count"]=len(source_frame_names);report["distinct_native_frame_names"]=len(set(source_frame_names));report["duplicate_source_pixel_hashes"]=len(source_hashes)-len(set(source_hashes))
+    active["distinct_native_frames"]=len(source_frame_names)==len(set(source_frame_names))==479 and set(source_frame_names)==expected_names
     report["calibration_gates"]=active;report["interaction_qc"]=q;report["numerical_pass"]=all(active.values());report["semantic_visual_review_required"]=True
     write(out/"behaviour_qc.json",report)
     # Replace only this new round's generated manifest; previous rounds untouched.
