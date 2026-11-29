@@ -744,6 +744,49 @@ def v21_candidates(t,old,older,roots):
         yield u
         if selected.get("landmark_recognition_proxy_pass"):
             return
+    # The terminal v20 shot 24 frontier reached .99396 readable focal
+    # feasibility and .715126 collision-free reciprocal facing on distinct
+    # rejected stages. Search the measured sub-grid boundary first.
+    near=[q for q in old.get("trials",[]) if q.get("rejected_task") and q.get("focal_precheck") and q["focal_precheck"].get("best_readable_camera") and .94<=q["focal_precheck"]["readable_ratio"]<1.]
+    near.sort(key=lambda q:-q["focal_precheck"]["readable_ratio"])
+    seen_focal=set()
+    for q in near:
+        u=copy.deepcopy(q["rejected_task"]);p=u["stage"]["behaviour"]["composition"]
+        sig=json.dumps([p["marks"],p["root_yaws"],p.get("support")],sort_keys=True)
+        if sig in seen_focal:continue
+        seen_focal.add(sig);proof=q["focal_precheck"];c=proof["best_readable_camera"]
+        off=c["offset_deg"];e=c["elevation"];d=c["distance"];roll=c["roll_deg"]
+        mode=p["interaction_mode"];limit=19.5 if mode in ("profile","wide") else 32 if mode=="open_two" else 76
+        p.pop("locked_camera",None)
+        p.update(staging_version=22,exact_finalist_fit=True,swept_optics_fit=True,fit_version=7,complete_actor_mesh_qc=True,sequence_fit=True)
+        p["static_fit_options"].update(offsets=sorted({round(max(-limit,min(limit,off+x)),3) for x in (-4,-2,-1,-.5,0,.5,1,2,4)}),
+            distances=sorted({round(max(2.,d+x),3) for x in (-1.,-.5,0.,.5,1.)}),
+            elevations=sorted({round(e+x,3) for x in (-.06,-.03,-.015,0.,.015,.03,.06)}),
+            rolls=sorted({max(-30,min(30,roll+x)) for x in (-6,-3,-1,0,1,3,6)}),
+            head_center_y=[.38,.48,.58,.68,.78])
+        p["v21_measured_focal_boundary"]={"source_trial":q["trial"],"source_ratio":proof["readable_ratio"],"source_camera":c}
+        yield u
+        if len(seen_focal)>=3:break
+    facing=[q for q in old.get("trials",[]) if q.get("rejected_task") and q.get("physical_precheck") and all(z.get("physical_pass") and z.get("axis_pass") and z.get("inter_actor")==0 and z.get("actor_well")==0 and z.get("gap",0)>=.30 for z in q["physical_precheck"]) and .705<=min(z["head3d"] for z in q["physical_precheck"])<.72]
+    facing.sort(key=lambda q:-min(z["head3d"] for z in q["physical_precheck"]))
+    if facing:
+        q=facing[0];seed=copy.deepcopy(q["rejected_task"]);p=seed["stage"]["behaviour"]["composition"];h,l=p["pair"]
+        ax=norm(tuple(p["interaction_axis"]));pr=norm(tuple(p["camera_axis"][:2]))
+        def turn(cid,sign):
+            th=math.radians(p["root_yaws"][cid]);v=(math.sin(th),-math.cos(th))
+            return math.degrees(math.atan2(sum(v[j]*pr[j] for j in range(2)),sum(sign*v[j]*ax[j] for j in range(2))))
+        hd,ld=turn(h,1),turn(l,-1)
+        # A sub-degree turn toward the actual other actor or a small level
+        # adjustment is a new static stage, never a change to gesture keys.
+        for ds,dh,dl,ah,al in [(0,0,0,.5,0),(0,0,0,1.,0),(0,0,0,0,.5),(0,0,0,0,1.),(0,0,-.01,0,0),(0,0,-.02,0,0),(-.015,0,-.01,0,0),(0,.015,0,0,0)]:
+            angles=(math.copysign(max(0.,abs(hd)-ah),hd),math.copysign(max(0.,abs(ld)-al),ld))
+            u=refine_stage(t,seed,ds,dh,dl,angles,[0,-6,6,-12,12,-18,18])
+            if u is None:continue
+            pol=u["stage"]["behaviour"]["composition"]
+            pol.update(staging_version=22,exact_finalist_fit=True,swept_optics_fit=True,fit_version=7,complete_actor_mesh_qc=True,sequence_fit=True)
+            if pol.get("support"):pol["support"].update(evaluated_sole_support=True,swept_sole_support=True,sole_margin=.10)
+            pol["v21_measured_facing_boundary"]={"source_trial":q["trial"],"source_dot":min(z["head3d"] for z in q["physical_precheck"]),"deltas":[ds,dh,dl,ah,al]}
+            yield u
     records=[(q,root) for report,root in zip((old,older),roots)
              for q in report.get("trials",[]) if q.get("task") and q.get("trial")!=99 and not q.get("reused_from")
              and q.get("physical_clearance_all_frames") and q.get("axis_pass") and q.get("camera_axis_pass") and q.get("camera_fit")]
