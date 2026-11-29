@@ -199,9 +199,12 @@ def v17_candidates(t,old,older):
         q=valid[0];u=copy.deepcopy(q["task"]);p=u["stage"]["behaviour"]["composition"]
         p.update(trial=0,complete_actor_mesh_qc=True,fit_version=7,locked_camera=copy.deepcopy(q["camera_fit"]))
         yield u
-        if mode.endswith("single") or q["landmark_recognition_proxy_pass"]:return
+        if mode.endswith("single"):return
         if mode.startswith("ots"):
-            if q.get("pass") and not q["landmark_recognition_proxy_pass"]:
+            # Always try fresh landmark-oriented rotations for OTS shots,
+            # even when the previous archive's proxy passed: the current
+            # render is the authority for this iteration's selected frames.
+            if q.get("pass"):
                 # Rotate the already measured clear pair as a rigid static
                 # staging arrangement so the actual well is behind the far
                 # actor rather than off-camera. Relative poses/spacing
