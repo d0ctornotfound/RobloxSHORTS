@@ -542,6 +542,30 @@ def v20_candidates(t,old,older,roots):
         else:
             yield from v19_candidates(t,old,older)
         return
+    # A small residual mesh intersection is a *rejected* measurement, not
+    # a valid composition. Try independent, sub-decimetre changes around
+    # near-clear poses before the wider zero-collision seed sweep.
+    boundary=[q for q,_ in records if q.get("rejected_task") and q.get("physical_precheck") and all(z.get("actor_well")==0 and z.get("gap",0)>=.30 and z.get("head3d",0)>=.72 for z in q["physical_precheck"]) and 0<max(z["inter_actor"] for z in q["physical_precheck"])<=250]
+    boundary.sort(key=lambda q:(sum(z["inter_actor"]>0 for z in q["physical_precheck"]),max(z["inter_actor"] for z in q["physical_precheck"])))
+    boundary_seen=set()
+    for q in boundary[:3]:
+        seed=copy.deepcopy(q["rejected_task"]);p=seed["stage"]["behaviour"]["composition"];h,l=p["pair"]
+        axis=norm(tuple(p["interaction_axis"]));mid=[(p["marks"][h][j]+p["marks"][l][j])/2 for j in range(2)]
+        rad=norm(tuple(mid));perp=(-axis[1],axis[0])
+        if sum(a*b for a,b in zip(perp,rad))<0:perp=tuple(-v for v in perp)
+        p["camera_axis"]=[*perp,0.]
+        side=p.get("static_fit_options",{}).get("camera_side",1)
+        def open_angle(cid,sign):
+            th=math.radians(p["root_yaws"][cid]);v=(math.sin(th),-math.cos(th))
+            return math.degrees(math.atan2(sum(v[j]*perp[j] for j in range(2)),sum(sign*v[j]*axis[j] for j in range(2))))
+        hd,ld=open_angle(h,1),open_angle(l,-1)
+        sig=json.dumps([p["marks"],p["root_yaws"]],sort_keys=True)
+        if sig in boundary_seen:continue
+        boundary_seen.add(sig)
+        for ds,dh,dl,ah,al in [(.02,0.,0.,0.,0.),(.04,0.,0.,0.,0.),(.06,0.,0.,0.,0.),(.02,.025,0.,0.,0.),(.02,-.025,0.,0.,0.),(.02,0.,.025,0.,0.),(.02,0.,-.025,0.,0.),(0.,0.,0.,-side*4.,0.),(0.,0.,0.,0.,-side*4.),(.02,0.,0.,-side*4.,-side*4.)]:
+            turns=(max(-19.8,min(19.8,hd+ah)),max(-19.8,min(19.8,ld+al)))
+            u=refine_stage(t,seed,ds,dh,dl,turns,[0,-6,6,-12,12,-18,18])
+            if u is not None:yield configure(u,side)
     physical=[q for q,_ in records if q.get("rejected_task") and q.get("physical_precheck") and all(z.get("inter_actor")==0 and z.get("actor_well")==0 and z.get("gap",0)>=.30 for z in q["physical_precheck"])]
     physical.sort(key=lambda q:(not all(z.get("physical_pass",False) for z in q["physical_precheck"]),abs(min(z["head3d"] for z in q["physical_precheck"])-.72)))
     focal=sorted([q for q,_ in records if q.get("rejected_task") and q.get("focal_precheck")],key=lambda q:-q["focal_precheck"].get("readable_ratio",0))
