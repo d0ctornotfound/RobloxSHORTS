@@ -583,6 +583,37 @@ def v20_candidates(t,old,older,roots):
         else:
             yield from v19_candidates(t,old,older)
         return
+    # Narrow facing-only frontier: an actual zero-intersection supported
+    # stage with head dot .716 or .710 needs a local correction, not a
+    # wholesale reset to a 10- or 12-degree pose. Keep measured yaw and
+    # sample tiny signed offsets (root staging only, no local motion).
+    facing_frontier=[q for q,_ in records if q.get("rejected_task") and q.get("physical_precheck") and all(z.get("inter_actor")==0 and z.get("actor_well")==0 and z.get("gap",0)>=.30 and z.get("physical_pass") and z.get("axis_pass") for z in q["physical_precheck"]) and .68<=min(z["head3d"] for z in q["physical_precheck"])<.72]
+    facing_frontier.sort(key=lambda q:-min(z["head3d"] for z in q["physical_precheck"]))
+    facing_seen=set()
+    for q in facing_frontier:
+        seed=copy.deepcopy(q["rejected_task"]);p=seed["stage"]["behaviour"]["composition"];h,l=p["pair"]
+        axis=norm(tuple(p["interaction_axis"]));mid=[(p["marks"][h][j]+p["marks"][l][j])/2 for j in range(2)]
+        rad=norm(tuple(mid));perp=(-axis[1],axis[0])
+        if sum(a*b for a,b in zip(perp,rad))<0:perp=tuple(-v for v in perp)
+        p["camera_axis"]=[*perp,0.]
+        side=p.get("static_fit_options",{}).get("camera_side",1)
+        def yaw_open(cid,sign):
+            th=math.radians(p["root_yaws"][cid]);v=(math.sin(th),-math.cos(th))
+            return math.degrees(math.atan2(sum(v[j]*perp[j] for j in range(2)),sum(sign*v[j]*axis[j] for j in range(2))))
+        hd,ld=yaw_open(h,1),yaw_open(l,-1)
+        sig=json.dumps([p["marks"],p["root_yaws"],side],sort_keys=True)
+        if sig in facing_seen:continue
+        facing_seen.add(sig)
+        for ds,dh,dl,ah,al in [(0.,0.,0.,-side*1.,0.),(0.,0.,0.,0.,-side*1.),(0.,0.,0.,-side*2.,-side*2.),(0.,0.,0.,-side*4.,0.),(0.,0.,0.,0.,-side*4.),(0.,0.,-.025,0.,0.),(0.,0.,.025,0.,0.),(-.035,0.,0.,-side*2.,-side*2.),(-.07,0.,-.025,-side*3.,-side*1.),(-.07,0.,.025,-side*1.,-side*3.)]:
+            angles=(max(-19.8,min(19.8,hd+ah)),max(-19.8,min(19.8,ld+al)))
+            u=refine_stage(t,seed,ds,dh,dl,angles,[0,-6,6,-12,12,-18,18,-24,24,-30,30])
+            if u is None:continue
+            u=configure(u,side);pol=u["stage"]["behaviour"]["composition"]
+            pol["static_fit_options"]["rolls"]=[0,-6,6,-12,12,-18,18,-24,24,-30,30]
+            if mode in ("profile","wide"):pol["static_fit_options"]["offsets"]=[-19.5,-18,-14,-10,-5,0,5,10,14,18,19.5]
+            pol["v20_facing_frontier"]={"source_trial":q["trial"],"source_min_dot":min(z["head3d"] for z in q["physical_precheck"]),"spacing_delta":ds,"height_delta":[dh,dl],"yaw_delta":[ah,al]}
+            yield u
+        if len(facing_seen)>=1:break
     # Focal-rejected stages have already cleared the seven-pose physical
     # and facing precheck. Preserve those measured marks as distinct seeds:
     # do not let the physical-rejection seed list crowd out the best focal
