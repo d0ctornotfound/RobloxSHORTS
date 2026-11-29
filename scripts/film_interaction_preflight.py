@@ -41,6 +41,11 @@ def assess(m,t,require_three=True):
     partner3d=min((r["interaction"].get("head_to_partner_3d_min",1.) for r in rows),default=0.)
     if p.get("fit_version")==7:physical_ok=physical_ok and all_physical
     if p.get("support") or p.get("require_3d_facing"):axis=axis and partner3d>=.72
+    if p.get("seat_staging"):
+        sid=p["seat_staging"]["actor"];ground=p["seat_staging"]["declared_ground_z"]
+        seat_rows=[dict(r["geometry"].get("static_seating",[])).get(sid,{}) for r in rows]
+        physical_ok=physical_ok and all(len(q.get("foot_plane_gaps",[]))==2 and max(abs(z-ground) for z in q["foot_plane_gaps"])<=.055 for q in seat_rows)
+        all_physical=all_physical and physical_ok
     framing=framing and full_head and self_clear and camera_face_clear and physical_ok
     samples=[{"frame":r["frame"],"screen":r["interaction"]["landmark_screen"]} for r in rows if "landmark_screen" in r["interaction"]]
     pix={r["frame"]:r.get("landmark_pixels",{}) for r in m["rendered"]}

@@ -435,7 +435,26 @@ def physical_clearance(actors,policy):
     a,b=actors[h],actors[l]
     pairs,details=collision_pairs([a],meshes(b.root))
     wp,wd=collision_pairs([a,b],meshes(bpy.data.objects[policy["landmark_object"]]))
-    return {"inter_actor_triangle_pairs":pairs,"actor_well_triangle_pairs":wp,"inter_actor_details":details,"actor_well_details":wd,"pass":pairs==0 and wp==0}
+    result={"inter_actor_triangle_pairs":pairs,"actor_well_triangle_pairs":wp,"inter_actor_details":details,"actor_well_details":wd,"pass":pairs==0 and wp==0}
+    if policy.get("seat_staging"):
+        # Intended seat/sole contact is not treated as a collision. The
+        # other actor must clear the actual seat, pedestal and foot platform.
+        from character_motion_correction import rear_hip
+        from r6_character import mesh_points
+        sid=policy["seat_staging"]["actor"];seated=actors[sid];other=actors[h if sid==l else l]
+        seat=bpy.data.objects.get("seat "+sid);ped=bpy.data.objects.get("pedestal "+sid)
+        foot=bpy.data.objects.get("Piazza cobblestone seated foot step")
+        step=bpy.data.objects.get("Piazza cobblestone interview step")
+        fixtures=[o for q in (seat,ped,foot) if q for o in meshes(q)]
+        fp,fd=collision_pairs([other],fixtures)
+        sp,sd=collision_pairs([seated],meshes(step)) if step else (0,[])
+        seat_top=max(v.z for v in mesh_points(seat)) if seat else None
+        hip=float(rear_hip(seated)[0])
+        seat_error=abs(hip-seat_top) if seat_top is not None else None
+        support_ok=seat_error is not None and seat_error<=.055
+        result.update(other_actor_seat_triangle_pairs=fp,seated_actor_other_step_triangle_pairs=sp,seat_fixture_details=fd+sd,seat_hip_to_top_error=seat_error,seat_support_pass=support_ok)
+        result["pass"]=result["pass"] and fp==0 and sp==0 and support_ok
+    return result
 
 
 def stage_pair_v6(task,trial,prior=None):
@@ -754,8 +773,8 @@ def fit_sequence_v7(scene,cam,actors,spec,frame,sample_pose,n):
     proof=[]
     for j in idx:
         sample_pose(j);q=physical_clearance(actors,p);a=axis_measure(actors,cam,p)
-        proof.append({"index":j,"inter_actor":q["inter_actor_triangle_pairs"],"actor_well":q["actor_well_triangle_pairs"],"gap":a["face_center_gap"],"axis_pass":a["pass"],"head3d":partner_facing_3d(actors,p) if p.get("support") or p.get("require_3d_facing") else 1.})
-    if any(x["inter_actor"] or x["actor_well"] or x["gap"]<.30 or not x["axis_pass"] or x["head3d"]<.72 for x in proof):
+        proof.append({"index":j,"inter_actor":q["inter_actor_triangle_pairs"],"actor_well":q["actor_well_triangle_pairs"],"gap":a["face_center_gap"],"axis_pass":a["pass"],"head3d":partner_facing_3d(actors,p) if p.get("support") or p.get("require_3d_facing") else 1.,"physical_pass":q["pass"],"seat_support":{k:v for k,v in q.items() if k.startswith("seat") or k.startswith("other_actor_seat")}})
+    if any(x["inter_actor"] or x["actor_well"] or not x.get("physical_pass",True) or x["gap"]<.30 or not x["axis_pass"] or x["head3d"]<.72 for x in proof):
         import json
         print("R12_PHYSICAL_REJECT "+json.dumps(proof),flush=True)
         raise RuntimeError("static marks fail physical or reciprocal-facing precheck")
