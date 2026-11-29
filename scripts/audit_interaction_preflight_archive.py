@@ -41,6 +41,13 @@ def main():
             assert digest(b)==h,(key,filename,"sha256 mismatch")
             stills+=1
     assert len(report["selections"])==11 and stills==3*len(chosen)
+    render_source=report.get("render_source_commit")
+    if a.iteration>=20:
+        assert isinstance(render_source,str) and len(render_source)==40
+        assert all(s.get("render_source_commit")==render_source for s in report["selections"])
+        # The recorded source is distinct from the workflow trigger SHA.
+        subprocess.run(["git","fetch","--no-tags","--depth=1","origin",render_source],check=True)
+        assert git("rev-parse",render_source).decode().strip()==render_source
     assert not report["pass"] or (len(chosen)==11 and not unselected and stills==33)
     if report["pass"]:check(gate/"matrix.json","composition-gate-report","matrix.json")
     metrics={k:sum(bool(x[k]) for x in chosen) for k in ("axis_pass","camera_axis_pass","full_head_safe","framing_pass","physical_clearance_pass","physical_clearance_all_frames","landmark_recognition_proxy_pass","backdrop_pass","camera_face_clear")}
@@ -80,6 +87,7 @@ def main():
     out={"iteration":a.iteration,"run_id":a.run,"trigger_source_commit":a.source_commit,
       "all_archive_files_verified":len(all_files),"all_archive_bytes_verified":total_bytes,
       "all_archive_inventory_sha256":aggregate,"all_archive_tree_exact_match":True,
+      "render_source_commit":render_source,
       "evidence_commit":a.evidence_commit,"verification":"Separate runner downloaded terminal workflow archives; computed SHA-256 for every selected native PNG and git blob SHA-1 for all selected files plus gate report and sheet, matched against immutable publication tree.",
       "verified_files":len(files),"verified_stills":stills,"metrics":metrics,"gates":report["gates"],
       "passing_compositions":[x["key"] for x in chosen if x["pass"]],
