@@ -1,0 +1,207 @@
+{
+  "iteration": 19,
+  "run_id": 46289878917,
+  "trigger_source_commit": "47d03b831e65e7ea213ccac9f0fd6a3df89eef17",
+  "all_archive_files_verified": 710,
+  "all_archive_bytes_verified": 477354401,
+  "all_archive_inventory_sha256": "68cbf2042911804187d25472b519d594aba441eebf4298565b328d9c9084b07b",
+  "all_archive_tree_exact_match": true,
+  "render_source_commit": null,
+  "evidence_commit": "c7d16832fbba2dba52ee21dc8575988fae48c65e",
+  "verification": "Separate runner downloaded terminal workflow archives; computed SHA-256 for every selected native PNG and git blob SHA-1 for all selected files plus gate report and sheet, matched against immutable publication tree.",
+  "verified_files": 28,
+  "verified_stills": 15,
+  "metrics": {
+    "axis_pass": 5,
+    "camera_axis_pass": 5,
+    "full_head_safe": 5,
+    "framing_pass": 5,
+    "physical_clearance_pass": 5,
+    "physical_clearance_all_frames": 5,
+    "landmark_recognition_proxy_pass": 1,
+    "backdrop_pass": 5,
+    "camera_face_clear": 5,
+    "wide_landmark": 0,
+    "readable_focal_pass": 5,
+    "min_readable_focal_ratio": 1.2128579410476352,
+    "min_head_dot": 0.8674592897295952,
+    "min_body_dot": 0.9408806562423706,
+    "max_near_black_percent": 0.5389660493827161
+  },
+  "gates": {
+    "all_11": false,
+    "angle_rotation": true,
+    "interaction_axis": true,
+    "role_appropriate_framing": true,
+    "paired_listener_scale": false,
+    "well_majority": false,
+    "wides_well": false,
+    "square_backdrop": true,
+    "darkness": true,
+    "physical_clearance": true,
+    "physical_clearance_all_frames": true,
+    "camera_face_readability": true,
+    "readable_focal_feasibility": true
+  },
+  "passing_compositions": [
+    "sh25-1677",
+    "sh27-1807",
+    "sh28-1883",
+    "sh30-1978",
+    "sh30-2033"
+  ],
+  "unselected_compositions": [
+    "sh23-1609",
+    "sh24-1657",
+    "sh26-1745",
+    "sh29-1934",
+    "sh30-2006",
+    "sh30-2060"
+  ],
+  "fallback_without_all_frame_clearance": [],
+  "native_pilot_authorized": false,
+  "numeric_gate_pass": false,
+  "visual_review": "Not asserted by checksum audit; actual native sheet requires separate visual review.",
+  "files": [
+    {
+      "path": "composition_preflight.json",
+      "git_blob_sha1": "16526cb4e34c3c0cf49e9afa08b706c0aa0a8d41",
+      "artifact_id": 15326032405
+    },
+    {
+      "path": "frame_sheet.png",
+      "git_blob_sha1": "49559cec6385cdf7459cf337659d2cc175fc1455",
+      "artifact_id": 15326032405
+    },
+    {
+      "path": "composition-sh23-1609/selection.json",
+      "git_blob_sha1": "8cf064e600e160402ab1b4d2cd769834849d1248",
+      "artifact_id": 15324117382
+    },
+    {
+      "path": "composition-sh24-1657/selection.json",
+      "git_blob_sha1": "c661a32b6808b871aa76eca88316b6b6bd866ecd",
+      "artifact_id": 15324202121
+    },
+    {
+      "path": "composition-sh25-1677/selection.json",
+      "git_blob_sha1": "91030e70754e0a8002fbb0a5c269fb4dfd07c92c",
+      "artifact_id": 15323939358
+    },
+    {
+      "path": "composition-sh25-1677/trial-18/frame_01677.png",
+      "git_blob_sha1": "8957c6c546fedb4c22d15344d367b36f1de14ab4",
+      "artifact_id": 15323939358
+    },
+    {
+      "path": "composition-sh25-1677/trial-18/frame_01711.png",
+      "git_blob_sha1": "986ee59143f16d883851d8cef218072ec1539cc6",
+      "artifact_id": 15323939358
+    },
+    {
+      "path": "composition-sh25-1677/trial-18/frame_01744.png",
+      "git_blob_sha1": "f64607f4d1cd7572b95676de30aaa813b438058e",
+      "artifact_id": 15323939358
+    },
+    {
+      "path": "composition-sh26-1745/selection.json",
+      "git_blob_sha1": "021b587647a57454ed0259ebcfd4683a7120fedd",
+      "artifact_id": 15325734090
+    },
+    {
+      "path": "composition-sh27-1807/selection.json",
+      "git_blob_sha1": "28bc3f4e62fd38faf4a9427c0d942c05f34b0d21",
+      "artifact_id": 15323915317
+    },
+    {
+      "path": "composition-sh27-1807/trial-0/frame_01807.png",
+      "git_blob_sha1": "5215f1f3c30a80b5b20fc285f7af554cacb0bd5b",
+      "artifact_id": 15323915317
+    },
+    {
+      "path": "composition-sh27-1807/trial-0/frame_01845.png",
+      "git_blob_sha1": "ff730b546981e96212dc01f949b04f4a655ea93f",
+      "artifact_id": 15323915317
+    },
+    {
+      "path": "composition-sh27-1807/trial-0/frame_01882.png",
+      "git_blob_sha1": "229d379bb032bd6e3d8685fa1c414774c2492c1c",
+      "artifact_id": 15323915317
+    },
+    {
+      "path": "composition-sh28-1883/selection.json",
+      "git_blob_sha1": "1255185fd798fdf57a3c295a76372bb235039fae",
+      "artifact_id": 15323730371
+    },
+    {
+      "path": "composition-sh28-1883/trial-0/frame_01883.png",
+      "git_blob_sha1": "21bacdd158c63d500438cd71570b5df513561688",
+      "artifact_id": 15323730371
+    },
+    {
+      "path": "composition-sh28-1883/trial-0/frame_01908.png",
+      "git_blob_sha1": "dd0309ed2a21119a100d2d0ca5629a9ee1afa038",
+      "artifact_id": 15323730371
+    },
+    {
+      "path": "composition-sh28-1883/trial-0/frame_01933.png",
+      "git_blob_sha1": "20fc30da5a86410b255c159793082b4bd54486f9",
+      "artifact_id": 15323730371
+    },
+    {
+      "path": "composition-sh29-1934/selection.json",
+      "git_blob_sha1": "33c2421c1102357899730a6c83ef51e8078656e3",
+      "artifact_id": 15323547375
+    },
+    {
+      "path": "composition-sh30-1978/selection.json",
+      "git_blob_sha1": "faa5b79c749665da8ba14f287362e7d547c74e14",
+      "artifact_id": 15324818059
+    },
+    {
+      "path": "composition-sh30-1978/trial-17/frame_01978.png",
+      "git_blob_sha1": "8a311db63f8023ec5c65e2cc0e0add0bfc3c0e3e",
+      "artifact_id": 15324818059
+    },
+    {
+      "path": "composition-sh30-1978/trial-17/frame_01992.png",
+      "git_blob_sha1": "38a2ae3f742aea86d0ac9637a512ab9510376da5",
+      "artifact_id": 15324818059
+    },
+    {
+      "path": "composition-sh30-1978/trial-17/frame_02005.png",
+      "git_blob_sha1": "4c98fd76b00c110a2c4b733e9e5b9f2440fa8903",
+      "artifact_id": 15324818059
+    },
+    {
+      "path": "composition-sh30-2006/selection.json",
+      "git_blob_sha1": "ccc08641f9953a6a10e47b6dcf77c3169bcad492",
+      "artifact_id": 15324800358
+    },
+    {
+      "path": "composition-sh30-2033/selection.json",
+      "git_blob_sha1": "5f508472e8db0ffd47c9fe7ee0a31afc5fd8a798",
+      "artifact_id": 15323353213
+    },
+    {
+      "path": "composition-sh30-2033/trial-0/frame_02033.png",
+      "git_blob_sha1": "4a8e65d5755bd32c43641f7e0cac8d85357a7094",
+      "artifact_id": 15323353213
+    },
+    {
+      "path": "composition-sh30-2033/trial-0/frame_02046.png",
+      "git_blob_sha1": "1f4cfd3405f1cfbe20f4de918b5635d86ea0a33c",
+      "artifact_id": 15323353213
+    },
+    {
+      "path": "composition-sh30-2033/trial-0/frame_02059.png",
+      "git_blob_sha1": "695971c52ef4b6438dbdc7e683e1b4afff2c952a",
+      "artifact_id": 15323353213
+    },
+    {
+      "path": "composition-sh30-2060/selection.json",
+      "git_blob_sha1": "fc817e301c163a3ac933111ba6c5786e4d484700",
+      "artifact_id": 15324390992
+    }
+  ]
+}
