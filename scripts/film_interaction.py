@@ -739,14 +739,26 @@ def stage_pair_v7(task,trial,prior=None):
         p["static_roll_deg"]=sign*([0,0,0,0,0,8,12,12,0,8,12,12][j])
     return t
 
-def build_interaction_support(policy):
+def build_interaction_support(policy,actors=None):
     if not policy.get("support"):return
     import bpy
     from render_demo import cube,material
     q=policy["support"];x,y=q["position"];z=q["top_z"]
     mat=material("R12 plaza step stone",(.52,.46,.35))
     root=bpy.data.objects[policy["scenery_root"]]
-    cube("Piazza cobblestone interview step",(x,y,z/2),tuple(q["dimensions"]),mat,root,bevel=.025)
+    dims=tuple(q["dimensions"])
+    if q.get("evaluated_sole_support"):
+        from character_motion import soles
+        assert actors is not None and z>0
+        a=actors[q["actor"]];feet=soles(a)
+        assert len(feet)==2 and max(abs(v.z-z) for v in feet)<=.055,("standing foot plane",list(map(tuple,feet)),z)
+        # A footprint based on the actual evaluated sole centres, with
+        # positive edge allowance rather than an arbitrary wide platform.
+        lo=[min(v[k] for v in feet)-.27 for k in range(2)]
+        hi=[max(v[k] for v in feet)+.27 for k in range(2)]
+        x,y=[(lo[k]+hi[k])/2 for k in range(2)]
+        dims=(hi[0]-lo[0],hi[1]-lo[1],z)
+    cube("Piazza cobblestone interview step",(x,y,z/2),dims,mat,root,bevel=.015 if q.get("evaluated_sole_support") else .025)
     bpy.context.view_layer.update()
 
 def partner_facing_3d(actors,policy):
@@ -1107,6 +1119,29 @@ def complete_physical_clearance(actors,policy):
         support_ok=err is not None and err<=.055
         out.update(other_actor_seat_triangle_pairs=fp,seated_actor_other_step_triangle_pairs=sp,seat_fixture_details=fd+sd,seat_hip_to_top_error=err,seat_support_pass=support_ok)
         out["pass"]=out["pass"] and fp==0 and sp==0 and support_ok
+    q=policy.get("support")
+    if q and q.get("evaluated_sole_support"):
+        from character_motion import soles
+        cid=q["actor"];other=l if cid==h else h
+        step=bpy.data.objects.get("Piazza cobblestone interview step")
+        assert step is not None
+        lo,hi=box(step);feet=soles(actors[cid])
+        foot_error=max(abs(v.z-hi.z) for v in feet)
+        foot_inside=all(lo.x+.04<=v.x<=hi.x-.04 and lo.y+.04<=v.y<=hi.y-.04 for v in feet)
+        other_pairs,other_details=overlap(objects[other],meshes(step))
+        well_pairs,well_details=overlap(meshes(step),wm)
+        # Check physical steps against other seat fixtures as well.
+        fixture_objects=[]
+        if sid:
+            for name in ("seat "+sid,"pedestal "+sid,"Piazza cobblestone seated foot step"):
+                obj=bpy.data.objects.get(name)
+                if obj:fixture_objects+=meshes(obj)
+        fixture_pairs,fixture_details=overlap(meshes(step),fixture_objects)
+        support_ok=foot_error<=.055 and foot_inside and other_pairs==0 and well_pairs==0 and fixture_pairs==0
+        out.update(standing_support_pass=support_ok,standing_sole_error=foot_error,standing_sole_inside=foot_inside,
+                   standing_support_other_actor_pairs=other_pairs,standing_support_well_pairs=well_pairs,
+                   standing_support_fixture_pairs=fixture_pairs,standing_support_details=other_details+well_details+fixture_details)
+        out["pass"]=out["pass"] and support_ok
     return out
 
 def stage_pair_v9(task,trial):
