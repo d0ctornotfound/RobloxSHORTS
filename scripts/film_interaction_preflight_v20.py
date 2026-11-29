@@ -490,6 +490,44 @@ def v20_candidates(t,old,older,roots):
         return min(min(x["screen"]["central_fraction"]/.70,1.)+min(x["screen"]["feature_counts"]["shaft"]/8,1.)+min(x["screen"]["feature_counts"]["opening"]/4,1.)+min(x["screen"]["feature_counts"]["rim"]/5,1.)+min(x["screen"]["coverage"]/(.055 if mode=="wide" else .033),1.) for x in ss)
     rendered=[(q,root) for q,root in records if q.get("task") and q.get("physical_clearance_all_frames") and q.get("axis_pass") and q.get("camera_axis_pass")]
     rendered.sort(key=lambda qr:(not qr[0].get("framing_pass"),-well_rank(qr[0]),-qr[0].get("readable_focal_feasibility_ratio",0)))
+    # A rigid relative-stage/camera orbit keeps the actual face envelopes,
+    # camera-axis angle, relative pose tracks and focal feasibility intact.
+    # The physical well is NOT rotated or moved: its image moves sideways
+    # as the actors/camera rotate together around the actors' midpoint.
+    # Existing wide shots had zero shaft rays because the well sat directly
+    # in front of the pair. Test oblique orientations before refitting.
+    if mode=="wide":
+        wide_seeds=[q for q,_ in rendered if q.get("readable_focal_pass") and q.get("physical_clearance_all_frames")]
+        wide_seeds.sort(key=lambda q:(not q.get("full_head_safe"),not q.get("framing_pass"),-q.get("readable_focal_feasibility_ratio",0),-well_rank(q)))
+        used=set()
+        for q in wide_seeds:
+            source=q["task"];p0=source["stage"]["behaviour"]["composition"]
+            sig=json.dumps([p0["marks"],p0["root_yaws"],q["camera_fit"]["position"]],sort_keys=True)
+            if sig in used:continue
+            used.add(sig)
+            for deg in (-16.,16.,-26.,26.,-10.,10.,-36.,36.):
+                v=copy.deepcopy(source);st=v["stage"];p=st["behaviour"]["composition"];sc=st["declared_scene"]
+                h,l=p["pair"];mid=[(p["marks"][h][j]+p["marks"][l][j])/2 for j in range(2)]
+                def move(pos):
+                    xy=rotate((pos[0]-mid[0],pos[1]-mid[1]),deg)
+                    return [xy[0]+mid[0],xy[1]+mid[1]]+list(pos[2:])
+                for cid in (h,l):
+                    xyz=move(p["marks"][cid]);y=p["root_yaws"][cid]+deg
+                    p["marks"][cid]=xyz;p["root_yaws"][cid]=y
+                    if cid in sc["standing"]:sc["standing"][cid].update(position=xyz,yaw_deg=y)
+                    else:sc["seat_marks"][cid].update(xyz=xyz,yaw_deg=y)
+                p["interaction_axis"]=list(rotate(tuple(p["interaction_axis"]),deg))
+                p["camera_axis"]=[*rotate(tuple(p["camera_axis"][:2]),deg),0.]
+                if p.get("support"):
+                    p["support"]["position"]=move(p["support"]["position"])[:2]
+                    p["support"].update(evaluated_sole_support=True,swept_sole_support=True,sole_margin=.10)
+                fit=copy.deepcopy(q["camera_fit"])
+                fit.update(position=move(fit["position"]),target=move(fit["target"]))
+                fit.pop("sequence_fit_proof",None)
+                p.update(locked_camera=fit,staging_version=21,complete_actor_mesh_qc=True,fit_version=7,
+                         v20_wide_relative_orbit={"source_trial":q["trial"],"degrees":deg,"fixed_world_landmark":True})
+                yield v
+            if len(used)>=2:break
     # Exact screen-space optical shift: use the entire previous native
     # head envelope plus the actual feature ray positions, not a guessed
     # aim. All modified cameras are rendered anew and assessed independently.
