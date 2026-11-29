@@ -30,6 +30,7 @@ def motion_lock(c,baseline):
 def variant(t,trial,iteration=1):
     if iteration==2:return rim_variant(t,trial)
     if iteration==3:return clearance_variant(t,trial)
+    if iteration==4:return screen_clearance_variant(t,trial)
     t=copy.deepcopy(t);st=t["stage"];b=st["behaviour"];p=b["composition"];cl=p["class"];i=p["ordinal"]
     ax_deg=[-18,16,-28,10,28,-10,22,-24,6,30,-12][i]+[0,12,-12,0][trial]
     rad=math.radians(ax_deg);ax=(math.sin(rad),-math.cos(rad));lat=(-ax[1],ax[0])
@@ -117,6 +118,62 @@ def clearance_variant(t,trial):
     p["camera_axis"]=[*ax,0];p["elevations"]=[.06,.16,.27,.38]
     return t
 
+
+def screen_clearance_variant(t,trial):
+    """Use measured full-beat screen envelopes, with the last camera as a
+    fixed baseline. Adjust only static composition and listener placement.
+    Four rendered trials per affected composition; no motion track changes."""
+    base=Path("assets/saying_hi_review/round11_pilot/preflight/iteration3")
+    prior=read(base/"composition_preflight.json")
+    q=next(s["selected"] for s in prior["selections"] if s["key"]==t["key"])
+    t=copy.deepcopy(q["task"]);st=t["stage"];b=st["behaviour"];p=b["composition"]
+    m=read(base/("composition-"+q["key"])/("trial-"+str(q["trial"]))/"manifest.json")
+    f=copy.deepcopy(q["camera_fit"]);cam=f["position"];target=f["target"]
+    hid=b["principal"];lid=next(k for k,a in b["actors"].items() if a["state"]=="LISTENING")
+    rows=m["rows"];row=rows[0];mat=row["behaviour"]["camera"]["matrix"]
+    # Use camera basis from measured native first frame (row-major matrix).
+    right=[mat[0],mat[4],mat[8]];forward=[-mat[2],-mat[6],-mat[10]]
+    origin=[mat[3],mat[7],mat[11]]
+    # Face quad is the final four points of the evaluated pose signature.
+    face=row["direction"]["actors"][lid]["pose"][-4:]
+    center=[sum(v[j] for v in face)/4 for j in range(3)]
+    ground_forward=[forward[0],forward[1],0];gn=math.hypot(*ground_forward[:2]);ground_forward=[v/gn for v in ground_forward]
+    dot=lambda a,b:sum(x*y for x,y in zip(a,b))
+    hb=[r["actor_qc"][hid]["face_external"]["bounds"] for r in rows]
+    lb=[r["actor_qc"][lid]["face_external"]["bounds"] for r in rows]
+    hmin=min(x[0] for x in hb);hmax=max(x[1] for x in hb)
+    lcenter=(min(x[0] for x in lb)+max(x[1] for x in lb))/2
+    # Reserve margin for the observed moving face and brim. A slightly higher
+    # static focal length repairs the seated-wide scale without retiming drift.
+    key=q["key"]
+    if key=="sh26-1745":
+        dz,desired,shift,zoom=[(.12,.20,.020,1.025),(.35,.21,.025,1.035),(.52,.19,.030,1.025),(.75,.20,.025,1.045)][trial]
+    elif key=="sh23-1609":
+        dz,desired,shift,zoom=[(.45,.73,0,1),(.75,.76,.012,1),(.95,.70,0,1),(1.25,.73,.018,1)][trial]
+    elif key=="sh25-1677":
+        dz,desired,shift,zoom=[(1.00,.84,.060,1),(1.45,.85,.070,1),(1.85,.84,.075,1),(2.20,.85,.080,1)][trial]
+    else:
+        dz,desired,shift,zoom=[(.35,.83,.012,1),(.65,.84,.020,1),(.95,.84,.022,1),(1.20,.85,.025,1)][trial]
+    # Horizontal camera shift is a static aim offset in the base fit. The
+    # original Round 10 per-frame drift and all gesture/idle tracks are retained.
+    fx=f["lens"]/36.0
+    d=math.sqrt(sum((a-b)**2 for a,b in zip(cam,target)))
+    f["target"]=[target[j]+right[j]*d*shift/fx for j in range(3)]
+    f["lens"]*=zoom
+    rel=[center[j]-origin[j]+ground_forward[j]*dz for j in range(3)]
+    z=dot(rel,forward)
+    wanted=(desired+shift-.5)*z/(fx*zoom)
+    dx=wanted-dot(rel,right)
+    rec=st["declared_scene"]["standing"].get(lid)
+    old=rec["position"] if rec else st["declared_scene"]["seat_marks"][lid]["xyz"]
+    pos=[old[j]+ground_forward[j]*dz+right[j]*dx for j in range(2)]+[old[2]]
+    rr=math.hypot(*pos[:2])
+    if rr<1.95:pos[:2]=[v*1.95/rr for v in pos[:2]]
+    if rec:rec["position"]=pos
+    else:st["declared_scene"]["seat_marks"][lid]["xyz"]=pos
+    p.update(iteration=4,trial=trial,locked_camera=f,screen_envelope_source={"iteration":3,"speaker_x":[hmin,hmax],"listener_x_center":lcenter,"depth_offset":dz,"target_x":desired,"aim_shift":shift,"lens_factor":zoom})
+    return t
+
 def assess(m,t):
     rows=m["rows"];b=t["stage"]["behaviour"];p=b["principal"];lid=next(k for k,a in b["actors"].items() if a["state"]=="LISTENING")
     assert len(rows)==t["end"]-t["start"] and len(m["rendered"])==3
@@ -136,10 +193,10 @@ def main():
     out=Path(a.out);out.mkdir(parents=True,exist_ok=True)
     if a.mode=="preflight":
         t=json.loads(a.task);trials=[]
-        if a.iteration==3:
-            prior=read("assets/saying_hi_review/round11_pilot/preflight/iteration2/composition_preflight.json")
+        if a.iteration in (3,4):
+            prior=read(f"assets/saying_hi_review/round11_pilot/preflight/iteration{a.iteration-1}/composition_preflight.json")
             old=next(x for x in prior["selections"] if x["key"]==t["key"])
-            if old["selected"]["speaker_safe"] and old["selected"]["listener_safe"]:
+            if old["selected"]["speaker_safe"] and old["selected"]["listener_safe"] and old["selected"]["speaker_min_height"]>=.24:
                 write(out/"selection.json",old);return
         for i in range(4):
             u=variant(t,i,a.iteration);d=out/f"trial-{i}";d.mkdir(exist_ok=True)
@@ -154,7 +211,7 @@ def main():
             trials.append(q)
             if q["speaker_safe"] and q["listener_safe"] and q["backdrop_pass"] and q["wide_identifiable"] and q["well_frames"]==q["frames"] and q["max_near_black"]<=2:break
         valid=[q for q in trials if "task" in q]
-        def rank(q):return (not q["backdrop_pass"],not q["wide_identifiable"],-(int(q["speaker_safe"])+int(q["listener_safe"])),q["max_near_black"]>2,-q["well_frames"],q["listener_external_max"],q["speaker_external_max"])
+        def rank(q):return (not q["backdrop_pass"],not q["wide_identifiable"],q["speaker_min_height"]<.24,-(int(q["speaker_safe"])+int(q["listener_safe"])),q["max_near_black"]>2,-q["well_frames"],q["listener_external_max"],q["speaker_external_max"])
         best=min(valid,key=rank) if valid else None
         write(out/"selection.json",{"key":t["key"],"trials":trials,"selected":best});return
     sel=[read(x) for x in sorted(Path(a.inputs).glob("*/selection.json"))];chosen=[x["selected"] for x in sel if x["selected"] is not None]
