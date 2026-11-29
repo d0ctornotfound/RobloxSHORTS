@@ -1,0 +1,53 @@
+"""Fail-closed launch plan for a visually accepted Round 12 pilot only."""
+import json,os,subprocess
+from pathlib import Path
+from film_timeline import read,sha
+from film_direction_pilot import tasks
+from film_composition_preflight import motion_lock
+
+ROOT=Path("assets/saying_hi_review/round12_pilot")
+CONFIG=Path("stories/saying_hi_round12_pilot.json")
+
+def main():
+    a=read(ROOT/"native_authorization.json")
+    assert a["pilot_only"] is True and a["visual_review_pass"] is True and a["reviewed_stills"]==33
+    iteration=int(a["iteration"]);assert iteration>=7
+    path=ROOT/"preflight"/f"iteration{iteration}"
+    report=path/"composition_preflight.json";matrix=path/"matrix.json"
+    assert sha(report)==a["report_sha256"] and sha(matrix)==a["matrix_sha256"]
+    evidence=a["evidence_commit"]
+    subprocess.run(["git","fetch","--no-tags","--depth=1","origin",evidence],check=True)
+    for f in (report,matrix,path/"frame_sheet.png"):
+        assert subprocess.check_output(["git","show",f"{evidence}:{f}"])==f.read_bytes()
+    changed=subprocess.check_output(["git","diff","--name-only",evidence,"HEAD","--","scripts","stories"],text=True).splitlines()
+    assert not set(changed)-{"scripts/film_round12_native_plan.py","scripts/film_round12_native_verify.py"},changed
+    q=read(report);assert q["pass"] and all(q["gates"].values())
+    chosen=[x["selected"] for x in q["selections"]];assert len(chosen)==11 and all(s["pass"] and s["full_head_safe"] and s["physical_clearance_all_frames"] for s in chosen)
+    assert sum(s["landmark_recognition_proxy_pass"] for s in chosen)>=6 and sum(s["mode"]=="wide" and s["landmark_recognition_proxy_pass"] for s in chosen)==2
+    by={s["key"]:s for s in chosen};assert len(by)==11
+    for s in chosen:
+        assert len(s["still_sha256"])==3
+        for name,h in s["still_sha256"].items():
+            f=path/("composition-"+s["key"])/("trial-"+str(s["trial"]))/name
+            assert sha(f)==h
+            assert subprocess.check_output(["git","show",f"{evidence}:{f}"])==f.read_bytes()
+    c=read(CONFIG);motion_lock(c,read("stories/saying_hi_round10_pilot.json"))
+    expected=tasks(c);m=read(matrix);actual=[json.loads(x["task"]) for x in m["include"]]
+    assert len(actual)==len(expected) and sum(t["end"]-t["start"] for t in actual)==479
+    assert actual[0]["start"]==1609 and actual[-1]["end"]==2088
+    assert {t["shot"] for t in actual}=={"sh%02d"%i for i in range(23,31)}
+    for t,e in zip(actual,expected):
+        assert {k:v for k,v in t.items() if k!="stage"}=={k:v for k,v in e.items() if k!="stage"}
+        s=by[f'{t["shot"]}-{t["unit_start"]}'];st=t["stage"];locked=st["behaviour"]["composition"]["locked_camera"]
+        assert locked==s["camera_fit"] and st["behaviour"]["actors"]==e["stage"]["behaviour"]["actors"]
+        assert st.get("actions")==e["stage"].get("actions")
+        for k in ("model","calibration","drift_px_per_frame","drift_sign","camera_mode","cut_cue","cut_alignment","angle"):
+            assert st["behaviour"].get(k)==e["stage"]["behaviour"].get(k)
+    assert all(x["key"]==t["key"] for x,t in zip(m["include"],actual))
+    with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+        f.write("matrix="+json.dumps(m,separators=(",",":"))+"\n")
+        f.write("out="+c["output_dir"]+"\n")
+        f.write("map_url="+c["map"]["url"]+"\n")
+        f.write("map_blob="+c["map"]["git_blob"]+"\n")
+    print("Verified 33 exact stills, 11 passing compositions, 479 authorized native frames.")
+if __name__=="__main__":main()
