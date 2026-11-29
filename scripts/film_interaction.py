@@ -844,6 +844,7 @@ def fit_sequence_v7(scene,cam,actors,spec,frame,sample_pose,n):
         if mode=="open_two":return max(0,abs(a)-.53)
         return max(0,.40-a*(1 if mode in ("ots_listener","speaker_single") else -1))
     candidates=[];best_feas=0.;best_readable_feas=0.;best_readable_proof=None
+    focal_frontier=[];focal_seen=set()
     roll_options=p.get("static_fit_options",{}).get("rolls",[p.get("static_roll_deg",0.)])
     assert roll_options and all(abs(float(r))<=32 for r in roll_options)
     dynamic_roll="rolls" in p.get("static_fit_options",{})
@@ -935,7 +936,16 @@ def fit_sequence_v7(scene,cam,actors,spec,frame,sample_pose,n):
                                 well_def+=.25*max(0,abs((o[0]+o[1])/2-.5)-.28)
                                 facing=max(0,(.42 if single or mode.startswith("ots") else .15)-min_dot)
                                 score=6000*hs+3000*fs+2500*ad+500*scale_def+850*other_pen+2800*facing+1200*well_def+15*abs(sx)+6*abs(sy)+(0.45*abs(roll_deg) if dynamic_roll else 0.)
-                                candidates.append((score,tuple(pos),tuple(target),float(lens),off,elev,dist,float(sx),float(sy),cy,float(roll_deg)))
+                                candidate=(score,tuple(pos),tuple(target),float(lens),off,elev,dist,float(sx),float(sy),cy,float(roll_deg))
+                                candidates.append(candidate)
+                                # Reserve distinct high-slack optical families independently
+                                # of the landmark-weighted shortlist. A theoretical global
+                                # feasible ratio is not enough if that camera is never tested.
+                                if exact_finalists and min_dot>=(.35 if single or mode.startswith("ots") else .12):
+                                    family=(off,elev,dist,roll_deg,cy)
+                                    if family not in focal_seen:
+                                        focal_seen.add(family)
+                                        focal_frontier.append((maxlens/minlens,hs,fs,candidate))
     if not candidates or (not single and best_readable_feas<1.0):
         import json
         proof={"max_ratio":best_feas,"readable_ratio":best_readable_feas,"required_readable_ratio":1.0}
@@ -980,6 +990,15 @@ def fit_sequence_v7(scene,cam,actors,spec,frame,sample_pose,n):
         for _,c in sorted(land,key=lambda x:x[0])[:(32 if exact_finalists else 24)]:
             short.append(c);chosen.add(c)
         sample_pose(0)
+    if exact_finalists:
+        # Highest static focal feasibility and safe projected envelopes first.
+        # Reserve both well-oriented and head-safe optical alternatives.
+        families=set()
+        for _,_,_,c in sorted(focal_frontier,key=lambda z:(z[1]>0,z[2]>0,-z[0],z[1]+z[2],z[3][0])):
+            key=(c[4],c[5],c[6],c[10])
+            if key in families or c in chosen:continue
+            families.add(key);short.append(c);chosen.add(c)
+            if len(families)>=16:break
     for c in ordered:
         key=(c[4],c[5],c[9],c[10])
         if key in seen or c in chosen:continue
@@ -1023,7 +1042,7 @@ def fit_sequence_v7(scene,cam,actors,spec,frame,sample_pose,n):
         return (bool(r["bad_backdrop"]),bool(r["bad_axis"]),bool(r["bad_head"]),bool(r["bad_face"]),r["min_scale"]<(.24 if single else .18),r["min_ratio"]<.67 if not single else False,r["max_external"]>0,r["min_own"]<own_min,r["min_camera_face_dot"]<(.35 if single or mode.startswith("ots") else .12))
     def rank(r):
         return (sum(quality(r)),quality(r),r["bad_head"]+r["bad_face"],r["max_external"],max(0,own_min-r["min_own"]),-r["well_pass"],-r["well_coverage"],r["candidate"][0])
-    finalists=sorted(records,key=rank)[:12]
+    finalists=sorted(records,key=rank)[:(16 if exact_finalists else 12)]
     # Actual feature visibility at the same three frames as the preflight stills.
     for j in sorted(set((0,n-1))):
         sample_pose(j)
@@ -1035,7 +1054,7 @@ def fit_sequence_v7(scene,cam,actors,spec,frame,sample_pose,n):
     if exact_finalists:
         # Replay strongest finalist cameras on every locked pose before choosing.
         exact=[]
-        for q in sorted(finalists,key=final_rank)[:6]:
+        for q in sorted(finalists,key=final_rank)[:(8 if mode in ("profile","open_two","wide") else 6)]:
             exact.append({"candidate":q["candidate"],"bad_head":0,"bad_face":0,"bad_axis":0,"min_own":1.,"max_external":0,"min_scale":1.,"min_ratio":1.,"bad_backdrop":0,"min_camera_face_dot":1.,"well_pass":0,"well_coverage":0.})
         for j in range(n):
             sample_pose(j)
