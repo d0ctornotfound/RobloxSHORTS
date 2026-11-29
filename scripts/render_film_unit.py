@@ -156,7 +156,7 @@ def main():
         spec["direction"]={**raw,**best["override"]};spec["direction"].pop("camera_candidates")
         print("CAMERA_SEARCH",json.dumps(camera_search),flush=True)
     if a.preflight and interaction.get("sequence_fit") and not interaction.get("locked_camera"):
-        from film_interaction import fit_sequence
+        from film_interaction import fit_sequence,fit_sequence_v6
         assert behaviour and not spec.get("walk") and not spec.get("actors")
         def sample_interaction_pose(ix):
             gf=unit_start+ix;shot=next(s for s in plan["shots"] if round(s["edit_in"]*30)<=gf<round(s["edit_out"]*30))
@@ -167,8 +167,12 @@ def main():
             if action_tracks:action_tracks.after_performance(ix)
             if spec.get("direction",{}).get("hand_props"):directed_hand_props(d.actors,spec["direction"],t)
             bpy.context.view_layer.update()
-        interaction["locked_camera"]=fit_sequence(scene,cam,d.actors,behaviour,frame,sample_interaction_pose,unit_end-unit_start)
+        fitter=fit_sequence_v6 if interaction.get("fit_version")==6 else fit_sequence
+        interaction["locked_camera"]=fitter(scene,cam,d.actors,behaviour,frame,sample_interaction_pose,unit_end-unit_start)
         print("SEQUENCE_CAMERA_FIT",json.dumps(interaction["locked_camera"]),flush=True)
+    if interaction.get("locked_camera"):
+        cam.data.shift_x=interaction["locked_camera"].get("shift_x",0.)
+        cam.data.shift_y=interaction["locked_camera"].get("shift_y",0.)
     for gf in range(unit_start,end):
         shot=next(s for s in plan["shots"] if round(s["edit_in"]*30)<=gf<round(s["edit_out"]*30))
         n=int(shot["sentence_ids"][0]);u=(gf-round(shot["edit_in"]*30))/max(1,round(shot["edit_out"]*30)-round(shot["edit_in"]*30)-1);t=(gf-unit_start)/30

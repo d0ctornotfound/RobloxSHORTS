@@ -4,7 +4,7 @@ from pathlib import Path
 from film_timeline import read,write,sha
 from film_composition_preflight import units,motion_lock
 from film_direction_pilot import tasks
-from film_interaction import stage_pair
+from film_interaction import stage_pair,stage_pair_v6
 
 def assess(m,t,require_three=True):
     rows=m["rows"];b=t["stage"]["behaviour"];p=b["composition"];h,l=p["pair"];mode=p["interaction_mode"];single=mode.endswith("single")
@@ -64,29 +64,38 @@ def main():
     out=Path(a.out);out.mkdir(parents=True,exist_ok=True)
     if a.mode=="preflight":
         t=json.loads(a.task);trials=[]
-        # The larger well must be consistent throughout the block. Re-render
-        # the previously proven singles with the same camera/actor relative
-        # geometry, translated away from the enlarged stone rim.
-        oldroot=Path("assets/saying_hi_review/round12_pilot/preflight/iteration4")/("composition-"+t["key"])
-        old=read(oldroot/"selection.json").get("selected") if (oldroot/"selection.json").exists() else None
-        for i in range(4):
-            u=stage_pair(t,i)
-            if i==0 and old and old["pass"] and old["mode"].endswith("single"):
+        oldroot=Path("assets/saying_hi_review/round12_pilot/preflight/iteration5")/("composition-"+t["key"])
+        old=read(oldroot/"selection.json") if (oldroot/"selection.json").exists() else {"trials":[],"selected":None}
+        sel=old.get("selected")
+        if sel and sel["pass"]:
+            src=oldroot/f'trial-{sel["trial"]}'
+            if src.exists():
+                dest=out/src.name;shutil.copytree(src,dest,dirs_exist_ok=True)
+                q=copy.deepcopy(sel);q["reused_from"]=str(src)
+                write(out/"selection.json",{"key":t["key"],"trials":[q],"selected":q});return
+        clear=[x for x in old["trials"] if x.get("physical_clearance_pass") and x.get("axis_pass") and x.get("task")]
+        clear.sort(key=lambda x:(not x["landmark_recognition_proxy_pass"],not x["full_head_safe"],not x["self_clear"]))
+        # A previously readable single can be translated with its camera to
+        # clear the larger well without changing actor-relative gesture geometry.
+        translate_single=bool(sel and sel.get("mode","").endswith("single") and sel.get("full_head_safe") and sel.get("self_clear"))
+        for i in range(7+min(2,len(clear))):
+            u=stage_pair_v6(t,i,clear[i-7]["task"] if i>=7 else None)
+            if translate_single and i==0:
                 import math
-                u=copy.deepcopy(old["task"]);st=u["stage"];p=st["behaviour"]["composition"];p["trial"]=0
-                p["landmark_profile"]="draw_well_v2";p["rim_radius"]=1.3824
-                marks=p["marks"];mid=[sum(v[j] for v in marks.values())/2 for j in range(2)]
-                norm=math.hypot(*mid);shift=[.48*v/norm for v in mid]+[0]
+                u=copy.deepcopy(sel["task"]);st=u["stage"];pol=st["behaviour"]["composition"];pol["trial"]=i
+                marks=pol["marks"];mid=[sum(v[j] for v in marks.values())/2 for j in range(2)]
+                norm=math.hypot(*mid);shift=[.90*v/norm for v in mid]+[0]
                 move=lambda v:[x+y for x,y in zip(v,shift)]
                 for k in marks:
                     marks[k]=move(marks[k]);st["declared_scene"]["standing"][k]["position"]=marks[k]
-                f=copy.deepcopy(old["camera_fit"]);f["position"]=move(f["position"]);f["target"]=move(f["target"]);p["locked_camera"]=f
-                p["camera_provenance"]=str(oldroot)+"/trial-"+str(old["trial"])
+                f=copy.deepcopy(sel["camera_fit"]);f["position"]=move(f["position"]);f["target"]=move(f["target"]);pol["locked_camera"]=f
+                pol["camera_provenance"]=str(oldroot)+"/trial-"+str(sel["trial"])
             d=out/f"trial-{i}";d.mkdir(exist_ok=True)
             with (d/"render.log").open("w") as f:
                 proc=subprocess.run(["timeout","--kill-after=20s","12m","blender","-b","--python-exit-code","1","--python","scripts/render_film_unit.py","--","--config",a.config,"--task",json.dumps(u),"--map",a.map,"--output",str(d),"--preflight"],stdout=f,stderr=subprocess.STDOUT)
             if proc.returncode or not (d/"manifest.json").exists():
-                trials.append({"trial":i,"error":"native preflight failed","returncode":proc.returncode});continue
+                rejection=next((line.split("R12_PHYSICAL_REJECT ",1)[1] for line in (d/"render.log").read_text(errors="replace").splitlines() if line.startswith("R12_PHYSICAL_REJECT ")),None)
+                trials.append({"trial":i,"error":"physical precheck failed" if rejection else "native preflight failed","physical_precheck":json.loads(rejection) if rejection else None,"returncode":proc.returncode});continue
             m=read(d/"manifest.json");assert len(m["rows"])==t["end"]-t["start"] and len(m["rendered"])==3
             q=assess(m,u);q["still_sha256"]={x.name:sha(x) for x in d.glob("frame_*.png")};assert len(q["still_sha256"])==3
             q["task"]=m["task"];q["camera_fit"]=m["rows"][0]["composition"]["camera_fit"];trials.append(q)
