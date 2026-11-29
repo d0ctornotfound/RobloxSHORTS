@@ -38,6 +38,9 @@ def assess(m,t,require_three=True):
     min_gap=min(r["interaction"].get("face_center_gap",0.) for r in rows)
     physical_ok=len(physical)>=3 and all(x["pass"] for x in physical) and min_gap>=.30 if p.get("landmark_profile")=="draw_well_v2" else False
     all_physical=len(physical)==len(rows) and physical_ok
+    if p.get("complete_actor_mesh_qc"):
+        physical_ok=physical_ok and all(q.get("complete_actor_mesh_inventory",False) for q in physical)
+        all_physical=all_physical and physical_ok
     partner3d=min((r["interaction"].get("head_to_partner_3d_min",1.) for r in rows),default=0.)
     if p.get("fit_version")==7:physical_ok=physical_ok and all_physical
     if p.get("support") or p.get("require_3d_facing"):axis=axis and partner3d>=.72

@@ -52,6 +52,14 @@ def make_driver(base,conf,task,scene,cam,cast,stage,local_map):
                     fixture=bpy.data.objects.get("seat "+cid)
                     if fixture is not None:fixture.rotation_euler.z=math.radians(mark["yaw_deg"])
                     art,cloth,metrics=seat_actor(a,mark);a.pose("neutral")
+                    # Film-local evaluated lower-limb data from the unchanged
+                    # seat adapter. The true sole bounds drive support geometry.
+                    metrics["sole_world"]=[list(v) for v in art.soles()]
+                    metrics["sole_footprints_world"]=[]
+                    for limb in art.legs:
+                        pts=mesh_points(limb.lower);z=min(v.z for v in pts)
+                        sole=[v for v in pts if v.z<=z+.025]
+                        metrics["sole_footprints_world"].append([[min(v[k] for v in sole) for k in range(3)],[max(v[k] for v in sole) for k in range(3)]])
                     self.static.append((cid,metrics))
                 else:self.seat(cid)
             for cid,m in scene_spec.get("standing",{}).items():
@@ -102,7 +110,7 @@ def main():
         from film_interaction import build_landmark,build_interaction_support,build_seated_foot_support
         build_landmark(interaction)
         build_interaction_support(interaction)
-        build_seated_foot_support(interaction,d.actors)
+        build_seated_foot_support(interaction,d.actors,d.static)
     if idle:d.film_idle_calibrated=True
     actor_points=resolve(conf["actor_points"]);frame=resolve(conf["camera_function"])
     if interaction.get("static_roll_deg"):

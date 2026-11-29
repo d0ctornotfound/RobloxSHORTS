@@ -432,6 +432,8 @@ def physical_clearance(actors,policy):
     import bpy
     from saying_hi_correction import collision_pairs,meshes
     h,l=policy["pair"]
+    if policy.get("complete_actor_mesh_qc"):
+        return complete_physical_clearance(actors,policy)
     a,b=actors[h],actors[l]
     pairs,details=collision_pairs([a],meshes(b.root))
     wp,wd=collision_pairs([a,b],meshes(bpy.data.objects[policy["landmark_object"]]))
@@ -1018,21 +1020,106 @@ def stage_pair_v8(task,trial):
     return t
 
 
-def build_seated_foot_support(policy,actors):
+def build_seated_foot_support(policy,actors,static_seating=None):
     if not policy.get("seat_foot_support"):return
     import bpy
-    from mathutils import Vector
     from render_demo import cube,material
-    from r6_character import mesh_points
-    q=policy["seat_foot_support"];a=actors[q["actor"]];z=q["top_z"]
-    # Use all evaluated leg vertices at the static supported pose.
-    pts=[]
-    for ob in a.root.children_recursive:
-        if ob.type=="MESH" and not ob.hide_render and "leg" in ob.name.lower():
-            pts.extend(mesh_points(ob))
-    if not pts:raise RuntimeError("missing evaluated seated leg support geometry")
-    lo=[min(v[k] for v in pts) for k in range(3)];hi=[max(v[k] for v in pts) for k in range(3)]
-    if abs(lo[2]-z)>.10:raise RuntimeError("raised seat sole plane not supported")
+    q=policy["seat_foot_support"];z=q["top_z"]
+    # These are the exact lower-limb meshes and sole positions returned
+    # by the seat solver, not a name match against unrelated leg meshes.
+    m=dict(static_seating or []).get(q["actor"],{})
+    soles=m.get("sole_world",[]);footprints=m.get("sole_footprints_world",[])
+    if len(soles)!=2 or len(footprints)!=2:
+        raise RuntimeError("missing calibrated seat solver sole geometry")
+    if max(abs(v[2]-z) for v in soles)>.055:
+        raise RuntimeError("raised seat sole plane not supported: "+str(soles)+" expected "+str(z))
+    lo=[min(v[0][k] for v in footprints) for k in range(2)]
+    hi=[max(v[1][k] for v in footprints) for k in range(2)]
     root=bpy.data.objects[policy["scenery_root"]];mat=material("R12 plaza seat step stone",(.52,.46,.35))
-    cube("Piazza cobblestone seated foot step",((lo[0]+hi[0])/2,(lo[1]+hi[1])/2,z/2),(hi[0]-lo[0]+.12,hi[1]-lo[1]+.12,z),mat,root,bevel=.015)
+    cube("Piazza cobblestone seated foot step",((lo[0]+hi[0])/2,(lo[1]+hi[1])/2,z/2),(hi[0]-lo[0]+.06,hi[1]-lo[1]+.06,z),mat,root,bevel=.01)
     bpy.context.view_layer.update()
+
+def complete_physical_clearance(actors,policy):
+    import bpy
+    from r6_character import mesh_points,bounds
+    from saying_hi_correction import meshes,tree_for_object
+    from character_motion_correction import rear_hip
+    h,l=policy["pair"]
+    # Articulation creates independently transformed meshes, not necessarily
+    # children of actor.root. Include the complete registered mesh inventory.
+    def inventory(a):
+        return list(dict.fromkeys(o for o in meshes(a.root)+list(a.meshes)+list(a.accessories) if o.type=="MESH" and not o.hide_render and len(o.data.polygons)))
+    objects={k:inventory(actors[k]) for k in (h,l)}
+    cache={};trees={}
+    def box(o):
+        if o not in cache:cache[o]=bounds(mesh_points(o))
+        return cache[o]
+    def tree(o):
+        if o not in trees:trees[o]=tree_for_object(o)
+        return trees[o]
+    def overlap(a,b):
+        n=0;details=[]
+        for x in a:
+            lo,hi=box(x)
+            for y in b:
+                flo,fhi=box(y)
+                if any(hi[j]<flo[j] or fhi[j]<lo[j] for j in range(3)):continue
+                v=len(tree(x).overlap(tree(y)))
+                if v:n+=v;details.append([x.name,y.name,v])
+        return n,details
+    pairs,details=overlap(objects[h],objects[l])
+    wm=meshes(bpy.data.objects[policy["landmark_object"]])
+    wp,wd=overlap(objects[h]+objects[l],wm)
+    out={"complete_actor_mesh_inventory":True,"actor_mesh_counts":{k:len(v) for k,v in objects.items()},"detached_actor_mesh_counts":{k:sum(o not in meshes(actors[k].root) for o in v) for k,v in objects.items()},"inter_actor_triangle_pairs":pairs,"actor_well_triangle_pairs":wp,"inter_actor_details":details,"actor_well_details":wd,"pass":pairs==0 and wp==0}
+    sid=policy.get("seat_staging",{}).get("actor")
+    if sid:
+        other=h if sid==l else l
+        seat=bpy.data.objects.get("seat "+sid);ped=bpy.data.objects.get("pedestal "+sid)
+        foot=bpy.data.objects.get("Piazza cobblestone seated foot step")
+        step=bpy.data.objects.get("Piazza cobblestone interview step")
+        fixtures=[o for q in (seat,ped,foot) if q for o in meshes(q)]
+        fp,fd=overlap(objects[other],fixtures)
+        sp,sd=overlap(objects[sid],meshes(step)) if step else (0,[])
+        seat_top=max(v.z for v in mesh_points(seat)) if seat else None
+        hip=float(rear_hip(actors[sid])[0])
+        err=abs(hip-seat_top) if seat_top is not None else None
+        support_ok=err is not None and err<=.055
+        out.update(other_actor_seat_triangle_pairs=fp,seated_actor_other_step_triangle_pairs=sp,seat_fixture_details=fd+sd,seat_hip_to_top_error=err,seat_support_pass=support_ok)
+        out["pass"]=out["pass"] and fp==0 and sp==0 and support_ok
+    return out
+
+def stage_pair_v9(task,trial):
+    """Supported static height/depth stagger; no gesture-track alterations."""
+    t=stage_pair_v8(task,trial%16)
+    sc=t["stage"]["declared_scene"];p=t["stage"]["behaviour"]["composition"];h,l=p["pair"];mode=p["interaction_mode"]
+    p.update(trial=trial,staging_version=9,complete_actor_mesh_qc=True,static_roll_deg=0.,support=None,require_3d_facing=True)
+    p.pop("locked_camera",None);p.pop("seat_foot_support",None)
+    j=trial%24
+    if mode.endswith("single"):return t
+    # Ground-level narrator, raised listener seat; alternate seat orientation
+    # and separation on physical marks rather than modifying the pose bases.
+    # Supported raised seat shortens the vertical face-center discrepancy and
+    # lets the locked arm sweep pass at a different height from the listener.
+    base_sep=([.65,.78,.92,1.06,1.18,1.32] if mode in ("profile","wide") else [.92,1.06,1.20,1.32,1.44,1.56])
+    sep=base_sep[j%6];level=[.18,.32,.46,.58][j//6]
+    if mode.startswith("ots"):sep+=.12
+    rad=rotate((0,-1),p["rim_azimuth_deg"]+[-12,0,12,0,-8,8][j%6])
+    axis=(-rad[1],rad[0])
+    if j//6 in (1,3) and p["ordinal"]>=3 and mode!="wide":axis=tuple(-v for v in axis)
+    rr=2.60+[0,.08,.15,.22,.30,.38][j%6]
+    mid=tuple(v*rr for v in rad)
+    hp=[mid[k]-axis[k]*sep/2 for k in range(2)]+[0.]
+    lp=[mid[k]+axis[k]*sep/2 for k in range(2)]+[level]
+    hd,ld=[(19.8,19.8),(12,19.8),(19.8,12),(19.8,0),(0,19.8),(16,16)][j%6]
+    hv=norm(tuple(axis[k]*math.cos(math.radians(hd))+rad[k]*math.sin(math.radians(hd)) for k in range(2)))
+    lv=norm(tuple(-axis[k]*math.cos(math.radians(ld))+rad[k]*math.sin(math.radians(ld)) for k in range(2)))
+    sc["standing"][h].update(position=hp,yaw_deg=yaw(hv))
+    sc["seat_marks"][l]={"xyz":lp,"yaw_deg":yaw(lv)}
+    off={"profile":0,"open_two":-10,"wide":0,"ots_listener":48,"ots_speaker":-48}[mode]
+    ca=norm(tuple(rad[k]*math.cos(math.radians(off))+axis[k]*math.sin(math.radians(off)) for k in range(2)))
+    p.update(interaction_axis=list(axis),camera_axis=[*ca,0],camera_offset_deg=off,marks={h:hp,l:lp},root_yaws={h:yaw(hv),l:yaw(lv)},seat_staging={"actor":l,"static_leg_adapter":True,"declared_ground_z":level},seat_foot_support={"actor":l,"top_z":level})
+    # The static roll is an optional composition choice, bounded as in v7.
+    if j//6>=2:
+        tangent=(-rad[1],rad[0]);sign=sum(a*b for a,b in zip(axis,tangent))
+        p["static_roll_deg"]=sign*([0,8,12,0,8,12][j%6])
+    return t
