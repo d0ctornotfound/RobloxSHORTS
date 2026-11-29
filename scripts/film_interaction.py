@@ -1008,6 +1008,14 @@ def fit_sequence_v7(scene,cam,actors,spec,frame,sample_pose,n):
         if c in chosen:continue
         short.append(c)
         if len(short)>=64:break
+    if p.get("swept_optics_fit"):
+        from film_interaction_swept_optics import fit as swept_optics
+        # New static camera proposals are generated using all evaluated
+        # locked frames and the unchanged drift formula. They are not
+        # selected by the projection model; the native ray gates below
+        # and the eventual all-frame rendered QC remain authoritative.
+        refined=swept_optics(scene,cam,actors,spec,sample_pose,n,short,p.get("optical_seed_camera"))
+        if refined:short=list(dict.fromkeys(refined+short))[:64]
     probes=[Vector((x,y,z)) for x in (-1.2,0,1.2) for y in (-1.2,0,1.2) for z in (.25,.85)]
     records=[{"candidate":c,"bad_head":0,"bad_face":0,"bad_axis":0,"min_own":1.,"max_external":0,"min_scale":1.,"min_ratio":1.,"bad_backdrop":0,"min_camera_face_dot":1.,"well_pass":0,"well_coverage":0.} for c in short]
     def place(c,j):
