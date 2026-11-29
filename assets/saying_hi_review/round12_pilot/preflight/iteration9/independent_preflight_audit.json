@@ -1,0 +1,154 @@
+{
+  "iteration": 9,
+  "run_id": 46258334782,
+  "trigger_commit": "d9f3d1e12fa2aee921dbba296b2c480bfc9f475a",
+  "evidence_commit": "e88c19150430fedaf231c1448c341a64923d1ee4",
+  "workflow_conclusion": "success",
+  "composition_release_pass": false,
+  "verification": "Independent connector download of all eleven workflow ZIPs and aggregate gate ZIP; SHA-256 of each selected PNG compared against selection record, 44 selected file Git blob SHA-1 values and two aggregate files compared against immutable publication tree via GitHub tree/contents API. All match.",
+  "verified_files": 46,
+  "verified_stills": 33,
+  "aggregate_gate_artifact_id": 15310769655,
+  "aggregate_gate_blob_sha1": "6c7860e9da7894dc6df2c54bffe882893cac53cb",
+  "frame_sheet_blob_sha1": "99dfd188382f736ecb2a961bc83b1a54d6a46664",
+  "metrics": {
+    "reciprocal_facing": 11,
+    "camera_axis": 11,
+    "full_head": 6,
+    "role_appropriate_framing": 5,
+    "physical_clearance_sampled_or_all": 10,
+    "physical_clearance_all_frames": 6,
+    "well_recognition_proxy": 6,
+    "wide_landmark": 2,
+    "backdrop": 11,
+    "camera_face_readability": 9,
+    "min_head_dot": 0.7382529433816671,
+    "min_body_dot": 0.940880692563951,
+    "max_near_black_percent": 0.8335262345679013
+  },
+  "selections": [
+    {
+      "key": "sh23-1609",
+      "trial": 99,
+      "artifact_id": 15309985874,
+      "reciprocal_facing": true,
+      "full_head": false,
+      "role_framing": false,
+      "well": true,
+      "all_frame_clearance": false
+    },
+    {
+      "key": "sh24-1657",
+      "trial": 99,
+      "artifact_id": 15309578927,
+      "reciprocal_facing": true,
+      "full_head": false,
+      "role_framing": false,
+      "well": true,
+      "all_frame_clearance": false
+    },
+    {
+      "key": "sh25-1677",
+      "trial": 0,
+      "artifact_id": 15311011476,
+      "reciprocal_facing": true,
+      "full_head": true,
+      "role_framing": true,
+      "well": false,
+      "all_frame_clearance": true
+    },
+    {
+      "key": "sh26-1745",
+      "trial": 2,
+      "artifact_id": 15309549441,
+      "reciprocal_facing": true,
+      "full_head": false,
+      "role_framing": false,
+      "well": true,
+      "all_frame_clearance": true
+    },
+    {
+      "key": "sh27-1807",
+      "trial": 0,
+      "artifact_id": 15310962725,
+      "reciprocal_facing": true,
+      "full_head": true,
+      "role_framing": true,
+      "well": false,
+      "all_frame_clearance": true
+    },
+    {
+      "key": "sh28-1883",
+      "trial": 0,
+      "artifact_id": 15309950781,
+      "reciprocal_facing": true,
+      "full_head": true,
+      "role_framing": true,
+      "well": false,
+      "all_frame_clearance": true
+    },
+    {
+      "key": "sh29-1934",
+      "trial": 99,
+      "artifact_id": 15310040712,
+      "reciprocal_facing": true,
+      "full_head": false,
+      "role_framing": false,
+      "well": true,
+      "all_frame_clearance": false
+    },
+    {
+      "key": "sh30-1978",
+      "trial": 16,
+      "artifact_id": 15310251819,
+      "reciprocal_facing": true,
+      "full_head": true,
+      "role_framing": true,
+      "well": false,
+      "all_frame_clearance": true
+    },
+    {
+      "key": "sh30-2006",
+      "trial": 0,
+      "artifact_id": 15309678221,
+      "reciprocal_facing": true,
+      "full_head": true,
+      "role_framing": false,
+      "well": true,
+      "all_frame_clearance": false
+    },
+    {
+      "key": "sh30-2033",
+      "trial": 0,
+      "artifact_id": 15309960694,
+      "reciprocal_facing": true,
+      "full_head": true,
+      "role_framing": true,
+      "well": false,
+      "all_frame_clearance": true
+    },
+    {
+      "key": "sh30-2060",
+      "trial": 99,
+      "artifact_id": 15309811708,
+      "reciprocal_facing": true,
+      "full_head": false,
+      "role_framing": false,
+      "well": true,
+      "all_frame_clearance": false
+    }
+  ],
+  "visual_review": {
+    "reviewed_stills": 33,
+    "pass": false,
+    "well": "Hollow rim, shaft and hanging bucket are recognizable in the two wides and four other selected compositions; these images alone do not establish a complete pass.",
+    "defects": [
+      "Profile/open-two frames 23, 24, 29 and 30D crop at least one head or place it at frame edge; these are explicit failed fallback selections.",
+      "Shot 26 is collision-clear but fails complete head framing and narrator camera-facing readability (minimum -0.012192647438496351); face heights 18.19% and 18.062%.",
+      "Shot 30B preserves the well and full heads but fails expanded all-frame physical clearance.",
+      "Over-shoulder and single compositions show distinct coverage but well recognition is absent in five selections."
+    ]
+  },
+  "native_pilot_authorized": false,
+  "full_film_authorized": false
+}
