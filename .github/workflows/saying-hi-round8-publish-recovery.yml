@@ -1,4 +1,4 @@
-name: Round 8 publish-only recovery
+name: Round 8 publish-only recovery retry
 on:
   push:
     branches: ['production/saying-hi']
@@ -7,9 +7,6 @@ on:
 permissions:
   contents: write
   actions: read
-concurrency:
-  group: saying-hi-round8-publish-recovery
-  cancel-in-progress: false
 jobs:
   publish:
     if: github.ref == 'refs/heads/production/saying-hi'
@@ -41,13 +38,13 @@ jobs:
           else
             echo "exists=false" >> "$GITHUB_OUTPUT"
           fi
-      - uses: actions/download-artifact@v4
+      - name: Download original successful native artifacts
         if: steps.existing.outputs.exists == 'false'
-        with:
-          github-token: ${{ github.token }}
-          run-id: 46217597724
-          pattern: film-chunk-*
-          path: /tmp/film-downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh run download 46217597724 --repo "$GITHUB_REPOSITORY" --pattern 'film-chunk-*' --dir /tmp/film-downloads
       - name: Assemble existing native render artifacts only
         if: steps.existing.outputs.exists == 'false'
         run: |
@@ -58,8 +55,10 @@ jobs:
             mv "$d" "/tmp/film-chunks/${d##*/film-chunk-}"
           done
           test "$(find /tmp/film-chunks -mindepth 1 -maxdepth 1 -type d | wc -l)" -eq 26
-          sudo apt-get update -o Acquire::Retries=3
-          sudo apt-get install -y --no-install-recommends ffmpeg python3-pil
+          if ! command -v ffmpeg >/dev/null || ! python3 -c 'import PIL' 2>/dev/null; then
+            sudo apt-get update -o Acquire::Retries=3
+            sudo apt-get install -y --no-install-recommends ffmpeg python3-pil
+          fi
           RECOVERY_RUN="$GITHUB_RUN_ID"
           GITHUB_RUN_ID="$SOURCE_RUN" GITHUB_SHA="$SOURCE_SHA" python3 scripts/film_behaviour_pilot.py --config "$CONFIG" assemble --chunks /tmp/film-chunks
           python3 - <<'PY'
@@ -117,8 +116,10 @@ jobs:
       - name: Independently verify committed evidence
         run: |
           set -euo pipefail
-          sudo apt-get update -o Acquire::Retries=3
-          sudo apt-get install -y --no-install-recommends ffmpeg
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -o Acquire::Retries=3
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
           python3 scripts/film_behaviour_verify.py --config "$CONFIG" --evidence "$EVIDENCE"
       - name: Commit independent audit
         run: |
