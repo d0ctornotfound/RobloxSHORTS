@@ -808,7 +808,7 @@ def v21_candidates(t,old,older,roots):
     # hundreds of root-placement permutations. Distinct roots and cameras
     # are still freshly rendered and subject to every existing gate.
     seen=set()
-    for slack,well,q in sorted(optical,key=lambda x:(x[0]>=1.,x[1],x[0]),reverse=True):
+    for slack,well,q in sorted(optical,key=lambda x:(x[2].get("key")=="sh29-1934" and x[2].get("trial")==3,x[0]>=1.,x[1],x[0]),reverse=True):
         u=copy.deepcopy(q["task"]);p=u["stage"]["behaviour"]["composition"]
         sig=json.dumps([p["marks"],p["root_yaws"],p.get("seat_staging"),p.get("support",{}),q["camera_fit"]["position"]],sort_keys=True)
         if sig in seen:continue
@@ -818,6 +818,8 @@ def v21_candidates(t,old,older,roots):
         opts=p.setdefault("static_fit_options",{})
         opts.update(orthogonal_axis=True,head_center_y=[.36,.48,.60,.70,.78],distances=[2.5,4.,6.,8.,10.,12.],elevations=[-.08,.04,.16,.28,.40,.52,.64,.76],rolls=[0,-6,6,-12,12,-18,18])
         p["swept_optics_source"]={"trial":q["trial"],"previous_envelope_feasibility":slack}
+        if q.get("key")=="sh29-1934" and q.get("trial")==3:
+            p["v21_sh29_trial3_seed_priority"]=True
         yield u
         if len(seen)>=3:break
     # Continue measured physical/focal/landmark frontier search from the
