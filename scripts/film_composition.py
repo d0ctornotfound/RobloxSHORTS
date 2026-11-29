@@ -51,18 +51,19 @@ def fit(scene,cam,actors,spec,frame):
     if not wm:raise ValueError("missing declared landmark")
     wp=[o.matrix_world@Vector(v) for o in wm for v in o.bound_box]
     candidates=[]
+    second=p.get("iteration")==2
     for off in (0,-6,6,-12,12):
         th=math.radians(off);v=Vector((ax.x*math.cos(th)-ax.y*math.sin(th),ax.x*math.sin(th)+ax.y*math.cos(th),0));lat=Vector((-v.y,v.x,0))
-        for dist in (2.6,3.6,4.8):
+        for dist in ((3.5,4.8,6.0) if second else (2.6,3.6,4.8)):
             for elev in p["elevations"]:
-                for drop in (.06,.17,.30,.43):
-                    for side in (-.10,0,.10):
+                for drop in ((.20,.35,.50,.65) if second else (.06,.17,.30,.43)):
+                    for side in ((-.22,-.11,0,.11,.22) if second else (-.10,0,.10)):
                         target=mid-Vector((0,0,drop))+lat*side
                         pos=target+v*dist+Vector((0,0,elev*dist))
                         frame(scene,cam,pos,target,35)
                         h=project(scene,cam,hp);hh=h[3]-h[2]
                         if h[4]<=0 or hh<=0:continue
-                        for desired in (.252,.265):
+                        for desired in ((.275,.288) if second else (.252,.265)):
                             lens=35*desired/hh
                             if not 12<=lens<=180:continue
                             frame(scene,cam,pos,target,lens)
@@ -80,7 +81,7 @@ def fit(scene,cam,actors,spec,frame):
         k=(c[4],round((c[1]-c[2]).length,1),round(c[2].z,1),round(c[1].z,1))
         if k in seen:continue
         seen.add(k);short.append(c)
-        if len(short)>=32:break
+        if len(short)>=(48 if second else 32):break
     best=None
     for score,pos,target,lens,off in short:
         frame(scene,cam,pos,target,lens)
@@ -88,7 +89,7 @@ def fit(scene,cam,actors,spec,frame):
         w=object_visibility(scene,cam,wm,5);b=w["bounds"];ww=max(0,min(1,b[1])-max(0,b[0]));wh=max(0,min(1,b[3])-max(0,b[2]))
         wp=w["samples"]>0 and w["visible_fraction"]>=.25 and ww>=.06 and wh>=.04
         bg=backdrop(scene,cam,p)
-        rank=(not bg["pass"],sum(not x["safe"] or x["blocked"]!=0 for x in fv),not wp,sum(x["blocked"] for x in fv),score)
+        rank=(not bg["pass"],sum(not x["safe"] or x["blocked"]!=0 for x in fv),not wp,sum(x["blocked"] for x in fv),-w["visible_fraction"],score) if second else (not bg["pass"],sum(not x["safe"] or x["blocked"]!=0 for x in fv),not wp,sum(x["blocked"] for x in fv),score)
         if best is None or rank<best[0]:best=(rank,pos,target,lens,off,fv,w,bg)
     rank,pos,target,lens,off,fv,w,bg=best
     return dict(position=pos,target=target,lens=lens,selected_angle=off,probes=probes,composition_fit={"score":list(rank),"position":list(pos),"target":list(target),"lens":lens,"azimuth_offset":off,"entry_faces":fv,"entry_landmark":w,"entry_backdrop":bg})

@@ -27,7 +27,8 @@ def motion_lock(c,baseline):
     assert all(x!=y for x,y in zip(cl,cl[1:])) and max(collections.Counter(cl).values())<=3
     return cl
 
-def variant(t,trial):
+def variant(t,trial,iteration=1):
+    if iteration==2:return rim_variant(t,trial)
     t=copy.deepcopy(t);st=t["stage"];b=st["behaviour"];p=b["composition"];cl=p["class"];i=p["ordinal"]
     ax_deg=[-18,16,-28,10,28,-10,22,-24,6,30,-12][i]+[0,12,-12,0][trial]
     rad=math.radians(ax_deg);ax=(math.sin(rad),-math.cos(rad));lat=(-ax[1],ax[0])
@@ -50,6 +51,43 @@ def variant(t,trial):
     else:st["declared_scene"].setdefault("seat_marks",{})[lid]={"xyz":listener,"yaw_deg":yaw+lturn}
     return t
 
+
+def rim_variant(t,trial):
+    """Second pass: camera looks into square, actors shifted off landmark sightline.
+    Four distinctly different physical placements, including far-rim foreground."""
+    t=copy.deepcopy(t);st=t["stage"];b=st["behaviour"];p=b["composition"];cl=p["class"];i=p["ordinal"]
+    deg=[-18,16,-28,10,28,-10,22,-24,6,30,-12][i]
+    ax_deg=deg+[0,-12,12,0][trial]
+    rad=math.radians(ax_deg);ax=(math.sin(rad),-math.cos(rad));lat=(-ax[1],ax[0])
+    side=1 if (i+trial)%2==0 else -1
+    # Camera on inward-facing side; pair placed tangent to, or beyond, the rim.
+    # Hero and listener depth stagger leaves a clear wedge to the landmark.
+    if trial in (0,1,2):
+        lateral=[1.95,2.15,1.82][trial]*side
+        along=[.38,-.25,.78][trial]
+        sep=[.70,.78,.61][trial]
+        depth=[1.0,1.25,.85][trial]
+        hero=[ax[j]*along+lat[j]*lateral for j in range(2)]+[0]
+        listener=[ax[j]*(along-depth)+lat[j]*(lateral-side*sep) for j in range(2)]+[0]
+    else:
+        lateral=.62*side;along=-1.95;sep=.72;depth=1.0
+        hero=[ax[j]*along+lat[j]*lateral for j in range(2)]+[0]
+        listener=[ax[j]*(along-depth)+lat[j]*(lateral-side*sep) for j in range(2)]+[0]
+    # Keep entire root support outside stone rim.
+    for pos in (hero,listener):
+        rr=math.hypot(*pos[:2])
+        if rr<1.95:pos[:2]=[v*1.95/rr for v in pos[:2]]
+    yaw=math.degrees(math.atan2(ax[0],-ax[1]))
+    hturn={"front_mcu":0,"side_profile":side*46,"over_shoulder":side*18,"geography_wide":side*14,"reverse":-side*26}[cl]
+    lturn={"front_mcu":-side*24,"side_profile":-side*30,"over_shoulder":-side*40,"geography_wide":-side*15,"reverse":side*25}[cl]
+    hero_id=b["principal"];lid=next(k for k,a in b["actors"].items() if a["state"]=="LISTENING")
+    st["declared_scene"]["standing"][hero_id].update(position=hero,yaw_deg=yaw+hturn)
+    if lid in st["declared_scene"]["standing"]:
+        st["declared_scene"]["standing"][lid].update(position=listener,yaw_deg=yaw+lturn)
+    else:st["declared_scene"].setdefault("seat_marks",{})[lid]={"xyz":listener,"yaw_deg":yaw+lturn}
+    p.update(camera_axis=[*ax,0],trial=trial,iteration=2,elevations=[.10,.23,.38] if cl!="geography_wide" else [.22,.36,.48],landmark_side=-side)
+    return t
+
 def assess(m,t):
     rows=m["rows"];b=t["stage"]["behaviour"];p=b["principal"];lid=next(k for k,a in b["actors"].items() if a["state"]=="LISTENING")
     assert len(rows)==t["end"]-t["start"] and len(m["rendered"])==3
@@ -62,7 +100,7 @@ def assess(m,t):
     return {"key":t["key"],"trial":b["composition"]["trial"],"class":b["composition"]["class"],"pose":b["actors"][p]["composition_pose"],"frames":len(rows),"speaker_safe":sp,"speaker_min_height":h,"listener_safe":li,"speaker_external_max":max(r["actor_qc"][p]["face_external"]["blocked"] for r in rows),"listener_external_max":max(r["actor_qc"][lid]["face_external"]["blocked"] for r in rows),"well_frames":well,"backdrop_pass":bg,"forbidden_objects":sorted({x for r in rows for x in r["composition"]["backdrop"]["forbidden_objects"]}),"square_objects":sorted({x for r in rows for x in r["composition"]["backdrop"]["square_objects"]}),"unknown_objects":sorted({x for r in rows for x in r["composition"]["backdrop"]["unknown_objects"]}),"wide_identifiable":not wide or well==len(rows),"max_near_black":dark,"still_sha256":{}}
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument("mode",choices=["plan","preflight","gate"]);p.add_argument("--config",required=True);p.add_argument("--task");p.add_argument("--map");p.add_argument("--out",default="preflight");p.add_argument("--inputs");a=p.parse_args();c=read(a.config)
+    p=argparse.ArgumentParser();p.add_argument("mode",choices=["plan","preflight","gate"]);p.add_argument("--config",required=True);p.add_argument("--task");p.add_argument("--map");p.add_argument("--out",default="preflight");p.add_argument("--inputs");p.add_argument("--iteration",type=int,default=1);a=p.parse_args();c=read(a.config)
     cl=motion_lock(c,read("stories/saying_hi_round10_pilot.json"))
     if a.mode=="plan":
         print(json.dumps({"include":[{"key":t["key"],"task":json.dumps(t,separators=(",",":"))} for t in units(c)]},separators=(",",":")));return
@@ -70,7 +108,7 @@ def main():
     if a.mode=="preflight":
         t=json.loads(a.task);trials=[]
         for i in range(4):
-            u=variant(t,i);d=out/f"trial-{i}";d.mkdir(exist_ok=True)
+            u=variant(t,i,a.iteration);d=out/f"trial-{i}";d.mkdir(exist_ok=True)
             with (d/"render.log").open("w") as f:
                 proc=subprocess.run(["timeout","--kill-after=20s","12m","blender","-b","--python-exit-code","1","--python","scripts/render_film_unit.py","--","--config",a.config,"--task",json.dumps(u),"--map",a.map,"--output",str(d),"--preflight"],stdout=f,stderr=subprocess.STDOUT)
             if proc.returncode or not (d/"manifest.json").exists():

@@ -733,3 +733,5 @@ Round 10 native behaviour pilot run 46225926593: False. Measured report: assets/
 
 
 Round 11 supervisor accepted Round 10 motion (independent MAE 3.47, drift .27) and requested composition only. Motion arrays, easing, drift and listener keys locked against Round 10. Composition has five angle classes, static performer posture rotations and inward-facing square geography. Eleven preflight jobs iterate four placements each as needed, render 3 stills per trial and evaluate all frame geometry; native 479-frame matrix gated on composition. Failed evidence preserved. No full-film render.
+
+Round 11 iteration 1: native still proof failed (4/11 safe+clear speaker, 6/11 safe+clear listener, 0/479 well visible, neither wide identifiable; square-backdrop ray gate passed all 11). Preserved original evidence. Iteration 2 uses tangent/far-rim blocking, larger entry face-scale margin, more lateral camera target choices, and retains exact Round 10 motion tracks and camera drift. All 11 setups need new pre-flight because well visibility failed everywhere. No full pilot beyond a failed gate.
