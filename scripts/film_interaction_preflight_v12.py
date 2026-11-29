@@ -152,12 +152,18 @@ def v12_candidates(t,old,older):
         return [x for x in record.get("trials",[]) if x.get("task") and x.get("physical_clearance_all_frames") and x.get("trial")!=99]
     latest=valid(old);previous=valid(older)
     latest.sort(key=lambda q:(not q["pass"],not q["landmark_recognition_proxy_pass"],not q["full_head_safe"]))
+    backup_well=mode.startswith("ots") and t["key"] in ("sh25-1677","sh30-1978")
     # A valid passing selection may be replayed exactly, never treat a failed
     # fallback as a candidate pass. Recheck every native frame and still.
     if latest and latest[0]["pass"]:
         q=latest[0];u=copy.deepcopy(q["task"]);pol=u["stage"]["behaviour"]["composition"]
         pol.update(trial=0,complete_actor_mesh_qc=True,fit_version=7,locked_camera=copy.deepcopy(q["camera_fit"]))
         yield u
+        if backup_well and not q["landmark_recognition_proxy_pass"]:
+            # Preserve the exact passing candidate; test one new camera fit
+            # as an optional aggregate well-count improvement.
+            yield joint_camera(copy.deepcopy(q["task"]))
+            return
         if mode.endswith("single") or mode.startswith("ots") or q["landmark_recognition_proxy_pass"]:return
     if mode.endswith("single"):
         for i in range(3):yield stage_pair_v9(t,i)
@@ -222,6 +228,26 @@ def v12_candidates(t,old,older):
         pol["require_3d_facing"]=True
         pol["v12_root_separation"]=sep;pol["v12_mirrored"]=mirror
         yield joint_camera(u)
+    # Across-well view: the existing well is foreground instead of behind
+    # the two performers. Reorient both static body marks toward that
+    # camera side while still facing the partner and using real clearance.
+    if mode in ("wide","profile","open_two"):
+        for sep,bend,mirror in ((1.10,70,False),(1.22,70,True),(1.34,70,False),(1.34,90,True),(1.46,90,False)):
+            seed=copy.deepcopy(ref);pol=seed["stage"]["behaviour"]["composition"]
+            if mirror:pol["interaction_axis"]=[-v for v in pol["interaction_axis"]]
+            u=local_stage(t,seed,0,("marks",sep,0.,(19.8,19.8),0,0,False))
+            st=u["stage"];pol=st["behaviour"]["composition"];sc=st["declared_scene"]
+            axis=pol["interaction_axis"];perp=[-v for v in pol["camera_axis"][:2]]
+            ca=math.cos(math.radians(19.8));sa=math.sin(math.radians(19.8))
+            hv=norm(tuple(ca*axis[j]+sa*perp[j] for j in range(2)))
+            lv=norm(tuple(-ca*axis[j]+sa*perp[j] for j in range(2)))
+            sc["standing"][h]["yaw_deg"]=yaw(hv);sc["seat_marks"][l]["yaw_deg"]=yaw(lv)
+            pol.update(root_yaws={h:yaw(hv),l:yaw(lv)},camera_axis=[*perp,0.],require_3d_facing=True)
+            sgn=1 if sum(a*b for a,b in zip(rotate(lv,45),perp))>=sum(a*b for a,b in zip(rotate(lv,-45),perp)) else -1
+            pol["compact_seat"]={l:{"leg_swivel_deg":sgn*35,"knee_bend_deg":bend}}
+            pol["v12_root_separation"]=sep;pol["v12_mirrored"]=mirror
+            u=joint_camera(u);pol["static_fit_options"]["camera_side"]=-1
+            yield u
     # Non-seated characters may keep original standing stance; actual marks
     # still vary, and these are fresh physical/camera trials.
     if l in t["stage"]["declared_scene"]["standing"]:
@@ -265,7 +291,7 @@ def main():
             m=read(d/"manifest.json");assert len(m["rows"])==t["end"]-t["start"] and len(m["rendered"])==3
             q=assess(m,u);q["still_sha256"]={x.name:sha(x) for x in d.glob("frame_*.png")};assert len(q["still_sha256"])==3
             q["task"]=m["task"];q["camera_fit"]=m["rows"][0]["composition"]["camera_fit"];trials.append(q)
-            if q["pass"] and (q["landmark_recognition_proxy_pass"] or q["mode"].endswith("single") or q["mode"].startswith("ots")):break
+            if q["pass"] and (q["landmark_recognition_proxy_pass"] or q["mode"].endswith("single") or (q["mode"].startswith("ots") and t["key"] not in ("sh25-1677","sh30-1978"))):break
         valid=[x for x in trials if "task" in x]
         best=min(valid,key=lambda x:(not x["pass"],not x["framing_pass"],not x["landmark_recognition_proxy_pass"],not x.get("full_head_safe",False),not x.get("self_clear",False),sum(v["external_max"] for v in x["faces"].values()),-sum(s["screen"]["coverage"] for s in x["landmark_samples"]))) if valid else None
         if best is None and sel:
