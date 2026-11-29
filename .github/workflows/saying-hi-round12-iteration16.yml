@@ -1,0 +1,195 @@
+name: Round 12 interaction staging iteration 16 preflight only
+on:
+  push:
+    branches: ['production/saying-hi']
+    paths: ['.github/workflows/saying-hi-round12-iteration16.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  plan:
+    if: github.ref == 'refs/heads/production/saying-hi'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    outputs:
+      source: ${{ steps.matrix.outputs.source }}
+      matrix: ${{ steps.matrix.outputs.matrix }}
+      preflight: ${{ steps.matrix.outputs.preflight }}
+      out: ${{ steps.matrix.outputs.out }}
+      map_url: ${{ steps.matrix.outputs.map_url }}
+      map_blob: ${{ steps.matrix.outputs.map_blob }}
+    steps:
+      - name: Wait for iteration 15 terminal evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Wait for the actual predecessor, tolerating transient API errors.
+          for attempt in $(seq 1 350); do
+            if gh run view 46278113803 --repo "$GITHUB_REPOSITORY" --json status,conclusion,headSha > /tmp/r12-iteration15-run.json; then
+              if python3 -c 'import json; q=json.load(open("/tmp/r12-iteration15-run.json")); assert q["status"]=="completed"'; then
+                cat /tmp/r12-iteration15-run.json
+                python3 -c 'import json; q=json.load(open("/tmp/r12-iteration15-run.json")); assert q["conclusion"]=="success" and q["headSha"]=="894805bf788b368bdd304a972639c1ec7f9878e2"'
+                break
+              fi
+            fi
+            test "$attempt" -lt 350
+            sleep 30
+          done
+      - uses: actions/checkout@v4
+        with:
+          ref: production/saying-hi
+      - name: Independently download and verify iteration 15 publication
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          RUN=46278113803
+          OUT=assets/saying_hi_review/round12_pilot/preflight/iteration15
+          SOURCE=894805bf788b368bdd304a972639c1ec7f9878e2
+          git fetch --depth=30 origin production/saying-hi
+          git reset --hard FETCH_HEAD
+          EVIDENCE=$(git log -1 --format=%H --fixed-strings --grep="Publish Round 12 iteration 15 interaction preflight proof $RUN")
+          test -n "$EVIDENCE"
+          test -f "$OUT/composition_preflight.json"
+          for attempt in $(seq 1 5); do
+            DIR="/tmp/iteration15-attempt-$attempt"
+            if gh run download "$RUN" --repo "$GITHUB_REPOSITORY" --pattern 'composition-*' --dir "$DIR" && gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/artifacts?per_page=100" > /tmp/iteration15-artifacts.json; then
+              mv "$DIR" /tmp/iteration15
+              break
+            fi
+            test "$attempt" -lt 5
+            sleep 15
+          done
+          python3 scripts/audit_interaction_preflight_archive.py --download-dir /tmp/iteration15 --evidence-commit "$EVIDENCE" --source-commit "$SOURCE" --run "$RUN" --iteration 15 --artifacts /tmp/iteration15-artifacts.json --output "$OUT/independent_archive_audit.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$OUT/independent_archive_audit.json"
+          git commit -m "Round 12: independently verify iteration 15 terminal archives against publication $EVIDENCE"
+          git pull --rebase origin production/saying-hi
+          git push origin HEAD:refs/heads/production/saying-hi
+      - id: matrix
+        env:
+          CONFIG: ${{ 'stories/saying_hi_round12_pilot.json' }}
+        run: |
+          set -euo pipefail
+          test -f assets/saying_hi_review/round12_pilot/preflight/iteration15/composition_preflight.json
+          test -f assets/saying_hi_review/round12_pilot/preflight/iteration15/independent_archive_audit.json
+          python3 -c 'import json; assert not json.load(open("assets/saying_hi_review/round12_pilot/preflight/iteration15/composition_preflight.json"))["pass"], "Predecessor passed; stop for visual approval, do not repeat"'
+          echo "source=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          PLAN=$(python3 -c 'import json,os;print(json.load(open(os.environ["CONFIG"]))["plan"])')
+          python3 scripts/validate_shot_plan.py "$PLAN"
+          python3 -m py_compile scripts/film_timeline.py scripts/render_film_unit.py scripts/film_walk_to_mark.py scripts/publish_film_evidence.py scripts/film_direction.py scripts/film_behaviour_round12.py scripts/film_idle.py scripts/film_behaviour.py scripts/film_behaviour_verify.py
+          python3 scripts/test_film_direction_qc.py
+          python3 scripts/test_film_idle_profiles.py
+          python3 -m py_compile scripts/audit_interaction_preflight_archive.py scripts/film_interaction_compact_seat.py scripts/film_composition.py scripts/film_interaction.py scripts/film_interaction_preflight.py scripts/film_interaction_preflight_v16.py
+          python3 scripts/film_behaviour_round12.py --config "$CONFIG" matrix > matrix.json
+          python3 scripts/film_interaction_preflight_v16.py --config "$CONFIG" plan > preflight-matrix.json
+          python3 - <<'PY'
+          import json,os
+          c=json.load(open(os.environ["CONFIG"]));m=json.load(open("matrix.json"))
+          assert {x['key'].split('-')[0] for x in m['include']}=={'sh%02d'%i for i in range(23,31)}
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              f.write("matrix="+json.dumps(m,separators=(",",":"))+"\n")
+              f.write("preflight="+json.dumps(json.load(open("preflight-matrix.json")),separators=(",",":"))+"\n")
+              f.write("out="+c["output_dir"]+"\n")
+              f.write("map_url="+c["map"]["url"]+"\n")
+              f.write("map_blob="+c["map"]["git_blob"]+"\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: film-plan-matrix
+          path: matrix.json
+  composition-preflight:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 260
+    strategy:
+      fail-fast: false
+      max-parallel: 11
+      matrix: ${{ fromJSON(needs.plan.outputs.preflight) }}
+    env:
+      CONFIG: stories/saying_hi_round12_pilot.json
+      TASK: ${{ matrix.task }}
+      MAP_URL: ${{ needs.plan.outputs.map_url }}
+      MAP_BLOB: ${{ needs.plan.outputs.map_blob }}
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      R6_KNEE_BLEND: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.plan.outputs.source }}
+      - name: Install EEVEE and pinned scenery
+        run: |
+          set -euo pipefail
+          for f in /etc/apt/sources.list.d/*; do
+            if [ -f "$f" ] && grep -q "packages.microsoft.com" "$f"; then sudo mv "$f" "$f.disabled"; fi
+          done
+          sudo apt-get update -o Acquire::Retries=3
+          for attempt in 1 2 3 4; do
+            if sudo apt-get -o Acquire::Retries=5 install -y --no-install-recommends blender ffmpeg python3-pil python3-numpy fonts-dejavu-core libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri libgbm1; then break; fi
+            test "$attempt" -lt 4
+            sleep 10
+            sudo apt-get update -o Acquire::Retries=5
+          done
+          /usr/bin/python3 scripts/r6_faces.py --output assets/r6_faces
+          /usr/bin/python3 scripts/library_character_assets.py
+          curl --fail --location --retry 3 --max-time 180 "$MAP_URL" -o /tmp/film-map.gltf
+          test "$(git hash-object /tmp/film-map.gltf)" = "$MAP_BLOB"
+      - name: Iterate composition and render native still evidence
+        run: |
+          python3 scripts/film_interaction_preflight_v16.py --config "$CONFIG" preflight --task "$TASK" --map /tmp/film-map.gltf --out preflight
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: composition-${{ matrix.key }}
+          path: preflight/
+          if-no-files-found: error
+  composition-gate:
+    needs: [plan, composition-preflight]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-24.04
+    outputs:
+      pass: ${{ steps.gate.outputs.pass }}
+      matrix: ${{ steps.gate.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: production/saying-hi
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: composition-*
+          path: /tmp/compositions
+      - name: Evaluate block composition before any native pilot chunks
+        id: gate
+        run: |
+          set -euo pipefail
+          sudo apt-get update -o Acquire::Retries=3
+          sudo apt-get install -y --no-install-recommends python3-pil
+          python3 scripts/film_interaction_preflight_v16.py --config stories/saying_hi_round12_pilot.json gate --inputs /tmp/compositions --out gate
+          python3 - <<'PY'
+          import json,os
+          q=json.load(open("gate/composition_preflight.json"))
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              f.write("pass="+str(q["pass"]).lower()+"\n")
+              if q["pass"]:f.write("matrix="+json.dumps(json.load(open("gate/matrix.json")),separators=(",",":"))+"\n")
+          PY
+      - name: Permanently preserve composition proofs, including failures
+        run: |
+          set -euo pipefail
+          OUT=assets/saying_hi_review/round12_pilot/preflight/iteration16
+          mkdir -p "$OUT"
+          cp -a /tmp/compositions/. "$OUT/"
+          cp gate/composition_preflight.json gate/frame_sheet.png "$OUT/"
+          if test -f gate/matrix.json; then cp gate/matrix.json "$OUT/"; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$OUT"
+          git commit -m "Publish Round 12 iteration 16 interaction preflight proof $GITHUB_RUN_ID"
+          git pull --rebase origin production/saying-hi
+          git push origin HEAD:refs/heads/production/saying-hi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: composition-gate-report
+          path: gate/
