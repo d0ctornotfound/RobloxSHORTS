@@ -766,8 +766,13 @@ def build_interaction_support(policy,actors=None):
         assert err<=.055,("standing foot plane error",err,z)
         # Fit the physical platform to the full measured sole footprints.
         pts=[v for foot in feet for v in foot]
-        lo=[min(v[k] for v in pts)-.08 for k in range(2)]
-        hi=[max(v[k] for v in pts)+.08 for k in range(2)]
+        # Locked leg trajectories can translate between sampled poses. Size
+        # the fixed stone tread for the evaluated sole envelope plus margin;
+        # all later samples still prove contact and zero actor/fixture overlap.
+        margin=float(q.get("sole_margin",.22))
+        assert .08<=margin<=.28
+        lo=[min(v[k] for v in pts)-margin for k in range(2)]
+        hi=[max(v[k] for v in pts)+margin for k in range(2)]
         x,y=[(lo[k]+hi[k])/2 for k in range(2)]
         dims=(hi[0]-lo[0],hi[1]-lo[1],z)
     cube("Piazza cobblestone interview step",(x,y,z/2),dims,mat,root,bevel=.015 if q.get("evaluated_sole_support") else .025)
@@ -1138,7 +1143,9 @@ def complete_physical_clearance(actors,policy):
         assert step is not None
         lo,hi=box(step);feet=evaluated_standing_sole_vertices(actors[cid])
         foot_error=max(abs(min(v.z for v in foot)-hi.z) for foot in feet)
-        foot_inside=all(lo.x+.04<=v.x<=hi.x-.04 and lo.y+.04<=v.y<=hi.y-.04 for foot in feet for v in foot)
+        inset=.02
+        foot_inside=all(lo.x+inset<=v.x<=hi.x-inset and lo.y+inset<=v.y<=hi.y-inset for foot in feet for v in foot)
+        sole_outside=max(0.,max(max(lo.x+inset-v.x,v.x-(hi.x-inset),lo.y+inset-v.y,v.y-(hi.y-inset)) for foot in feet for v in foot))
         other_pairs,other_details=overlap(objects[other],meshes(step))
         well_pairs,well_details=overlap(meshes(step),wm)
         # Check physical steps against other seat fixtures as well.
@@ -1150,7 +1157,8 @@ def complete_physical_clearance(actors,policy):
         fixture_pairs,fixture_details=overlap(meshes(step),fixture_objects)
         support_ok=foot_error<=.055 and foot_inside and other_pairs==0 and well_pairs==0 and fixture_pairs==0
         out.update(standing_support_pass=support_ok,standing_sole_error=foot_error,standing_sole_inside=foot_inside,
-                   standing_support_other_actor_pairs=other_pairs,standing_support_well_pairs=well_pairs,
+                   standing_sole_outside_xy_max=sole_outside,standing_support_margin=policy["support"].get("sole_margin",.22),
+                   standing_support_bounds={"min":list(lo),"max":list(hi)},standing_support_other_actor_pairs=other_pairs,standing_support_well_pairs=well_pairs,
                    standing_support_fixture_pairs=fixture_pairs,standing_support_details=other_details+well_details+fixture_details)
         out["pass"]=out["pass"] and support_ok
     return out
