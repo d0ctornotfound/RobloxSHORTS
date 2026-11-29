@@ -1,0 +1,42 @@
+{
+  "iteration": 11,
+  "run_id": 46268837044,
+  "trigger_commit": "635275f0f9e11ffc0eef674f580ac7c3694f18c9",
+  "evidence_commit": "5c9857c8d6f0c3ea8045d2fb630e00773758adbd",
+  "runner_audit_commit": "56862338f2ce6628e5ff4b43094142433861aedf",
+  "workflow_conclusion": "success",
+  "composition_release_pass": false,
+  "verification": "Independent connector download of all 11 composition archives and aggregate gate archive. Recomputed each selected PNG SHA-256; compared each selection JSON with aggregate report and all 46 Git blob SHA-1 values with immutable publication directory/tree results and the separate runner audit.",
+  "verified_files": 46,
+  "verified_stills": 33,
+  "aggregate_gate_artifact_id": 15313333391,
+  "aggregate_gate_blob_sha1": "473295863fc1461dccd079a105fd4c82353bc836",
+  "frame_sheet_blob_sha1": "578873c154f81a16704b54d42e4368b2640a5b37",
+  "metrics": {
+    "axis_pass": 11,
+    "camera_axis_pass": 11,
+    "full_head_safe": 6,
+    "framing_pass": 5,
+    "physical_clearance_pass": 7,
+    "physical_clearance_all_frames": 7,
+    "landmark_recognition_proxy_pass": 5,
+    "backdrop_pass": 11,
+    "camera_face_clear": 8,
+    "wide_landmark": 2,
+    "min_head_dot": 0.8282968997955322,
+    "min_body_dot": 0.9408807065337896,
+    "max_near_black_percent": 0.8335262345679013
+  },
+  "visual_review": {
+    "reviewed_stills": 33,
+    "pass": false,
+    "defects": [
+      "Shots 23, 24, 29, 30D use explicit failed fallbacks, with clipped heads or framing too narrow.",
+      "Shot 26 camera-facing improved, but narrator face 15.94% and cropped head fail.",
+      "Shot 30B has full heads and physical clearance, but narrator 17.588% and face-camera dots 0.023614/0.048542 fail; both faces predominantly turned away.",
+      "Overhead shots remain visually inadequate dialogue coverage despite well recognition. Five well passes insufficient."
+    ]
+  },
+  "native_pilot_authorized": false,
+  "full_film_authorized": false
+}
