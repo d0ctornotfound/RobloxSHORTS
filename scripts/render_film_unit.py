@@ -105,6 +105,9 @@ def main():
         pet=spec["animal"];dog=resolve(conf["animal_factory"])(pet["name"])
         dog[0].location=pet["position"];dog[0].rotation_euler.z=math.radians(pet["yaw_deg"])
     rows=[];rendered=[];first=task["start"];end=task["end"];unit_start=task["unit_start"];unit_end=task["unit_end"]
+    behaviour=spec.get("behaviour")
+    if behaviour:
+        from film_behaviour import apply as behaviour_apply,camera as behaviour_camera
     camera_state={};previous_shot=None
     camera_search=None
     if spec.get("direction",{}).get("camera_candidates"):
@@ -170,17 +173,23 @@ def main():
             if roots[name] is not None:roots[name].location=origin[name]+Vector(vec)*curve(su)
         if dog: m["animal_contact"]=resolve(conf["animal_pose"])(dog,spec["animal"]["motion"],su)
         bpy.context.view_layer.update()
-        if spec.get("direction"):
+        behaviour_records=None
+        if behaviour:
+            behaviour_records=behaviour_apply(d.actors,behaviour,gf-unit_start,unit_end-unit_start,gf/30,pose_signature)
+        elif spec.get("direction"):
             performance(d.actors,spec["direction"],su if spec.get("segment_performance") else u,t,calm_idle=idle is not None)
         if action_tracks:m["declared_socket_contacts"]=action_tracks.after_performance(gf-unit_start)
         if spec.get("direction",{}).get("hand_props"):
             m["directed_hand_props"]=directed_hand_props(d.actors,spec["direction"],t)
-        if spec.get("direction"):
+        behaviour_camera_record=None
+        if behaviour:
+            behaviour_camera_record=behaviour_camera(scene,cam,d.actors,behaviour,frame,camera_state)
+        elif spec.get("direction"):
             direct_camera(scene,cam,d.actors,spec["direction"],su if spec.get("segment_performance") else u,frame,camera_state)
         frame_grade=grade
         if spec.get("direction",{}).get("grade_fill"):
             frame_grade={**grade,"directed_bounce":directed_bounce(scene,cam,spec["direction"],d.actors)}
-        idle_records=idle.apply(d.actors,spec,m,gf/30,pose_signature) if idle else None
+        idle_records=idle.apply(d.actors,spec,m,gf/30,pose_signature) if idle and not behaviour else None
         if gf<first:continue
         for hp in spec.get("direction",{}).get("hand_props",[]):
             ob=bpy.data.objects[hp["object"]];hero=d.actors[hp["actor"]];prefix=hp.get("metric_prefix","hand_prop")
@@ -197,6 +206,8 @@ def main():
             external=vis(scene,cam,[actor.face],7,meshes(actor.root))
             quality[cid]={"bounds":list(b),"safe":safe(b),"vertical_coverage":b[3]-b[2],"face_all":face,"face_external":external,"own_ray_difference":max(0,face["blocked"]-external["blocked"])}
         row={"frame":gf,"shot":shot["id"],"unit_window":[unit_start,unit_end],"actor_qc":quality,"geometry":m,**({"direction":direction_sample(scene,cam,d.actors,spec["direction"],frame_grade,vis,meshes)} if spec.get("direction") else {})}
+        if behaviour_records is not None:
+            row["behaviour"]={"actors":behaviour_records,"camera":behaviour_camera_record,"cut_cue":behaviour["cut_cue"],"principal":behaviour["principal"]}
         if idle_records is not None and "direction" in row:
             row["direction"]["motion_schema"]="action_only_v1"
             row["direction"]["idle_profile"]=idle.profile
