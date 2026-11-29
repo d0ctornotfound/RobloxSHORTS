@@ -419,6 +419,41 @@ def v19_candidates(t,old,older):
                 (1,-.20,-.10,.24,0.,(14.,19.8)),(1,.10,.05,0.,.08,(19.8,19.8))]:
                 v=retarget(u,side,delta,ds,dh,dl,turn)
                 if v is not None:yield v
+    # OTS well centrality remained the dominant non-wide miss in iteration 18.
+    # Re-orbit the already measured collision-clear pair by a quarter turn and
+    # test the opposite orthogonal camera side. Every result is re-rendered.
+    if mode.startswith("ots"):
+        def rotate_ots(seed,angle,side):
+            v=copy.deepcopy(seed);st=v["stage"];p=st["behaviour"]["composition"];sc=st["declared_scene"]
+            a,b=p["pair"];mid=[(p["marks"][a][j]+p["marks"][b][j])/2 for j in range(2)]
+            radial=norm(tuple(mid));outward=rotate(radial,angle)
+            desired=outward if mode=="ots_listener" else tuple(-x for x in outward)
+            axis=p["interaction_axis"]
+            deg=math.degrees(math.atan2(desired[1],desired[0])-math.atan2(axis[1],axis[0]))
+            centre=[x*max(2.85,math.hypot(*mid)) for x in radial]
+            def move(pos):
+                xy=rotate(tuple(pos[j]-mid[j] for j in range(2)),deg)
+                return [xy[j]+centre[j] for j in range(2)]+list(pos[2:])
+            for cid in (a,b):
+                pos=move(p["marks"][cid]);yaw_deg=p["root_yaws"][cid]+deg
+                p["marks"][cid]=pos;p["root_yaws"][cid]=yaw_deg
+                if cid in sc["standing"]:sc["standing"][cid].update(position=pos,yaw_deg=yaw_deg)
+                else:sc["seat_marks"][cid].update(xyz=pos,yaw_deg=yaw_deg)
+            if p.get("support"):p["support"]["position"]=move(p["support"]["position"])[:2]
+            p["interaction_axis"]=list(desired);p["camera_axis"]=[*rotate(tuple(p["camera_axis"][:2]),deg),0.]
+            v=joint_camera(v);p=v["stage"]["behaviour"]["composition"];p["staging_version"]=20
+            sign=1 if mode=="ots_listener" else -1
+            p["static_fit_options"].update(camera_side=side,offsets=[sign*x for x in (25,35,45,55,65,75,85,95)],distances=[2.5,4.,6.,8.,9.5],elevations=[-.10,0.,.12,.24,.36,.48,.64,.76],rolls=[0,-6,6,-12,12])
+            p["ots_v20_variant"]={"pair_orbit_deg":angle,"camera_side":side}
+            return opt_support(v)
+        def well_potential(q):
+            ss=q.get("landmark_samples",[])
+            if len(ss)!=3:return -1.
+            return min(min(x["screen"]["coverage"]/.20,x["screen"]["central_fraction"]/.70) for x in ss)
+        sources=sorted(rendered,key=lambda q:(-well_potential(q),not q.get("framing_pass"),not q.get("full_head_safe")))[:2]
+        for q in sources:
+            for angle,side in [(-90.,-1),(90.,-1),(-90.,1),(90.,1)]:
+                yield rotate_ots(q["task"],angle,side)
     # Existing legal OTS orbit family and remaining fresh stages, bounded
     # to avoid repeating the previous dense search with unchanged seeds.
     for i,u in enumerate(v18_candidates(t,old,older)):
