@@ -10,6 +10,14 @@ PROFILE = {
     "background_yaw_rad":.052,"glance_interval_s":[3,6],"glance_duration_s":1.2,
     "continuous_background_oscillation":False,
 }
+PROFILES = {
+    "calm_film_v1": PROFILE,
+    "calm_film_v2": {**PROFILE, "name":"calm_film_v2",
+        "torso_breath_rad":.0065,"torso_sway_rad":.010,
+        "head_breath_rad":.0075,"head_sway_rad":.007,"head_glance_rad":.030,
+        "breath_hz":.18,"sway_hz":.10,"background_pitch_rad":.014,
+        "background_yaw_rad":.026,"glance_interval_s":[5,9]},
+}
 def install_neutral_idle():
     # This function is called only inside the opt-in isolated Blender film process.
     # Preserve all action branches and the held prop's purposeful arm transition.
@@ -43,23 +51,23 @@ def state(cid,spec,geometry):
     if cid in direction.get("listeners",[]):return "intentional_stillness"
     return "unmeasured"
 
-def values(cid,seconds,background=False):
+def values(cid,seconds,background=False,profile=PROFILE):
     # Deterministic per-actor phase, continuous in global film time.
     seed=int.from_bytes(hashlib.sha256(cid.encode()).digest()[:8],"big")
     fraction=(seed%10000)/10000
-    interval=3+3*fraction
+    lo,hi=profile["glance_interval_s"];interval=lo+(hi-lo)*fraction
     phase=(seconds+interval*((seed//10000)%10000)/10000)%interval
-    pulse=math.sin(math.pi*phase/PROFILE["glance_duration_s"])**2 if phase<PROFILE["glance_duration_s"] else 0
-    b=math.sin(math.tau*(seconds*.25+fraction))
-    s=math.sin(math.tau*(seconds*.15+fraction))
+    pulse=math.sin(math.pi*phase/profile["glance_duration_s"])**2 if phase<profile["glance_duration_s"] else 0
+    b=math.sin(math.tau*(seconds*profile["breath_hz"]+fraction))
+    s=math.sin(math.tau*(seconds*profile["sway_hz"]+fraction))
     sign=1 if seed%2 else -1
     if background:
-        return (0,0,0),(-.015*b+.028*pulse, .014*s, sign*.052*pulse)
-    return (.013*b,.020*s,.012*pulse),(-.015*b,.014*s,sign*.060*pulse-.020*s)
+        return (0,0,0),(-profile["head_breath_rad"]*b+profile["background_pitch_rad"]*pulse, profile["head_sway_rad"]*s, sign*profile["background_yaw_rad"]*pulse)
+    return (profile["torso_breath_rad"]*b,profile["torso_sway_rad"]*s,profile["head_glance_rad"]*.2*pulse),(-profile["head_breath_rad"]*b,profile["head_sway_rad"]*s,sign*profile["head_glance_rad"]*pulse-profile["torso_sway_rad"]*s)
 
 class FilmIdle:
-    def __init__(self):
-        self.saved=[]
+    def __init__(self,profile=PROFILE):
+        self.profile=profile;self.saved=[]
     def restore(self):
         import bpy
         for bone,basis in self.saved:bone.matrix_basis=basis
@@ -71,13 +79,13 @@ class FilmIdle:
         records={}
         for cid,a in actors.items():
             mode=state(cid,spec,geometry)
-            records[cid]={"action_state":mode,"action_pose":signature(a),"idle_profile":PROFILE["name"],"idle_applied_rad":{}}
+            records[cid]={"action_state":mode,"action_pose":signature(a),"idle_profile":self.profile["name"],"idle_applied_rad":{}}
             if mode not in ("idle","intentional_stillness"):continue
             # Seat/contact adapters and declared seated groups are head-only.
             # Do not move load-bearing hips or attached hands to create idle.
             seated=cid in spec.get("declared_scene",{}).get("seated",[]) or cid in geometry.get("seat_contacts",{})
             bg=cid in spec.get("direction",{}).get("background",[])
-            torso,head=values(cid,seconds,bg)
+            torso,head=values(cid,seconds,bg,self.profile)
             for name,angles in (("torso",torso),("head",head)):
                 if name=="torso" and (seated or bg):continue
                 bone=a.bones[name];basis=bone.matrix_basis.copy()

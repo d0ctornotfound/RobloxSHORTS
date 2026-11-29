@@ -77,9 +77,10 @@ def main():
     conf=json.loads(Path(a.config).read_text());task=json.loads(a.task);spec=task["stage"];plan=json.loads(Path(conf["plan"]).read_text())
     cast=json.loads(Path(plan["cast_path"]).read_text());stage=json.loads(Path(plan["staging_path"]).read_text())
     idle=None
-    if conf.get("idle_profile")=="calm_film_v1":
-        from film_idle import FilmIdle,install_neutral_idle,PROFILE
-        install_neutral_idle();idle=FilmIdle()
+    if conf.get("idle_profile"):
+        from film_idle import FilmIdle,install_neutral_idle,PROFILES
+        profile=PROFILES[conf["idle_profile"]]
+        install_neutral_idle();idle=FilmIdle(profile)
     scene=resolve(conf["setup_function"])(540,960);scene.frame_end=round(plan["audio_duration"]*30);cam=resolve(conf["create_camera"])(scene)
     if spec.get("diagram"):
         from film_diagram_driver import DiagramDriver
@@ -198,7 +199,7 @@ def main():
         row={"frame":gf,"shot":shot["id"],"unit_window":[unit_start,unit_end],"actor_qc":quality,"geometry":m,**({"direction":direction_sample(scene,cam,d.actors,spec["direction"],frame_grade,vis,meshes)} if spec.get("direction") else {})}
         if idle_records is not None and "direction" in row:
             row["direction"]["motion_schema"]="action_only_v1"
-            row["direction"]["idle_profile"]=PROFILE
+            row["direction"]["idle_profile"]=idle.profile
             for cid,record in idle_records.items():row["direction"]["actors"][cid].update(record)
         rows.append(row)
         if not a.preflight or gf in (first,(first+end)//2,end-1):
