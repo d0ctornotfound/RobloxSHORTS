@@ -132,7 +132,7 @@ def local_stage(t,seed,trial,variant):
     return u
 
 def v10_candidates(t,old,older):
-    p=t["stage"]["behaviour"]["composition"];mode=p["interaction_mode"];key=t["key"];h,l=p["pair"]
+    b=t["stage"]["behaviour"];p=b["composition"];mode=p["interaction_mode"];key=t["key"];h=b["principal"];l=next(k for k,a in b["actors"].items() if a["state"]=="LISTENING")
     valid=[x for x in old.get("trials",[]) if x.get("task") and x.get("physical_clearance_all_frames") and x.get("trial")!=99]
     valid.sort(key=lambda x:(not x["pass"],not x["full_head_safe"],not x["landmark_recognition_proxy_pass"]))
     # Exact already-passing evidence can be replayed, never rely on old
