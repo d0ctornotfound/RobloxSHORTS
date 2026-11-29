@@ -1,0 +1,54 @@
+{
+  "iteration": 10,
+  "run_id": 46262004407,
+  "trigger_commit": "f15db364b8acda4b75f3b098c227f947ab82c4d4",
+  "evidence_commit": "58a611f7796f0a187820cc2c62cace254f8345cf",
+  "workflow_conclusion": "success",
+  "composition_release_pass": false,
+  "verification": "Independent download of all 11 composition archives plus gate report archive. Recomputed SHA-256 of each selected PNG, verified each selection equals aggregate report, compared 44 selected file Git blob hashes and 2 aggregate files against immutable publication tree.",
+  "verified_files": 46,
+  "verified_stills": 33,
+  "aggregate_gate_artifact_id": 15312992140,
+  "aggregate_gate_blob_sha1": "1ffffd1be7dccc35723748f5b3da38866100c38a",
+  "frame_sheet_blob_sha1": "cb1c292bb39faff47a89555d63fd4cc3f95fa1b0",
+  "metrics": {
+    "reciprocal_facing": 11,
+    "camera_axis": 11,
+    "full_head": 6,
+    "role_appropriate_framing": 5,
+    "physical_clearance_all_frames": 8,
+    "well_recognition_proxy": 5,
+    "wide_landmark": 2,
+    "backdrop": 11,
+    "camera_face_readability": 7,
+    "min_head_dot": 0.8282968997955322,
+    "min_body_dot": 0.9408807307481766,
+    "max_near_black_percent": 0.5385802469135803
+  },
+  "selected_artifact_ids": [
+    15311044144,
+    15311427311,
+    15312457056,
+    15312365780,
+    15312852473,
+    15311412025,
+    15311387712,
+    15312028727,
+    15312276457,
+    15311551119,
+    15311228282
+  ],
+  "visual_review": {
+    "reviewed_stills": 33,
+    "pass": false,
+    "defects": [
+      "Shots 23, 29 and 30D remain explicitly failed fallback selections; heads clipped.",
+      "Shot 24 is physically clear but fails full-head framing, role framing, and well recognition.",
+      "Shot 26 fails full-head framing, narrator face height (17.584%) and camera-facing dot (0.116504).",
+      "Shot 30B passes scale, full-head framing, well and clearance but both faces too oblique (0.011795/0.058345).",
+      "Actual frames exhibit excessive overhead elevation, cropped heads and back-of-head dialogue coverage. Five well-recognition passes insufficient."
+    ]
+  },
+  "native_pilot_authorized": false,
+  "full_film_authorized": false
+}
