@@ -63,6 +63,11 @@ def gate(chosen,classes):
     wide=[q for q in chosen if q["mode"]=="wide"]
     paired=[q for q in chosen if not q["mode"].endswith("single")]
     g={"all_11":len(chosen)==11,"angle_rotation":all(a!=b for a,b in zip(classes,classes[1:])) and max(collections.Counter(classes).values())<=3,"interaction_axis":all(q["axis_pass"] and q["camera_axis_pass"] for q in chosen),"role_appropriate_framing":all(q["framing_pass"] for q in chosen),"paired_listener_scale":len(paired)==9 and all(min(x["min_height"] for x in q["faces"].values())>=.18 and q["face_ratio_min"]>=.67 for q in paired),"well_majority":sum(q["landmark_recognition_proxy_pass"] for q in chosen)>=6,"wides_well":len(wide)==2 and all(q["landmark_recognition_proxy_pass"] for q in wide),"square_backdrop":all(q["backdrop_pass"] for q in chosen),"darkness":all(q["max_near_black"]<=2 for q in chosen),"physical_clearance":all(q["physical_clearance_pass"] for q in chosen),"physical_clearance_all_frames":all(q.get("physical_clearance_all_frames",False) for q in chosen),"camera_face_readability":all(q["camera_face_clear"] for q in chosen),"readable_focal_feasibility":all(q["readable_focal_pass"] for q in chosen)}
+    # A null selection is not a composition pass. Require all eleven
+    # for the block-wide booleans, not just every member of a partial list.
+    for k in ("interaction_axis","role_appropriate_framing","square_backdrop","darkness","physical_clearance","physical_clearance_all_frames","camera_face_readability","readable_focal_feasibility"):
+        g[k]=g["all_11"] and g[k]
+    g["full_head_framing"]=g["all_11"] and all(q["full_head_safe"] for q in chosen)
     return g
 
 
@@ -861,6 +866,15 @@ def main():
     render_source=next(iter(source_commits))
     assert len(render_source)==40 and all(c in "0123456789abcdef" for c in render_source)
     report={"pass":all(g.values()),"gates":g,"selections":sel,"render_source_commit":render_source,"motion_lock":True,"semantic_visual_review_required":True,"well_proxy_pass_compositions":sum(q["landmark_recognition_proxy_pass"] for q in chosen)}
+    report["gate_counts"]={
+        "reciprocal_facing":{"passed":sum(q["axis_pass"] for q in chosen),"required":11},
+        "full_head_framing":{"passed":sum(q["full_head_safe"] for q in chosen),"required":11},
+        "role_appropriate_framing":{"passed":sum(q["framing_pass"] for q in chosen),"required":11},
+        "recognizable_well":{"passed":sum(q["landmark_recognition_proxy_pass"] for q in chosen),"required":6,"total":11},
+        "wide_well":{"passed":sum(q["mode"]=="wide" and q["landmark_recognition_proxy_pass"] for q in chosen),"required":2},
+        "all_frame_physical_clearance":{"passed":sum(q.get("physical_clearance_all_frames",False) for q in chosen),"required":11},
+        "failed_fallback":{"count":sum(q.get("trial")==99 or bool(q.get("reused_from")) or not q["pass"] for q in chosen),"allowed":0}
+    }
     write(out/"composition_preflight.json",report)
     # Exact selected stills form a separate sheet, including failed selections.
     from PIL import Image,ImageDraw
