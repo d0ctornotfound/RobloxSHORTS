@@ -346,7 +346,7 @@ def main():
             m=read(d/"manifest.json");assert len(m["rows"])==t["end"]-t["start"] and len(m["rendered"])==3
             q=assess(m,u);q["still_sha256"]={x.name:sha(x) for x in d.glob("frame_*.png")};assert len(q["still_sha256"])==3
             q["task"]=m["task"];q["camera_fit"]=m["rows"][0]["composition"]["camera_fit"];trials.append(q)
-            if q["pass"] and (q["landmark_recognition_proxy_pass"] or q["mode"].endswith("single") or (q["mode"].startswith("ots") and t["key"] not in ("sh25-1677","sh30-1978"))):break
+            if q["pass"] and (q["landmark_recognition_proxy_pass"] or q["mode"].endswith("single")):break
         valid=[x for x in trials if "task" in x]
         # A selected composition must be a fresh, fully passing candidate.
         # Preserve failed attempts in trials for diagnosis, but never promote
