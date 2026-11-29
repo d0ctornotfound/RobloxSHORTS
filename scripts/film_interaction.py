@@ -828,6 +828,10 @@ def fit_sequence_v7(scene,cam,actors,spec,frame,sample_pose,n):
         perp=np.asarray((axis[1],-axis[0],0.))
         if perp@radial<0:perp=-perp
         radial=perp/np.linalg.norm(perp)
+    # Optional inward camera looks across the same physical well; no
+    # landmark movement or visibility threshold changes.
+    side=int(opts.get("camera_side",1));assert side in (-1,1)
+    radial*=side
     offs=tuple(opts.get("offsets",offs))
     for off in offs:
         v=radial*math.cos(math.radians(off))+axis*math.sin(math.radians(off));lat=np.asarray((-v[1],v[0],0.))
