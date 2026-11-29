@@ -790,6 +790,17 @@ def v21_candidates(t,old,older,roots):
     records=[(q,root) for report,root in zip((old,older),roots)
              for q in report.get("trials",[]) if q.get("task") and q.get("trial")!=99 and not q.get("reused_from")
              and q.get("physical_clearance_all_frames") and q.get("axis_pass") and q.get("camera_axis_pass") and q.get("camera_fit")]
+    def well_feature_score(q):
+        samples=q.get("landmark_samples",[])
+        if len(samples)!=3:return 0.
+        wide=q.get("mode")=="wide";coverage=.055 if wide else .033
+        scores=[]
+        for sample in samples:
+            z=sample.get("screen",{});f=z.get("feature_counts",{})
+            scores.append(min(z.get("central_fraction",0.)/.70,z.get("coverage",0.)/coverage,
+                z.get("width",0.)/.26,z.get("height",0.)/.12,
+                f.get("rim",0)/5,f.get("opening",0)/4,f.get("shaft",0)/8))
+        return min(scores)
     optical=[]
     for q,root in records:
         path=root/("trial-"+str(q["trial"]))/"manifest.json"
@@ -803,12 +814,13 @@ def v21_candidates(t,old,older,roots):
         need=.24 if mode.endswith("single") else .18
         slack=.95/max(width,height,1e-9)*face/need
         if slack<.85:continue
-        optical.append((slack,q["landmark_recognition_proxy_pass"],q))
-    # Prioritize the measurable envelope defect rather than simply repeating
-    # hundreds of root-placement permutations. Distinct roots and cameras
-    # are still freshly rendered and subject to every existing gate.
+        optical.append((slack,well_feature_score(q),q["landmark_recognition_proxy_pass"],q))
+    # Prioritize the explicitly requested shot-29 seed; otherwise use the
+    # strongest actually rendered rim/opening/shaft + centrality score,
+    # not merely a predicted centrality or a boolean pass bit. All proposals
+    # still receive fresh native Blender renders and the unchanged gates.
     seen=set()
-    for slack,well,q in sorted(optical,key=lambda x:(x[2].get("key")=="sh29-1934" and x[2].get("trial")==3,x[0]>=1.,x[1],x[0]),reverse=True):
+    for slack,feature_score,well,q in sorted(optical,key=lambda x:(x[3].get("key")=="sh29-1934" and x[3].get("trial")==3,x[1],x[2],x[0]),reverse=True):
         u=copy.deepcopy(q["task"]);p=u["stage"]["behaviour"]["composition"]
         sig=json.dumps([p["marks"],p["root_yaws"],p.get("seat_staging"),p.get("support",{}),q["camera_fit"]["position"]],sort_keys=True)
         if sig in seen:continue
@@ -818,6 +830,8 @@ def v21_candidates(t,old,older,roots):
         opts=p.setdefault("static_fit_options",{})
         opts.update(orthogonal_axis=True,head_center_y=[.36,.48,.60,.70,.78],distances=[2.5,4.,6.,8.,10.,12.],elevations=[-.08,.04,.16,.28,.40,.52,.64,.76],rolls=[0,-6,6,-12,12,-18,18])
         p["swept_optics_source"]={"trial":q["trial"],"previous_envelope_feasibility":slack}
+        p["v21_well_seed_source_trial"]=q["trial"]
+        p["v21_well_seed_feature_score"]=feature_score
         if q.get("key")=="sh29-1934" and q.get("trial")==3:
             p["v21_sh29_trial3_seed_priority"]=True
         yield u
@@ -875,6 +889,9 @@ def main():
                 if t["key"]=="sh29-1934":
                     assert any(x["stage"]["behaviour"]["composition"].get("v21_sh29_trial3_seed_priority") for x in candidates), "shot 29 trial 3 optical seed was not emitted"
                     print("R12_V21_SH29_TRIAL3_SEED_VALIDATED",file=sys.stderr)
+                if t["key"]=="sh25-1677":
+                    assert any(x["stage"]["behaviour"]["composition"].get("v21_well_seed_source_trial") in (1,2) for x in candidates), "shot 25 strongest measured well-feature seed was not emitted"
+                    print("R12_V21_SH25_FEATURE_SEED_VALIDATED",file=sys.stderr)
                 print("R12_V21_GENERATOR_VALIDATED",t["key"],count,file=sys.stderr)
         print(json.dumps({"include":[{"key":t["key"],"task":json.dumps(t,separators=(",",":"))} for t in new]},separators=(",",":")));return
     out=Path(a.out);out.mkdir(parents=True,exist_ok=True)
