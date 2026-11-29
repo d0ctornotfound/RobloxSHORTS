@@ -14,8 +14,8 @@ def stage_pair(task,trial):
     # Mirror the single/OTS staging to expose the unobstructed side of a locked gesture.
     # Keep the first three compositions on the same screen-direction side.
     if trial in (1,3) and (i>=3 and mode!="wide"):axis=tuple(-v for v in axis)
-    rr=[1.40,1.58,1.33,1.68][trial]
-    sep=([1.70,1.85,1.55,1.95] if mode.endswith("single") else [.72,.84,.66,.96] if mode.startswith("ots") else [.54,.62,.45,.70] if mode=="wide" else [.75,.84,.68,.90])[trial]
+    rr=[1.92,2.06,1.78,2.17][trial]
+    sep=([1.70,1.85,1.55,1.95] if mode.endswith("single") else [1.04,1.22,1.38,1.50] if mode.startswith("ots") else [.70,.85,1.00,1.15] if mode=="wide" else [.96,1.08,1.20,1.32])[trial]
     mid=tuple(v*rr for v in rad)
     hp=[mid[j]-axis[j]*sep/2 for j in range(2)]+[0]
     lp=[mid[j]+axis[j]*sep/2 for j in range(2)]+[0]
@@ -28,7 +28,7 @@ def stage_pair(task,trial):
     else:sc.setdefault("seat_marks",{})[l]={"xyz":lp,"yaw_deg":yaw(lv)}
     offset={"profile":0,"open_two":-13,"wide":15,"ots_listener":32,"ots_speaker":-32,"speaker_single":62,"listener_single":-62}[mode]
     ca=norm(tuple(rad[j]*math.cos(math.radians(offset))+axis[j]*math.sin(math.radians(offset)) for j in range(2)))
-    p.update(sequence_fit=True,trial=trial,interaction_axis=list(axis),camera_axis=[*ca,0],camera_offset_deg=offset,marks={h:hp,l:lp},root_yaws={h:yaw(hv),l:yaw(lv)},pair=[h,l],rim_center=[0,0,0],rim_radius=1.08)
+    p.update(landmark_profile="draw_well_v2",sequence_fit=True,trial=trial,interaction_axis=list(axis),camera_axis=[*ca,0],camera_offset_deg=offset,marks={h:hp,l:lp},root_yaws={h:yaw(hv),l:yaw(lv)},pair=[h,l],rim_center=[0,0,0],rim_radius=1.3824)
     p.pop("locked_camera",None)
     return t
 
@@ -62,6 +62,15 @@ def build_landmark(policy):
     # Two short masonry piers and timber spindle visually identify a draw well.
     for x in (-.88,.88):cube("R12 well structure upright",(x,0,1.26),(.17,.19,.49),wood,root,bevel=.025)
     cube("R12 well structure spindle",(0,0,1.49),(1.92,.13,.13),wood,root,bevel=.02)
+    if policy.get("landmark_profile")=="draw_well_v2":
+        # One continuous, larger draw well across the entire opted-in block.
+        # Higher coping exposes the opening behind performers; rope/bucket
+        # identify the purpose of the spindle rather than a mere railing.
+        rope=material("well hemp rope",(.30,.22,.12))
+        bpy.ops.mesh.primitive_cylinder_add(vertices=12,radius=.018,depth=.36,location=(0,0,1.30));ob=bpy.context.object;ob.name="R12 well structure rope";ob.parent=root;ob.data.materials.append(rope)
+        ring("R12 well structure hanging bucket",.14,.105,.99,1.15,[wood],24)
+        bpy.ops.mesh.primitive_cylinder_add(vertices=24,radius=.14,depth=.035,location=(0,0,.99));ob=bpy.context.object;ob.name="R12 well structure bucket base";ob.parent=root;ob.data.materials.append(wood)
+        root.scale=(1.28,1.28,1.38)
     bpy.context.view_layer.update()
     return root
 
@@ -100,7 +109,8 @@ def axis_measure(actors,cam,policy):
         out[k]={"head_to_partner_dot":head,"body_to_partner_dot":float(v.dot(axis.normalized()))}
     ax=Vector((*policy["interaction_axis"],0));mid=(Vector(policy["marks"][h])+Vector(policy["marks"][l]))/2
     c=cam.location-mid;c.z=0
-    return {"actors":out,"camera_axis_dot":float(c.normalized().dot(ax)),"pass":all(x["head_to_partner_dot"]>=.72 and x["body_to_partner_dot"]>=.94 for x in out.values())}
+    gap=(face_normal(actors[h])[0]-face_normal(actors[l])[0]).length
+    return {"actors":out,"face_center_gap":float(gap),"camera_axis_dot":float(c.normalized().dot(ax)),"pass":all(x["head_to_partner_dot"]>=.72 and x["body_to_partner_dot"]>=.94 for x in out.values())}
 
 def landmark_screen(scene,cam,policy,grid=(32,48)):
     """First visible surface per central camera pixel ray, not landmark bounds."""
@@ -344,17 +354,35 @@ def fit_sequence(scene,cam,actors,spec,frame,sample_pose,n):
     # Diverse shortlist: retain different elevations/azimuths before filling
     # from lowest envelope errors. Real evaluated ray visibility breaks ties.
     ordered=sorted(candidates,key=lambda x:x[0]);short=[];seen=set();chosen=set()
+    # Broaden the shortlist by actual opening visibility, not merely the
+    # projected well bounding box. These rays are a search heuristic only.
+    if p.get("landmark_profile")=="draw_well_v2" and not single:
+        sample_pose(idx[len(idx)//2]);seen_land=set();land=[]
+        for c in ordered:
+            _,pos,target,lens,off,elev,dist=c
+            k=(off,elev,dist,round(target[2],1))
+            if k in seen_land:continue
+            seen_land.add(k)
+            frame(scene,cam,Vector(pos),Vector(target),lens)
+            lm=landmark_screen(scene,cam,p,grid=(16,24));ft=lm["feature_counts"]
+            # Keep a strong envelope penalty; prioritize a real opening/rim.
+            ls=c[0]+100*(ft["opening"]==0)+45*(ft["rim"]==0)+30*(ft["shaft"]==0)-min(20,ft["opening"])*2-20*lm["coverage"]
+            land.append((ls,c))
+            if len(land)>=84:break
+        for _,c in sorted(land,key=lambda x:x[0])[:20]:
+            short.append(c);chosen.add(c)
+        sample_pose(0)
     for c in ordered:
         key=(c[4],c[5])
-        if key in seen:continue
+        if key in seen or c in chosen:continue
         seen.add(key);short.append(c);chosen.add(c)
-        if len(short)>=24:break
+        if len(short)>=36:break
     for c in ordered:
         if c in chosen:continue
         short.append(c)
-        if len(short)>=40:break
+        if len(short)>=48:break
     probes=[Vector((x,y,z)) for x in (-1.2,0,1.2) for y in (-1.2,0,1.2) for z in (.25,.85)]
-    records=[{"candidate":c,"bad_head":0,"bad_face":0,"bad_axis":0,"min_own":1.,"max_external":0,"min_scale":1.,"min_ratio":1.,"bad_backdrop":0,"well_pass":0,"well_coverage":0.} for c in short]
+    records=[{"candidate":c,"bad_head":0,"bad_face":0,"bad_axis":0,"min_own":1.,"max_external":0,"min_scale":1.,"min_ratio":1.,"bad_backdrop":0,"min_camera_face_dot":1.,"well_pass":0,"well_coverage":0.} for c in short]
     def place(c,j):
         _,pos,target,lens,off,_,_=c
         state=dict(position=Vector(pos),target=Vector(target),lens=lens,selected_angle=off,probes=probes)
@@ -371,6 +399,7 @@ def fit_sequence(scene,cam,actors,spec,frame,sample_pose,n):
             own={k:object_visibility(scene,cam,[actors[k].face],7) for k in readable}
             r["max_external"]=max(r["max_external"],max(x["blocked"] for x in q.values()))
             r["min_own"]=min(r["min_own"],min(x["visible_fraction"] for x in own.values()))
+            r["min_camera_face_dot"]=min(r["min_camera_face_dot"],min(face_facing(actors[k],cam) for k in readable))
             heights={k:project(scene,cam,face_points(actors[k])) for k in (h,l)}
             heights={k:max(0,b[3]-b[2]) for k,b in heights.items()}
             r["min_scale"]=min(r["min_scale"],min(heights[k] for k in required))
@@ -381,7 +410,7 @@ def fit_sequence(scene,cam,actors,spec,frame,sample_pose,n):
                 r["bad_backdrop"]+=not backdrop(scene,cam,p)["pass"]
                 lm=landmark_screen(scene,cam,p);r["well_pass"]+=lm["pass"];r["well_coverage"]+=lm["coverage"]
     def quality(r):
-        return (bool(r["bad_backdrop"]),bool(r["bad_axis"]),bool(r["bad_head"]),bool(r["bad_face"]),r["min_scale"]<(.24 if single else .18),r["min_ratio"]<.67 if not single else False,r["max_external"]>0,r["min_own"]<own_min)
+        return (bool(r["bad_backdrop"]),bool(r["bad_axis"]),bool(r["bad_head"]),bool(r["bad_face"]),r["min_scale"]<(.24 if single else .18),r["min_ratio"]<.67 if not single else False,r["max_external"]>0,r["min_own"]<own_min,r["min_camera_face_dot"]<(.35 if single or mode.startswith("ots") else .12))
     def rank(r):
         return (sum(quality(r)),quality(r),r["bad_head"]+r["bad_face"],r["max_external"],max(0,own_min-r["min_own"]),-r["well_pass"],-r["well_coverage"],r["candidate"][0])
     finalists=sorted(records,key=rank)[:12]
@@ -397,3 +426,13 @@ def fit_sequence(scene,cam,actors,spec,frame,sample_pose,n):
     sample_pose(0)
     proof={k:v for k,v in best.items() if k!="candidate"}
     return {"position":list(pos),"target":list(target),"lens":lens,"azimuth_offset":off,"sequence_samples":idx,"sequence_fit_proof":proof}
+
+def physical_clearance(actors,policy):
+    """Actual inter-actor and landmark mesh overlap at native still samples."""
+    import bpy
+    from saying_hi_correction import collision_pairs,meshes
+    h,l=policy["pair"]
+    a,b=actors[h],actors[l]
+    pairs,details=collision_pairs([a],meshes(b.root))
+    wp,wd=collision_pairs([a,b],meshes(bpy.data.objects[policy["landmark_object"]]))
+    return {"inter_actor_triangle_pairs":pairs,"actor_well_triangle_pairs":wp,"inter_actor_details":details,"actor_well_details":wd,"pass":pairs==0 and wp==0}

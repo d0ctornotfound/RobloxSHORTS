@@ -31,18 +31,24 @@ def assess(m,t,require_three=True):
     own_min={k:min(r["actor_qc"][k]["face_all"]["visible_fraction"] for r in rows) for k in readable}
     own_threshold=.80 if single else .72 if mode.startswith("ots") else .65
     self_clear=all(v>=own_threshold for v in own_min.values())
-    framing=framing and full_head and self_clear
+    camera_face_min={k:min(r["direction"]["actors"][k]["face_facing_dot"] for r in rows) for k in readable}
+    camera_face_threshold=.35 if single or mode.startswith("ots") else .12
+    camera_face_clear=all(v>=camera_face_threshold for v in camera_face_min.values())
+    physical=[r["interaction"]["physical_clearance"] for r in rows if "physical_clearance" in r["interaction"]]
+    min_gap=min(r["interaction"].get("face_center_gap",0.) for r in rows)
+    physical_ok=len(physical)==3 and all(x["pass"] for x in physical) and min_gap>=.30 if p.get("landmark_profile")=="draw_well_v2" else False
+    framing=framing and full_head and self_clear and camera_face_clear and physical_ok
     samples=[{"frame":r["frame"],"screen":r["interaction"]["landmark_screen"]} for r in rows if "landmark_screen" in r["interaction"]]
     pix={r["frame"]:r.get("landmark_pixels",{}) for r in m["rendered"]}
     for s in samples:s["pixels"]=pix.get(s["frame"],{})
     recognized=len(samples)==3 and all(s["screen"]["pass"] and s["pixels"].get("pass",False) for s in samples)
     darkness=max(r["near_black_percent"] for r in m["rendered"])
     backdrop=all(r["composition"]["backdrop"]["pass"] for r in rows)
-    return {"key":t.get("key"),"mode":mode,"class":p["class"],"trial":p["trial"],"frames":len(rows),"faces":faces,"face_ratio_min":ratio,"framing_pass":framing,"full_head_safe":full_head,"own_face_visible_min":own_min,"own_face_visible_threshold":own_threshold,"self_clear":self_clear,"legacy_narrator_24_percent":faces[h]["min_height"]>=.24,"axis_pass":axis,"min_head_to_partner":min(x["head_to_partner_dot"] for r in rows for x in r["interaction"]["actors"].values()),"min_body_to_partner":min(x["body_to_partner_dot"] for r in rows for x in r["interaction"]["actors"].values()),"camera_axis_dot_range":[min(a),max(a)],"camera_axis_pass":camera_pass,"landmark_samples":[{"frame":s["frame"],"screen":{k:v for k,v in s["screen"].items() if k!="sample_pixels"},"pixels":s["pixels"]} for s in samples],"landmark_recognition_proxy_pass":recognized,"backdrop_pass":backdrop,"max_near_black":darkness,"pass":axis and camera_pass and framing and backdrop and darkness<=2 and (mode!="wide" or recognized)}
+    return {"key":t.get("key"),"mode":mode,"class":p["class"],"trial":p["trial"],"frames":len(rows),"faces":faces,"face_ratio_min":ratio,"framing_pass":framing,"full_head_safe":full_head,"own_face_visible_min":own_min,"own_face_visible_threshold":own_threshold,"self_clear":self_clear,"camera_face_min":camera_face_min,"camera_face_threshold":camera_face_threshold,"camera_face_clear":camera_face_clear,"physical_clearance_pass":physical_ok,"face_center_gap_min":min_gap,"physical_clearance_samples":physical,"legacy_narrator_24_percent":faces[h]["min_height"]>=.24,"axis_pass":axis,"min_head_to_partner":min(x["head_to_partner_dot"] for r in rows for x in r["interaction"]["actors"].values()),"min_body_to_partner":min(x["body_to_partner_dot"] for r in rows for x in r["interaction"]["actors"].values()),"camera_axis_dot_range":[min(a),max(a)],"camera_axis_pass":camera_pass,"landmark_samples":[{"frame":s["frame"],"screen":{k:v for k,v in s["screen"].items() if k!="sample_pixels"},"pixels":s["pixels"]} for s in samples],"landmark_recognition_proxy_pass":recognized,"backdrop_pass":backdrop,"max_near_black":darkness,"pass":axis and camera_pass and framing and backdrop and darkness<=2 and (mode!="wide" or recognized)}
 def gate(chosen,classes):
     wide=[q for q in chosen if q["mode"]=="wide"]
     paired=[q for q in chosen if not q["mode"].endswith("single")]
-    g={"all_11":len(chosen)==11,"angle_rotation":all(a!=b for a,b in zip(classes,classes[1:])) and max(collections.Counter(classes).values())<=3,"interaction_axis":all(q["axis_pass"] and q["camera_axis_pass"] for q in chosen),"role_appropriate_framing":all(q["framing_pass"] for q in chosen),"paired_listener_scale":len(paired)==9 and all(min(x["min_height"] for x in q["faces"].values())>=.18 and q["face_ratio_min"]>=.67 for q in paired),"well_majority":sum(q["landmark_recognition_proxy_pass"] for q in chosen)>=6,"wides_well":len(wide)==2 and all(q["landmark_recognition_proxy_pass"] for q in wide),"square_backdrop":all(q["backdrop_pass"] for q in chosen),"darkness":all(q["max_near_black"]<=2 for q in chosen)}
+    g={"all_11":len(chosen)==11,"angle_rotation":all(a!=b for a,b in zip(classes,classes[1:])) and max(collections.Counter(classes).values())<=3,"interaction_axis":all(q["axis_pass"] and q["camera_axis_pass"] for q in chosen),"role_appropriate_framing":all(q["framing_pass"] for q in chosen),"paired_listener_scale":len(paired)==9 and all(min(x["min_height"] for x in q["faces"].values())>=.18 and q["face_ratio_min"]>=.67 for q in paired),"well_majority":sum(q["landmark_recognition_proxy_pass"] for q in chosen)>=6,"wides_well":len(wide)==2 and all(q["landmark_recognition_proxy_pass"] for q in wide),"square_backdrop":all(q["backdrop_pass"] for q in chosen),"darkness":all(q["max_near_black"]<=2 for q in chosen),"physical_clearance":all(q["physical_clearance_pass"] for q in chosen),"camera_face_readability":all(q["camera_face_clear"] for q in chosen)}
     return g
 
 def main():
@@ -58,21 +64,25 @@ def main():
     out=Path(a.out);out.mkdir(parents=True,exist_ok=True)
     if a.mode=="preflight":
         t=json.loads(a.task);trials=[]
-        # Reuse an exact prior native still only if it meets the stronger gate.
-        # Preserve all bytes and document source; no new pixel claims.
-        oldroot=Path("assets/saying_hi_review/round12_pilot/preflight/iteration3")/("composition-"+t["key"])
-        if (oldroot/"selection.json").exists():
-            old=read(oldroot/"selection.json").get("selected")
-            if old and old["pass"]:
-                u=old["task"];d=oldroot/f'trial-{old["trial"]}';m=read(d/"manifest.json");q=assess(m,u)
-                if q["pass"]:
-                    dest=out/("trial-"+str(10+old["trial"]));shutil.copytree(d,dest,dirs_exist_ok=True)
-                    q.update(trial=10+old["trial"],task=u,camera_fit=old["camera_fit"],still_sha256={x.name:sha(x) for x in dest.glob("frame_*.png")},reused_from=str(d))
-                    if q["landmark_recognition_proxy_pass"] or q["mode"].endswith("single"):
-                        write(out/"selection.json",{"key":t["key"],"trials":[q],"selected":q});return
-                    trials.append(q)
+        # The larger well must be consistent throughout the block. Re-render
+        # the previously proven singles with the same camera/actor relative
+        # geometry, translated away from the enlarged stone rim.
+        oldroot=Path("assets/saying_hi_review/round12_pilot/preflight/iteration4")/("composition-"+t["key"])
+        old=read(oldroot/"selection.json").get("selected") if (oldroot/"selection.json").exists() else None
         for i in range(4):
-            u=stage_pair(t,i);d=out/f"trial-{i}";d.mkdir(exist_ok=True)
+            u=stage_pair(t,i)
+            if i==0 and old and old["pass"] and old["mode"].endswith("single"):
+                import math
+                u=copy.deepcopy(old["task"]);st=u["stage"];p=st["behaviour"]["composition"];p["trial"]=0
+                p["landmark_profile"]="draw_well_v2";p["rim_radius"]=1.3824
+                marks=p["marks"];mid=[sum(v[j] for v in marks.values())/2 for j in range(2)]
+                norm=math.hypot(*mid);shift=[.48*v/norm for v in mid]+[0]
+                move=lambda v:[x+y for x,y in zip(v,shift)]
+                for k in marks:
+                    marks[k]=move(marks[k]);st["declared_scene"]["standing"][k]["position"]=marks[k]
+                f=copy.deepcopy(old["camera_fit"]);f["position"]=move(f["position"]);f["target"]=move(f["target"]);p["locked_camera"]=f
+                p["camera_provenance"]=str(oldroot)+"/trial-"+str(old["trial"])
+            d=out/f"trial-{i}";d.mkdir(exist_ok=True)
             with (d/"render.log").open("w") as f:
                 proc=subprocess.run(["timeout","--kill-after=20s","12m","blender","-b","--python-exit-code","1","--python","scripts/render_film_unit.py","--","--config",a.config,"--task",json.dumps(u),"--map",a.map,"--output",str(d),"--preflight"],stdout=f,stderr=subprocess.STDOUT)
             if proc.returncode or not (d/"manifest.json").exists():
@@ -80,7 +90,7 @@ def main():
             m=read(d/"manifest.json");assert len(m["rows"])==t["end"]-t["start"] and len(m["rendered"])==3
             q=assess(m,u);q["still_sha256"]={x.name:sha(x) for x in d.glob("frame_*.png")};assert len(q["still_sha256"])==3
             q["task"]=m["task"];q["camera_fit"]=m["rows"][0]["composition"]["camera_fit"];trials.append(q)
-            if q["pass"] and q["landmark_recognition_proxy_pass"]:break
+            if q["pass"] and (q["landmark_recognition_proxy_pass"] or q["mode"].endswith("single")):break
         valid=[x for x in trials if "task" in x]
         best=min(valid,key=lambda x:(not x["pass"],not x["framing_pass"],not x["landmark_recognition_proxy_pass"],not x.get("full_head_safe",False),not x.get("self_clear",False),sum(v["external_max"] for v in x["faces"].values()),-sum(s["screen"]["coverage"] for s in x["landmark_samples"]))) if valid else None
         write(out/"selection.json",{"key":t["key"],"trials":trials,"selected":best});return
