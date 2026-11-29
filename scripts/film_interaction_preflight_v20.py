@@ -807,9 +807,13 @@ def main():
         best=min(passing,key=lambda x:(not x["framing_pass"],not x["landmark_recognition_proxy_pass"],not x.get("full_head_safe",False),not x.get("self_clear",False),abs(x.get("camera_fit",{}).get("roll_deg") or 0)>15,abs(x.get("camera_fit",{}).get("roll_deg") or 0),sum(v["external_max"] for v in x["faces"].values()),-sum(s["screen"]["coverage"] for s in x["landmark_samples"]))) if passing else None
         # Fail closed: do not copy a previously rejected selection into a new
         # iteration. A missing fresh candidate stays null and the gate fails.
-        write(out/"selection.json",{"key":t["key"],"trials":trials,"selected":best});return
+        write(out/"selection.json",{"key":t["key"],"render_source_commit":subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),"trials":trials,"selected":best});return
     sel=[read(x) for x in sorted(Path(a.inputs).glob("*/selection.json"))];chosen=[x["selected"] for x in sel if x["selected"] is not None];g=gate(chosen,classes)
-    report={"pass":all(g.values()),"gates":g,"selections":sel,"motion_lock":True,"semantic_visual_review_required":True,"well_proxy_pass_compositions":sum(q["landmark_recognition_proxy_pass"] for q in chosen)}
+    source_commits={s.get("render_source_commit") for s in sel}
+    assert len(sel)==11 and len(source_commits)==1 and None not in source_commits,("mixed or missing renderer source",source_commits)
+    render_source=next(iter(source_commits))
+    assert len(render_source)==40 and all(c in "0123456789abcdef" for c in render_source)
+    report={"pass":all(g.values()),"gates":g,"selections":sel,"render_source_commit":render_source,"motion_lock":True,"semantic_visual_review_required":True,"well_proxy_pass_compositions":sum(q["landmark_recognition_proxy_pass"] for q in chosen)}
     write(out/"composition_preflight.json",report)
     # Exact selected stills form a separate sheet, including failed selections.
     from PIL import Image,ImageDraw
