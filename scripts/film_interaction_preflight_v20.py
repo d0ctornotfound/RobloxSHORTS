@@ -505,7 +505,7 @@ def v20_candidates(t,old,older,roots):
             sig=json.dumps([p0["marks"],p0["root_yaws"],q["camera_fit"]["position"]],sort_keys=True)
             if sig in used:continue
             used.add(sig)
-            variants=[(-16.,0.,0.),(16.,0.,0.),(-26.,0.,0.),(26.,0.,0.),(-10.,0.,0.),(10.,0.,0.),(-36.,0.,0.),(36.,0.,0.)] if mode=="wide" else [(0.,-.15,0.),(0.,-.30,0.),(-12.,0.,0.),(12.,0.,0.),(-22.,-.12,0.),(22.,-.12,0.),(0.,0.,-.15),(0.,0.,.15)]
+            variants=[(180.,0.,0.),(150.,0.,0.),(-150.,0.,0.),(105.,0.,0.),(-105.,0.,0.),(-26.,0.,0.),(26.,0.,0.),(-16.,0.,0.),(16.,0.,0.)] if mode=="wide" else [(0.,-.15,0.),(0.,-.30,0.),(-12.,0.,0.),(12.,0.,0.),(-22.,-.12,0.),(22.,-.12,0.),(0.,0.,-.15),(0.,0.,.15)]
             for deg,radial_delta,lateral_delta in variants:
                 v=copy.deepcopy(source);st=v["stage"];p=st["behaviour"]["composition"];sc=st["declared_scene"]
                 h,l=p["pair"];mid=[(p["marks"][h][j]+p["marks"][l][j])/2 for j in range(2)]
@@ -530,6 +530,24 @@ def v20_candidates(t,old,older,roots):
                 p.update(locked_camera=fit,staging_version=21,complete_actor_mesh_qc=True,fit_version=7,
                          v20_relative_orbit={"source_trial":q["trial"],"degrees":deg,"radial_delta":radial_delta,"lateral_delta":lateral_delta,"fixed_world_landmark":True})
                 yield v
+                if mode=="wide" and abs(deg)>=100.:
+                    # The iteration 19 inward camera is at 7–9 world units
+                    # elevation and shows the well opening but never its
+                    # external shaft. Preserve the actor-relative staging
+                    # under a rigid orbit, then search a lower outward view.
+                    # This also avoids accepting an overhead view merely
+                    # because the projected face rectangle is large enough.
+                    u=copy.deepcopy(v);pp=u["stage"]["behaviour"]["composition"]
+                    aa=norm(tuple(pp["interaction_axis"]))
+                    rr=norm(tuple((pp["marks"][h][j]+pp["marks"][l][j])/2 for j in range(2)))
+                    pr=(-aa[1],aa[0])
+                    if sum(x*y for x,y in zip(pr,rr))<0:pr=tuple(-x for x in pr)
+                    cc=[fit["position"][j]-(pp["marks"][h][j]+pp["marks"][l][j])/2 for j in range(2)]
+                    side=1 if sum(x*y for x,y in zip(pr,cc))>=0 else -1
+                    u=configure(u,side);pp=u["stage"]["behaviour"]["composition"]
+                    pp["static_fit_options"].update(elevations=[-.12,-.04,.04,.12,.20,.28,.36,.44],distances=[3.,5.,7.5,9.5,12.],offsets=[-19.5,-16,-12,-8,-4,0,4,8,12,16,19.5])
+                    pp["v20_lower_outward_camera"]=True
+                    yield u
             if len(used)>=2:break
     # Exact screen-space optical shift: use the entire previous native
     # head envelope plus the actual feature ray positions, not a guessed
