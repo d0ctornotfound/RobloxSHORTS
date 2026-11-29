@@ -1,0 +1,3228 @@
+{
+  "key": "sh29-1934",
+  "trials": [
+    {
+      "key": "sh29-1934",
+      "trial": 0,
+      "class": "side_profile",
+      "pose": "turned_question",
+      "frames": 44,
+      "speaker_safe": false,
+      "speaker_min_height": 0.2246411144733429,
+      "listener_safe": true,
+      "speaker_external_max": 0,
+      "listener_external_max": 0,
+      "well_frames": 0,
+      "backdrop_pass": true,
+      "forbidden_objects": [],
+      "square_objects": [
+        "Piazza fountain #397b84-0 / Piazza fountain / Itlay original scenery",
+        "Piazza fountain #948876-0 / Piazza fountain / Itlay original scenery",
+        "Piazza fountain #c4b59c-0 / Piazza fountain / Itlay original scenery",
+        "Piazza fountain #d8cdb5-0 / Piazza fountain / Itlay original scenery",
+        "Town #292e2d-0 / Town / Itlay original scenery",
+        "Town #3f9a6e-0 / Town / Itlay original scenery",
+        "Town #3f9a6e-0-louvre / Town / Itlay original scenery",
+        "Town #4f6d78-0.35 / Town / Itlay original scenery",
+        "Town #77543d-0 / Town / Itlay original scenery",
+        "Town #a8c8dc-0 / Town / Itlay original scenery",
+        "Town #b5b1a5-0 / Town / Itlay original scenery",
+        "Town #c4b59c-0 / Town / Itlay original scenery",
+        "Town #e3d7bd-0 / Town / Itlay original scenery",
+        "Town #f0c27a-0 / Town / Itlay original scenery",
+        "Town #f3e7c9-0 / Town / Itlay original scenery",
+        "Town #f3efdf-0 / Town / Itlay original scenery"
+      ],
+      "unknown_objects": [
+        "Stair alley #3f9a6e-0 / Stair alley / Itlay original scenery",
+        "Stair alley #3f9a6e-0-louvre / Stair alley / Itlay original scenery",
+        "Stair alley #72919e-0.35 / Stair alley / Itlay original scenery",
+        "Stair alley #c4b59c-0 / Stair alley / Itlay original scenery",
+        "Stair alley #f2b9a5-0 / Stair alley / Itlay original scenery"
+      ],
+      "wide_identifiable": true,
+      "max_near_black": 0.3753858024691358,
+      "still_sha256": {
+        "frame_01934.png": "ca747899f99156776767776b604dcebd8f132f732fef12a7e48e0dd57d09891c",
+        "frame_01956.png": "d842de3f8248ac96cd13a4b3b1938c15220e2060d1449f5a31f9a33249d6445f",
+        "frame_01977.png": "dbf9bbb660f3c7dd1f67aa555472f003d1fff305a4f1f9664482c6aff6c7dec2"
+      },
+      "task": {
+        "key": "sh29-1934",
+        "shot": "sh29",
+        "start": 1934,
+        "end": 1978,
+        "unit_start": 1934,
+        "unit_end": 1978,
+        "sentence_ids": [
+          29
+        ],
+        "stage": {
+          "unit": "declared",
+          "setup_ids": [
+            14
+          ],
+          "segment_performance": true,
+          "declared_scene": {
+            "standing": {
+              "narrator": {
+                "position": [
+                  0.6230536796644219,
+                  -2.4230361351528837,
+                  0
+                ],
+                "yaw_deg": 65.0,
+                "expression": "happy"
+              },
+              "ella": {
+                "position": [
+                  1.0251151679033845,
+                  -1.5520112411108422,
+                  0
+                ],
+                "yaw_deg": -6.0,
+                "expression": "neutral"
+              }
+            },
+            "seated": [],
+            "visible_props": [
+              "Otis portable chart",
+              "narrator yellow pencil"
+            ],
+            "empty": false
+          },
+          "qc_actors": [
+            "narrator",
+            "ella"
+          ],
+          "direction": {
+            "beat_type": "interview",
+            "principal": "narrator",
+            "listeners": [
+              "ella"
+            ],
+            "camera_move": "drift",
+            "grade_fill": {
+              "energy": 500,
+              "distance": 3,
+              "size": 3.8,
+              "height": 0.65,
+              "color": [
+                1,
+                0.88,
+                0.75
+              ],
+              "exposure": 0
+            },
+            "landmarks": [
+              {
+                "id": "well",
+                "objects": [
+                  "Piazza fountain"
+                ],
+                "min_visible_fraction": 0.25,
+                "min_width": 0.06,
+                "min_height": 0.04
+              }
+            ],
+            "motivation": "side_profile / turned_question; square-side composition, R10 motion locked"
+          },
+          "behaviour": {
+            "principal": "narrator",
+            "angle_set": [
+              "front_mcu",
+              "side_profile",
+              "over_shoulder",
+              "geography_wide",
+              "reverse"
+            ],
+            "angle": "side_profile",
+            "camera_axis": [
+              -0.7844155915708845,
+              -0.6202355840327924,
+              0
+            ],
+            "camera_elevation": 0.13,
+            "distance": 3.8,
+            "target_offset": [
+              0.14885654016787017,
+              -0.18825974197701226,
+              -0.08
+            ],
+            "cut_cue": "Number five, he asked about my dog.",
+            "cut_alignment": "sentence_onset",
+            "actors": {
+              "narrator": {
+                "state": "PERFORMING",
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_question",
+                    "expression": "happy",
+                    "cue": "Number five, he asked about my dog.",
+                    "arms": {
+                      "0": [
+                        0.22,
+                        -0.6,
+                        -0.68
+                      ],
+                      "1": [
+                        -0.2,
+                        -0.65,
+                        -0.7
+                      ]
+                    }
+                  }
+                ],
+                "action_cue": "Number five, he asked about my dog. \u2014 describe dog with pencil arc",
+                "action_tracks": {
+                  "head": [
+                    [
+                      0,
+                      [
+                        0.009000000000000001,
+                        0,
+                        0.045000000000000005
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        0.081,
+                        0.054,
+                        0.07200000000000001
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.018000000000000002,
+                        -0.045000000000000005,
+                        -0.027
+                      ]
+                    ]
+                  ],
+                  "torso": [
+                    [
+                      0,
+                      [
+                        0.00675,
+                        0,
+                        0.03150000000000001
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.015750000000000004,
+                        0.02475,
+                        0.0405
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.011250000000000001,
+                        -0.009000000000000001,
+                        -0.018000000000000002
+                      ]
+                    ]
+                  ],
+                  "arm0": [
+                    [
+                      0,
+                      [
+                        0.18,
+                        -0.5,
+                        -0.84
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.135,
+                        -0.6575,
+                        -0.49799999999999994
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.207,
+                        -0.4775,
+                        -0.84
+                      ]
+                    ]
+                  ],
+                  "arm1": [
+                    [
+                      0,
+                      [
+                        -0.2,
+                        -0.62,
+                        -0.72
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.2585,
+                        -0.6695,
+                        -0.63
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.191,
+                        -0.629,
+                        -0.711
+                      ]
+                    ]
+                  ]
+                },
+                "composition_pose": "turned_question",
+                "composition_arm_base": {
+                  "arm0": [
+                    0.35,
+                    -0.45,
+                    -0.8
+                  ],
+                  "arm1": [
+                    -0.17,
+                    -0.2,
+                    -0.96
+                  ]
+                }
+              },
+              "ella": {
+                "state": "LISTENING",
+                "seat_supported": false,
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_neutral",
+                    "expression": "neutral",
+                    "arms": {
+                      "0": [
+                        0.06,
+                        0,
+                        -1
+                      ],
+                      "1": [
+                        -0.22,
+                        -0.7,
+                        -0.42
+                      ]
+                    }
+                  },
+                  {
+                    "start": 22,
+                    "pose": "stand_neutral",
+                    "expression": "happy",
+                    "arms": {
+                      "0": [
+                        0.06,
+                        0,
+                        -1
+                      ],
+                      "1": [
+                        -0.22,
+                        -0.7,
+                        -0.42
+                      ]
+                    },
+                    "head": [
+                      0.055,
+                      0,
+                      0.045
+                    ],
+                    "cue": "pointed response to Number five, he asked about my dog."
+                  }
+                ],
+                "breath_rad": 0.0007
+              }
+            },
+            "model": "continuous_v2",
+            "camera_mode": "drift",
+            "drift_px_per_frame": 0.17,
+            "drift_sign": -1,
+            "calibration": "round10",
+            "angle_azimuth": -28,
+            "composition": {
+              "class": "side_profile",
+              "ordinal": 6,
+              "landmark_object": "Piazza fountain",
+              "scenery_root": "Itlay original scenery",
+              "square_tags": "piazza|plaza|square|pav|cobble|building|facade|house|tree|street|roof|wall|arch|palazzo|shop|balcon|stone|ground|floor|window|door|planter|fountain|town",
+              "forbidden_tags": "canal|waterfront|pier|dock|harbou?r|boat|lagoon|marina|quay|river|gondola|ocean|sea water|water plane|seawall|bridge",
+              "camera_axis": [
+                0.374606593415912,
+                -0.9271838545667874,
+                0
+              ],
+              "elevations": [
+                0.06,
+                0.14,
+                0.22
+              ],
+              "trial": 0
+            }
+          },
+          "actions": {
+            "socket_tracks": [
+              {
+                "object": "Otis portable chart",
+                "actor": "narrator",
+                "socket": 1,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "object": "narrator yellow pencil",
+                "actor": "narrator",
+                "socket": 0,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0.07
+                ]
+              },
+              {
+                "object": "Dog photo card",
+                "actor": "ella",
+                "socket": 1,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0.06
+                ]
+              }
+            ],
+            "build_props": [
+              {
+                "name": "Dog photo card",
+                "kind": "custom",
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "parts": [
+                  {
+                    "type": "box",
+                    "id": "card",
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "dimensions": [
+                      0.36,
+                      0.028,
+                      0.31
+                    ],
+                    "material": "paper"
+                  },
+                  {
+                    "type": "box",
+                    "id": "dog body",
+                    "position": [
+                      0,
+                      -0.02,
+                      -0.035
+                    ],
+                    "dimensions": [
+                      0.17,
+                      0.012,
+                      0.12
+                    ],
+                    "material": "tan"
+                  },
+                  {
+                    "type": "box",
+                    "id": "dog head",
+                    "position": [
+                      -0.055,
+                      -0.024,
+                      0.055
+                    ],
+                    "dimensions": [
+                      0.13,
+                      0.013,
+                      0.1
+                    ],
+                    "material": "tan"
+                  },
+                  {
+                    "type": "box",
+                    "id": "dog ear",
+                    "position": [
+                      -0.12,
+                      -0.025,
+                      0.07
+                    ],
+                    "dimensions": [
+                      0.05,
+                      0.014,
+                      0.1
+                    ],
+                    "material": "wood"
+                  },
+                  {
+                    "type": "box",
+                    "id": "dog nose",
+                    "position": [
+                      -0.07,
+                      -0.035,
+                      0.028
+                    ],
+                    "dimensions": [
+                      0.04,
+                      0.013,
+                      0.025
+                    ],
+                    "material": "ink"
+                  },
+                  {
+                    "type": "box",
+                    "id": "dog tail",
+                    "position": [
+                      0.11,
+                      -0.024,
+                      0.01
+                    ],
+                    "dimensions": [
+                      0.08,
+                      0.012,
+                      0.035
+                    ],
+                    "material": "tan"
+                  }
+                ],
+                "materials": {
+                  "paper": [
+                    0.93,
+                    0.84,
+                    0.65
+                  ],
+                  "ink": [
+                    0.045,
+                    0.025,
+                    0.013
+                  ],
+                  "wood": [
+                    0.35,
+                    0.18,
+                    0.08
+                  ],
+                  "red": [
+                    0.75,
+                    0.07,
+                    0.08
+                  ],
+                  "tan": [
+                    0.73,
+                    0.47,
+                    0.22
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      "camera_fit": {
+        "score": [
+          false,
+          0,
+          true,
+          0,
+          0.0030000000000000027
+        ],
+        "position": [
+          1.7973697185516357,
+          -4.656203269958496,
+          2.1239633560180664
+        ],
+        "target": [
+          0.8233926296234131,
+          -2.2455251216888428,
+          1.967963457107544
+        ],
+        "lens": 65.08073576503652,
+        "azimuth_offset": 0,
+        "entry_faces": [
+          {
+            "samples": 24,
+            "blocked": 0,
+            "bounds": [
+              0.21456767618656158,
+              0.564416766166687,
+              0.3868471384048462,
+              0.6388471126556396,
+              2.0809969902038574
+            ],
+            "safe": true,
+            "visible_fraction": 1.0,
+            "blockers": []
+          },
+          {
+            "samples": 25,
+            "blocked": 0,
+            "bounds": [
+              0.5650733709335327,
+              0.8421593904495239,
+              0.43907517194747925,
+              0.611587405204773,
+              2.8045175075531006
+            ],
+            "safe": true,
+            "visible_fraction": 1.0,
+            "blockers": []
+          }
+        ],
+        "entry_landmark": {
+          "samples": 7,
+          "blocked": 7,
+          "bounds": [
+            0.01003672182559967,
+            1.0527029037475586,
+            -0.009910435415804386,
+            0.41239017248153687,
+            3.7898476123809814
+          ],
+          "safe": false,
+          "visible_fraction": 0.0,
+          "blockers": [
+            "ella / body skinned",
+            "ella / garment shell / trousers",
+            "narrator / garment shell / shirt and sleeves",
+            "narrator / right_arm fabric cuff"
+          ]
+        },
+        "entry_backdrop": {
+          "pass": true,
+          "square_hits": 22,
+          "forbidden_hits": 0,
+          "unknown_hits": 3,
+          "native_hits": 25,
+          "square_objects": [
+            "Piazza fountain #397b84-0 / Piazza fountain / Itlay original scenery",
+            "Piazza fountain #c4b59c-0 / Piazza fountain / Itlay original scenery",
+            "Piazza fountain #d8cdb5-0 / Piazza fountain / Itlay original scenery",
+            "Town #292e2d-0 / Town / Itlay original scenery",
+            "Town #3f9a6e-0 / Town / Itlay original scenery",
+            "Town #4f6d78-0.35 / Town / Itlay original scenery",
+            "Town #a8c8dc-0 / Town / Itlay original scenery",
+            "Town #b5b1a5-0 / Town / Itlay original scenery",
+            "Town #f3e7c9-0 / Town / Itlay original scenery"
+          ],
+          "forbidden_objects": [],
+          "unknown_objects": [
+            "Stair alley #3f9a6e-0-louvre / Stair alley / Itlay original scenery",
+            "Stair alley #c4b59c-0 / Stair alley / Itlay original scenery"
+          ],
+          "rays": 25
+        }
+      }
+    },
+    {
+      "key": "sh29-1934",
+      "trial": 1,
+      "class": "side_profile",
+      "pose": "turned_question",
+      "frames": 44,
+      "speaker_safe": false,
+      "speaker_min_height": 0.23752665519714355,
+      "listener_safe": false,
+      "speaker_external_max": 0,
+      "listener_external_max": 6,
+      "well_frames": 0,
+      "backdrop_pass": true,
+      "forbidden_objects": [],
+      "square_objects": [
+        "Piazza fountain #397b84-0 / Piazza fountain / Itlay original scenery",
+        "Piazza fountain #c4b59c-0 / Piazza fountain / Itlay original scenery",
+        "Piazza fountain #d8cdb5-0 / Piazza fountain / Itlay original scenery",
+        "Town #3f6fa8-0 / Town / Itlay original scenery",
+        "Town #3f9a6e-0 / Town / Itlay original scenery",
+        "Town #3f9a6e-0-louvre / Town / Itlay original scenery",
+        "Town #77543d-0 / Town / Itlay original scenery",
+        "Town #a8c8dc-0 / Town / Itlay original scenery",
+        "Town #b5b1a5-0 / Town / Itlay original scenery",
+        "Town #c4b59c-0 / Town / Itlay original scenery",
+        "Town #f0c27a-0 / Town / Itlay original scenery",
+        "Town #f3e7c9-0 / Town / Itlay original scenery"
+      ],
+      "unknown_objects": [
+        "Stair alley #3f9a6e-0 / Stair alley / Itlay original scenery",
+        "Stair alley #3f9a6e-0-louvre / Stair alley / Itlay original scenery",
+        "Stair alley #72919e-0.35 / Stair alley / Itlay original scenery",
+        "Stair alley #c4b59c-0 / Stair alley / Itlay original scenery",
+        "Stair alley #e3d7bd-0 / Stair alley / Itlay original scenery",
+        "Stair alley #f2b9a5-0 / Stair alley / Itlay original scenery"
+      ],
+      "wide_identifiable": true,
+      "max_near_black": 0.6622299382716049,
+      "still_sha256": {
+        "frame_01934.png": "6e2c427a914b82ea87d8ba8d6c7d82c4e4c71370596c9a1f4ad444ccbfb96b03",
+        "frame_01956.png": "2becdd048473ac6c91e48d7c15304463db1d71d1981fd083624b610c47a5c91d",
+        "frame_01977.png": "c6fc194d7d3bddf3a5a989ffd16b3285a5f4a1a03a677f1ebbe2ef7f39a75311"
+      },
+      "task": {
+        "key": "sh29-1934",
+        "shot": "sh29",
+        "start": 1934,
+        "end": 1978,
+        "unit_start": 1934,
+        "unit_end": 1978,
+        "sentence_ids": [
+          29
+        ],
+        "stage": {
+          "unit": "declared",
+          "setup_ids": [
+            14
+          ],
+          "segment_performance": true,
+          "declared_scene": {
+            "standing": {
+              "narrator": {
+                "position": [
+                  1.7361643949986993,
+                  -2.037482071955187,
+                  0
+                ],
+                "yaw_deg": -8.999999999999993,
+                "expression": "happy"
+              },
+              "ella": {
+                "position": [
+                  0.740030138184223,
+                  -1.7064452509761454,
+                  0
+                ],
+                "yaw_deg": 62.00000000000001,
+                "expression": "neutral"
+              }
+            },
+            "seated": [],
+            "visible_props": [
+              "Otis portable chart",
+              "narrator yellow pencil"
+            ],
+            "empty": false
+          },
+          "qc_actors": [
+            "narrator",
+            "ella"
+          ],
+          "direction": {
+            "beat_type": "interview",
+            "principal": "narrator",
+            "listeners": [
+              "ella"
+            ],
+            "camera_move": "drift",
+            "grade_fill": {
+              "energy": 500,
+              "distance": 3,
+              "size": 3.8,
+              "height": 0.65,
+              "color": [
+                1,
+                0.88,
+                0.75
+              ],
+              "exposure": 0
+            },
+            "landmarks": [
+              {
+                "id": "well",
+                "objects": [
+                  "Piazza fountain"
+                ],
+                "min_visible_fraction": 0.25,
+                "min_width": 0.06,
+                "min_height": 0.04
+              }
+            ],
+            "motivation": "side_profile / turned_question; square-side composition, R10 motion locked"
+          },
+          "behaviour": {
+            "principal": "narrator",
+            "angle_set": [
+              "front_mcu",
+              "side_profile",
+              "over_shoulder",
+              "geography_wide",
+              "reverse"
+            ],
+            "angle": "side_profile",
+            "camera_axis": [
+              -0.7844155915708845,
+              -0.6202355840327924,
+              0
+            ],
+            "camera_elevation": 0.13,
+            "distance": 3.8,
+            "target_offset": [
+              0.14885654016787017,
+              -0.18825974197701226,
+              -0.08
+            ],
+            "cut_cue": "Number five, he asked about my dog.",
+            "cut_alignment": "sentence_onset",
+            "actors": {
+              "narrator": {
+                "state": "PERFORMING",
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_question",
+                    "expression": "happy",
+                    "cue": "Number five, he asked about my dog.",
+                    "arms": {
+                      "0": [
+                        0.22,
+                        -0.6,
+                        -0.68
+                      ],
+                      "1": [
+                        -0.2,
+                        -0.65,
+                        -0.7
+                      ]
+                    }
+                  }
+                ],
+                "action_cue": "Number five, he asked about my dog. \u2014 describe dog with pencil arc",
+                "action_tracks": {
+                  "head": [
+                    [
+                      0,
+                      [
+                        0.009000000000000001,
+                        0,
+                        0.045000000000000005
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        0.081,
+                        0.054,
+                        0.07200000000000001
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.018000000000000002,
+                        -0.045000000000000005,
+                        -0.027
+                      ]
+                    ]
+                  ],
+                  "torso": [
+                    [
+                      0,
+                      [
+                        0.00675,
+                        0,
+                        0.03150000000000001
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.015750000000000004,
+                        0.02475,
+                        0.0405
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.011250000000000001,
+                        -0.009000000000000001,
+                        -0.018000000000000002
+                      ]
+                    ]
+                  ],
+                  "arm0": [
+                    [
+                      0,
+                      [
+                        0.18,
+                        -0.5,
+                        -0.84
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.135,
+                        -0.6575,
+                        -0.49799999999999994
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.207,
+                        -0.4775,
+                        -0.84
+                      ]
+                    ]
+                  ],
+                  "arm1": [
+                    [
+                      0,
+                      [
+                        -0.2,
+                        -0.62,
+                        -0.72
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.2585,
+                        -0.6695,
+                        -0.63
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.191,
+                        -0.629,
+                        -0.711
+                      ]
+                    ]
+                  ]
+                },
+                "composition_pose": "turned_question",
+                "composition_arm_base": {
+                  "arm0": [
+                    0.35,
+                    -0.45,
+                    -0.8
+                  ],
+                  "arm1": [
+                    -0.17,
+                    -0.2,
+                    -0.96
+                  ]
+                }
+              },
+              "ella": {
+                "state": "LISTENING",
+                "seat_supported": false,
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_neutral",
+                    "expression": "neutral",
+                    "arms": {
+                      "0": [
+                        0.06,
+                        0,
+                        -1
+                      ],
+                      "1": [
+                        -0.22,
+                        -0.7,
+                        -0.42
+                      ]
+                    }
+                  },
+                  {
+                    "start": 22,
+                    "pose": "stand_neutral",
+                    "expression": "happy",
+                    "arms": {
+                      "0": [
+                        0.06,
+                        0,
+                        -1
+                      ],
+                      "1": [
+                        -0.22,
+                        -0.7,
+                        -0.42
+                      ]
+                    },
+                    "head": [
+                      0.055,
+                      0,
+                      0.045
+                    ],
+                    "cue": "pointed response to Number five, he asked about my dog."
+                  }
+                ],
+                "breath_rad": 0.0007
+              }
+            },
+            "model": "continuous_v2",
+            "camera_mode": "drift",
+            "drift_px_per_frame": 0.17,
+            "drift_sign": -1,
+            "calibration": "round10",
+            "angle_azimuth": -28,
+            "composition": {
+              "class": "side_profile",
+              "ordinal": 6,
+              "landmark_object": "Piazza fountain",
+              "scenery_root": "Itlay original scenery",
+              "square_tags": "piazza|plaza|square|pav|cobble|building|facade|house|tree|street|roof|wall|arch|palazzo|shop|balcon|stone|ground|floor|window|door|planter|fountain|town",
+              "forbidden_tags": "canal|waterfront|pier|dock|harbou?r|boat|lagoon|marina|quay|river|gondola|ocean|sea water|water plane|seawall|bridge",
+              "camera_axis": [
+                0.5591929034707469,
+                -0.8290375725550416,
+                0
+              ],
+              "elevations": [
+                0.06,
+                0.14,
+                0.22
+              ],
+              "trial": 1
+            }
+          },
+          "actions": {
+            "socket_tracks": [
+              {
+                "object": "Otis portable chart",
+                "actor": "narrator",
+                "socket": 1,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "object": "narrator yellow pencil",
+                "actor": "narrator",
+                "socket": 0,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0.07
+                ]
+              },
+              {
+                "object": "Dog photo card",
+                "actor": "ella",
+                "socket": 1,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0.06
+                ]
+              }
+            ],
+            "build_props": [
+              {
+                "name": "Dog photo card",
+                "kind": "custom",
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "parts": [
+                  {
+                    "type": "box",
+                    "id": "card",
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "dimensions": [
+                      0.36,
+                      0.028,
+                      0.31
+                    ],
+                    "material": "paper"
+                  },
+                  {
+                    "type": "box",
+                    "id": "dog body",
+                    "position": [
+                      0,
+                      -0.02,
+                      -0.035
+                    ],
+                    "dimensions": [
+                      0.17,
+                      0.012,
+                      0.12
+                    ],
+                    "material": "tan"
+                  },
+                  {
+                    "type": "box",
+                    "id": "dog head",
+                    "position": [
+                      -0.055,
+                      -0.024,
+                      0.055
+                    ],
+                    "dimensions": [
+                      0.13,
+                      0.013,
+                      0.1
+                    ],
+                    "material": "tan"
+                  },
+                  {
+                    "type": "box",
+                    "id": "dog ear",
+                    "position": [
+                      -0.12,
+                      -0.025,
+                      0.07
+                    ],
+                    "dimensions": [
+                      0.05,
+                      0.014,
+                      0.1
+                    ],
+                    "material": "wood"
+                  },
+                  {
+                    "type": "box",
+                    "id": "dog nose",
+                    "position": [
+                      -0.07,
+                      -0.035,
+                      0.028
+                    ],
+                    "dimensions": [
+                      0.04,
+                      0.013,
+                      0.025
+                    ],
+                    "material": "ink"
+                  },
+                  {
+                    "type": "box",
+                    "id": "dog tail",
+                    "position": [
+                      0.11,
+                      -0.024,
+                      0.01
+                    ],
+                    "dimensions": [
+                      0.08,
+                      0.012,
+                      0.035
+                    ],
+                    "material": "tan"
+                  }
+                ],
+                "materials": {
+                  "paper": [
+                    0.93,
+                    0.84,
+                    0.65
+                  ],
+                  "ink": [
+                    0.045,
+                    0.025,
+                    0.013
+                  ],
+                  "wood": [
+                    0.35,
+                    0.18,
+                    0.08
+                  ],
+                  "red": [
+                    0.75,
+                    0.07,
+                    0.08
+                  ],
+                  "tan": [
+                    0.73,
+                    0.47,
+                    0.22
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      "camera_fit": {
+        "score": [
+          false,
+          0,
+          true,
+          0,
+          0.14700000000000002
+        ],
+        "position": [
+          2.276916980743408,
+          -4.4717206954956055,
+          2.123962879180908
+        ],
+        "target": [
+          1.302940011024475,
+          -2.0610427856445312,
+          1.9679629802703857
+        ],
+        "lens": 67.28314412592982,
+        "azimuth_offset": -12,
+        "entry_faces": [
+          {
+            "samples": 25,
+            "blocked": 0,
+            "bounds": [
+              0.4893142282962799,
+              0.8912312388420105,
+              0.4003300070762634,
+              0.6523299813270569,
+              2.1294312477111816
+            ],
+            "safe": true,
+            "visible_fraction": 1.0,
+            "blockers": []
+          },
+          {
+            "samples": 25,
+            "blocked": 0,
+            "bounds": [
+              0.23079119622707367,
+              0.479849249124527,
+              0.4353208839893341,
+              0.6160734295845032,
+              2.766963005065918
+            ],
+            "safe": true,
+            "visible_fraction": 1.0,
+            "blockers": []
+          }
+        ],
+        "entry_landmark": {
+          "samples": 7,
+          "blocked": 7,
+          "bounds": [
+            -0.21608439087867737,
+            0.8608984351158142,
+            -0.025833485648036003,
+            0.4096820056438446,
+            3.798424482345581
+          ],
+          "safe": false,
+          "visible_fraction": 0.0,
+          "blockers": [
+            "ella / garment shell / shirt and sleeves",
+            "narrator / body skinned",
+            "narrator / garment shell / shirt and sleeves"
+          ]
+        },
+        "entry_backdrop": {
+          "pass": true,
+          "square_hits": 22,
+          "forbidden_hits": 0,
+          "unknown_hits": 3,
+          "native_hits": 25,
+          "square_objects": [
+            "Piazza fountain #397b84-0 / Piazza fountain / Itlay original scenery",
+            "Piazza fountain #c4b59c-0 / Piazza fountain / Itlay original scenery",
+            "Town #3f9a6e-0-louvre / Town / Itlay original scenery",
+            "Town #a8c8dc-0 / Town / Itlay original scenery",
+            "Town #b5b1a5-0 / Town / Itlay original scenery",
+            "Town #f0c27a-0 / Town / Itlay original scenery",
+            "Town #f3e7c9-0 / Town / Itlay original scenery"
+          ],
+          "forbidden_objects": [],
+          "unknown_objects": [
+            "Stair alley #3f9a6e-0 / Stair alley / Itlay original scenery",
+            "Stair alley #c4b59c-0 / Stair alley / Itlay original scenery",
+            "Stair alley #e3d7bd-0 / Stair alley / Itlay original scenery"
+          ],
+          "rays": 25
+        }
+      }
+    },
+    {
+      "key": "sh29-1934",
+      "trial": 2,
+      "class": "side_profile",
+      "pose": "turned_question",
+      "frames": 44,
+      "speaker_safe": false,
+      "speaker_min_height": 0.22448712587356567,
+      "listener_safe": true,
+      "speaker_external_max": 0,
+      "listener_external_max": 0,
+      "well_frames": 0,
+      "backdrop_pass": true,
+      "forbidden_objects": [],
+      "square_objects": [
+        "Piazza fountain #397b84-0 / Piazza fountain / Itlay original scenery",
+        "Piazza fountain #948876-0 / Piazza fountain / Itlay original scenery",
+        "Piazza fountain #c4b59c-0 / Piazza fountain / Itlay original scenery",
+        "Piazza fountain #d8cdb5-0 / Piazza fountain / Itlay original scenery",
+        "Town #3f9a6e-0 / Town / Itlay original scenery",
+        "Town #3f9a6e-0-louvre / Town / Itlay original scenery",
+        "Town #4f6d78-0.35 / Town / Itlay original scenery",
+        "Town #77543d-0 / Town / Itlay original scenery",
+        "Town #b5b1a5-0 / Town / Itlay original scenery",
+        "Town #c4b59c-0 / Town / Itlay original scenery",
+        "Town #e58e72-0 / Town / Itlay original scenery",
+        "Town #eadfc9-0 / Town / Itlay original scenery",
+        "Town #f0c27a-0 / Town / Itlay original scenery",
+        "Town #f3e7c9-0 / Town / Itlay original scenery"
+      ],
+      "unknown_objects": [
+        "Stair alley #3f6fa8-0-louvre / Stair alley / Itlay original scenery",
+        "Stair alley #9a8f7c-0 / Stair alley / Itlay original scenery",
+        "Stair alley #ae5135-0 / Stair alley / Itlay original scenery",
+        "Stair alley #e6dcc8-0-rubble / Stair alley / Itlay original scenery",
+        "Stair alley #f0cf72-0 / Stair alley / Itlay original scenery",
+        "Stair alley #f2b9a5-0 / Stair alley / Itlay original scenery",
+        "Stair alley #f3efdf-0 / Stair alley / Itlay original scenery"
+      ],
+      "wide_identifiable": true,
+      "max_near_black": 0.6763117283950617,
+      "still_sha256": {
+        "frame_01934.png": "f334cb065e910aa020183876f7c43fdee8e5d2dae44b4ba15250c4cf44a33907",
+        "frame_01956.png": "459b4740720369d243c78fd58c2b24e05b4bf5f8d11b98ed0ec1972504ec8cfd",
+        "frame_01977.png": "e00c80c864f5e51019ceaf010eb39474b7dce5214383461f78d202a3e5a9bdfe"
+      },
+      "task": {
+        "key": "sh29-1934",
+        "shot": "sh29",
+        "start": 1934,
+        "end": 1978,
+        "unit_start": 1934,
+        "unit_end": 1978,
+        "sentence_ids": [
+          29
+        ],
+        "stage": {
+          "unit": "declared",
+          "setup_ids": [
+            14
+          ],
+          "segment_performance": true,
+          "declared_scene": {
+            "standing": {
+              "narrator": {
+                "position": [
+                  0.07609264714260422,
+                  -2.677463334772454,
+                  0
+                ],
+                "yaw_deg": 53.0,
+                "expression": "happy"
+              },
+              "ella": {
+                "position": [
+                  0.7053241523585823,
+                  -1.7541715537824818,
+                  0
+                ],
+                "yaw_deg": -18.0,
+                "expression": "neutral"
+              }
+            },
+            "seated": [],
+            "visible_props": [
+              "Otis portable chart",
+              "narrator yellow pencil"
+            ],
+            "empty": false
+          },
+          "qc_actors": [
+            "narrator",
+            "ella"
+          ],
+          "direction": {
+            "beat_type": "interview",
+            "principal": "narrator",
+            "listeners": [
+              "ella"
+            ],
+            "camera_move": "drift",
+            "grade_fill": {
+              "energy": 500,
+              "distance": 3,
+              "size": 3.8,
+              "height": 0.65,
+              "color": [
+                1,
+                0.88,
+                0.75
+              ],
+              "exposure": 0
+            },
+            "landmarks": [
+              {
+                "id": "well",
+                "objects": [
+                  "Piazza fountain"
+                ],
+                "min_visible_fraction": 0.25,
+                "min_width": 0.06,
+                "min_height": 0.04
+              }
+            ],
+            "motivation": "side_profile / turned_question; square-side composition, R10 motion locked"
+          },
+          "behaviour": {
+            "principal": "narrator",
+            "angle_set": [
+              "front_mcu",
+              "side_profile",
+              "over_shoulder",
+              "geography_wide",
+              "reverse"
+            ],
+            "angle": "side_profile",
+            "camera_axis": [
+              -0.7844155915708845,
+              -0.6202355840327924,
+              0
+            ],
+            "camera_elevation": 0.13,
+            "distance": 3.8,
+            "target_offset": [
+              0.14885654016787017,
+              -0.18825974197701226,
+              -0.08
+            ],
+            "cut_cue": "Number five, he asked about my dog.",
+            "cut_alignment": "sentence_onset",
+            "actors": {
+              "narrator": {
+                "state": "PERFORMING",
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_question",
+                    "expression": "happy",
+                    "cue": "Number five, he asked about my dog.",
+                    "arms": {
+                      "0": [
+                        0.22,
+                        -0.6,
+                        -0.68
+                      ],
+                      "1": [
+                        -0.2,
+                        -0.65,
+                        -0.7
+                      ]
+                    }
+                  }
+                ],
+                "action_cue": "Number five, he asked about my dog. \u2014 describe dog with pencil arc",
+                "action_tracks": {
+                  "head": [
+                    [
+                      0,
+                      [
+                        0.009000000000000001,
+                        0,
+                        0.045000000000000005
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        0.081,
+                        0.054,
+                        0.07200000000000001
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.018000000000000002,
+                        -0.045000000000000005,
+                        -0.027
+                      ]
+                    ]
+                  ],
+                  "torso": [
+                    [
+                      0,
+                      [
+                        0.00675,
+                        0,
+                        0.03150000000000001
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.015750000000000004,
+                        0.02475,
+                        0.0405
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.011250000000000001,
+                        -0.009000000000000001,
+                        -0.018000000000000002
+                      ]
+                    ]
+                  ],
+                  "arm0": [
+                    [
+                      0,
+                      [
+                        0.18,
+                        -0.5,
+                        -0.84
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.135,
+                        -0.6575,
+                        -0.49799999999999994
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.207,
+                        -0.4775,
+                        -0.84
+                      ]
+                    ]
+                  ],
+                  "arm1": [
+                    [
+                      0,
+                      [
+                        -0.2,
+                        -0.62,
+                        -0.72
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.2585,
+                        -0.6695,
+                        -0.63
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.191,
+                        -0.629,
+                        -0.711
+                      ]
+                    ]
+                  ]
+                },
+                "composition_pose": "turned_question",
+                "composition_arm_base": {
+                  "arm0": [
+                    0.35,
+                    -0.45,
+                    -0.8
+                  ],
+                  "arm1": [
+                    -0.17,
+                    -0.2,
+                    -0.96
+                  ]
+                }
+              },
+              "ella": {
+                "state": "LISTENING",
+                "seat_supported": false,
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_neutral",
+                    "expression": "neutral",
+                    "arms": {
+                      "0": [
+                        0.06,
+                        0,
+                        -1
+                      ],
+                      "1": [
+                        -0.22,
+                        -0.7,
+                        -0.42
+                      ]
+                    }
+                  },
+                  {
+                    "start": 22,
+                    "pose": "stand_neutral",
+                    "expression": "happy",
+                    "arms": {
+                      "0": [
+                        0.06,
+                        0,
+                        -1
+                      ],
+                      "1": [
+                        -0.22,
+                        -0.7,
+                        -0.42
+                      ]
+                    },
+                    "head": [
+                      0.055,
+                      0,
+                      0.045
+                    ],
+                    "cue": "pointed response to Number five, he asked about my dog."
+                  }
+                ],
+                "breath_rad": 0.0007
+              }
+            },
+            "model": "continuous_v2",
+            "camera_mode": "drift",
+            "drift_px_per_frame": 0.17,
+            "drift_sign": -1,
+            "calibration": "round10",
+            "angle_azimuth": -28,
+            "composition": {
+              "class": "side_profile",
+              "ordinal": 6,
+              "landmark_object": "Piazza fountain",
+              "scenery_root": "Itlay original scenery",
+              "square_tags": "piazza|plaza|square|pav|cobble|building|facade|house|tree|street|roof|wall|arch|palazzo|shop|balcon|stone|ground|floor|window|door|planter|fountain|town",
+              "forbidden_tags": "canal|waterfront|pier|dock|harbou?r|boat|lagoon|marina|quay|river|gondola|ocean|sea water|water plane|seawall|bridge",
+              "camera_axis": [
+                0.17364817766693033,
+                -0.984807753012208,
+                0
+              ],
+              "elevations": [
+                0.06,
+                0.14,
+                0.22
+              ],
+              "trial": 2
+            }
+          },
+          "actions": {
+            "socket_tracks": [
+              {
+                "object": "Otis portable chart",
+                "actor": "narrator",
+                "socket": 1,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "object": "narrator yellow pencil",
+                "actor": "narrator",
+                "socket": 0,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0.07
+                ]
+              },
+              {
+                "object": "Dog photo card",
+                "actor": "ella",
+                "socket": 1,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0.06
+                ]
+              }
+            ],
+            "build_props": [
+              {
+                "name": "Dog photo card",
+                "kind": "custom",
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "parts": [
+                  {
+                    "type": "box",
+                    "id": "card",
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "dimensions": [
+                      0.36,
+                      0.028,
+                      0.31
+                    ],
+                    "material": "paper"
+                  },
+                  {
+                    "type": "box",
+                    "id": "dog body",
+                    "position": [
+                      0,
+                      -0.02,
+                      -0.035
+                    ],
+                    "dimensions": [
+                      0.17,
+                      0.012,
+                      0.12
+                    ],
+                    "material": "tan"
+                  },
+                  {
+                    "type": "box",
+                    "id": "dog head",
+                    "position": [
+                      -0.055,
+                      -0.024,
+                      0.055
+                    ],
+                    "dimensions": [
+                      0.13,
+                      0.013,
+                      0.1
+                    ],
+                    "material": "tan"
+                  },
+                  {
+                    "type": "box",
+                    "id": "dog ear",
+                    "position": [
+                      -0.12,
+                      -0.025,
+                      0.07
+                    ],
+                    "dimensions": [
+                      0.05,
+                      0.014,
+                      0.1
+                    ],
+                    "material": "wood"
+                  },
+                  {
+                    "type": "box",
+                    "id": "dog nose",
+                    "position": [
+                      -0.07,
+                      -0.035,
+                      0.028
+                    ],
+                    "dimensions": [
+                      0.04,
+                      0.013,
+                      0.025
+                    ],
+                    "material": "ink"
+                  },
+                  {
+                    "type": "box",
+                    "id": "dog tail",
+                    "position": [
+                      0.11,
+                      -0.024,
+                      0.01
+                    ],
+                    "dimensions": [
+                      0.08,
+                      0.012,
+                      0.035
+                    ],
+                    "material": "tan"
+                  }
+                ],
+                "materials": {
+                  "paper": [
+                    0.93,
+                    0.84,
+                    0.65
+                  ],
+                  "ink": [
+                    0.045,
+                    0.025,
+                    0.013
+                  ],
+                  "wood": [
+                    0.35,
+                    0.18,
+                    0.08
+                  ],
+                  "red": [
+                    0.75,
+                    0.07,
+                    0.08
+                  ],
+                  "tan": [
+                    0.73,
+                    0.47,
+                    0.22
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      "camera_fit": {
+        "score": [
+          false,
+          0,
+          true,
+          0,
+          0.0030000000000000027
+        ],
+        "position": [
+          0.7878755331039429,
+          -5.028536796569824,
+          2.1239633560180664
+        ],
+        "target": [
+          0.33639025688171387,
+          -2.4680368900299072,
+          1.967963457107544
+        ],
+        "lens": 62.98673229742413,
+        "azimuth_offset": 0,
+        "entry_faces": [
+          {
+            "samples": 24,
+            "blocked": 0,
+            "bounds": [
+              0.1787121593952179,
+              0.5345985293388367,
+              0.3846924901008606,
+              0.6366925239562988,
+              2.0096168518066406
+            ],
+            "safe": true,
+            "visible_fraction": 1.0,
+            "blockers": []
+          },
+          {
+            "samples": 26,
+            "blocked": 0,
+            "bounds": [
+              0.5841766595840454,
+              0.8475472927093506,
+              0.4439355731010437,
+              0.6067819595336914,
+              2.8758955001831055
+            ],
+            "safe": true,
+            "visible_fraction": 1.0,
+            "blockers": []
+          }
+        ],
+        "entry_landmark": {
+          "samples": 7,
+          "blocked": 7,
+          "bounds": [
+            0.0736633911728859,
+            1.029346227645874,
+            0.008869309909641743,
+            0.4181004762649536,
+            3.8061957359313965
+          ],
+          "safe": false,
+          "visible_fraction": 0.0,
+          "blockers": [
+            "Dog photo card / card",
+            "ella / garment shell / trousers",
+            "narrator / garment shell / shirt and sleeves"
+          ]
+        },
+        "entry_backdrop": {
+          "pass": true,
+          "square_hits": 19,
+          "forbidden_hits": 0,
+          "unknown_hits": 5,
+          "native_hits": 24,
+          "square_objects": [
+            "Piazza fountain #948876-0 / Piazza fountain / Itlay original scenery",
+            "Piazza fountain #c4b59c-0 / Piazza fountain / Itlay original scenery",
+            "Piazza fountain #d8cdb5-0 / Piazza fountain / Itlay original scenery",
+            "Town #3f9a6e-0 / Town / Itlay original scenery",
+            "Town #b5b1a5-0 / Town / Itlay original scenery",
+            "Town #e58e72-0 / Town / Itlay original scenery",
+            "Town #f0c27a-0 / Town / Itlay original scenery",
+            "Town #f3e7c9-0 / Town / Itlay original scenery"
+          ],
+          "forbidden_objects": [],
+          "unknown_objects": [
+            "Stair alley #9a8f7c-0 / Stair alley / Itlay original scenery",
+            "Stair alley #e6dcc8-0-rubble / Stair alley / Itlay original scenery",
+            "Stair alley #f0cf72-0 / Stair alley / Itlay original scenery",
+            "Stair alley #f2b9a5-0 / Stair alley / Itlay original scenery"
+          ],
+          "rays": 25
+        }
+      }
+    },
+    {
+      "key": "sh29-1934",
+      "trial": 3,
+      "class": "side_profile",
+      "pose": "turned_question",
+      "frames": 44,
+      "speaker_safe": false,
+      "speaker_min_height": 0.23447245359420776,
+      "listener_safe": false,
+      "speaker_external_max": 0,
+      "listener_external_max": 9,
+      "well_frames": 0,
+      "backdrop_pass": true,
+      "forbidden_objects": [],
+      "square_objects": [
+        "Piazza fountain #948876-0 / Piazza fountain / Itlay original scenery",
+        "Piazza fountain #afdad9-0.36 / Piazza fountain / Itlay original scenery",
+        "Piazza fountain #c4b59c-0 / Piazza fountain / Itlay original scenery",
+        "Piazza fountain #d8cdb5-0 / Piazza fountain / Itlay original scenery",
+        "Town #3f9a6e-0 / Town / Itlay original scenery",
+        "Town #3f9a6e-0-louvre / Town / Itlay original scenery",
+        "Town #4e382a-0 / Town / Itlay original scenery",
+        "Town #4f6d78-0.35 / Town / Itlay original scenery",
+        "Town #77543d-0 / Town / Itlay original scenery",
+        "Town #ae5135-0 / Town / Itlay original scenery",
+        "Town #b29a77-0 / Town / Itlay original scenery",
+        "Town #b5b1a5-0 / Town / Itlay original scenery",
+        "Town #c4b59c-0 / Town / Itlay original scenery",
+        "Town #e58e72-0 / Town / Itlay original scenery",
+        "Town #eadfc9-0 / Town / Itlay original scenery",
+        "Town #f0c27a-0 / Town / Itlay original scenery",
+        "Town #f3e7c9-0 / Town / Itlay original scenery",
+        "Town #f3efdf-0 / Town / Itlay original scenery"
+      ],
+      "unknown_objects": [
+        "Stair alley #3f9a6e-0 / Stair alley / Itlay original scenery",
+        "Stair alley #3f9a6e-0-louvre / Stair alley / Itlay original scenery",
+        "Stair alley #9a8f7c-0 / Stair alley / Itlay original scenery",
+        "Stair alley #c4b59c-0 / Stair alley / Itlay original scenery",
+        "Stair alley #e6dcc8-0-rubble / Stair alley / Itlay original scenery",
+        "Stair alley #ef9f95-0 / Stair alley / Itlay original scenery",
+        "Stair alley #f0cf72-0 / Stair alley / Itlay original scenery",
+        "Stair alley #f2b9a5-0 / Stair alley / Itlay original scenery",
+        "Stair alley #f3efdf-0 / Stair alley / Itlay original scenery"
+      ],
+      "wide_identifiable": true,
+      "max_near_black": 0.3904320987654321,
+      "still_sha256": {
+        "frame_01934.png": "36496883ea9e734a29d523415faad1a0133adbde2508a5b259c1c21e8264ddd2",
+        "frame_01956.png": "0168bf3112967f9f3786b9eb61a0eeddc6c7c9769c20595a51046eda247a51e8",
+        "frame_01977.png": "6d4f20c46619f370b100127122d0fdf9afdd642b2099b63f9e3e3b236c50bf40"
+      },
+      "task": {
+        "key": "sh29-1934",
+        "shot": "sh29",
+        "start": 1934,
+        "end": 1978,
+        "unit_start": 1934,
+        "unit_end": 1978,
+        "sentence_ids": [
+          29
+        ],
+        "stage": {
+          "unit": "declared",
+          "setup_ids": [
+            14
+          ],
+          "segment_performance": true,
+          "declared_scene": {
+            "standing": {
+              "narrator": {
+                "position": [
+                  1.2749820000152818,
+                  -2.461629724316196,
+                  0
+                ],
+                "yaw_deg": -21.0,
+                "expression": "happy"
+              },
+              "ella": {
+                "position": [
+                  0.4074991059991005,
+                  -1.8148125188597124,
+                  0
+                ],
+                "yaw_deg": 50.0,
+                "expression": "neutral"
+              }
+            },
+            "seated": [],
+            "visible_props": [
+              "Otis portable chart",
+              "narrator yellow pencil"
+            ],
+            "empty": false
+          },
+          "qc_actors": [
+            "narrator",
+            "ella"
+          ],
+          "direction": {
+            "beat_type": "interview",
+            "principal": "narrator",
+            "listeners": [
+              "ella"
+            ],
+            "camera_move": "drift",
+            "grade_fill": {
+              "energy": 500,
+              "distance": 3,
+              "size": 3.8,
+              "height": 0.65,
+              "color": [
+                1,
+                0.88,
+                0.75
+              ],
+              "exposure": 0
+            },
+            "landmarks": [
+              {
+                "id": "well",
+                "objects": [
+                  "Piazza fountain"
+                ],
+                "min_visible_fraction": 0.25,
+                "min_width": 0.06,
+                "min_height": 0.04
+              }
+            ],
+            "motivation": "side_profile / turned_question; square-side composition, R10 motion locked"
+          },
+          "behaviour": {
+            "principal": "narrator",
+            "angle_set": [
+              "front_mcu",
+              "side_profile",
+              "over_shoulder",
+              "geography_wide",
+              "reverse"
+            ],
+            "angle": "side_profile",
+            "camera_axis": [
+              -0.7844155915708845,
+              -0.6202355840327924,
+              0
+            ],
+            "camera_elevation": 0.13,
+            "distance": 3.8,
+            "target_offset": [
+              0.14885654016787017,
+              -0.18825974197701226,
+              -0.08
+            ],
+            "cut_cue": "Number five, he asked about my dog.",
+            "cut_alignment": "sentence_onset",
+            "actors": {
+              "narrator": {
+                "state": "PERFORMING",
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_question",
+                    "expression": "happy",
+                    "cue": "Number five, he asked about my dog.",
+                    "arms": {
+                      "0": [
+                        0.22,
+                        -0.6,
+                        -0.68
+                      ],
+                      "1": [
+                        -0.2,
+                        -0.65,
+                        -0.7
+                      ]
+                    }
+                  }
+                ],
+                "action_cue": "Number five, he asked about my dog. \u2014 describe dog with pencil arc",
+                "action_tracks": {
+                  "head": [
+                    [
+                      0,
+                      [
+                        0.009000000000000001,
+                        0,
+                        0.045000000000000005
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        0.081,
+                        0.054,
+                        0.07200000000000001
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.018000000000000002,
+                        -0.045000000000000005,
+                        -0.027
+                      ]
+                    ]
+                  ],
+                  "torso": [
+                    [
+                      0,
+                      [
+                        0.00675,
+                        0,
+                        0.03150000000000001
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.015750000000000004,
+                        0.02475,
+                        0.0405
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.011250000000000001,
+                        -0.009000000000000001,
+                        -0.018000000000000002
+                      ]
+                    ]
+                  ],
+                  "arm0": [
+                    [
+                      0,
+                      [
+                        0.18,
+                        -0.5,
+                        -0.84
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.135,
+                        -0.6575,
+                        -0.49799999999999994
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.207,
+                        -0.4775,
+                        -0.84
+                      ]
+                    ]
+                  ],
+                  "arm1": [
+                    [
+                      0,
+                      [
+                        -0.2,
+                        -0.62,
+                        -0.72
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.2585,
+                        -0.6695,
+                        -0.63
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.191,
+                        -0.629,
+                        -0.711
+                      ]
+                    ]
+                  ]
+                },
+                "composition_pose": "turned_question",
+                "composition_arm_base": {
+                  "arm0": [
+                    0.35,
+                    -0.45,
+                    -0.8
+                  ],
+                  "arm1": [
+                    -0.17,
+                    -0.2,
+                    -0.96
+                  ]
+                }
+              },
+              "ella": {
+                "state": "LISTENING",
+                "seat_supported": false,
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_neutral",
+                    "expression": "neutral",
+                    "arms": {
+                      "0": [
+                        0.06,
+                        0,
+                        -1
+                      ],
+                      "1": [
+                        -0.22,
+                        -0.7,
+                        -0.42
+                      ]
+                    }
+                  },
+                  {
+                    "start": 22,
+                    "pose": "stand_neutral",
+                    "expression": "happy",
+                    "arms": {
+                      "0": [
+                        0.06,
+                        0,
+                        -1
+                      ],
+                      "1": [
+                        -0.22,
+                        -0.7,
+                        -0.42
+                      ]
+                    },
+                    "head": [
+                      0.055,
+                      0,
+                      0.045
+                    ],
+                    "cue": "pointed response to Number five, he asked about my dog."
+                  }
+                ],
+                "breath_rad": 0.0007
+              }
+            },
+            "model": "continuous_v2",
+            "camera_mode": "drift",
+            "drift_px_per_frame": 0.17,
+            "drift_sign": -1,
+            "calibration": "round10",
+            "angle_azimuth": -28,
+            "composition": {
+              "class": "side_profile",
+              "ordinal": 6,
+              "landmark_object": "Piazza fountain",
+              "scenery_root": "Itlay original scenery",
+              "square_tags": "piazza|plaza|square|pav|cobble|building|facade|house|tree|street|roof|wall|arch|palazzo|shop|balcon|stone|ground|floor|window|door|planter|fountain|town",
+              "forbidden_tags": "canal|waterfront|pier|dock|harbou?r|boat|lagoon|marina|quay|river|gondola|ocean|sea water|water plane|seawall|bridge",
+              "camera_axis": [
+                0.374606593415912,
+                -0.9271838545667874,
+                0
+              ],
+              "elevations": [
+                0.06,
+                0.14,
+                0.22
+              ],
+              "trial": 3
+            }
+          },
+          "actions": {
+            "socket_tracks": [
+              {
+                "object": "Otis portable chart",
+                "actor": "narrator",
+                "socket": 1,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "object": "narrator yellow pencil",
+                "actor": "narrator",
+                "socket": 0,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0.07
+                ]
+              },
+              {
+                "object": "Dog photo card",
+                "actor": "ella",
+                "socket": 1,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0.06
+                ]
+              }
+            ],
+            "build_props": [
+              {
+                "name": "Dog photo card",
+                "kind": "custom",
+                "position": [
+                  0,
+                  0,
+                  0
+                ],
+                "parts": [
+                  {
+                    "type": "box",
+                    "id": "card",
+                    "position": [
+                      0,
+                      0,
+                      0
+                    ],
+                    "dimensions": [
+                      0.36,
+                      0.028,
+                      0.31
+                    ],
+                    "material": "paper"
+                  },
+                  {
+                    "type": "box",
+                    "id": "dog body",
+                    "position": [
+                      0,
+                      -0.02,
+                      -0.035
+                    ],
+                    "dimensions": [
+                      0.17,
+                      0.012,
+                      0.12
+                    ],
+                    "material": "tan"
+                  },
+                  {
+                    "type": "box",
+                    "id": "dog head",
+                    "position": [
+                      -0.055,
+                      -0.024,
+                      0.055
+                    ],
+                    "dimensions": [
+                      0.13,
+                      0.013,
+                      0.1
+                    ],
+                    "material": "tan"
+                  },
+                  {
+                    "type": "box",
+                    "id": "dog ear",
+                    "position": [
+                      -0.12,
+                      -0.025,
+                      0.07
+                    ],
+                    "dimensions": [
+                      0.05,
+                      0.014,
+                      0.1
+                    ],
+                    "material": "wood"
+                  },
+                  {
+                    "type": "box",
+                    "id": "dog nose",
+                    "position": [
+                      -0.07,
+                      -0.035,
+                      0.028
+                    ],
+                    "dimensions": [
+                      0.04,
+                      0.013,
+                      0.025
+                    ],
+                    "material": "ink"
+                  },
+                  {
+                    "type": "box",
+                    "id": "dog tail",
+                    "position": [
+                      0.11,
+                      -0.024,
+                      0.01
+                    ],
+                    "dimensions": [
+                      0.08,
+                      0.012,
+                      0.035
+                    ],
+                    "material": "tan"
+                  }
+                ],
+                "materials": {
+                  "paper": [
+                    0.93,
+                    0.84,
+                    0.65
+                  ],
+                  "ink": [
+                    0.045,
+                    0.025,
+                    0.013
+                  ],
+                  "wood": [
+                    0.35,
+                    0.18,
+                    0.08
+                  ],
+                  "red": [
+                    0.75,
+                    0.07,
+                    0.08
+                  ],
+                  "tan": [
+                    0.73,
+                    0.47,
+                    0.22
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      "camera_fit": {
+        "score": [
+          false,
+          0,
+          true,
+          0,
+          0.35717554102485294
+        ],
+        "position": [
+          1.2183589935302734,
+          -4.914515495300293,
+          1.8839629888534546
+        ],
+        "target": [
+          0.7668737173080444,
+          -2.3540151119232178,
+          1.7279629707336426
+        ],
+        "lens": 62.56304188836956,
+        "azimuth_offset": -12,
+        "entry_faces": [
+          {
+            "samples": 24,
+            "blocked": 0,
+            "bounds": [
+              0.542681097984314,
+              0.9358168244361877,
+              0.5046919584274292,
+              0.7566919922828674,
+              2.061385154724121
+            ],
+            "safe": true,
+            "visible_fraction": 1.0,
+            "blockers": []
+          },
+          {
+            "samples": 25,
+            "blocked": 0,
+            "bounds": [
+              0.33294764161109924,
+              0.5531954765319824,
+              0.5244155526161194,
+              0.6909934282302856,
+              2.8062613010406494
+            ],
+            "safe": true,
+            "visible_fraction": 1.0,
+            "blockers": []
+          }
+        ],
+        "entry_landmark": {
+          "samples": 7,
+          "blocked": 7,
+          "bounds": [
+            -0.10624416917562485,
+            0.8742209076881409,
+            0.06722978502511978,
+            0.46261322498321533,
+            3.754352569580078
+          ],
+          "safe": false,
+          "visible_fraction": 0.0,
+          "blockers": [
+            "ella / garment shell / shirt and sleeves",
+            "ella / garment shell / trousers",
+            "narrator / body skinned",
+            "narrator / garment shell / shirt and sleeves",
+            "pencil yellow shaft"
+          ]
+        },
+        "entry_backdrop": {
+          "pass": true,
+          "square_hits": 19,
+          "forbidden_hits": 0,
+          "unknown_hits": 5,
+          "native_hits": 24,
+          "square_objects": [
+            "Piazza fountain #948876-0 / Piazza fountain / Itlay original scenery",
+            "Piazza fountain #c4b59c-0 / Piazza fountain / Itlay original scenery",
+            "Town #3f9a6e-0 / Town / Itlay original scenery",
+            "Town #77543d-0 / Town / Itlay original scenery",
+            "Town #b5b1a5-0 / Town / Itlay original scenery",
+            "Town #e58e72-0 / Town / Itlay original scenery",
+            "Town #f0c27a-0 / Town / Itlay original scenery",
+            "Town #f3e7c9-0 / Town / Itlay original scenery"
+          ],
+          "forbidden_objects": [],
+          "unknown_objects": [
+            "Stair alley #9a8f7c-0 / Stair alley / Itlay original scenery",
+            "Stair alley #e6dcc8-0-rubble / Stair alley / Itlay original scenery",
+            "Stair alley #f0cf72-0 / Stair alley / Itlay original scenery",
+            "Stair alley #f2b9a5-0 / Stair alley / Itlay original scenery"
+          ],
+          "rays": 25
+        }
+      }
+    }
+  ],
+  "selected": {
+    "key": "sh29-1934",
+    "trial": 0,
+    "class": "side_profile",
+    "pose": "turned_question",
+    "frames": 44,
+    "speaker_safe": false,
+    "speaker_min_height": 0.2246411144733429,
+    "listener_safe": true,
+    "speaker_external_max": 0,
+    "listener_external_max": 0,
+    "well_frames": 0,
+    "backdrop_pass": true,
+    "forbidden_objects": [],
+    "square_objects": [
+      "Piazza fountain #397b84-0 / Piazza fountain / Itlay original scenery",
+      "Piazza fountain #948876-0 / Piazza fountain / Itlay original scenery",
+      "Piazza fountain #c4b59c-0 / Piazza fountain / Itlay original scenery",
+      "Piazza fountain #d8cdb5-0 / Piazza fountain / Itlay original scenery",
+      "Town #292e2d-0 / Town / Itlay original scenery",
+      "Town #3f9a6e-0 / Town / Itlay original scenery",
+      "Town #3f9a6e-0-louvre / Town / Itlay original scenery",
+      "Town #4f6d78-0.35 / Town / Itlay original scenery",
+      "Town #77543d-0 / Town / Itlay original scenery",
+      "Town #a8c8dc-0 / Town / Itlay original scenery",
+      "Town #b5b1a5-0 / Town / Itlay original scenery",
+      "Town #c4b59c-0 / Town / Itlay original scenery",
+      "Town #e3d7bd-0 / Town / Itlay original scenery",
+      "Town #f0c27a-0 / Town / Itlay original scenery",
+      "Town #f3e7c9-0 / Town / Itlay original scenery",
+      "Town #f3efdf-0 / Town / Itlay original scenery"
+    ],
+    "unknown_objects": [
+      "Stair alley #3f9a6e-0 / Stair alley / Itlay original scenery",
+      "Stair alley #3f9a6e-0-louvre / Stair alley / Itlay original scenery",
+      "Stair alley #72919e-0.35 / Stair alley / Itlay original scenery",
+      "Stair alley #c4b59c-0 / Stair alley / Itlay original scenery",
+      "Stair alley #f2b9a5-0 / Stair alley / Itlay original scenery"
+    ],
+    "wide_identifiable": true,
+    "max_near_black": 0.3753858024691358,
+    "still_sha256": {
+      "frame_01934.png": "ca747899f99156776767776b604dcebd8f132f732fef12a7e48e0dd57d09891c",
+      "frame_01956.png": "d842de3f8248ac96cd13a4b3b1938c15220e2060d1449f5a31f9a33249d6445f",
+      "frame_01977.png": "dbf9bbb660f3c7dd1f67aa555472f003d1fff305a4f1f9664482c6aff6c7dec2"
+    },
+    "task": {
+      "key": "sh29-1934",
+      "shot": "sh29",
+      "start": 1934,
+      "end": 1978,
+      "unit_start": 1934,
+      "unit_end": 1978,
+      "sentence_ids": [
+        29
+      ],
+      "stage": {
+        "unit": "declared",
+        "setup_ids": [
+          14
+        ],
+        "segment_performance": true,
+        "declared_scene": {
+          "standing": {
+            "narrator": {
+              "position": [
+                0.6230536796644219,
+                -2.4230361351528837,
+                0
+              ],
+              "yaw_deg": 65.0,
+              "expression": "happy"
+            },
+            "ella": {
+              "position": [
+                1.0251151679033845,
+                -1.5520112411108422,
+                0
+              ],
+              "yaw_deg": -6.0,
+              "expression": "neutral"
+            }
+          },
+          "seated": [],
+          "visible_props": [
+            "Otis portable chart",
+            "narrator yellow pencil"
+          ],
+          "empty": false
+        },
+        "qc_actors": [
+          "narrator",
+          "ella"
+        ],
+        "direction": {
+          "beat_type": "interview",
+          "principal": "narrator",
+          "listeners": [
+            "ella"
+          ],
+          "camera_move": "drift",
+          "grade_fill": {
+            "energy": 500,
+            "distance": 3,
+            "size": 3.8,
+            "height": 0.65,
+            "color": [
+              1,
+              0.88,
+              0.75
+            ],
+            "exposure": 0
+          },
+          "landmarks": [
+            {
+              "id": "well",
+              "objects": [
+                "Piazza fountain"
+              ],
+              "min_visible_fraction": 0.25,
+              "min_width": 0.06,
+              "min_height": 0.04
+            }
+          ],
+          "motivation": "side_profile / turned_question; square-side composition, R10 motion locked"
+        },
+        "behaviour": {
+          "principal": "narrator",
+          "angle_set": [
+            "front_mcu",
+            "side_profile",
+            "over_shoulder",
+            "geography_wide",
+            "reverse"
+          ],
+          "angle": "side_profile",
+          "camera_axis": [
+            -0.7844155915708845,
+            -0.6202355840327924,
+            0
+          ],
+          "camera_elevation": 0.13,
+          "distance": 3.8,
+          "target_offset": [
+            0.14885654016787017,
+            -0.18825974197701226,
+            -0.08
+          ],
+          "cut_cue": "Number five, he asked about my dog.",
+          "cut_alignment": "sentence_onset",
+          "actors": {
+            "narrator": {
+              "state": "PERFORMING",
+              "holds": [
+                {
+                  "start": 0,
+                  "pose": "stand_question",
+                  "expression": "happy",
+                  "cue": "Number five, he asked about my dog.",
+                  "arms": {
+                    "0": [
+                      0.22,
+                      -0.6,
+                      -0.68
+                    ],
+                    "1": [
+                      -0.2,
+                      -0.65,
+                      -0.7
+                    ]
+                  }
+                }
+              ],
+              "action_cue": "Number five, he asked about my dog. \u2014 describe dog with pencil arc",
+              "action_tracks": {
+                "head": [
+                  [
+                    0,
+                    [
+                      0.009000000000000001,
+                      0,
+                      0.045000000000000005
+                    ]
+                  ],
+                  [
+                    0.48,
+                    [
+                      0.081,
+                      0.054,
+                      0.07200000000000001
+                    ]
+                  ],
+                  [
+                    1,
+                    [
+                      -0.018000000000000002,
+                      -0.045000000000000005,
+                      -0.027
+                    ]
+                  ]
+                ],
+                "torso": [
+                  [
+                    0,
+                    [
+                      0.00675,
+                      0,
+                      0.03150000000000001
+                    ]
+                  ],
+                  [
+                    0.48,
+                    [
+                      -0.015750000000000004,
+                      0.02475,
+                      0.0405
+                    ]
+                  ],
+                  [
+                    1,
+                    [
+                      0.011250000000000001,
+                      -0.009000000000000001,
+                      -0.018000000000000002
+                    ]
+                  ]
+                ],
+                "arm0": [
+                  [
+                    0,
+                    [
+                      0.18,
+                      -0.5,
+                      -0.84
+                    ]
+                  ],
+                  [
+                    0.48,
+                    [
+                      -0.135,
+                      -0.6575,
+                      -0.49799999999999994
+                    ]
+                  ],
+                  [
+                    1,
+                    [
+                      0.207,
+                      -0.4775,
+                      -0.84
+                    ]
+                  ]
+                ],
+                "arm1": [
+                  [
+                    0,
+                    [
+                      -0.2,
+                      -0.62,
+                      -0.72
+                    ]
+                  ],
+                  [
+                    0.48,
+                    [
+                      -0.2585,
+                      -0.6695,
+                      -0.63
+                    ]
+                  ],
+                  [
+                    1,
+                    [
+                      -0.191,
+                      -0.629,
+                      -0.711
+                    ]
+                  ]
+                ]
+              },
+              "composition_pose": "turned_question",
+              "composition_arm_base": {
+                "arm0": [
+                  0.35,
+                  -0.45,
+                  -0.8
+                ],
+                "arm1": [
+                  -0.17,
+                  -0.2,
+                  -0.96
+                ]
+              }
+            },
+            "ella": {
+              "state": "LISTENING",
+              "seat_supported": false,
+              "holds": [
+                {
+                  "start": 0,
+                  "pose": "stand_neutral",
+                  "expression": "neutral",
+                  "arms": {
+                    "0": [
+                      0.06,
+                      0,
+                      -1
+                    ],
+                    "1": [
+                      -0.22,
+                      -0.7,
+                      -0.42
+                    ]
+                  }
+                },
+                {
+                  "start": 22,
+                  "pose": "stand_neutral",
+                  "expression": "happy",
+                  "arms": {
+                    "0": [
+                      0.06,
+                      0,
+                      -1
+                    ],
+                    "1": [
+                      -0.22,
+                      -0.7,
+                      -0.42
+                    ]
+                  },
+                  "head": [
+                    0.055,
+                    0,
+                    0.045
+                  ],
+                  "cue": "pointed response to Number five, he asked about my dog."
+                }
+              ],
+              "breath_rad": 0.0007
+            }
+          },
+          "model": "continuous_v2",
+          "camera_mode": "drift",
+          "drift_px_per_frame": 0.17,
+          "drift_sign": -1,
+          "calibration": "round10",
+          "angle_azimuth": -28,
+          "composition": {
+            "class": "side_profile",
+            "ordinal": 6,
+            "landmark_object": "Piazza fountain",
+            "scenery_root": "Itlay original scenery",
+            "square_tags": "piazza|plaza|square|pav|cobble|building|facade|house|tree|street|roof|wall|arch|palazzo|shop|balcon|stone|ground|floor|window|door|planter|fountain|town",
+            "forbidden_tags": "canal|waterfront|pier|dock|harbou?r|boat|lagoon|marina|quay|river|gondola|ocean|sea water|water plane|seawall|bridge",
+            "camera_axis": [
+              0.374606593415912,
+              -0.9271838545667874,
+              0
+            ],
+            "elevations": [
+              0.06,
+              0.14,
+              0.22
+            ],
+            "trial": 0
+          }
+        },
+        "actions": {
+          "socket_tracks": [
+            {
+              "object": "Otis portable chart",
+              "actor": "narrator",
+              "socket": 1,
+              "rotation_deg": [
+                0,
+                0,
+                0
+              ],
+              "offset": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "object": "narrator yellow pencil",
+              "actor": "narrator",
+              "socket": 0,
+              "rotation_deg": [
+                0,
+                0,
+                0
+              ],
+              "offset": [
+                0,
+                0,
+                0.07
+              ]
+            },
+            {
+              "object": "Dog photo card",
+              "actor": "ella",
+              "socket": 1,
+              "rotation_deg": [
+                0,
+                0,
+                0
+              ],
+              "offset": [
+                0,
+                0,
+                0.06
+              ]
+            }
+          ],
+          "build_props": [
+            {
+              "name": "Dog photo card",
+              "kind": "custom",
+              "position": [
+                0,
+                0,
+                0
+              ],
+              "parts": [
+                {
+                  "type": "box",
+                  "id": "card",
+                  "position": [
+                    0,
+                    0,
+                    0
+                  ],
+                  "dimensions": [
+                    0.36,
+                    0.028,
+                    0.31
+                  ],
+                  "material": "paper"
+                },
+                {
+                  "type": "box",
+                  "id": "dog body",
+                  "position": [
+                    0,
+                    -0.02,
+                    -0.035
+                  ],
+                  "dimensions": [
+                    0.17,
+                    0.012,
+                    0.12
+                  ],
+                  "material": "tan"
+                },
+                {
+                  "type": "box",
+                  "id": "dog head",
+                  "position": [
+                    -0.055,
+                    -0.024,
+                    0.055
+                  ],
+                  "dimensions": [
+                    0.13,
+                    0.013,
+                    0.1
+                  ],
+                  "material": "tan"
+                },
+                {
+                  "type": "box",
+                  "id": "dog ear",
+                  "position": [
+                    -0.12,
+                    -0.025,
+                    0.07
+                  ],
+                  "dimensions": [
+                    0.05,
+                    0.014,
+                    0.1
+                  ],
+                  "material": "wood"
+                },
+                {
+                  "type": "box",
+                  "id": "dog nose",
+                  "position": [
+                    -0.07,
+                    -0.035,
+                    0.028
+                  ],
+                  "dimensions": [
+                    0.04,
+                    0.013,
+                    0.025
+                  ],
+                  "material": "ink"
+                },
+                {
+                  "type": "box",
+                  "id": "dog tail",
+                  "position": [
+                    0.11,
+                    -0.024,
+                    0.01
+                  ],
+                  "dimensions": [
+                    0.08,
+                    0.012,
+                    0.035
+                  ],
+                  "material": "tan"
+                }
+              ],
+              "materials": {
+                "paper": [
+                  0.93,
+                  0.84,
+                  0.65
+                ],
+                "ink": [
+                  0.045,
+                  0.025,
+                  0.013
+                ],
+                "wood": [
+                  0.35,
+                  0.18,
+                  0.08
+                ],
+                "red": [
+                  0.75,
+                  0.07,
+                  0.08
+                ],
+                "tan": [
+                  0.73,
+                  0.47,
+                  0.22
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "camera_fit": {
+      "score": [
+        false,
+        0,
+        true,
+        0,
+        0.0030000000000000027
+      ],
+      "position": [
+        1.7973697185516357,
+        -4.656203269958496,
+        2.1239633560180664
+      ],
+      "target": [
+        0.8233926296234131,
+        -2.2455251216888428,
+        1.967963457107544
+      ],
+      "lens": 65.08073576503652,
+      "azimuth_offset": 0,
+      "entry_faces": [
+        {
+          "samples": 24,
+          "blocked": 0,
+          "bounds": [
+            0.21456767618656158,
+            0.564416766166687,
+            0.3868471384048462,
+            0.6388471126556396,
+            2.0809969902038574
+          ],
+          "safe": true,
+          "visible_fraction": 1.0,
+          "blockers": []
+        },
+        {
+          "samples": 25,
+          "blocked": 0,
+          "bounds": [
+            0.5650733709335327,
+            0.8421593904495239,
+            0.43907517194747925,
+            0.611587405204773,
+            2.8045175075531006
+          ],
+          "safe": true,
+          "visible_fraction": 1.0,
+          "blockers": []
+        }
+      ],
+      "entry_landmark": {
+        "samples": 7,
+        "blocked": 7,
+        "bounds": [
+          0.01003672182559967,
+          1.0527029037475586,
+          -0.009910435415804386,
+          0.41239017248153687,
+          3.7898476123809814
+        ],
+        "safe": false,
+        "visible_fraction": 0.0,
+        "blockers": [
+          "ella / body skinned",
+          "ella / garment shell / trousers",
+          "narrator / garment shell / shirt and sleeves",
+          "narrator / right_arm fabric cuff"
+        ]
+      },
+      "entry_backdrop": {
+        "pass": true,
+        "square_hits": 22,
+        "forbidden_hits": 0,
+        "unknown_hits": 3,
+        "native_hits": 25,
+        "square_objects": [
+          "Piazza fountain #397b84-0 / Piazza fountain / Itlay original scenery",
+          "Piazza fountain #c4b59c-0 / Piazza fountain / Itlay original scenery",
+          "Piazza fountain #d8cdb5-0 / Piazza fountain / Itlay original scenery",
+          "Town #292e2d-0 / Town / Itlay original scenery",
+          "Town #3f9a6e-0 / Town / Itlay original scenery",
+          "Town #4f6d78-0.35 / Town / Itlay original scenery",
+          "Town #a8c8dc-0 / Town / Itlay original scenery",
+          "Town #b5b1a5-0 / Town / Itlay original scenery",
+          "Town #f3e7c9-0 / Town / Itlay original scenery"
+        ],
+        "forbidden_objects": [],
+        "unknown_objects": [
+          "Stair alley #3f9a6e-0-louvre / Stair alley / Itlay original scenery",
+          "Stair alley #c4b59c-0 / Stair alley / Itlay original scenery"
+        ],
+        "rays": 25
+      }
+    }
+  }
+}
