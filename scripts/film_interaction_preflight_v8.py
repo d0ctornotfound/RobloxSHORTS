@@ -107,6 +107,15 @@ def main():
             q=assess(m,u);q["still_sha256"]={x.name:sha(x) for x in d.glob("frame_*.png")};assert len(q["still_sha256"])==3
             q["task"]=m["task"];q["camera_fit"]=m["rows"][0]["composition"]["camera_fit"];trials.append(q)
             if q["pass"] and (q["landmark_recognition_proxy_pass"] or q["mode"].endswith("single")):break
+        # A prior all-frame composition pass remains a valid exact candidate,
+        # even when no landmark was visible. The aggregate 6/11 landmark gate
+        # still decides release, and new passing landmark trials take priority.
+        if sel and sel["pass"] and sel.get("physical_clearance_all_frames"):
+            src=oldroot/f'trial-{sel["trial"]}';dest=out/"trial-98"
+            if src.exists():
+                shutil.copytree(src,dest,dirs_exist_ok=True)
+                q=copy.deepcopy(sel);q.update(trial=98,reused_from=str(src))
+                trials.append(q)
         valid=[x for x in trials if "task" in x]
         best=min(valid,key=lambda x:(not x["pass"],not x["framing_pass"],not x["landmark_recognition_proxy_pass"],not x.get("full_head_safe",False),not x.get("self_clear",False),sum(v["external_max"] for v in x["faces"].values()),-sum(s["screen"]["coverage"] for s in x["landmark_samples"]))) if valid else None
         if best is None and sel:
