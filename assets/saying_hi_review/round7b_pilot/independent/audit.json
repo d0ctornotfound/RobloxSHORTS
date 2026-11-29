@@ -1,0 +1,644 @@
+{
+  "evidence_commit": "8d046f846177ebefb907f27be9f72822440b1abb",
+  "qc_sha256": "3cef879c6295b8e9577b6a0ef4592ccc9e5c34712b4e0ff53106b1ffdeab30f4",
+  "baseline": {
+    "sh09_group": {
+      "path": "assets/saying_hi_review/round7_pilot/sh09_group.mp4",
+      "sha256": "cf1e329b17f889a76ab5e2bacf7c751c4e245ce673a1b6d07ec02fbe90a66291",
+      "frames": 83,
+      "duration": 2.7666666666666666,
+      "bytes": 542939,
+      "resolution": [
+        540,
+        960
+      ],
+      "fps": 30,
+      "audio_duration": 2.766984,
+      "full_decode": "pass"
+    },
+    "sh27_interview": {
+      "path": "assets/saying_hi_review/round7_pilot/sh27_interview.mp4",
+      "sha256": "7a816c6cbdd508be5e319cdb0c88ada060ff200de19151efaadcb05c4fa2dadf",
+      "frames": 76,
+      "duration": 2.533333333333333,
+      "bytes": 405041,
+      "resolution": [
+        540,
+        960
+      ],
+      "fps": 30,
+      "audio_duration": 2.533016,
+      "full_decode": "pass"
+    },
+    "sh43_seating": {
+      "path": "assets/saying_hi_review/round7_pilot/sh43_seating.mp4",
+      "sha256": "7e9d94a7cd78f7e0454b6e992805fe6b1786019b1af446c247b8f0363e8952a6",
+      "frames": 51,
+      "duration": 1.7,
+      "bytes": 271387,
+      "resolution": [
+        540,
+        960
+      ],
+      "fps": 30,
+      "audio_duration": 1.7,
+      "full_decode": "pass"
+    }
+  },
+  "run_id": "46205667225",
+  "clips": {
+    "sh09_group": {
+      "path": "assets/saying_hi_review/round7b_pilot/sh09_group.mp4",
+      "sha256": "94465b49da1bf1427e0807c407fba05a0e37c4e081dc64683a5e97e4c25e4c75",
+      "frames": 83,
+      "duration": 2.7666666666666666,
+      "bytes": 540997,
+      "resolution": [
+        540,
+        960
+      ],
+      "fps": 30,
+      "audio_duration": 2.766984,
+      "full_decode": "pass"
+    },
+    "sh27_interview": {
+      "path": "assets/saying_hi_review/round7b_pilot/sh27_interview.mp4",
+      "sha256": "a7a3274b8f20ac7b9484e9bfbfacc403ccdd78fe373d259aa2f26ac4025f39a3",
+      "frames": 76,
+      "duration": 2.533333333333333,
+      "bytes": 403787,
+      "resolution": [
+        540,
+        960
+      ],
+      "fps": 30,
+      "audio_duration": 2.533016,
+      "full_decode": "pass"
+    },
+    "sh43_seating": {
+      "path": "assets/saying_hi_review/round7b_pilot/sh43_seating.mp4",
+      "sha256": "ecee0f5538e4189e3de24636d7fb6871b00edef7eb634d7f66366d269e3858fe",
+      "frames": 51,
+      "duration": 1.7,
+      "bytes": 270116,
+      "resolution": [
+        540,
+        960
+      ],
+      "fps": 30,
+      "audio_duration": 1.7,
+      "full_decode": "pass"
+    }
+  },
+  "shots": {
+    "sh09": {
+      "before": {
+        "frames": 83,
+        "saturation": 0.369174208903548,
+        "warm_red_minus_blue": -0.03152818244656154,
+        "luma": 0.4400802425314936,
+        "near_black_fraction": 0.0027703406217462444,
+        "consecutive_exact_duplicates": 0
+      },
+      "after": {
+        "frames": 83,
+        "saturation": 0.36923508831882074,
+        "warm_red_minus_blue": -0.031507803180769275,
+        "luma": 0.4401226835883864,
+        "near_black_fraction": 0.0028261192919827455,
+        "consecutive_exact_duplicates": 0
+      },
+      "direction": {
+        "status": "numeric_pass",
+        "beat_type": "action",
+        "principal": "narrator",
+        "actors": {
+          "leo": {
+            "action_coverage": null,
+            "action_coverage_whole_shot": 0.0,
+            "longest_action_freeze_s": null,
+            "action_transitions": 0,
+            "total_transitions": 82,
+            "state_frames": {
+              "idle": 83
+            },
+            "idle_profile": "calm_film_v2",
+            "max_applied_idle_rad": {
+              "head": [
+                0.0074999866760380035,
+                0.006999870884038909,
+                0.0
+              ],
+              "torso": [
+                0,
+                0,
+                0
+              ]
+            },
+            "motion_coverage": null,
+            "held_pose_max_s": null,
+            "start_in_motion": false,
+            "end_in_motion": false
+          },
+          "max": {
+            "action_coverage": null,
+            "action_coverage_whole_shot": 0.0,
+            "longest_action_freeze_s": null,
+            "action_transitions": 0,
+            "total_transitions": 82,
+            "state_frames": {
+              "idle": 83
+            },
+            "idle_profile": "calm_film_v2",
+            "max_applied_idle_rad": {
+              "head": [
+                0.008630960085580477,
+                0.00699999754356527,
+                0.024272472491458634
+              ],
+              "torso": [
+                0,
+                0,
+                0
+              ]
+            },
+            "motion_coverage": null,
+            "held_pose_max_s": null,
+            "start_in_motion": false,
+            "end_in_motion": false
+          },
+          "narrator": {
+            "action_coverage": 1.0,
+            "action_coverage_whole_shot": 1.0,
+            "longest_action_freeze_s": 0.03333333333333333,
+            "action_transitions": 82,
+            "total_transitions": 82,
+            "state_frames": {
+              "action": 83
+            },
+            "idle_profile": "calm_film_v2",
+            "max_applied_idle_rad": {
+              "head": [
+                0,
+                0,
+                0
+              ],
+              "torso": [
+                0,
+                0,
+                0
+              ]
+            },
+            "motion_coverage": 1.0,
+            "held_pose_max_s": 0.03333333333333333,
+            "start_in_motion": true,
+            "end_in_motion": true
+          },
+          "noah": {
+            "action_coverage": null,
+            "action_coverage_whole_shot": 0.0,
+            "longest_action_freeze_s": null,
+            "action_transitions": 0,
+            "total_transitions": 82,
+            "state_frames": {
+              "idle": 83
+            },
+            "idle_profile": "calm_film_v2",
+            "max_applied_idle_rad": {
+              "head": [
+                0.007499407831528621,
+                0.0068919503417044356,
+                0.009719884000005917
+              ],
+              "torso": [
+                0,
+                0,
+                0
+              ]
+            },
+            "motion_coverage": null,
+            "held_pose_max_s": null,
+            "start_in_motion": false,
+            "end_in_motion": false
+          },
+          "otis": {
+            "action_coverage": 1.0,
+            "action_coverage_whole_shot": 1.0,
+            "longest_action_freeze_s": 0.03333333333333333,
+            "action_transitions": 82,
+            "total_transitions": 82,
+            "state_frames": {
+              "action": 83
+            },
+            "idle_profile": "calm_film_v2",
+            "max_applied_idle_rad": {
+              "head": [
+                0,
+                0,
+                0
+              ],
+              "torso": [
+                0,
+                0,
+                0
+              ]
+            },
+            "motion_coverage": 1.0,
+            "held_pose_max_s": 0.03333333333333333,
+            "start_in_motion": true,
+            "end_in_motion": true
+          },
+          "ryan": {
+            "action_coverage": null,
+            "action_coverage_whole_shot": 0.0,
+            "longest_action_freeze_s": null,
+            "action_transitions": 0,
+            "total_transitions": 82,
+            "state_frames": {
+              "idle": 83
+            },
+            "idle_profile": "calm_film_v2",
+            "max_applied_idle_rad": {
+              "head": [
+                0.007499994078238138,
+                0.006403139000645758,
+                0.0
+              ],
+              "torso": [
+                0,
+                0,
+                0
+              ]
+            },
+            "motion_coverage": null,
+            "held_pose_max_s": null,
+            "start_in_motion": false,
+            "end_in_motion": false
+          },
+          "sam": {
+            "action_coverage": null,
+            "action_coverage_whole_shot": 0.0,
+            "longest_action_freeze_s": null,
+            "action_transitions": 0,
+            "total_transitions": 82,
+            "state_frames": {
+              "idle": 83
+            },
+            "idle_profile": "calm_film_v2",
+            "max_applied_idle_rad": {
+              "head": [
+                0.014701928438928482,
+                0.006781538142137249,
+                0.02597031048580525
+              ],
+              "torso": [
+                0,
+                0,
+                0
+              ]
+            },
+            "motion_coverage": null,
+            "held_pose_max_s": null,
+            "start_in_motion": false,
+            "end_in_motion": false
+          }
+        },
+        "faces": {
+          "narrator": {
+            "min_height": 0.07806277275085449,
+            "safe_all": true
+          }
+        },
+        "checks": {
+          "principal_action_coverage": true,
+          "principal_action_freeze": true,
+          "grade_declared": true,
+          "action_body_scale": true
+        },
+        "grade": {
+          "preset": "warm_saturated_v1",
+          "look": "AgX - Medium High Contrast",
+          "exposure": -0.12,
+          "saturation": 1.18
+        },
+        "threshold_scene_units": 0.0015,
+        "motion_schema": "action_only_v1",
+        "idle_profile": {
+          "name": "calm_film_v2",
+          "torso_breath_rad": 0.0065,
+          "torso_sway_rad": 0.01,
+          "head_breath_rad": 0.0075,
+          "head_sway_rad": 0.007,
+          "head_glance_rad": 0.03,
+          "breath_hz": 0.18,
+          "sway_hz": 0.1,
+          "background_pitch_rad": 0.014,
+          "background_yaw_rad": 0.026,
+          "glance_interval_s": [
+            5,
+            9
+          ],
+          "glance_duration_s": 1.2,
+          "continuous_background_oscillation": false
+        },
+        "visual_review_required": true
+      },
+      "review_frames": [
+        "assets/saying_hi_review/round7b_pilot/independent/sh09_00629.png",
+        "assets/saying_hi_review/round7b_pilot/independent/sh09_00645.png",
+        "assets/saying_hi_review/round7b_pilot/independent/sh09_00662.png",
+        "assets/saying_hi_review/round7b_pilot/independent/sh09_00678.png",
+        "assets/saying_hi_review/round7b_pilot/independent/sh09_00695.png",
+        "assets/saying_hi_review/round7b_pilot/independent/sh09_00711.png"
+      ]
+    },
+    "sh27": {
+      "before": {
+        "frames": 76,
+        "saturation": 0.367750313038616,
+        "warm_red_minus_blue": 0.02168030711310048,
+        "luma": 0.5833352706828429,
+        "near_black_fraction": 6.599252761533463e-05,
+        "consecutive_exact_duplicates": 0
+      },
+      "after": {
+        "frames": 76,
+        "saturation": 0.36776288514477756,
+        "warm_red_minus_blue": 0.021681561269733845,
+        "luma": 0.5833256322343017,
+        "near_black_fraction": 6.0916179337231965e-05,
+        "consecutive_exact_duplicates": 0
+      },
+      "direction": {
+        "status": "numeric_pass",
+        "beat_type": "interview",
+        "principal": "kai",
+        "actors": {
+          "cleo": {
+            "action_coverage": 1.0,
+            "action_coverage_whole_shot": 1.0,
+            "longest_action_freeze_s": 0.03333333333333333,
+            "action_transitions": 75,
+            "total_transitions": 75,
+            "state_frames": {
+              "action": 76
+            },
+            "idle_profile": "calm_film_v2",
+            "max_applied_idle_rad": {
+              "head": [
+                0,
+                0,
+                0
+              ],
+              "torso": [
+                0,
+                0,
+                0
+              ]
+            },
+            "motion_coverage": 1.0,
+            "held_pose_max_s": 0.03333333333333333,
+            "start_in_motion": true,
+            "end_in_motion": true
+          },
+          "kai": {
+            "action_coverage": 1.0,
+            "action_coverage_whole_shot": 1.0,
+            "longest_action_freeze_s": 0.03333333333333333,
+            "action_transitions": 75,
+            "total_transitions": 75,
+            "state_frames": {
+              "action": 76
+            },
+            "idle_profile": "calm_film_v2",
+            "max_applied_idle_rad": {
+              "head": [
+                0,
+                0,
+                0
+              ],
+              "torso": [
+                0,
+                0,
+                0
+              ]
+            },
+            "motion_coverage": 1.0,
+            "held_pose_max_s": 0.03333333333333333,
+            "start_in_motion": true,
+            "end_in_motion": true
+          }
+        },
+        "faces": {
+          "kai": {
+            "min_height": 0.12220746278762817,
+            "safe_all": true,
+            "min_facing_dot": 0.9159031575545669,
+            "min_ray_visibility": 0.9166666666666666,
+            "max_external_blocks": 0,
+            "min_ray_samples": 24
+          },
+          "cleo": {
+            "min_height": 0.12198328971862793,
+            "safe_all": true,
+            "min_facing_dot": 0.9096015114337206,
+            "min_ray_visibility": 0.92,
+            "max_external_blocks": 0,
+            "min_ray_samples": 25
+          }
+        },
+        "checks": {
+          "principal_action_coverage": true,
+          "principal_action_freeze": true,
+          "grade_declared": true,
+          "readable_faces": true,
+          "two_face_bounds": true,
+          "landmarks_visible": true
+        },
+        "grade": {
+          "preset": "warm_saturated_v1",
+          "look": "AgX - Medium High Contrast",
+          "exposure": -0.12,
+          "saturation": 1.18,
+          "directed_bounce": {
+            "energy": 680.0,
+            "color": [
+              1.0,
+              0.8799999952316284,
+              0.75
+            ],
+            "size": 4.0,
+            "exposure": 0.019999999552965164,
+            "position": [
+              -0.166285902261734,
+              5.383187294006348,
+              3.0188183784484863
+            ]
+          }
+        },
+        "threshold_scene_units": 0.0015,
+        "motion_schema": "action_only_v1",
+        "idle_profile": {
+          "name": "calm_film_v2",
+          "torso_breath_rad": 0.0065,
+          "torso_sway_rad": 0.01,
+          "head_breath_rad": 0.0075,
+          "head_sway_rad": 0.007,
+          "head_glance_rad": 0.03,
+          "breath_hz": 0.18,
+          "sway_hz": 0.1,
+          "background_pitch_rad": 0.014,
+          "background_yaw_rad": 0.026,
+          "glance_interval_s": [
+            5,
+            9
+          ],
+          "glance_duration_s": 1.2,
+          "continuous_background_oscillation": false
+        },
+        "visual_review_required": true
+      },
+      "review_frames": [
+        "assets/saying_hi_review/round7b_pilot/independent/sh27_01807.png",
+        "assets/saying_hi_review/round7b_pilot/independent/sh27_01822.png",
+        "assets/saying_hi_review/round7b_pilot/independent/sh27_01837.png",
+        "assets/saying_hi_review/round7b_pilot/independent/sh27_01852.png",
+        "assets/saying_hi_review/round7b_pilot/independent/sh27_01867.png",
+        "assets/saying_hi_review/round7b_pilot/independent/sh27_01882.png"
+      ]
+    },
+    "sh43": {
+      "before": {
+        "frames": 51,
+        "saturation": 0.3334955343509909,
+        "warm_red_minus_blue": -0.10684932136738194,
+        "luma": 0.4899272326615804,
+        "near_black_fraction": 0.004867919389978213,
+        "consecutive_exact_duplicates": 0
+      },
+      "after": {
+        "frames": 51,
+        "saturation": 0.33358847321538676,
+        "warm_red_minus_blue": -0.10685982302628813,
+        "luma": 0.4899438154692377,
+        "near_black_fraction": 0.004849007504236262,
+        "consecutive_exact_duplicates": 0
+      },
+      "direction": {
+        "status": "flag",
+        "beat_type": "action",
+        "principal": "narrator",
+        "actors": {
+          "june": {
+            "action_coverage": 0.9347826086956522,
+            "action_coverage_whole_shot": 0.86,
+            "longest_action_freeze_s": 0.1,
+            "action_transitions": 46,
+            "total_transitions": 50,
+            "state_frames": {
+              "intentional_stillness": 4,
+              "action": 47
+            },
+            "idle_profile": "calm_film_v2",
+            "max_applied_idle_rad": {
+              "head": [
+                0.02092243913575224,
+                0.003259950354224215,
+                0.025633650926926623
+              ],
+              "torso": [
+                0,
+                0,
+                0
+              ]
+            },
+            "motion_coverage": 0.9347826086956522,
+            "held_pose_max_s": 0.1,
+            "start_in_motion": false,
+            "end_in_motion": false
+          },
+          "narrator": {
+            "action_coverage": 0.6944444444444444,
+            "action_coverage_whole_shot": 0.5,
+            "longest_action_freeze_s": 0.3333333333333333,
+            "action_transitions": 36,
+            "total_transitions": 50,
+            "state_frames": {
+              "intentional_stillness": 14,
+              "action": 37
+            },
+            "idle_profile": "calm_film_v2",
+            "max_applied_idle_rad": {
+              "head": [
+                0.006868100677512748,
+                0.006515963195152629,
+                0.0
+              ],
+              "torso": [
+                0,
+                0,
+                0
+              ]
+            },
+            "motion_coverage": 0.6944444444444444,
+            "held_pose_max_s": 0.3333333333333333,
+            "start_in_motion": false,
+            "end_in_motion": false
+          }
+        },
+        "faces": {
+          "narrator": {
+            "min_height": 0.07103383541107178,
+            "safe_all": true
+          },
+          "june": {
+            "min_height": 0.06274157762527466,
+            "safe_all": true
+          }
+        },
+        "checks": {
+          "principal_action_coverage": false,
+          "principal_action_freeze": true,
+          "grade_declared": true,
+          "action_body_scale": true
+        },
+        "grade": {
+          "preset": "warm_saturated_v1",
+          "look": "AgX - Medium High Contrast",
+          "exposure": -0.12,
+          "saturation": 1.18
+        },
+        "threshold_scene_units": 0.0015,
+        "motion_schema": "action_only_v1",
+        "idle_profile": {
+          "name": "calm_film_v2",
+          "torso_breath_rad": 0.0065,
+          "torso_sway_rad": 0.01,
+          "head_breath_rad": 0.0075,
+          "head_sway_rad": 0.007,
+          "head_glance_rad": 0.03,
+          "breath_hz": 0.18,
+          "sway_hz": 0.1,
+          "background_pitch_rad": 0.014,
+          "background_yaw_rad": 0.026,
+          "glance_interval_s": [
+            5,
+            9
+          ],
+          "glance_duration_s": 1.2,
+          "continuous_background_oscillation": false
+        },
+        "visual_review_required": true
+      },
+      "review_frames": [
+        "assets/saying_hi_review/round7b_pilot/independent/sh43_02713.png",
+        "assets/saying_hi_review/round7b_pilot/independent/sh43_02723.png",
+        "assets/saying_hi_review/round7b_pilot/independent/sh43_02733.png",
+        "assets/saying_hi_review/round7b_pilot/independent/sh43_02743.png",
+        "assets/saying_hi_review/round7b_pilot/independent/sh43_02753.png",
+        "assets/saying_hi_review/round7b_pilot/independent/sh43_02763.png"
+      ]
+    }
+  },
+  "visual_review_required": true
+}
