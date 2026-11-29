@@ -11,7 +11,7 @@ def stage_pair(task,trial):
     # A declared location and pair axis, independent of the camera angle.
     # Adjacent shots in the same interview keep the same physical marks.
     mode=p["interaction_mode"];rad=rotate((0,-1),p["rim_azimuth_deg"]+[0,-8,8,0][trial]);axis=(-rad[1],rad[0])
-    rr=[1.47,1.60,1.42,1.75][trial];sep=[1.23,1.40,1.12,1.55][trial]
+    rr=[1.47,1.60,1.42,1.75][trial];sep=[1.34,1.56,1.72,1.20][trial]
     mid=tuple(v*rr for v in rad)
     hp=[mid[j]-axis[j]*sep/2 for j in range(2)]+[0]
     lp=[mid[j]+axis[j]*sep/2 for j in range(2)]+[0]
@@ -22,7 +22,7 @@ def stage_pair(task,trial):
     sc=s["declared_scene"];sc["standing"][h].update(position=hp,yaw_deg=yaw(hv))
     if l in sc["standing"]:sc["standing"][l].update(position=lp,yaw_deg=yaw(lv))
     else:sc.setdefault("seat_marks",{})[l]={"xyz":lp,"yaw_deg":yaw(lv)}
-    offset={"profile":0,"open_two":-18,"wide":0,"ots_listener":42,"ots_speaker":-42,"speaker_single":62,"listener_single":-62}[mode]
+    offset={"profile":0,"open_two":-13,"wide":0,"ots_listener":32,"ots_speaker":-32,"speaker_single":62,"listener_single":-62}[mode]
     ca=norm(tuple(rad[j]*math.cos(math.radians(offset))+axis[j]*math.sin(math.radians(offset)) for j in range(2)))
     p.update(trial=trial,interaction_axis=list(axis),camera_axis=[*ca,0],camera_offset_deg=offset,marks={h:hp,l:lp},root_yaws={h:yaw(hv),l:yaw(lv)},pair=[h,l],rim_center=[0,0,0],rim_radius=1.08)
     p.pop("locked_camera",None)
@@ -64,6 +64,26 @@ def build_landmark(policy):
 def face_normal(actor):
     from film_direction import face_points,center
     p=face_points(actor);return center(p),(p[1]-p[0]).cross(p[3]-p[0]).normalized()
+
+def head_points(actor):
+    from mathutils import Vector
+    from r6_character import mesh_points
+    # Use evaluated skinned head plus rigid hair/headwear/glasses bound to head.
+    objs=[actor.head]+[o for o in actor.accessories if o.parent_type=="BONE" and o.parent_bone==actor.bones["head"].name]
+    pts=[]
+    for ob in objs:
+        if ob.hide_render:continue
+        if ob==actor.head:pts.extend(mesh_points(ob))
+        else:pts.extend(ob.matrix_world@Vector(v) for v in ob.bound_box)
+    return pts
+
+def head_bounds(scene,cam,actors,policy):
+    from library_camera import project
+    out={}
+    for k in policy["pair"]:
+        b=project(scene,cam,head_points(actors[k]))
+        out[k]={"bounds":list(b),"safe":bool(b[4]>0 and .025<=b[0]<=b[1]<=.975 and .025<=b[2]<=b[3]<=.975)}
+    return out
 
 def axis_measure(actors,cam,policy):
     from mathutils import Vector
@@ -129,20 +149,20 @@ def fit(scene,cam,actors,spec,frame):
     from film_composition import backdrop
     p=spec["composition"];h,l=p["pair"];mode=p["interaction_mode"];single=mode.endswith("single");focus=l if mode in ("listener_single","ots_speaker") else h
     other=l if focus==h else h
-    f={k:face_points(actors[k]) for k in (h,l)};c={k:center(v) for k,v in f.items()}
+    f={k:face_points(actors[k]) for k in (h,l)};c={k:center(v) for k,v in f.items()};heads={k:head_points(actors[k]) for k in (h,l)}
     well=bpy.data.objects[p["landmark_object"]];wp=[o.matrix_world@Vector(v) for o in meshes(well) for v in o.bound_box]
     base=Vector(p["camera_axis"]);lat=Vector((-base.y,base.x,0));target0=c[focus] if single else (c[h]+c[l])/2
     candidates=[]
-    for off in (-8,0,8):
+    for off in (-12,-6,0,6,12):
         v=Vector((*rotate((base.x,base.y),off),0));right=Vector((-v.y,v.x,0))
-        for dist in (2.7,3.6,4.8):
-            for elev in ((.27,.40,.55) if mode=="wide" else (.12,.24,.38)):
-                for drop in ((.35,.50,.65) if not single else (.08,.18,.30)):
-                    for side in (-.16,0,.16):
+        for dist in (3.2,4.5,6.0):
+            for elev in ((.30,.45,.60) if mode=="wide" else (.12,.30,.45)):
+                for drop in ((.23,.38,.53,.68) if not single else (.08,.18,.30)):
+                    for side in (-.22,0,.22):
                         target=target0-Vector((0,0,drop))+right*side;pos=target+v*dist+Vector((0,0,elev*dist));frame(scene,cam,pos,target,35)
                         b0=project(scene,cam,f[focus]);height=b0[3]-b0[2]
                         if height<=0 or b0[4]<=0:continue
-                        for want in ((.32,.38,.43) if single else (.25,.27,.29)):
+                        for want in ((.26,.30,.34) if single else (.185,.20,.22,.245,.26)):
                             lens=35*want/height
                             if not 12<=lens<=125:continue
                             frame(scene,cam,pos,target,lens)
@@ -150,7 +170,8 @@ def fit(scene,cam,actors,spec,frame):
                             required=[focus] if single else [h,l]
                             penalty=0
                             for k in required:
-                                z=bb[k];minimum=.24 if k==h or single else .18
+                                z=bb[k];minimum=.24 if single else .18
+                                hb=project(scene,cam,heads[k]);penalty+=1600*(max(0,.045-hb[0])+max(0,hb[1]-.955)+max(0,.045-hb[2])+max(0,hb[3]-.955))
                                 penalty+=1000*(max(0,.045-z[0])+max(0,z[1]-.955)+max(0,.045-z[2])+max(0,z[3]-.955)+max(0,minimum+.012-(z[3]-z[2])))
                             if single:
                                 z=bb[other];penalty+=300*max(0,min(1,z[1])-max(0,z[0]))*max(0,min(1,z[3])-max(0,z[2]))
@@ -158,17 +179,33 @@ def fit(scene,cam,actors,spec,frame):
                                 a,z=bb[h],bb[l];penalty+=400*max(0,min(a[1],z[1])-max(a[0],z[0]))*max(0,min(a[3],z[3])-max(a[2],z[2]))
                                 penalty+=40*max(0,.55-min(a[3]-a[2],z[3]-z[2])/max(a[3]-a[2],z[3]-z[2]))
                             w=project(scene,cam,wp);ww=max(0,min(1,w[1])-max(0,w[0]));wh=max(0,min(1,w[3])-max(0,w[2]))
-                            penalty+=45*(max(0,.30-ww)+max(0,.15-wh))
+                            penalty+=70*(max(0,.36-ww)+max(0,.20-wh))
+                            if not single:
+                                # Favor full heads and room between the two faces; aim lower for actual well.
+                                penalty+=8*abs(want-.205)
+                            if mode in ("profile","wide","open_two"):
+                                dot=abs(float(v.dot(Vector((*p["interaction_axis"],0)))))
+                                penalty+=500*max(0,dot-(.30 if mode!="open_two" else .50))
+                            elif mode.startswith("ots"):
+                                dot=float(v.dot(Vector((*p["interaction_axis"],0))))*(1 if mode=="ots_listener" else -1)
+                                penalty+=500*max(0,.40-dot)
                             if mode in ("ots_listener","ots_speaker") or single:penalty+=50*max(0,.40-face_facing(actors[focus],cam))
                             candidates.append((penalty+abs(off)*.01,pos.copy(),target.copy(),lens,off))
     if not candidates:raise ValueError("no interaction camera candidates")
     best=None
-    for score,pos,target,lens,off in sorted(candidates,key=lambda x:x[0])[:24]:
+    seen=set();short=[]
+    for cand in sorted(candidates,key=lambda x:x[0]):
+        _,pos,target,lens,off=cand;key=(off,round((pos-target).length,1),round(pos.z,1),round(target.z,1),round(lens,0))
+        if key in seen:continue
+        seen.add(key);short.append(cand)
+        if len(short)>=48:break
+    for score,pos,target,lens,off in short:
         frame(scene,cam,pos,target,lens)
         needed=[focus] if single else [h,l]
         q=[object_visibility(scene,cam,[actors[k].face],7,meshes(actors[k].root)) for k in needed]
         lm=landmark_screen(scene,cam,p,grid=(16,24));bg=backdrop(scene,cam,p)
-        rank=(not bg["pass"],sum(not x["safe"] or x["blocked"]!=0 for x in q),score+15*(not lm["pass"])-10*lm["coverage"])
+        headq=head_bounds(scene,cam,actors,p)
+        rank=(not bg["pass"],sum(not headq[k]["safe"] for k in needed),sum(not x["safe"] or x["blocked"]!=0 for x in q),score+50*(not lm["pass"])-25*lm["coverage"])
         if best is None or rank<best[0]:best=(rank,pos,target,lens,off)
     rank,pos,target,lens,off=best
     probes=[Vector((x,y,z)) for x in (-1.2,0,1.2) for y in (-1.2,0,1.2) for z in (.25,.85)]

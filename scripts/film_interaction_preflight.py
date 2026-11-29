@@ -12,7 +12,9 @@ def assess(m,t,require_three=True):
     def face(k,minimum):
         q=[r["direction"]["actors"][k] for r in rows];e=[r["actor_qc"][k]["face_external"] for r in rows]
         return {"min_height":min(x["face_height"] for x in q),"safe":all(x["face_safe"] for x in q),"external_max":max(x["blocked"] for x in e),"pass":all(x["face_safe"] and x["face_height"]>=minimum for x in q) and all(x["blocked"]==0 for x in e)}
-    faces={h:face(h,.24),l:face(l,.24 if focus==l and single else .18)}
+    faces={h:face(h,.24 if single and focus==h else .18),l:face(l,.24 if focus==l and single else .18)}
+    required=[focus] if single else [h,l]
+    full_head=all(r["interaction"]["head_bounds"][k]["safe"] for r in rows for k in required)
     axis=all(r["interaction"]["pass"] for r in rows);a=[r["interaction"]["camera_axis_dot"] for r in rows]
     camera_pass=all(abs(x)<=.35 for x in a) if mode in ("profile","wide") else all(x>=.38 for x in a) if mode in ("ots_listener","speaker_single") else all(x<=-.38 for x in a) if mode in ("ots_speaker","listener_single") else all(abs(x)<=.55 for x in a)
     ratio=min(min(r["direction"]["actors"][h]["face_height"],r["direction"]["actors"][l]["face_height"])/max(1e-8,r["direction"]["actors"][h]["face_height"],r["direction"]["actors"][l]["face_height"]) for r in rows)
@@ -21,21 +23,22 @@ def assess(m,t,require_three=True):
         framing=faces[focus]["pass"] and all(r["direction"]["actors"][other]["face_height"]<.08 or not r["direction"]["actors"][other]["face_safe"] for r in rows)
         framing=framing and all(r["direction"]["actors"][focus]["face_facing_dot"]>=.35 for r in rows)
     else:
-        framing=all(q["pass"] for q in faces.values()) and ratio>=.55
+        framing=all(q["pass"] for q in faces.values()) and ratio>=.67
         if mode.startswith("ots"):
             far=h if mode=="ots_listener" else l
             framing=framing and all(r["direction"]["actors"][far]["face_facing_dot"]>=.35 for r in rows)
+    framing=framing and full_head
     samples=[{"frame":r["frame"],"screen":r["interaction"]["landmark_screen"]} for r in rows if "landmark_screen" in r["interaction"]]
     pix={r["frame"]:r.get("landmark_pixels",{}) for r in m["rendered"]}
     for s in samples:s["pixels"]=pix.get(s["frame"],{})
     recognized=len(samples)==3 and all(s["screen"]["pass"] and s["pixels"].get("pass",False) for s in samples)
     darkness=max(r["near_black_percent"] for r in m["rendered"])
     backdrop=all(r["composition"]["backdrop"]["pass"] for r in rows)
-    return {"key":t.get("key"),"mode":mode,"class":p["class"],"trial":p["trial"],"frames":len(rows),"faces":faces,"face_ratio_min":ratio,"framing_pass":framing,"axis_pass":axis,"min_head_to_partner":min(x["head_to_partner_dot"] for r in rows for x in r["interaction"]["actors"].values()),"min_body_to_partner":min(x["body_to_partner_dot"] for r in rows for x in r["interaction"]["actors"].values()),"camera_axis_dot_range":[min(a),max(a)],"camera_axis_pass":camera_pass,"landmark_samples":samples,"landmark_recognition_proxy_pass":recognized,"backdrop_pass":backdrop,"max_near_black":darkness,"pass":axis and camera_pass and framing and backdrop and darkness<=2 and (mode!="wide" or recognized)}
+    return {"key":t.get("key"),"mode":mode,"class":p["class"],"trial":p["trial"],"frames":len(rows),"faces":faces,"face_ratio_min":ratio,"framing_pass":framing,"full_head_safe":full_head,"legacy_narrator_24_percent":faces[h]["min_height"]>=.24,"axis_pass":axis,"min_head_to_partner":min(x["head_to_partner_dot"] for r in rows for x in r["interaction"]["actors"].values()),"min_body_to_partner":min(x["body_to_partner_dot"] for r in rows for x in r["interaction"]["actors"].values()),"camera_axis_dot_range":[min(a),max(a)],"camera_axis_pass":camera_pass,"landmark_samples":[{"frame":s["frame"],"screen":{k:v for k,v in s["screen"].items() if k!="sample_pixels"},"pixels":s["pixels"]} for s in samples],"landmark_recognition_proxy_pass":recognized,"backdrop_pass":backdrop,"max_near_black":darkness,"pass":axis and camera_pass and framing and backdrop and darkness<=2 and (mode!="wide" or recognized)}
 def gate(chosen,classes):
     wide=[q for q in chosen if q["mode"]=="wide"]
     paired=[q for q in chosen if not q["mode"].endswith("single")]
-    g={"all_11":len(chosen)==11,"angle_rotation":all(a!=b for a,b in zip(classes,classes[1:])) and max(collections.Counter(classes).values())<=3,"interaction_axis":all(q["axis_pass"] and q["camera_axis_pass"] for q in chosen),"role_appropriate_framing":all(q["framing_pass"] for q in chosen),"paired_listener_scale":len(paired)==9 and all(min(x["min_height"] for x in q["faces"].values())>=.18 and q["face_ratio_min"]>=.55 for q in paired),"well_majority":sum(q["landmark_recognition_proxy_pass"] for q in chosen)>=6,"wides_well":len(wide)==2 and all(q["landmark_recognition_proxy_pass"] for q in wide),"square_backdrop":all(q["backdrop_pass"] for q in chosen),"darkness":all(q["max_near_black"]<=2 for q in chosen)}
+    g={"all_11":len(chosen)==11,"angle_rotation":all(a!=b for a,b in zip(classes,classes[1:])) and max(collections.Counter(classes).values())<=3,"interaction_axis":all(q["axis_pass"] and q["camera_axis_pass"] for q in chosen),"role_appropriate_framing":all(q["framing_pass"] for q in chosen),"paired_listener_scale":len(paired)==9 and all(min(x["min_height"] for x in q["faces"].values())>=.18 and q["face_ratio_min"]>=.67 for q in paired),"well_majority":sum(q["landmark_recognition_proxy_pass"] for q in chosen)>=6,"wides_well":len(wide)==2 and all(q["landmark_recognition_proxy_pass"] for q in wide),"square_backdrop":all(q["backdrop_pass"] for q in chosen),"darkness":all(q["max_near_black"]<=2 for q in chosen)}
     return g
 
 def main():

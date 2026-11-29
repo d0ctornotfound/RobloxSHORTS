@@ -224,8 +224,9 @@ def main():
             from film_composition import backdrop
             row["composition"]={"angle_class":behaviour["composition"]["class"],"pose_variant":behaviour["actors"][behaviour["principal"]].get("composition_pose"),"placement_trial":behaviour["composition"].get("trial"),"backdrop":backdrop(scene,cam,behaviour["composition"]),"camera_fit":camera_state.get("composition_fit",{})}
         if interaction.get("interaction_mode"):
-            from film_interaction import axis_measure,landmark_screen
+            from film_interaction import axis_measure,landmark_screen,head_bounds
             row["interaction"]=axis_measure(d.actors,cam,interaction)
+            row["interaction"]["head_bounds"]=head_bounds(scene,cam,d.actors,interaction)
             if gf in (unit_start,(unit_start+unit_end)//2,unit_end-1):
                 row["interaction"]["landmark_screen"]=landmark_screen(scene,cam,interaction)
         if behaviour_records is not None:
