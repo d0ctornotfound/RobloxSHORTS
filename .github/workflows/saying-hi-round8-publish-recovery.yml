@@ -1,0 +1,136 @@
+name: Round 8 publish-only recovery
+on:
+  push:
+    branches: ['production/saying-hi']
+    paths: ['.github/workflows/saying-hi-round8-publish-recovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: saying-hi-round8-publish-recovery
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/production/saying-hi'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    outputs:
+      evidence_commit: ${{ steps.commit.outputs.sha }}
+    env:
+      CONFIG: stories/saying_hi_round8_pilot.json
+      OUT: assets/saying_hi_review/round8_pilot
+      BRANCH: production/saying-hi
+      SOURCE_RUN: '46217597724'
+      SOURCE_SHA: '4844748ab46659cc8738a55f2c5ccd28fbe49b0b'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: production/saying-hi
+          fetch-depth: 0
+      - name: Check scope and prior publication
+        id: existing
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor "$SOURCE_SHA" HEAD
+          if test -f "$OUT/behaviour_qc.json"; then
+            test -f "$OUT/interview.mp4"
+            test -f "$OUT/frame_sheet.png"
+            test -f "$OUT/SHA256SUMS"
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/download-artifact@v4
+        if: steps.existing.outputs.exists == 'false'
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46217597724
+          pattern: film-chunk-*
+          path: /tmp/film-downloads
+      - name: Assemble existing native render artifacts only
+        if: steps.existing.outputs.exists == 'false'
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/film-chunks "$OUT"
+          for d in /tmp/film-downloads/film-chunk-*; do
+            test -d "$d"
+            mv "$d" "/tmp/film-chunks/${d##*/film-chunk-}"
+          done
+          test "$(find /tmp/film-chunks -mindepth 1 -maxdepth 1 -type d | wc -l)" -eq 26
+          sudo apt-get update -o Acquire::Retries=3
+          sudo apt-get install -y --no-install-recommends ffmpeg python3-pil
+          RECOVERY_RUN="$GITHUB_RUN_ID"
+          GITHUB_RUN_ID="$SOURCE_RUN" GITHUB_SHA="$SOURCE_SHA" python3 scripts/film_behaviour_pilot.py --config "$CONFIG" assemble --chunks /tmp/film-chunks
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          out=Path(os.environ['OUT'])
+          q=json.loads((out/'behaviour_qc.json').read_text())
+          assert (out/'interview.mp4').is_file() and (out/'frame_sheet.png').is_file() and (out/'SHA256SUMS').is_file()
+          assert q['run_id']==os.environ['SOURCE_RUN']
+          PY
+          echo "Existing render source: $SOURCE_RUN; publication-only recovery: $RECOVERY_RUN" 
+      - name: Publish evidence without overwriting a competing publication
+        id: commit
+        run: |
+          set -euo pipefail
+          git fetch origin "$BRANCH"
+          if git cat-file -e "origin/$BRANCH:$OUT/behaviour_qc.json" 2>/dev/null; then
+            sha="$(git log -1 --format=%H "origin/$BRANCH" -- "$OUT/behaviour_qc.json")"
+            echo "sha=$sha" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$OUT"
+          python3 - <<'PY'
+          import json,os,subprocess
+          c=json.load(open(os.environ["CONFIG"]))
+          subprocess.run(["git","add",c["review_path"],c["inventory_path"]],check=True)
+          PY
+          git commit -m "Publish Round 8 native pilot from run $SOURCE_RUN (recovery $GITHUB_RUN_ID)"
+          git rebase "origin/$BRANCH"
+          if ! git push origin "HEAD:refs/heads/$BRANCH"; then
+            git fetch origin "$BRANCH"
+            git cat-file -e "origin/$BRANCH:$OUT/behaviour_qc.json"
+            sha="$(git log -1 --format=%H "origin/$BRANCH" -- "$OUT/behaviour_qc.json")"
+          else
+            sha="$(git rev-parse HEAD)"
+          fi
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+  verify:
+    needs: publish
+    if: needs.publish.outputs.evidence_commit != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CONFIG: stories/saying_hi_round8_pilot.json
+      OUT: assets/saying_hi_review/round8_pilot
+      BRANCH: production/saying-hi
+      EVIDENCE: ${{ needs.publish.outputs.evidence_commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.publish.outputs.evidence_commit }}
+          fetch-depth: 0
+      - name: Independently verify committed evidence
+        run: |
+          set -euo pipefail
+          sudo apt-get update -o Acquire::Retries=3
+          sudo apt-get install -y --no-install-recommends ffmpeg
+          python3 scripts/film_behaviour_verify.py --config "$CONFIG" --evidence "$EVIDENCE"
+      - name: Commit independent audit
+        run: |
+          set -euo pipefail
+          git fetch origin "$BRANCH"
+          if git cat-file -e "origin/$BRANCH:$OUT/independent/audit.json" 2>/dev/null; then
+            echo "Independent audit already published"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$OUT/independent"
+          git commit -m "Independently verify Round 8 committed pilot (recovery $GITHUB_RUN_ID)"
+          git rebase "origin/$BRANCH"
+          git push origin "HEAD:refs/heads/$BRANCH"
