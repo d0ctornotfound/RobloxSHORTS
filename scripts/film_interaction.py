@@ -930,7 +930,7 @@ def fit_sequence_v7(scene,cam,actors,spec,frame,sample_pose,n):
                                         f=s[k]["face"];normal=np.cross(f[1]-f[0],f[3]-f[0]);normal/=np.linalg.norm(normal)
                                         to=pos-f.mean(axis=0);to/=np.linalg.norm(to)
                                         facing=max(facing,max(0,(.42 if single or mode.startswith("ots") else .15)-float(normal@to)))
-                                score=6000*hs+3000*fs+2500*ad+500*scale_def+850*other_pen+2800*facing+180*well_def+15*abs(sx)+6*abs(sy)+(0.45*abs(roll_deg) if dynamic_roll else 0.)
+                                score=6000*hs+3000*fs+2500*ad+500*scale_def+850*other_pen+2800*facing+1200*well_def+15*abs(sx)+6*abs(sy)+(0.45*abs(roll_deg) if dynamic_roll else 0.)
                                 candidates.append((score,tuple(pos),tuple(target),float(lens),off,elev,dist,float(sx),float(sy),cy,float(roll_deg)))
     if not candidates or (not single and best_readable_feas<1.0):
         import json
