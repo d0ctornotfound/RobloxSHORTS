@@ -112,10 +112,11 @@ def main():
     else:
         base=resolve(spec.get("driver",conf["default_driver"]));d=make_driver(base,conf,task,scene,cam,cast,stage,a.map)
     interaction=spec.get("behaviour",{}).get("composition",{})
+    swept_support=bool((interaction.get("support") or {}).get("swept_sole_support"))
     if interaction.get("interaction_mode"):
         from film_interaction import build_landmark,build_interaction_support,build_seated_foot_support
         build_landmark(interaction)
-        build_interaction_support(interaction,d.actors)
+        if not swept_support:build_interaction_support(interaction,d.actors)
         build_seated_foot_support(interaction,d.actors,d.static)
     if idle:d.film_idle_calibrated=True
     actor_points=resolve(conf["actor_points"]);frame=resolve(conf["camera_function"])
@@ -181,7 +182,8 @@ def main():
         camera_search={"selected":best["override"],"candidates":[{k:(sorted(v) if k=="blockers" else v) for k,v in q.items() if k not in ("state","spec")} for q in trials]}
         spec["direction"]={**raw,**best["override"]};spec["direction"].pop("camera_candidates")
         print("CAMERA_SEARCH",json.dumps(camera_search),flush=True)
-    if a.preflight and interaction.get("sequence_fit") and not interaction.get("locked_camera"):
+    search_interaction=a.preflight and interaction.get("sequence_fit") and not interaction.get("locked_camera")
+    if search_interaction or swept_support:
         from film_interaction import fit_sequence,fit_sequence_v6,fit_sequence_v7
         assert behaviour and not spec.get("walk") and not spec.get("actors")
         def sample_interaction_pose(ix):
@@ -193,9 +195,23 @@ def main():
             if action_tracks:action_tracks.after_performance(ix)
             if spec.get("direction",{}).get("hand_props"):directed_hand_props(d.actors,spec["direction"],t)
             bpy.context.view_layer.update()
-        fitter=fit_sequence_v7 if interaction.get("fit_version")==7 else fit_sequence_v6 if interaction.get("fit_version")==6 else fit_sequence
-        interaction["locked_camera"]=fitter(scene,cam,d.actors,behaviour,frame,sample_interaction_pose,unit_end-unit_start)
-        print("SEQUENCE_CAMERA_FIT",json.dumps(interaction["locked_camera"]),flush=True)
+        if swept_support:
+            from film_interaction import evaluated_standing_sole_vertices
+            policy=interaction["support"];cid=policy["actor"];z=policy["top_z"]
+            all_soles=[]
+            for ix in range(unit_end-unit_start):
+                sample_interaction_pose(ix)
+                feet=evaluated_standing_sole_vertices(d.actors[cid])
+                assert max(abs(min(v.z for v in foot)-z) for foot in feet)<=.055,("swept support foot plane",ix,z)
+                all_soles.extend(v.copy() for foot in feet for v in foot)
+            sample_interaction_pose(0)
+            policy["swept_sole_samples"]=unit_end-unit_start
+            build_interaction_support(interaction,d.actors,sole_points=all_soles)
+            print("R12_SWEPT_SOLE_SUPPORT",json.dumps(policy),flush=True)
+        if search_interaction:
+            fitter=fit_sequence_v7 if interaction.get("fit_version")==7 else fit_sequence_v6 if interaction.get("fit_version")==6 else fit_sequence
+            interaction["locked_camera"]=fitter(scene,cam,d.actors,behaviour,frame,sample_interaction_pose,unit_end-unit_start)
+            print("SEQUENCE_CAMERA_FIT",json.dumps(interaction["locked_camera"]),flush=True)
     if interaction.get("locked_camera"):
         cam.data.shift_x=interaction["locked_camera"].get("shift_x",0.)
         cam.data.shift_y=interaction["locked_camera"].get("shift_y",0.)
