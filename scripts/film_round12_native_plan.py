@@ -25,6 +25,18 @@ def main():
     assert archive["evidence_commit"]==evidence and archive["numeric_gate_pass"] is True
     assert archive["verified_stills"]==33 and not archive["unselected_compositions"] and not archive["fallback_without_all_frame_clearance"]
     q=read(report);assert q["pass"] and all(q["gates"].values())
+    # A new search may have been committed during the preflight run. Native
+    # chunks must replay the exact checked-out renderer that made the stills,
+    # not simply the later publication tree or the workflow trigger commit.
+    assert iteration>=20 and archive.get("all_archive_tree_exact_match") is True
+    render_source=q["render_source_commit"]
+    assert archive.get("render_source_commit")==render_source
+    assert len(render_source)==40 and all(c in "0123456789abcdef" for c in render_source)
+    assert all(x.get("render_source_commit")==render_source for x in q["selections"])
+    subprocess.run(["git","fetch","--no-tags","--depth=1","origin",render_source],check=True)
+    # Authoritative timing, motion and locked chapter sources must agree.
+    assert not subprocess.check_output(["git","diff","--name-only",render_source,evidence,"--","stories"],text=True).strip()
+
     chosen=[x["selected"] for x in q["selections"]];assert len(chosen)==11 and all(s["pass"] and s["full_head_safe"] and s["physical_clearance_all_frames"] for s in chosen)
     assert all(s.get("trial")!=99 and not s.get("reused_from") for s in chosen)
     assert sum(s["landmark_recognition_proxy_pass"] for s in chosen)>=6 and sum(s["mode"]=="wide" and s["landmark_recognition_proxy_pass"] for s in chosen)==2
@@ -51,6 +63,7 @@ def main():
     assert all(x["key"]==t["key"] for x,t in zip(m["include"],actual))
     with open(os.environ["GITHUB_OUTPUT"],"a") as f:
         f.write("matrix="+json.dumps(m,separators=(",",":"))+"\n")
+        f.write("render_source="+render_source+"\n")
         f.write("out="+c["output_dir"]+"\n")
         f.write("map_url="+c["map"]["url"]+"\n")
         f.write("map_blob="+c["map"]["git_blob"]+"\n")
