@@ -872,43 +872,43 @@ def fit_sequence_v7(scene,cam,actors,spec,frame,sample_pose,n):
         for dist in opts.get("distances",(2.2,3.0,4.0,5.5,7.4,9.5)):
             for elev in opts.get("elevations",(-.12,-.04,.04,.12,.20,.30,.42,.54,.66)):
                 for drop in (0.,):
-                    for cy in opts.get("head_center_y",(.42,.52,.62,.70)):
-                        side=0.
-                        target=target0+lat*side-np.asarray((0,0,drop))
-                        pos=mid+v*dist+np.asarray((0,0,target[2]+elev*dist))
-                        cp=pos-mid;cp[2]=0;ad=axis_deficit(float(cp@axis/np.linalg.norm(cp)))
-                        if ad>.025:continue
-                        forward=target-pos;forward/=np.linalg.norm(forward)
-                        right=np.cross(forward,np.asarray((0,0,1.)));right/=np.linalg.norm(right);up=np.cross(right,forward)
-                        base_right,base_up=right,up
-                        for roll_deg in roll_options:
-                            roll=math.radians(roll_deg)
-                            right,up=math.cos(roll)*base_right+math.sin(roll)*base_up,-math.sin(roll)*base_right+math.cos(roll)*base_up
-                            hv={k:view(hc[k],pos,right,up,forward) for k in (h,l)}
-                            fv={k:[view(s[k]["face"],pos,right,up,forward) for s in snaps] for k in (h,l)}
-                            if any(hv[k] is None or any(q is None for q in fv[k]) for k in required):continue
-                            unit={k:[float(np.ptp(q[:,1]))*aspect/sw for q in fv[k]] for k in required}
-                            denom=min(min(v) for v in unit.values())
-                            if denom<=1e-8:continue
-                            union=np.concatenate([hv[k] for k in required])
-                            ub=bounds(union,1.)
-                            maxlens=min(.945/max(ub[1]-ub[0],1e-8),.945/max(ub[3]-ub[2],1e-8))
-                            minlens=(.24 if single else .18)/denom
-                            best_feas=max(best_feas,maxlens/minlens)
-                            min_dot=1.
-                            for k in readable:
-                                for snap in snaps:
-                                    face=snap[k]["face"];normal=np.cross(face[1]-face[0],face[3]-face[0]);normal/=np.linalg.norm(normal)
-                                    toward=pos-face.mean(axis=0);toward/=np.linalg.norm(toward)
-                                    min_dot=min(min_dot,float(normal@toward))
-                            if min_dot>=(.35 if single or mode.startswith("ots") else .12):
-                                best_readable_feas=max(best_readable_feas,maxlens/minlens)
-                            if maxlens/minlens<1.0:continue
-                            wv=view(wp,pos,right,up,forward);ov=view(op,pos,right,up,forward)
-                            if wv is None or ov is None:continue
-                            for want in ((.244,.250,.265,.285) if single else (.1808,.182,.185,.191,.200)):
-                                lens=want/denom
-                                if not 12<=lens<=220 or lens>maxlens*1.025:continue
+                    side=0.
+                    target=target0+lat*side-np.asarray((0,0,drop))
+                    pos=mid+v*dist+np.asarray((0,0,target[2]+elev*dist))
+                    cp=pos-mid;cp[2]=0;ad=axis_deficit(float(cp@axis/np.linalg.norm(cp)))
+                    if ad>.025:continue
+                    forward=target-pos;forward/=np.linalg.norm(forward)
+                    right=np.cross(forward,np.asarray((0,0,1.)));right/=np.linalg.norm(right);up=np.cross(right,forward)
+                    base_right,base_up=right,up
+                    for roll_deg in roll_options:
+                        roll=math.radians(roll_deg)
+                        right,up=math.cos(roll)*base_right+math.sin(roll)*base_up,-math.sin(roll)*base_right+math.cos(roll)*base_up
+                        hv={k:view(hc[k],pos,right,up,forward) for k in (h,l)}
+                        fv={k:[view(s[k]["face"],pos,right,up,forward) for s in snaps] for k in (h,l)}
+                        if any(hv[k] is None or any(q is None for q in fv[k]) for k in required):continue
+                        unit={k:[float(np.ptp(q[:,1]))*aspect/sw for q in fv[k]] for k in required}
+                        denom=min(min(v) for v in unit.values())
+                        if denom<=1e-8:continue
+                        union=np.concatenate([hv[k] for k in required])
+                        ub=bounds(union,1.)
+                        maxlens=min(.945/max(ub[1]-ub[0],1e-8),.945/max(ub[3]-ub[2],1e-8))
+                        minlens=(.24 if single else .18)/denom
+                        best_feas=max(best_feas,maxlens/minlens)
+                        min_dot=1.
+                        for k in readable:
+                            for snap in snaps:
+                                face=snap[k]["face"];normal=np.cross(face[1]-face[0],face[3]-face[0]);normal/=np.linalg.norm(normal)
+                                toward=pos-face.mean(axis=0);toward/=np.linalg.norm(toward)
+                                min_dot=min(min_dot,float(normal@toward))
+                        if min_dot>=(.35 if single or mode.startswith("ots") else .12):
+                            best_readable_feas=max(best_readable_feas,maxlens/minlens)
+                        if maxlens/minlens<1.0:continue
+                        wv=view(wp,pos,right,up,forward);ov=view(op,pos,right,up,forward)
+                        if wv is None or ov is None:continue
+                        for want in ((.244,.250,.265,.285) if single else (.1808,.182,.185,.191,.200)):
+                            lens=want/denom
+                            if not 12<=lens<=220 or lens>maxlens*1.025:continue
+                            for cy in opts.get("head_center_y",(.42,.52,.62,.70)):
                                 ub=bounds(union,lens)
                                 sx=(ub[0]+ub[1])/2-.5;sy=((ub[2]+ub[3])/2-cy)/aspect
                                 if abs(sx)>.45 or abs(sy)>.65:continue
@@ -929,12 +929,7 @@ def fit_sequence_v7(scene,cam,actors,spec,frame,sample_pose,n):
                                 # A central opening can be above or below the heads; prefer its
                                 # visible region rather than camera elevation for its own sake.
                                 well_def+=.25*max(0,abs((o[0]+o[1])/2-.5)-.28)
-                                facing=0
-                                for k in readable:
-                                    for s in snaps:
-                                        f=s[k]["face"];normal=np.cross(f[1]-f[0],f[3]-f[0]);normal/=np.linalg.norm(normal)
-                                        to=pos-f.mean(axis=0);to/=np.linalg.norm(to)
-                                        facing=max(facing,max(0,(.42 if single or mode.startswith("ots") else .15)-float(normal@to)))
+                                facing=max(0,(.42 if single or mode.startswith("ots") else .15)-min_dot)
                                 score=6000*hs+3000*fs+2500*ad+500*scale_def+850*other_pen+2800*facing+1200*well_def+15*abs(sx)+6*abs(sy)+(0.45*abs(roll_deg) if dynamic_roll else 0.)
                                 candidates.append((score,tuple(pos),tuple(target),float(lens),off,elev,dist,float(sx),float(sy),cy,float(roll_deg)))
     if not candidates or (not single and best_readable_feas<1.0):
