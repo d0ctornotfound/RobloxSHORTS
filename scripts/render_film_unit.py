@@ -183,7 +183,7 @@ def main():
             m["directed_hand_props"]=directed_hand_props(d.actors,spec["direction"],t)
         behaviour_camera_record=None
         if behaviour:
-            behaviour_camera_record=behaviour_camera(scene,cam,d.actors,behaviour,frame,camera_state)
+            behaviour_camera_record=behaviour_camera(scene,cam,d.actors,behaviour,frame,camera_state,gf-unit_start,unit_end-unit_start)
         elif spec.get("direction"):
             direct_camera(scene,cam,d.actors,spec["direction"],su if spec.get("segment_performance") else u,frame,camera_state)
         frame_grade=grade
