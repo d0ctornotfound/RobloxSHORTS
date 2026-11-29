@@ -29,6 +29,7 @@ def motion_lock(c,baseline):
 
 def variant(t,trial,iteration=1):
     if iteration==2:return rim_variant(t,trial)
+    if iteration==3:return clearance_variant(t,trial)
     t=copy.deepcopy(t);st=t["stage"];b=st["behaviour"];p=b["composition"];cl=p["class"];i=p["ordinal"]
     ax_deg=[-18,16,-28,10,28,-10,22,-24,6,30,-12][i]+[0,12,-12,0][trial]
     rad=math.radians(ax_deg);ax=(math.sin(rad),-math.cos(rad));lat=(-ax[1],ax[0])
@@ -88,6 +89,34 @@ def rim_variant(t,trial):
     p.update(camera_axis=[*ax,0],trial=trial,iteration=2,elevations=[.10,.23,.38] if cl!="geography_wide" else [.22,.36,.48],landmark_side=-side)
     return t
 
+
+def clearance_variant(t,trial):
+    """Preserve successful rim staging; solve the listener's projected clearance
+    in the selected camera basis, not in world-axis guesses."""
+    prior=read("assets/saying_hi_review/round11_pilot/preflight/iteration2/composition_preflight.json")
+    q=next(s["selected"] for s in prior["selections"] if s["key"]==t["key"])
+    t=copy.deepcopy(q["task"]);st=t["stage"];b=st["behaviour"];p=b["composition"]
+    p.update(iteration=3,trial=trial);p.pop("locked_camera",None)
+    f=q["camera_fit"];cam=f["position"];target=f["target"]
+    dx,dy=cam[0]-target[0],cam[1]-target[1];dd=math.hypot(dx,dy)
+    ax=(dx/dd,dy/dd);lat=(-ax[1],ax[0])
+    hid=b["principal"];lid=next(k for k,a in b["actors"].items() if a["state"]=="LISTENING")
+    hero=st["declared_scene"]["standing"][hid]["position"]
+    rec=st["declared_scene"]["standing"].get(lid)
+    old=rec["position"] if rec else st["declared_scene"]["seat_marks"][lid]["xyz"]
+    side=1 if sum((old[j]-hero[j])*lat[j] for j in range(2))>=0 else -1
+    # More depth makes the secondary face smaller; lateral offsets keep
+    # its silhouette beside, rather than behind, the narrator's head.
+    sep,depth=[(.94,1.50),(1.10,1.85),(.80,2.15),(1.05,2.45)][trial]
+    pos=[hero[j]+side*lat[j]*sep-ax[j]*depth for j in range(2)]+[0]
+    rr=math.hypot(*pos[:2])
+    if rr<1.95:pos[:2]=[v*1.95/rr for v in pos[:2]]
+    yaw=math.degrees(math.atan2(ax[0],-ax[1]))-side*12
+    if rec:rec.update(position=pos,yaw_deg=yaw)
+    else:st["declared_scene"]["seat_marks"][lid]={"xyz":pos,"yaw_deg":yaw}
+    p["camera_axis"]=[*ax,0];p["elevations"]=[.06,.16,.27,.38]
+    return t
+
 def assess(m,t):
     rows=m["rows"];b=t["stage"]["behaviour"];p=b["principal"];lid=next(k for k,a in b["actors"].items() if a["state"]=="LISTENING")
     assert len(rows)==t["end"]-t["start"] and len(m["rendered"])==3
@@ -107,6 +136,11 @@ def main():
     out=Path(a.out);out.mkdir(parents=True,exist_ok=True)
     if a.mode=="preflight":
         t=json.loads(a.task);trials=[]
+        if a.iteration==3:
+            prior=read("assets/saying_hi_review/round11_pilot/preflight/iteration2/composition_preflight.json")
+            old=next(x for x in prior["selections"] if x["key"]==t["key"])
+            if old["selected"]["speaker_safe"] and old["selected"]["listener_safe"]:
+                write(out/"selection.json",old);return
         for i in range(4):
             u=variant(t,i,a.iteration);d=out/f"trial-{i}";d.mkdir(exist_ok=True)
             with (d/"render.log").open("w") as f:

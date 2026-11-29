@@ -51,19 +51,20 @@ def fit(scene,cam,actors,spec,frame):
     if not wm:raise ValueError("missing declared landmark")
     wp=[o.matrix_world@Vector(v) for o in wm for v in o.bound_box]
     candidates=[]
-    second=p.get("iteration")==2
-    for off in (0,-6,6,-12,12):
+    third=p.get("iteration")==3
+    second=p.get("iteration") in (2,3)
+    for off in ((0,-5,5,-10,10,-16,16) if third else (0,-6,6,-12,12)):
         th=math.radians(off);v=Vector((ax.x*math.cos(th)-ax.y*math.sin(th),ax.x*math.sin(th)+ax.y*math.cos(th),0));lat=Vector((-v.y,v.x,0))
-        for dist in ((3.5,4.8,6.0) if second else (2.6,3.6,4.8)):
+        for dist in ((3.0,3.8,4.6) if third else (3.5,4.8,6.0) if second else (2.6,3.6,4.8)):
             for elev in p["elevations"]:
                 for drop in ((.20,.35,.50,.65) if second else (.06,.17,.30,.43)):
-                    for side in ((-.22,-.11,0,.11,.22) if second else (-.10,0,.10)):
+                    for side in ((-.40,-.25,-.12,0,.12,.25,.40) if third else (-.22,-.11,0,.11,.22) if second else (-.10,0,.10)):
                         target=mid-Vector((0,0,drop))+lat*side
                         pos=target+v*dist+Vector((0,0,elev*dist))
                         frame(scene,cam,pos,target,35)
                         h=project(scene,cam,hp);hh=h[3]-h[2]
                         if h[4]<=0 or hh<=0:continue
-                        for desired in ((.275,.288) if second else (.252,.265)):
+                        for desired in ((.268,.280) if third else (.275,.288) if second else (.252,.265)):
                             lens=35*desired/hh
                             if not 12<=lens<=180:continue
                             frame(scene,cam,pos,target,lens)
@@ -73,7 +74,7 @@ def fit(scene,cam,actors,spec,frame):
                             overlap=sum(max(0,min(bb[0][1],b[1])-max(bb[0][0],b[0]))*max(0,min(bb[0][3],b[3])-max(bb[0][2],b[2])) for b in bb[1:])
                             w=project(scene,cam,wp);ww=max(0,min(1,w[1])-max(0,w[0]));wh=max(0,min(1,w[3])-max(0,w[2]))
                             deficit=max(0,.12-ww)+max(0,.10-wh)
-                            score=300*crop+120*overlap+20*deficit+abs(off)*.012+abs(desired-.255)
+                            score=(900*crop+1200*overlap+15*deficit if third else 300*crop+120*overlap+20*deficit)+abs(off)*.012+abs(desired-.255)
                             candidates.append((score,pos.copy(),target.copy(),lens,off))
     if not candidates:raise ValueError("no composition candidates")
     seen=set();short=[]
@@ -81,7 +82,7 @@ def fit(scene,cam,actors,spec,frame):
         k=(c[4],round((c[1]-c[2]).length,1),round(c[2].z,1),round(c[1].z,1))
         if k in seen:continue
         seen.add(k);short.append(c)
-        if len(short)>=(48 if second else 32):break
+        if len(short)>=(64 if third else 48 if second else 32):break
     best=None
     for score,pos,target,lens,off in short:
         frame(scene,cam,pos,target,lens)
