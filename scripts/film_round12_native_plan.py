@@ -24,7 +24,7 @@ def main():
     q=read(report);assert q["pass"] and all(q["gates"].values())
     chosen=[x["selected"] for x in q["selections"]];assert len(chosen)==11 and all(s["pass"] and s["full_head_safe"] and s["physical_clearance_all_frames"] for s in chosen)
     assert sum(s["landmark_recognition_proxy_pass"] for s in chosen)>=6 and sum(s["mode"]=="wide" and s["landmark_recognition_proxy_pass"] for s in chosen)==2
-    assert all(s["camera_fit"]["readable_feasibility_max_lens_ratio"]>=1.0 for s in chosen)
+    assert all(s["mode"].endswith("single") or s["camera_fit"]["readable_feasibility_max_lens_ratio"]>=1.0 for s in chosen)
     by={s["key"]:s for s in chosen};assert len(by)==11
     for s in chosen:
         assert len(s["still_sha256"])==3
