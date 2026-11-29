@@ -119,12 +119,14 @@ def main():
         build_seated_foot_support(interaction,d.actors,d.static)
     if idle:d.film_idle_calibrated=True
     actor_points=resolve(conf["actor_points"]);frame=resolve(conf["camera_function"])
-    if interaction.get("static_roll_deg"):
+    if interaction.get("static_roll_deg") or "rolls" in interaction.get("static_fit_options",{}):
         from mathutils import Quaternion
         base_frame=frame
-        roll=math.radians(interaction["static_roll_deg"])
+        # V12 may select roll during preflight; native chunks replay only
+        # the locked selected static roll. Drift and pose keys are untouched.
         def frame(scene,cam,pos,target,lens,*args,**kwargs):
             base_frame(scene,cam,pos,target,lens,*args,**kwargs)
+            roll=math.radians(interaction.get("static_roll_deg",0.))
             cam.rotation_euler=(cam.rotation_euler.to_quaternion()@Quaternion((0,0,1),roll)).to_euler()
             bpy.context.view_layer.update()
     grade=apply_grade(scene,conf["grade_preset"]) if conf.get("grade_preset") else None
