@@ -1,0 +1,3070 @@
+{
+  "key": "sh30-2060",
+  "trials": [
+    {
+      "key": "sh30-2060",
+      "mode": "open_two",
+      "class": "front_mcu",
+      "trial": 0,
+      "frames": 28,
+      "faces": {
+        "narrator": {
+          "min_height": 0.18376022577285767,
+          "safe": true,
+          "external_max": 0,
+          "pass": true
+        },
+        "ivy": {
+          "min_height": 0.19729453325271606,
+          "safe": true,
+          "external_max": 0,
+          "pass": true
+        }
+      },
+      "face_ratio_min": 0.9305561194021291,
+      "framing_pass": true,
+      "full_head_safe": true,
+      "own_face_visible_min": {
+        "narrator": 0.7142857142857143,
+        "ivy": 0.7777777777777778
+      },
+      "own_face_visible_threshold": 0.65,
+      "self_clear": true,
+      "legacy_narrator_24_percent": false,
+      "axis_pass": true,
+      "min_head_to_partner": 0.8705898597836494,
+      "min_body_to_partner": 0.9510565027594566,
+      "camera_axis_dot_range": [
+        0.1297564059495926,
+        0.13139553368091583
+      ],
+      "camera_axis_pass": true,
+      "landmark_samples": [
+        {
+          "frame": 2060,
+          "screen": {
+            "pass": false,
+            "coverage": 0.038411458333333336,
+            "width": 0.84375,
+            "height": 0.33333333333333337,
+            "central_fraction": 0.3898305084745763,
+            "feature_counts": {
+              "rim": 32,
+              "opening": 0,
+              "shaft": 7,
+              "structure": 20
+            },
+            "grid": [
+              32,
+              48
+            ]
+          },
+          "pixels": {
+            "pass": false,
+            "rim_opening_rgb_distance": 0.0,
+            "feature_rgb_means": {
+              "rim": [
+                206.625,
+                198.65625,
+                184.71875
+              ],
+              "shaft": [
+                149.0,
+                147.85714285714286,
+                139.28571428571428
+              ],
+              "structure": [
+                212.15,
+                146.6,
+                71.25
+              ]
+            }
+          }
+        },
+        {
+          "frame": 2074,
+          "screen": {
+            "pass": false,
+            "coverage": 0.039713541666666664,
+            "width": 0.84375,
+            "height": 0.31250000000000006,
+            "central_fraction": 0.3442622950819672,
+            "feature_counts": {
+              "rim": 29,
+              "opening": 0,
+              "shaft": 7,
+              "structure": 25
+            },
+            "grid": [
+              32,
+              48
+            ]
+          },
+          "pixels": {
+            "pass": false,
+            "rim_opening_rgb_distance": 0.0,
+            "feature_rgb_means": {
+              "rim": [
+                207.17241379310346,
+                199.41379310344828,
+                186.24137931034483
+              ],
+              "shaft": [
+                146.57142857142858,
+                143.71428571428572,
+                133.71428571428572
+              ],
+              "structure": [
+                208.24,
+                143.36,
+                67.72
+              ]
+            }
+          }
+        },
+        {
+          "frame": 2087,
+          "screen": {
+            "pass": false,
+            "coverage": 0.039713541666666664,
+            "width": 0.84375,
+            "height": 0.33333333333333337,
+            "central_fraction": 0.3114754098360656,
+            "feature_counts": {
+              "rim": 36,
+              "opening": 0,
+              "shaft": 6,
+              "structure": 19
+            },
+            "grid": [
+              32,
+              48
+            ]
+          },
+          "pixels": {
+            "pass": false,
+            "rim_opening_rgb_distance": 0.0,
+            "feature_rgb_means": {
+              "rim": [
+                208.63888888888889,
+                200.63888888888889,
+                186.91666666666666
+              ],
+              "shaft": [
+                145.33333333333334,
+                142.66666666666666,
+                132.0
+              ],
+              "structure": [
+                212.78947368421052,
+                147.47368421052633,
+                72.63157894736842
+              ]
+            }
+          }
+        }
+      ],
+      "landmark_recognition_proxy_pass": false,
+      "backdrop_pass": true,
+      "max_near_black": 0.03279320987654321,
+      "pass": true,
+      "still_sha256": {
+        "frame_02087.png": "75277006848dd51e783e0a056ecc716e19d8cea54318dad46f199b63e5a55698",
+        "frame_02074.png": "d560acafc3fb69f61cce0c33e0bf2b37388f2a699d4d270356856f1b304f5b18",
+        "frame_02060.png": "e465f02ac0591b0139ef0860ea9c4e1f1bf02c578f21db1249ba33b7cfa12a3c"
+      },
+      "task": {
+        "key": "sh30-2060",
+        "shot": "sh30",
+        "start": 2060,
+        "end": 2088,
+        "unit_start": 2060,
+        "unit_end": 2088,
+        "sentence_ids": [
+          30
+        ],
+        "stage": {
+          "unit": "declared",
+          "setup_ids": [
+            14
+          ],
+          "segment_performance": true,
+          "declared_scene": {
+            "standing": {
+              "narrator": {
+                "position": [
+                  -0.25155497193768317,
+                  -1.4273559808588154,
+                  0
+                ],
+                "yaw_deg": 77.0,
+                "expression": "happy"
+              },
+              "ivy": {
+                "position": [
+                  0.49559105163112604,
+                  -1.3619891737980718,
+                  0
+                ],
+                "yaw_deg": -67.0,
+                "expression": "neutral"
+              }
+            },
+            "seated": [],
+            "visible_props": [
+              "Otis portable chart",
+              "narrator yellow pencil"
+            ],
+            "empty": false
+          },
+          "qc_actors": [
+            "narrator",
+            "ivy"
+          ],
+          "direction": {
+            "beat_type": "interview",
+            "principal": "narrator",
+            "listeners": [
+              "ivy"
+            ],
+            "camera_move": "drift",
+            "grade_fill": {
+              "energy": 500,
+              "distance": 3,
+              "size": 3.8,
+              "height": 0.65,
+              "color": [
+                1,
+                0.88,
+                0.75
+              ],
+              "exposure": 0
+            },
+            "landmarks": [
+              {
+                "id": "well",
+                "objects": [
+                  "Round12 draw well"
+                ],
+                "min_visible_fraction": 0.25,
+                "min_width": 0.06,
+                "min_height": 0.04
+              }
+            ],
+            "motivation": "front_mcu / chart_point; square-side composition, R10 motion locked"
+          },
+          "behaviour": {
+            "principal": "narrator",
+            "angle_set": [
+              "front_mcu",
+              "side_profile",
+              "over_shoulder",
+              "geography_wide",
+              "reverse"
+            ],
+            "angle": "front_mcu",
+            "camera_axis": [
+              0.7844155915708845,
+              -0.6202355840327924,
+              0
+            ],
+            "camera_elevation": 0.13,
+            "distance": 3.8,
+            "target_offset": [
+              0.14885654016787017,
+              0.18825974197701226,
+              -0.08
+            ],
+            "cut_cue": "ivy_hi",
+            "cut_alignment": "provisional_plan_internal",
+            "actors": {
+              "narrator": {
+                "state": "PERFORMING",
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_explain",
+                    "expression": "happy",
+                    "cue": "ivy_hi",
+                    "arms": {
+                      "0": [
+                        0.22,
+                        -0.6,
+                        -0.68
+                      ],
+                      "1": [
+                        -0.2,
+                        -0.65,
+                        -0.7
+                      ]
+                    }
+                  }
+                ],
+                "action_cue": "ivy_hi \u2014 finish tally",
+                "action_tracks": {
+                  "head": [
+                    [
+                      0,
+                      [
+                        0.008,
+                        0,
+                        0.04000000000000001
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        0.072,
+                        0.048,
+                        0.064
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.016,
+                        -0.04000000000000001,
+                        -0.024
+                      ]
+                    ]
+                  ],
+                  "torso": [
+                    [
+                      0,
+                      [
+                        0.006,
+                        0,
+                        0.028000000000000004
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.014000000000000002,
+                        0.022000000000000002,
+                        0.036
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.010000000000000002,
+                        -0.008,
+                        -0.016
+                      ]
+                    ]
+                  ],
+                  "arm0": [
+                    [
+                      0,
+                      [
+                        0.18,
+                        -0.5,
+                        -0.84
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.09999999999999998,
+                        -0.64,
+                        -0.5359999999999999
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.204,
+                        -0.48,
+                        -0.84
+                      ]
+                    ]
+                  ],
+                  "arm1": [
+                    [
+                      0,
+                      [
+                        -0.2,
+                        -0.62,
+                        -0.72
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.252,
+                        -0.664,
+                        -0.64
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.192,
+                        -0.628,
+                        -0.712
+                      ]
+                    ]
+                  ]
+                },
+                "composition_pose": "chart_point",
+                "composition_arm_base": {
+                  "arm0": [
+                    -0.24,
+                    -0.8,
+                    -0.32
+                  ],
+                  "arm1": [
+                    -0.2,
+                    -0.7,
+                    -0.5
+                  ]
+                }
+              },
+              "ivy": {
+                "state": "LISTENING",
+                "seat_supported": false,
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_neutral",
+                    "expression": "neutral",
+                    "arms": {
+                      "0": [
+                        0.06,
+                        0,
+                        -1
+                      ],
+                      "1": [
+                        -0.06,
+                        0,
+                        -1
+                      ]
+                    }
+                  }
+                ],
+                "breath_rad": 0.0007
+              }
+            },
+            "model": "continuous_v2",
+            "camera_mode": "drift",
+            "drift_px_per_frame": 0.17,
+            "drift_sign": -1,
+            "calibration": "round10",
+            "angle_azimuth": 0,
+            "composition": {
+              "class": "front_mcu",
+              "ordinal": 10,
+              "landmark_object": "Round12 draw well",
+              "scenery_root": "Itlay original scenery",
+              "square_tags": "piazza|plaza|square|pav|cobble|building|facade|house|tree|street|roof|wall|arch|palazzo|shop|balcon|stone|ground|floor|window|door|planter|fountain|town",
+              "forbidden_tags": "canal|waterfront|pier|dock|harbou?r|boat|lagoon|marina|quay|river|gondola|ocean|sea water|water plane|seawall|bridge",
+              "camera_axis": [
+                -0.13917310096006547,
+                -0.9902680687415704,
+                0
+              ],
+              "elevations": [
+                0.06,
+                0.14,
+                0.22
+              ],
+              "interaction_mode": "open_two",
+              "rim_azimuth_deg": 5,
+              "source_landmark": "Piazza fountain",
+              "sequence_fit": true,
+              "trial": 0,
+              "interaction_axis": [
+                0.9961946980917455,
+                0.08715574274765817
+              ],
+              "camera_offset_deg": -13,
+              "marks": {
+                "narrator": [
+                  -0.25155497193768317,
+                  -1.4273559808588154,
+                  0
+                ],
+                "ivy": [
+                  0.49559105163112604,
+                  -1.3619891737980718,
+                  0
+                ]
+              },
+              "root_yaws": {
+                "narrator": 77.0,
+                "ivy": -67.0
+              },
+              "pair": [
+                "narrator",
+                "ivy"
+              ],
+              "rim_center": [
+                0,
+                0,
+                0
+              ],
+              "rim_radius": 1.08,
+              "locked_camera": {
+                "position": [
+                  1.0552217773694688,
+                  -5.603081785606689,
+                  4.939322538614273
+                ],
+                "target": [
+                  0.16120150685310364,
+                  -1.3970471024513245,
+                  2.015322538614273
+                ],
+                "lens": 100.47095436133118,
+                "azimuth_offset": 20,
+                "sequence_samples": [
+                  0,
+                  5,
+                  10,
+                  13,
+                  17,
+                  22,
+                  27
+                ],
+                "sequence_fit_proof": {
+                  "bad_head": 0,
+                  "bad_face": 0,
+                  "bad_axis": 0,
+                  "min_own": 0.7333333333333334,
+                  "max_external": 0,
+                  "min_scale": 0.18376022577285767,
+                  "min_ratio": 0.9305561194021291,
+                  "bad_backdrop": 0,
+                  "well_pass": 0,
+                  "well_coverage": 0.11848958333333334
+                }
+              }
+            }
+          },
+          "actions": {
+            "socket_tracks": [
+              {
+                "object": "Otis portable chart",
+                "actor": "narrator",
+                "socket": 1,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "object": "narrator yellow pencil",
+                "actor": "narrator",
+                "socket": 0,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0.07
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "camera_fit": {
+        "position": [
+          1.0552217773694688,
+          -5.603081785606689,
+          4.939322538614273
+        ],
+        "target": [
+          0.16120150685310364,
+          -1.3970471024513245,
+          2.015322538614273
+        ],
+        "lens": 100.47095436133118,
+        "azimuth_offset": 20,
+        "sequence_samples": [
+          0,
+          5,
+          10,
+          13,
+          17,
+          22,
+          27
+        ],
+        "sequence_fit_proof": {
+          "bad_head": 0,
+          "bad_face": 0,
+          "bad_axis": 0,
+          "min_own": 0.7333333333333334,
+          "max_external": 0,
+          "min_scale": 0.18376022577285767,
+          "min_ratio": 0.9305561194021291,
+          "bad_backdrop": 0,
+          "well_pass": 0,
+          "well_coverage": 0.11848958333333334
+        }
+      }
+    },
+    {
+      "key": "sh30-2060",
+      "mode": "open_two",
+      "class": "front_mcu",
+      "trial": 1,
+      "frames": 28,
+      "faces": {
+        "narrator": {
+          "min_height": 0.1860002875328064,
+          "safe": true,
+          "external_max": 0,
+          "pass": true
+        },
+        "ivy": {
+          "min_height": 0.18389597535133362,
+          "safe": true,
+          "external_max": 0,
+          "pass": true
+        }
+      },
+      "face_ratio_min": 0.9171545479043167,
+      "framing_pass": false,
+      "full_head_safe": true,
+      "own_face_visible_min": {
+        "narrator": 0.6470588235294117,
+        "ivy": 0.9047619047619048
+      },
+      "own_face_visible_threshold": 0.65,
+      "self_clear": false,
+      "legacy_narrator_24_percent": false,
+      "axis_pass": true,
+      "min_head_to_partner": 0.9188130646944046,
+      "min_body_to_partner": 0.9455185607075691,
+      "camera_axis_dot_range": [
+        -0.11533870175480843,
+        -0.11406156094744802
+      ],
+      "camera_axis_pass": true,
+      "landmark_samples": [
+        {
+          "frame": 2060,
+          "screen": {
+            "pass": false,
+            "coverage": 0.046875,
+            "width": 0.84375,
+            "height": 0.4375,
+            "central_fraction": 0.18055555555555555,
+            "feature_counts": {
+              "rim": 29,
+              "opening": 0,
+              "shaft": 23,
+              "structure": 20
+            },
+            "grid": [
+              32,
+              48
+            ]
+          },
+          "pixels": {
+            "pass": false,
+            "rim_opening_rgb_distance": 0.0,
+            "feature_rgb_means": {
+              "rim": [
+                212.55172413793105,
+                203.9655172413793,
+                190.0
+              ],
+              "shaft": [
+                156.7391304347826,
+                153.43478260869566,
+                143.43478260869566
+              ],
+              "structure": [
+                198.25,
+                136.95,
+                66.8
+              ]
+            }
+          }
+        },
+        {
+          "frame": 2074,
+          "screen": {
+            "pass": false,
+            "coverage": 0.044921875,
+            "width": 0.8125,
+            "height": 0.4375,
+            "central_fraction": 0.13043478260869565,
+            "feature_counts": {
+              "rim": 27,
+              "opening": 1,
+              "shaft": 25,
+              "structure": 16
+            },
+            "grid": [
+              32,
+              48
+            ]
+          },
+          "pixels": {
+            "pass": false,
+            "rim_opening_rgb_distance": 215.0065746913192,
+            "feature_rgb_means": {
+              "rim": [
+                214.07407407407408,
+                205.1851851851852,
+                191.5185185185185
+              ],
+              "opening": [
+                81.0,
+                82.0,
+                76.0
+              ],
+              "shaft": [
+                156.36,
+                152.68,
+                142.44
+              ],
+              "structure": [
+                211.3125,
+                144.1875,
+                70.125
+              ]
+            }
+          }
+        },
+        {
+          "frame": 2087,
+          "screen": {
+            "pass": false,
+            "coverage": 0.041015625,
+            "width": 0.8125,
+            "height": 0.4375,
+            "central_fraction": 0.12698412698412698,
+            "feature_counts": {
+              "rim": 23,
+              "opening": 1,
+              "shaft": 26,
+              "structure": 13
+            },
+            "grid": [
+              32,
+              48
+            ]
+          },
+          "pixels": {
+            "pass": false,
+            "rim_opening_rgb_distance": 153.31542044898165,
+            "feature_rgb_means": {
+              "rim": [
+                213.0,
+                203.95652173913044,
+                189.91304347826087
+              ],
+              "opening": [
+                111.0,
+                109.0,
+                126.0
+              ],
+              "shaft": [
+                159.19230769230768,
+                154.80769230769232,
+                144.3846153846154
+              ],
+              "structure": [
+                206.84615384615384,
+                141.53846153846155,
+                65.76923076923077
+              ]
+            }
+          }
+        }
+      ],
+      "landmark_recognition_proxy_pass": false,
+      "backdrop_pass": true,
+      "max_near_black": 0.01986882716049383,
+      "pass": false,
+      "still_sha256": {
+        "frame_02087.png": "053fd6ebd86d9e0e2af16178a677c1e0350ccc3d4fe749e231d0662582cfd5d5",
+        "frame_02074.png": "00912b37e4b0d58fcc8e07a8161b0d2e83d732d287c1262213acf149b751cec1",
+        "frame_02060.png": "4b2b0be721491f06df88ec5f048bb2d683ea73420596a5f1b50e8d67322557db"
+      },
+      "task": {
+        "key": "sh30-2060",
+        "shot": "sh30",
+        "start": 2060,
+        "end": 2088,
+        "unit_start": 2060,
+        "unit_end": 2088,
+        "sentence_ids": [
+          30
+        ],
+        "stage": {
+          "unit": "declared",
+          "setup_ids": [
+            14
+          ],
+          "segment_performance": true,
+          "declared_scene": {
+            "standing": {
+              "narrator": {
+                "position": [
+                  0.2243158211092222,
+                  -1.6194080438234508,
+                  0
+                ],
+                "yaw_deg": -78.0,
+                "expression": "happy"
+              },
+              "ivy": {
+                "position": [
+                  -0.6094229462694882,
+                  -1.5170377953631269,
+                  0
+                ],
+                "yaw_deg": 64.0,
+                "expression": "neutral"
+              }
+            },
+            "seated": [],
+            "visible_props": [
+              "Otis portable chart",
+              "narrator yellow pencil"
+            ],
+            "empty": false
+          },
+          "qc_actors": [
+            "narrator",
+            "ivy"
+          ],
+          "direction": {
+            "beat_type": "interview",
+            "principal": "narrator",
+            "listeners": [
+              "ivy"
+            ],
+            "camera_move": "drift",
+            "grade_fill": {
+              "energy": 500,
+              "distance": 3,
+              "size": 3.8,
+              "height": 0.65,
+              "color": [
+                1,
+                0.88,
+                0.75
+              ],
+              "exposure": 0
+            },
+            "landmarks": [
+              {
+                "id": "well",
+                "objects": [
+                  "Round12 draw well"
+                ],
+                "min_visible_fraction": 0.25,
+                "min_width": 0.06,
+                "min_height": 0.04
+              }
+            ],
+            "motivation": "front_mcu / chart_point; square-side composition, R10 motion locked"
+          },
+          "behaviour": {
+            "principal": "narrator",
+            "angle_set": [
+              "front_mcu",
+              "side_profile",
+              "over_shoulder",
+              "geography_wide",
+              "reverse"
+            ],
+            "angle": "front_mcu",
+            "camera_axis": [
+              0.7844155915708845,
+              -0.6202355840327924,
+              0
+            ],
+            "camera_elevation": 0.13,
+            "distance": 3.8,
+            "target_offset": [
+              0.14885654016787017,
+              0.18825974197701226,
+              -0.08
+            ],
+            "cut_cue": "ivy_hi",
+            "cut_alignment": "provisional_plan_internal",
+            "actors": {
+              "narrator": {
+                "state": "PERFORMING",
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_explain",
+                    "expression": "happy",
+                    "cue": "ivy_hi",
+                    "arms": {
+                      "0": [
+                        0.22,
+                        -0.6,
+                        -0.68
+                      ],
+                      "1": [
+                        -0.2,
+                        -0.65,
+                        -0.7
+                      ]
+                    }
+                  }
+                ],
+                "action_cue": "ivy_hi \u2014 finish tally",
+                "action_tracks": {
+                  "head": [
+                    [
+                      0,
+                      [
+                        0.008,
+                        0,
+                        0.04000000000000001
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        0.072,
+                        0.048,
+                        0.064
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.016,
+                        -0.04000000000000001,
+                        -0.024
+                      ]
+                    ]
+                  ],
+                  "torso": [
+                    [
+                      0,
+                      [
+                        0.006,
+                        0,
+                        0.028000000000000004
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.014000000000000002,
+                        0.022000000000000002,
+                        0.036
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.010000000000000002,
+                        -0.008,
+                        -0.016
+                      ]
+                    ]
+                  ],
+                  "arm0": [
+                    [
+                      0,
+                      [
+                        0.18,
+                        -0.5,
+                        -0.84
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.09999999999999998,
+                        -0.64,
+                        -0.5359999999999999
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.204,
+                        -0.48,
+                        -0.84
+                      ]
+                    ]
+                  ],
+                  "arm1": [
+                    [
+                      0,
+                      [
+                        -0.2,
+                        -0.62,
+                        -0.72
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.252,
+                        -0.664,
+                        -0.64
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.192,
+                        -0.628,
+                        -0.712
+                      ]
+                    ]
+                  ]
+                },
+                "composition_pose": "chart_point",
+                "composition_arm_base": {
+                  "arm0": [
+                    -0.24,
+                    -0.8,
+                    -0.32
+                  ],
+                  "arm1": [
+                    -0.2,
+                    -0.7,
+                    -0.5
+                  ]
+                }
+              },
+              "ivy": {
+                "state": "LISTENING",
+                "seat_supported": false,
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_neutral",
+                    "expression": "neutral",
+                    "arms": {
+                      "0": [
+                        0.06,
+                        0,
+                        -1
+                      ],
+                      "1": [
+                        -0.06,
+                        0,
+                        -1
+                      ]
+                    }
+                  }
+                ],
+                "breath_rad": 0.0007
+              }
+            },
+            "model": "continuous_v2",
+            "camera_mode": "drift",
+            "drift_px_per_frame": 0.17,
+            "drift_sign": -1,
+            "calibration": "round10",
+            "angle_azimuth": 0,
+            "composition": {
+              "class": "front_mcu",
+              "ordinal": 10,
+              "landmark_object": "Round12 draw well",
+              "scenery_root": "Itlay original scenery",
+              "square_tags": "piazza|plaza|square|pav|cobble|building|facade|house|tree|street|roof|wall|arch|palazzo|shop|balcon|stone|ground|floor|window|door|planter|fountain|town",
+              "forbidden_tags": "canal|waterfront|pier|dock|harbou?r|boat|lagoon|marina|quay|river|gondola|ocean|sea water|water plane|seawall|bridge",
+              "camera_axis": [
+                0.10452846326765346,
+                -0.9945218953682733,
+                0
+              ],
+              "elevations": [
+                0.06,
+                0.14,
+                0.22
+              ],
+              "interaction_mode": "open_two",
+              "rim_azimuth_deg": 5,
+              "source_landmark": "Piazza fountain",
+              "sequence_fit": true,
+              "trial": 1,
+              "interaction_axis": [
+                -0.992546151641322,
+                0.12186934340514748
+              ],
+              "camera_offset_deg": -13,
+              "marks": {
+                "narrator": [
+                  0.2243158211092222,
+                  -1.6194080438234508,
+                  0
+                ],
+                "ivy": [
+                  -0.6094229462694882,
+                  -1.5170377953631269,
+                  0
+                ]
+              },
+              "root_yaws": {
+                "narrator": -78.0,
+                "ivy": 64.0
+              },
+              "pair": [
+                "narrator",
+                "ivy"
+              ],
+              "rim_center": [
+                0,
+                0,
+                0
+              ],
+              "rim_radius": 1.08,
+              "locked_camera": {
+                "position": [
+                  -0.23370046913623818,
+                  -7.2672287046909325,
+                  4.733322568416596
+                ],
+                "target": [
+                  -0.2337004691362381,
+                  -1.5672287046909332,
+                  1.6553225684165955
+                ],
+                "lens": 121.73916116335181,
+                "azimuth_offset": -6,
+                "sequence_samples": [
+                  0,
+                  5,
+                  10,
+                  13,
+                  17,
+                  22,
+                  27
+                ],
+                "sequence_fit_proof": {
+                  "bad_head": 0,
+                  "bad_face": 0,
+                  "bad_axis": 0,
+                  "min_own": 0.7058823529411764,
+                  "max_external": 0,
+                  "min_scale": 0.18389597535133362,
+                  "min_ratio": 0.9171545479043167,
+                  "bad_backdrop": 0,
+                  "well_pass": 0,
+                  "well_coverage": 0.1328125
+                }
+              }
+            }
+          },
+          "actions": {
+            "socket_tracks": [
+              {
+                "object": "Otis portable chart",
+                "actor": "narrator",
+                "socket": 1,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "object": "narrator yellow pencil",
+                "actor": "narrator",
+                "socket": 0,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0.07
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "camera_fit": {
+        "position": [
+          -0.23370046913623818,
+          -7.2672287046909325,
+          4.733322568416596
+        ],
+        "target": [
+          -0.2337004691362381,
+          -1.5672287046909332,
+          1.6553225684165955
+        ],
+        "lens": 121.73916116335181,
+        "azimuth_offset": -6,
+        "sequence_samples": [
+          0,
+          5,
+          10,
+          13,
+          17,
+          22,
+          27
+        ],
+        "sequence_fit_proof": {
+          "bad_head": 0,
+          "bad_face": 0,
+          "bad_axis": 0,
+          "min_own": 0.7058823529411764,
+          "max_external": 0,
+          "min_scale": 0.18389597535133362,
+          "min_ratio": 0.9171545479043167,
+          "bad_backdrop": 0,
+          "well_pass": 0,
+          "well_coverage": 0.1328125
+        }
+      }
+    },
+    {
+      "key": "sh30-2060",
+      "mode": "open_two",
+      "class": "front_mcu",
+      "trial": 2,
+      "frames": 28,
+      "faces": {
+        "narrator": {
+          "min_height": 0.18372118473052979,
+          "safe": true,
+          "external_max": 2,
+          "pass": false
+        },
+        "ivy": {
+          "min_height": 0.18996775150299072,
+          "safe": true,
+          "external_max": 1,
+          "pass": false
+        }
+      },
+      "face_ratio_min": 0.9627410788817525,
+      "framing_pass": false,
+      "full_head_safe": true,
+      "own_face_visible_min": {
+        "narrator": 0.6153846153846154,
+        "ivy": 0.7727272727272727
+      },
+      "own_face_visible_threshold": 0.65,
+      "self_clear": false,
+      "legacy_narrator_24_percent": false,
+      "axis_pass": true,
+      "min_head_to_partner": 0.8344549583271146,
+      "min_body_to_partner": 0.9612617045640945,
+      "camera_axis_dot_range": [
+        -0.0029536783695220947,
+        0.00034224987030029297
+      ],
+      "camera_axis_pass": true,
+      "landmark_samples": [
+        {
+          "frame": 2060,
+          "screen": {
+            "pass": false,
+            "coverage": 0.0032552083333333335,
+            "width": 0.6875,
+            "height": 0.04166666666666663,
+            "central_fraction": 0.6,
+            "feature_counts": {
+              "rim": 5,
+              "opening": 0,
+              "shaft": 0,
+              "structure": 0
+            },
+            "grid": [
+              32,
+              48
+            ]
+          },
+          "pixels": {
+            "pass": false,
+            "rim_opening_rgb_distance": 0.0,
+            "feature_rgb_means": {
+              "rim": [
+                217.4,
+                207.8,
+                193.4
+              ]
+            }
+          }
+        },
+        {
+          "frame": 2074,
+          "screen": {
+            "pass": false,
+            "coverage": 0.001953125,
+            "width": 0.03125,
+            "height": 0.02083333333333337,
+            "central_fraction": 1.0,
+            "feature_counts": {
+              "rim": 2,
+              "opening": 0,
+              "shaft": 0,
+              "structure": 1
+            },
+            "grid": [
+              32,
+              48
+            ]
+          },
+          "pixels": {
+            "pass": false,
+            "rim_opening_rgb_distance": 0.0,
+            "feature_rgb_means": {
+              "rim": [
+                213.0,
+                204.0,
+                190.0
+              ],
+              "structure": [
+                157.0,
+                102.0,
+                35.0
+              ]
+            }
+          }
+        },
+        {
+          "frame": 2087,
+          "screen": {
+            "pass": false,
+            "coverage": 0.004557291666666667,
+            "width": 0.6875,
+            "height": 0.0625,
+            "central_fraction": 1.0,
+            "feature_counts": {
+              "rim": 7,
+              "opening": 0,
+              "shaft": 0,
+              "structure": 0
+            },
+            "grid": [
+              32,
+              48
+            ]
+          },
+          "pixels": {
+            "pass": false,
+            "rim_opening_rgb_distance": 0.0,
+            "feature_rgb_means": {
+              "rim": [
+                217.0,
+                207.85714285714286,
+                195.0
+              ]
+            }
+          }
+        }
+      ],
+      "landmark_recognition_proxy_pass": false,
+      "backdrop_pass": true,
+      "max_near_black": 0.5237268518518519,
+      "pass": false,
+      "still_sha256": {
+        "frame_02087.png": "da32a3287ad9a92998910ab15f3c284553637c3690400ba8784b7af583d4819a",
+        "frame_02074.png": "3ac8cdcaaac2516a1215d6fe10b4f905b467ec8ef6c931e1647cd066e4700db2",
+        "frame_02060.png": "723f003f92840476e0c043aeb52f890256bf6319e5382783854324d3dc670f6c"
+      },
+      "task": {
+        "key": "sh30-2060",
+        "shot": "sh30",
+        "start": 2060,
+        "end": 2088,
+        "unit_start": 2060,
+        "unit_end": 2088,
+        "sentence_ids": [
+          30
+        ],
+        "stage": {
+          "unit": "declared",
+          "setup_ids": [
+            14
+          ],
+          "segment_performance": true,
+          "declared_scene": {
+            "standing": {
+              "narrator": {
+                "position": [
+                  0.06371075025380785,
+                  -1.3712917050365676,
+                  0
+                ],
+                "yaw_deg": 91.00000000000001,
+                "expression": "happy"
+              },
+              "ivy": {
+                "position": [
+                  0.7139979843086719,
+                  -1.1724789458251066,
+                  0
+                ],
+                "yaw_deg": -57.00000000000001,
+                "expression": "neutral"
+              }
+            },
+            "seated": [],
+            "visible_props": [
+              "Otis portable chart",
+              "narrator yellow pencil"
+            ],
+            "empty": false
+          },
+          "qc_actors": [
+            "narrator",
+            "ivy"
+          ],
+          "direction": {
+            "beat_type": "interview",
+            "principal": "narrator",
+            "listeners": [
+              "ivy"
+            ],
+            "camera_move": "drift",
+            "grade_fill": {
+              "energy": 500,
+              "distance": 3,
+              "size": 3.8,
+              "height": 0.65,
+              "color": [
+                1,
+                0.88,
+                0.75
+              ],
+              "exposure": 0
+            },
+            "landmarks": [
+              {
+                "id": "well",
+                "objects": [
+                  "Round12 draw well"
+                ],
+                "min_visible_fraction": 0.25,
+                "min_width": 0.06,
+                "min_height": 0.04
+              }
+            ],
+            "motivation": "front_mcu / chart_point; square-side composition, R10 motion locked"
+          },
+          "behaviour": {
+            "principal": "narrator",
+            "angle_set": [
+              "front_mcu",
+              "side_profile",
+              "over_shoulder",
+              "geography_wide",
+              "reverse"
+            ],
+            "angle": "front_mcu",
+            "camera_axis": [
+              0.7844155915708845,
+              -0.6202355840327924,
+              0
+            ],
+            "camera_elevation": 0.13,
+            "distance": 3.8,
+            "target_offset": [
+              0.14885654016787017,
+              0.18825974197701226,
+              -0.08
+            ],
+            "cut_cue": "ivy_hi",
+            "cut_alignment": "provisional_plan_internal",
+            "actors": {
+              "narrator": {
+                "state": "PERFORMING",
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_explain",
+                    "expression": "happy",
+                    "cue": "ivy_hi",
+                    "arms": {
+                      "0": [
+                        0.22,
+                        -0.6,
+                        -0.68
+                      ],
+                      "1": [
+                        -0.2,
+                        -0.65,
+                        -0.7
+                      ]
+                    }
+                  }
+                ],
+                "action_cue": "ivy_hi \u2014 finish tally",
+                "action_tracks": {
+                  "head": [
+                    [
+                      0,
+                      [
+                        0.008,
+                        0,
+                        0.04000000000000001
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        0.072,
+                        0.048,
+                        0.064
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.016,
+                        -0.04000000000000001,
+                        -0.024
+                      ]
+                    ]
+                  ],
+                  "torso": [
+                    [
+                      0,
+                      [
+                        0.006,
+                        0,
+                        0.028000000000000004
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.014000000000000002,
+                        0.022000000000000002,
+                        0.036
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.010000000000000002,
+                        -0.008,
+                        -0.016
+                      ]
+                    ]
+                  ],
+                  "arm0": [
+                    [
+                      0,
+                      [
+                        0.18,
+                        -0.5,
+                        -0.84
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.09999999999999998,
+                        -0.64,
+                        -0.5359999999999999
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.204,
+                        -0.48,
+                        -0.84
+                      ]
+                    ]
+                  ],
+                  "arm1": [
+                    [
+                      0,
+                      [
+                        -0.2,
+                        -0.62,
+                        -0.72
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.252,
+                        -0.664,
+                        -0.64
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.192,
+                        -0.628,
+                        -0.712
+                      ]
+                    ]
+                  ]
+                },
+                "composition_pose": "chart_point",
+                "composition_arm_base": {
+                  "arm0": [
+                    -0.24,
+                    -0.8,
+                    -0.32
+                  ],
+                  "arm1": [
+                    -0.2,
+                    -0.7,
+                    -0.5
+                  ]
+                }
+              },
+              "ivy": {
+                "state": "LISTENING",
+                "seat_supported": false,
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_neutral",
+                    "expression": "neutral",
+                    "arms": {
+                      "0": [
+                        0.06,
+                        0,
+                        -1
+                      ],
+                      "1": [
+                        -0.06,
+                        0,
+                        -1
+                      ]
+                    }
+                  }
+                ],
+                "breath_rad": 0.0007
+              }
+            },
+            "model": "continuous_v2",
+            "camera_mode": "drift",
+            "drift_px_per_frame": 0.17,
+            "drift_sign": -1,
+            "calibration": "round10",
+            "angle_azimuth": 0,
+            "composition": {
+              "class": "front_mcu",
+              "ordinal": 10,
+              "landmark_object": "Round12 draw well",
+              "scenery_root": "Itlay original scenery",
+              "square_tags": "piazza|plaza|square|pav|cobble|building|facade|house|tree|street|roof|wall|arch|palazzo|shop|balcon|stone|ground|floor|window|door|planter|fountain|town",
+              "forbidden_tags": "canal|waterfront|pier|dock|harbou?r|boat|lagoon|marina|quay|river|gondola|ocean|sea water|water plane|seawall|bridge",
+              "camera_axis": [
+                0.06975647374412536,
+                -0.9975640502598242,
+                0
+              ],
+              "elevations": [
+                0.06,
+                0.14,
+                0.22
+              ],
+              "interaction_mode": "open_two",
+              "rim_azimuth_deg": 5,
+              "source_landmark": "Piazza fountain",
+              "sequence_fit": true,
+              "trial": 2,
+              "interaction_axis": [
+                0.9563047559630354,
+                0.29237170472273677
+              ],
+              "camera_offset_deg": -13,
+              "marks": {
+                "narrator": [
+                  0.06371075025380785,
+                  -1.3712917050365676,
+                  0
+                ],
+                "ivy": [
+                  0.7139979843086719,
+                  -1.1724789458251066,
+                  0
+                ]
+              },
+              "root_yaws": {
+                "narrator": 91.00000000000001,
+                "ivy": -57.00000000000001
+              },
+              "pair": [
+                "narrator",
+                "ivy"
+              ],
+              "rim_center": [
+                0,
+                0,
+                0
+              ],
+              "rim_radius": 1.08,
+              "locked_camera": {
+                "position": [
+                  1.0919473704639415,
+                  -3.582383990447545,
+                  3.1073224790096283
+                ],
+                "target": [
+                  0.4304177165031433,
+                  -1.2753559201955795,
+                  1.4753224790096282
+                ],
+                "lens": 50.19993436091738,
+                "azimuth_offset": 12,
+                "sequence_samples": [
+                  0,
+                  5,
+                  10,
+                  13,
+                  17,
+                  22,
+                  27
+                ],
+                "sequence_fit_proof": {
+                  "bad_head": 0,
+                  "bad_face": 0,
+                  "bad_axis": 0,
+                  "min_own": 0.7142857142857143,
+                  "max_external": 1,
+                  "min_scale": 0.18372118473052979,
+                  "min_ratio": 0.962797581323705,
+                  "bad_backdrop": 0,
+                  "well_pass": 0,
+                  "well_coverage": 0.009765625
+                }
+              }
+            }
+          },
+          "actions": {
+            "socket_tracks": [
+              {
+                "object": "Otis portable chart",
+                "actor": "narrator",
+                "socket": 1,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "object": "narrator yellow pencil",
+                "actor": "narrator",
+                "socket": 0,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0.07
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "camera_fit": {
+        "position": [
+          1.0919473704639415,
+          -3.582383990447545,
+          3.1073224790096283
+        ],
+        "target": [
+          0.4304177165031433,
+          -1.2753559201955795,
+          1.4753224790096282
+        ],
+        "lens": 50.19993436091738,
+        "azimuth_offset": 12,
+        "sequence_samples": [
+          0,
+          5,
+          10,
+          13,
+          17,
+          22,
+          27
+        ],
+        "sequence_fit_proof": {
+          "bad_head": 0,
+          "bad_face": 0,
+          "bad_axis": 0,
+          "min_own": 0.7142857142857143,
+          "max_external": 1,
+          "min_scale": 0.18372118473052979,
+          "min_ratio": 0.962797581323705,
+          "bad_backdrop": 0,
+          "well_pass": 0,
+          "well_coverage": 0.009765625
+        }
+      }
+    },
+    {
+      "key": "sh30-2060",
+      "mode": "open_two",
+      "class": "front_mcu",
+      "trial": 3,
+      "frames": 28,
+      "faces": {
+        "narrator": {
+          "min_height": 0.19313916563987732,
+          "safe": true,
+          "external_max": 0,
+          "pass": true
+        },
+        "ivy": {
+          "min_height": 0.18387481570243835,
+          "safe": true,
+          "external_max": 0,
+          "pass": true
+        }
+      },
+      "face_ratio_min": 0.8900588552836315,
+      "framing_pass": false,
+      "full_head_safe": true,
+      "own_face_visible_min": {
+        "narrator": 0.6,
+        "ivy": 0.9047619047619048
+      },
+      "own_face_visible_threshold": 0.65,
+      "self_clear": false,
+      "legacy_narrator_24_percent": false,
+      "axis_pass": true,
+      "min_head_to_partner": 0.921713899821043,
+      "min_body_to_partner": 0.9455185532569885,
+      "camera_axis_dot_range": [
+        -0.21904761344194412,
+        -0.2178187295794487
+      ],
+      "camera_axis_pass": true,
+      "landmark_samples": [
+        {
+          "frame": 2060,
+          "screen": {
+            "pass": false,
+            "coverage": 0.047526041666666664,
+            "width": 0.53125,
+            "height": 0.4375,
+            "central_fraction": 0.136986301369863,
+            "feature_counts": {
+              "rim": 31,
+              "opening": 6,
+              "shaft": 29,
+              "structure": 7
+            },
+            "grid": [
+              32,
+              48
+            ]
+          },
+          "pixels": {
+            "pass": false,
+            "rim_opening_rgb_distance": 152.98354494800532,
+            "feature_rgb_means": {
+              "rim": [
+                207.38709677419354,
+                198.6451612903226,
+                184.38709677419354
+              ],
+              "opening": [
+                123.33333333333333,
+                110.83333333333333,
+                91.5
+              ],
+              "shaft": [
+                155.6551724137931,
+                149.79310344827587,
+                137.89655172413794
+              ],
+              "structure": [
+                209.57142857142858,
+                145.0,
+                71.14285714285714
+              ]
+            }
+          }
+        },
+        {
+          "frame": 2074,
+          "screen": {
+            "pass": false,
+            "coverage": 0.04296875,
+            "width": 0.46875,
+            "height": 0.39583333333333326,
+            "central_fraction": 0.13636363636363635,
+            "feature_counts": {
+              "rim": 25,
+              "opening": 5,
+              "shaft": 31,
+              "structure": 5
+            },
+            "grid": [
+              32,
+              48
+            ]
+          },
+          "pixels": {
+            "pass": false,
+            "rim_opening_rgb_distance": 160.60387043904018,
+            "feature_rgb_means": {
+              "rim": [
+                208.4,
+                199.84,
+                186.76
+              ],
+              "opening": [
+                119.4,
+                107.8,
+                89.8
+              ],
+              "shaft": [
+                153.96774193548387,
+                149.61290322580646,
+                138.80645161290323
+              ],
+              "structure": [
+                207.4,
+                142.8,
+                68.4
+              ]
+            }
+          }
+        },
+        {
+          "frame": 2087,
+          "screen": {
+            "pass": false,
+            "coverage": 0.0390625,
+            "width": 0.5,
+            "height": 0.4375,
+            "central_fraction": 0.13333333333333333,
+            "feature_counts": {
+              "rim": 21,
+              "opening": 6,
+              "shaft": 27,
+              "structure": 6
+            },
+            "grid": [
+              32,
+              48
+            ]
+          },
+          "pixels": {
+            "pass": false,
+            "rim_opening_rgb_distance": 150.3094710084163,
+            "feature_rgb_means": {
+              "rim": [
+                211.33333333333334,
+                202.1904761904762,
+                187.66666666666666
+              ],
+              "opening": [
+                129.66666666666666,
+                116.0,
+                95.5
+              ],
+              "shaft": [
+                159.7037037037037,
+                154.37037037037038,
+                143.96296296296296
+              ],
+              "structure": [
+                207.0,
+                141.83333333333334,
+                66.5
+              ]
+            }
+          }
+        }
+      ],
+      "landmark_recognition_proxy_pass": false,
+      "backdrop_pass": true,
+      "max_near_black": 0.02469135802469136,
+      "pass": false,
+      "still_sha256": {
+        "frame_02087.png": "8d261c7d97a84f9d782b18981f5c8eaf96175bc3b9e779409fea5495e6a66806",
+        "frame_02074.png": "ccf25eb16ca1de1311beef010ac8e3989fd85901c6f6b300801b1dac6151cd25",
+        "frame_02060.png": "56425bea06be4f8f13b84a821c191a180fa57de8ad39fca967ac647fb5cf8fdd"
+      },
+      "task": {
+        "key": "sh30-2060",
+        "shot": "sh30",
+        "start": 2060,
+        "end": 2088,
+        "unit_start": 2060,
+        "unit_end": 2088,
+        "sentence_ids": [
+          30
+        ],
+        "stage": {
+          "unit": "declared",
+          "setup_ids": [
+            14
+          ],
+          "segment_performance": true,
+          "declared_scene": {
+            "standing": {
+              "narrator": {
+                "position": [
+                  0.5947092619573512,
+                  -1.6343870085576864,
+                  0
+                ],
+                "yaw_deg": -66.0,
+                "expression": "happy"
+              },
+              "ivy": {
+                "position": [
+                  -0.3018659663252198,
+                  -1.7128271770305785,
+                  0
+                ],
+                "yaw_deg": 76.0,
+                "expression": "neutral"
+              }
+            },
+            "seated": [],
+            "visible_props": [
+              "Otis portable chart",
+              "narrator yellow pencil"
+            ],
+            "empty": false
+          },
+          "qc_actors": [
+            "narrator",
+            "ivy"
+          ],
+          "direction": {
+            "beat_type": "interview",
+            "principal": "narrator",
+            "listeners": [
+              "ivy"
+            ],
+            "camera_move": "drift",
+            "grade_fill": {
+              "energy": 500,
+              "distance": 3,
+              "size": 3.8,
+              "height": 0.65,
+              "color": [
+                1,
+                0.88,
+                0.75
+              ],
+              "exposure": 0
+            },
+            "landmarks": [
+              {
+                "id": "well",
+                "objects": [
+                  "Round12 draw well"
+                ],
+                "min_visible_fraction": 0.25,
+                "min_width": 0.06,
+                "min_height": 0.04
+              }
+            ],
+            "motivation": "front_mcu / chart_point; square-side composition, R10 motion locked"
+          },
+          "behaviour": {
+            "principal": "narrator",
+            "angle_set": [
+              "front_mcu",
+              "side_profile",
+              "over_shoulder",
+              "geography_wide",
+              "reverse"
+            ],
+            "angle": "front_mcu",
+            "camera_axis": [
+              0.7844155915708845,
+              -0.6202355840327924,
+              0
+            ],
+            "camera_elevation": 0.13,
+            "distance": 3.8,
+            "target_offset": [
+              0.14885654016787017,
+              0.18825974197701226,
+              -0.08
+            ],
+            "cut_cue": "ivy_hi",
+            "cut_alignment": "provisional_plan_internal",
+            "actors": {
+              "narrator": {
+                "state": "PERFORMING",
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_explain",
+                    "expression": "happy",
+                    "cue": "ivy_hi",
+                    "arms": {
+                      "0": [
+                        0.22,
+                        -0.6,
+                        -0.68
+                      ],
+                      "1": [
+                        -0.2,
+                        -0.65,
+                        -0.7
+                      ]
+                    }
+                  }
+                ],
+                "action_cue": "ivy_hi \u2014 finish tally",
+                "action_tracks": {
+                  "head": [
+                    [
+                      0,
+                      [
+                        0.008,
+                        0,
+                        0.04000000000000001
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        0.072,
+                        0.048,
+                        0.064
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.016,
+                        -0.04000000000000001,
+                        -0.024
+                      ]
+                    ]
+                  ],
+                  "torso": [
+                    [
+                      0,
+                      [
+                        0.006,
+                        0,
+                        0.028000000000000004
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.014000000000000002,
+                        0.022000000000000002,
+                        0.036
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.010000000000000002,
+                        -0.008,
+                        -0.016
+                      ]
+                    ]
+                  ],
+                  "arm0": [
+                    [
+                      0,
+                      [
+                        0.18,
+                        -0.5,
+                        -0.84
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.09999999999999998,
+                        -0.64,
+                        -0.5359999999999999
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.204,
+                        -0.48,
+                        -0.84
+                      ]
+                    ]
+                  ],
+                  "arm1": [
+                    [
+                      0,
+                      [
+                        -0.2,
+                        -0.62,
+                        -0.72
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.252,
+                        -0.664,
+                        -0.64
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.192,
+                        -0.628,
+                        -0.712
+                      ]
+                    ]
+                  ]
+                },
+                "composition_pose": "chart_point",
+                "composition_arm_base": {
+                  "arm0": [
+                    -0.24,
+                    -0.8,
+                    -0.32
+                  ],
+                  "arm1": [
+                    -0.2,
+                    -0.7,
+                    -0.5
+                  ]
+                }
+              },
+              "ivy": {
+                "state": "LISTENING",
+                "seat_supported": false,
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_neutral",
+                    "expression": "neutral",
+                    "arms": {
+                      "0": [
+                        0.06,
+                        0,
+                        -1
+                      ],
+                      "1": [
+                        -0.06,
+                        0,
+                        -1
+                      ]
+                    }
+                  }
+                ],
+                "breath_rad": 0.0007
+              }
+            },
+            "model": "continuous_v2",
+            "camera_mode": "drift",
+            "drift_px_per_frame": 0.17,
+            "drift_sign": -1,
+            "calibration": "round10",
+            "angle_azimuth": 0,
+            "composition": {
+              "class": "front_mcu",
+              "ordinal": 10,
+              "landmark_object": "Round12 draw well",
+              "scenery_root": "Itlay original scenery",
+              "square_tags": "piazza|plaza|square|pav|cobble|building|facade|house|tree|street|roof|wall|arch|palazzo|shop|balcon|stone|ground|floor|window|door|planter|fountain|town",
+              "forbidden_tags": "canal|waterfront|pier|dock|harbou?r|boat|lagoon|marina|quay|river|gondola|ocean|sea water|water plane|seawall|bridge",
+              "camera_axis": [
+                0.3090169943749474,
+                -0.9510565162951536,
+                0
+              ],
+              "elevations": [
+                0.06,
+                0.14,
+                0.22
+              ],
+              "interaction_mode": "open_two",
+              "rim_azimuth_deg": 5,
+              "source_landmark": "Piazza fountain",
+              "sequence_fit": true,
+              "trial": 3,
+              "interaction_axis": [
+                -0.9961946980917455,
+                -0.08715574274765817
+              ],
+              "camera_offset_deg": -13,
+              "marks": {
+                "narrator": [
+                  0.5947092619573512,
+                  -1.6343870085576864,
+                  0
+                ],
+                "ivy": [
+                  -0.3018659663252198,
+                  -1.7128271770305785,
+                  0
+                ]
+              },
+              "root_yaws": {
+                "narrator": -66.0,
+                "ivy": 76.0
+              },
+              "pair": [
+                "narrator",
+                "ivy"
+              ],
+              "rim_center": [
+                0,
+                0,
+                0
+              ],
+              "rim_radius": 1.08,
+              "locked_camera": {
+                "position": [
+                  1.870690814002209,
+                  -7.1035939414453795,
+                  4.733322598218918
+                ],
+                "target": [
+                  0.10929394606500864,
+                  -1.6825717985630035,
+                  1.655322598218918
+                ],
+                "lens": 124.32979008410686,
+                "azimuth_offset": 0,
+                "sequence_samples": [
+                  0,
+                  5,
+                  10,
+                  13,
+                  17,
+                  22,
+                  27
+                ],
+                "sequence_fit_proof": {
+                  "bad_head": 0,
+                  "bad_face": 0,
+                  "bad_axis": 0,
+                  "min_own": 0.6666666666666667,
+                  "max_external": 0,
+                  "min_scale": 0.18387481570243835,
+                  "min_ratio": 0.8900588552836315,
+                  "bad_backdrop": 0,
+                  "well_pass": 0,
+                  "well_coverage": 0.12955729166666666
+                }
+              }
+            }
+          },
+          "actions": {
+            "socket_tracks": [
+              {
+                "object": "Otis portable chart",
+                "actor": "narrator",
+                "socket": 1,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "object": "narrator yellow pencil",
+                "actor": "narrator",
+                "socket": 0,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0.07
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "camera_fit": {
+        "position": [
+          1.870690814002209,
+          -7.1035939414453795,
+          4.733322598218918
+        ],
+        "target": [
+          0.10929394606500864,
+          -1.6825717985630035,
+          1.655322598218918
+        ],
+        "lens": 124.32979008410686,
+        "azimuth_offset": 0,
+        "sequence_samples": [
+          0,
+          5,
+          10,
+          13,
+          17,
+          22,
+          27
+        ],
+        "sequence_fit_proof": {
+          "bad_head": 0,
+          "bad_face": 0,
+          "bad_axis": 0,
+          "min_own": 0.6666666666666667,
+          "max_external": 0,
+          "min_scale": 0.18387481570243835,
+          "min_ratio": 0.8900588552836315,
+          "bad_backdrop": 0,
+          "well_pass": 0,
+          "well_coverage": 0.12955729166666666
+        }
+      }
+    }
+  ],
+  "selected": {
+    "key": "sh30-2060",
+    "mode": "open_two",
+    "class": "front_mcu",
+    "trial": 0,
+    "frames": 28,
+    "faces": {
+      "narrator": {
+        "min_height": 0.18376022577285767,
+        "safe": true,
+        "external_max": 0,
+        "pass": true
+      },
+      "ivy": {
+        "min_height": 0.19729453325271606,
+        "safe": true,
+        "external_max": 0,
+        "pass": true
+      }
+    },
+    "face_ratio_min": 0.9305561194021291,
+    "framing_pass": true,
+    "full_head_safe": true,
+    "own_face_visible_min": {
+      "narrator": 0.7142857142857143,
+      "ivy": 0.7777777777777778
+    },
+    "own_face_visible_threshold": 0.65,
+    "self_clear": true,
+    "legacy_narrator_24_percent": false,
+    "axis_pass": true,
+    "min_head_to_partner": 0.8705898597836494,
+    "min_body_to_partner": 0.9510565027594566,
+    "camera_axis_dot_range": [
+      0.1297564059495926,
+      0.13139553368091583
+    ],
+    "camera_axis_pass": true,
+    "landmark_samples": [
+      {
+        "frame": 2060,
+        "screen": {
+          "pass": false,
+          "coverage": 0.038411458333333336,
+          "width": 0.84375,
+          "height": 0.33333333333333337,
+          "central_fraction": 0.3898305084745763,
+          "feature_counts": {
+            "rim": 32,
+            "opening": 0,
+            "shaft": 7,
+            "structure": 20
+          },
+          "grid": [
+            32,
+            48
+          ]
+        },
+        "pixels": {
+          "pass": false,
+          "rim_opening_rgb_distance": 0.0,
+          "feature_rgb_means": {
+            "rim": [
+              206.625,
+              198.65625,
+              184.71875
+            ],
+            "shaft": [
+              149.0,
+              147.85714285714286,
+              139.28571428571428
+            ],
+            "structure": [
+              212.15,
+              146.6,
+              71.25
+            ]
+          }
+        }
+      },
+      {
+        "frame": 2074,
+        "screen": {
+          "pass": false,
+          "coverage": 0.039713541666666664,
+          "width": 0.84375,
+          "height": 0.31250000000000006,
+          "central_fraction": 0.3442622950819672,
+          "feature_counts": {
+            "rim": 29,
+            "opening": 0,
+            "shaft": 7,
+            "structure": 25
+          },
+          "grid": [
+            32,
+            48
+          ]
+        },
+        "pixels": {
+          "pass": false,
+          "rim_opening_rgb_distance": 0.0,
+          "feature_rgb_means": {
+            "rim": [
+              207.17241379310346,
+              199.41379310344828,
+              186.24137931034483
+            ],
+            "shaft": [
+              146.57142857142858,
+              143.71428571428572,
+              133.71428571428572
+            ],
+            "structure": [
+              208.24,
+              143.36,
+              67.72
+            ]
+          }
+        }
+      },
+      {
+        "frame": 2087,
+        "screen": {
+          "pass": false,
+          "coverage": 0.039713541666666664,
+          "width": 0.84375,
+          "height": 0.33333333333333337,
+          "central_fraction": 0.3114754098360656,
+          "feature_counts": {
+            "rim": 36,
+            "opening": 0,
+            "shaft": 6,
+            "structure": 19
+          },
+          "grid": [
+            32,
+            48
+          ]
+        },
+        "pixels": {
+          "pass": false,
+          "rim_opening_rgb_distance": 0.0,
+          "feature_rgb_means": {
+            "rim": [
+              208.63888888888889,
+              200.63888888888889,
+              186.91666666666666
+            ],
+            "shaft": [
+              145.33333333333334,
+              142.66666666666666,
+              132.0
+            ],
+            "structure": [
+              212.78947368421052,
+              147.47368421052633,
+              72.63157894736842
+            ]
+          }
+        }
+      }
+    ],
+    "landmark_recognition_proxy_pass": false,
+    "backdrop_pass": true,
+    "max_near_black": 0.03279320987654321,
+    "pass": true,
+    "still_sha256": {
+      "frame_02087.png": "75277006848dd51e783e0a056ecc716e19d8cea54318dad46f199b63e5a55698",
+      "frame_02074.png": "d560acafc3fb69f61cce0c33e0bf2b37388f2a699d4d270356856f1b304f5b18",
+      "frame_02060.png": "e465f02ac0591b0139ef0860ea9c4e1f1bf02c578f21db1249ba33b7cfa12a3c"
+    },
+    "task": {
+      "key": "sh30-2060",
+      "shot": "sh30",
+      "start": 2060,
+      "end": 2088,
+      "unit_start": 2060,
+      "unit_end": 2088,
+      "sentence_ids": [
+        30
+      ],
+      "stage": {
+        "unit": "declared",
+        "setup_ids": [
+          14
+        ],
+        "segment_performance": true,
+        "declared_scene": {
+          "standing": {
+            "narrator": {
+              "position": [
+                -0.25155497193768317,
+                -1.4273559808588154,
+                0
+              ],
+              "yaw_deg": 77.0,
+              "expression": "happy"
+            },
+            "ivy": {
+              "position": [
+                0.49559105163112604,
+                -1.3619891737980718,
+                0
+              ],
+              "yaw_deg": -67.0,
+              "expression": "neutral"
+            }
+          },
+          "seated": [],
+          "visible_props": [
+            "Otis portable chart",
+            "narrator yellow pencil"
+          ],
+          "empty": false
+        },
+        "qc_actors": [
+          "narrator",
+          "ivy"
+        ],
+        "direction": {
+          "beat_type": "interview",
+          "principal": "narrator",
+          "listeners": [
+            "ivy"
+          ],
+          "camera_move": "drift",
+          "grade_fill": {
+            "energy": 500,
+            "distance": 3,
+            "size": 3.8,
+            "height": 0.65,
+            "color": [
+              1,
+              0.88,
+              0.75
+            ],
+            "exposure": 0
+          },
+          "landmarks": [
+            {
+              "id": "well",
+              "objects": [
+                "Round12 draw well"
+              ],
+              "min_visible_fraction": 0.25,
+              "min_width": 0.06,
+              "min_height": 0.04
+            }
+          ],
+          "motivation": "front_mcu / chart_point; square-side composition, R10 motion locked"
+        },
+        "behaviour": {
+          "principal": "narrator",
+          "angle_set": [
+            "front_mcu",
+            "side_profile",
+            "over_shoulder",
+            "geography_wide",
+            "reverse"
+          ],
+          "angle": "front_mcu",
+          "camera_axis": [
+            0.7844155915708845,
+            -0.6202355840327924,
+            0
+          ],
+          "camera_elevation": 0.13,
+          "distance": 3.8,
+          "target_offset": [
+            0.14885654016787017,
+            0.18825974197701226,
+            -0.08
+          ],
+          "cut_cue": "ivy_hi",
+          "cut_alignment": "provisional_plan_internal",
+          "actors": {
+            "narrator": {
+              "state": "PERFORMING",
+              "holds": [
+                {
+                  "start": 0,
+                  "pose": "stand_explain",
+                  "expression": "happy",
+                  "cue": "ivy_hi",
+                  "arms": {
+                    "0": [
+                      0.22,
+                      -0.6,
+                      -0.68
+                    ],
+                    "1": [
+                      -0.2,
+                      -0.65,
+                      -0.7
+                    ]
+                  }
+                }
+              ],
+              "action_cue": "ivy_hi \u2014 finish tally",
+              "action_tracks": {
+                "head": [
+                  [
+                    0,
+                    [
+                      0.008,
+                      0,
+                      0.04000000000000001
+                    ]
+                  ],
+                  [
+                    0.48,
+                    [
+                      0.072,
+                      0.048,
+                      0.064
+                    ]
+                  ],
+                  [
+                    1,
+                    [
+                      -0.016,
+                      -0.04000000000000001,
+                      -0.024
+                    ]
+                  ]
+                ],
+                "torso": [
+                  [
+                    0,
+                    [
+                      0.006,
+                      0,
+                      0.028000000000000004
+                    ]
+                  ],
+                  [
+                    0.48,
+                    [
+                      -0.014000000000000002,
+                      0.022000000000000002,
+                      0.036
+                    ]
+                  ],
+                  [
+                    1,
+                    [
+                      0.010000000000000002,
+                      -0.008,
+                      -0.016
+                    ]
+                  ]
+                ],
+                "arm0": [
+                  [
+                    0,
+                    [
+                      0.18,
+                      -0.5,
+                      -0.84
+                    ]
+                  ],
+                  [
+                    0.48,
+                    [
+                      -0.09999999999999998,
+                      -0.64,
+                      -0.5359999999999999
+                    ]
+                  ],
+                  [
+                    1,
+                    [
+                      0.204,
+                      -0.48,
+                      -0.84
+                    ]
+                  ]
+                ],
+                "arm1": [
+                  [
+                    0,
+                    [
+                      -0.2,
+                      -0.62,
+                      -0.72
+                    ]
+                  ],
+                  [
+                    0.48,
+                    [
+                      -0.252,
+                      -0.664,
+                      -0.64
+                    ]
+                  ],
+                  [
+                    1,
+                    [
+                      -0.192,
+                      -0.628,
+                      -0.712
+                    ]
+                  ]
+                ]
+              },
+              "composition_pose": "chart_point",
+              "composition_arm_base": {
+                "arm0": [
+                  -0.24,
+                  -0.8,
+                  -0.32
+                ],
+                "arm1": [
+                  -0.2,
+                  -0.7,
+                  -0.5
+                ]
+              }
+            },
+            "ivy": {
+              "state": "LISTENING",
+              "seat_supported": false,
+              "holds": [
+                {
+                  "start": 0,
+                  "pose": "stand_neutral",
+                  "expression": "neutral",
+                  "arms": {
+                    "0": [
+                      0.06,
+                      0,
+                      -1
+                    ],
+                    "1": [
+                      -0.06,
+                      0,
+                      -1
+                    ]
+                  }
+                }
+              ],
+              "breath_rad": 0.0007
+            }
+          },
+          "model": "continuous_v2",
+          "camera_mode": "drift",
+          "drift_px_per_frame": 0.17,
+          "drift_sign": -1,
+          "calibration": "round10",
+          "angle_azimuth": 0,
+          "composition": {
+            "class": "front_mcu",
+            "ordinal": 10,
+            "landmark_object": "Round12 draw well",
+            "scenery_root": "Itlay original scenery",
+            "square_tags": "piazza|plaza|square|pav|cobble|building|facade|house|tree|street|roof|wall|arch|palazzo|shop|balcon|stone|ground|floor|window|door|planter|fountain|town",
+            "forbidden_tags": "canal|waterfront|pier|dock|harbou?r|boat|lagoon|marina|quay|river|gondola|ocean|sea water|water plane|seawall|bridge",
+            "camera_axis": [
+              -0.13917310096006547,
+              -0.9902680687415704,
+              0
+            ],
+            "elevations": [
+              0.06,
+              0.14,
+              0.22
+            ],
+            "interaction_mode": "open_two",
+            "rim_azimuth_deg": 5,
+            "source_landmark": "Piazza fountain",
+            "sequence_fit": true,
+            "trial": 0,
+            "interaction_axis": [
+              0.9961946980917455,
+              0.08715574274765817
+            ],
+            "camera_offset_deg": -13,
+            "marks": {
+              "narrator": [
+                -0.25155497193768317,
+                -1.4273559808588154,
+                0
+              ],
+              "ivy": [
+                0.49559105163112604,
+                -1.3619891737980718,
+                0
+              ]
+            },
+            "root_yaws": {
+              "narrator": 77.0,
+              "ivy": -67.0
+            },
+            "pair": [
+              "narrator",
+              "ivy"
+            ],
+            "rim_center": [
+              0,
+              0,
+              0
+            ],
+            "rim_radius": 1.08,
+            "locked_camera": {
+              "position": [
+                1.0552217773694688,
+                -5.603081785606689,
+                4.939322538614273
+              ],
+              "target": [
+                0.16120150685310364,
+                -1.3970471024513245,
+                2.015322538614273
+              ],
+              "lens": 100.47095436133118,
+              "azimuth_offset": 20,
+              "sequence_samples": [
+                0,
+                5,
+                10,
+                13,
+                17,
+                22,
+                27
+              ],
+              "sequence_fit_proof": {
+                "bad_head": 0,
+                "bad_face": 0,
+                "bad_axis": 0,
+                "min_own": 0.7333333333333334,
+                "max_external": 0,
+                "min_scale": 0.18376022577285767,
+                "min_ratio": 0.9305561194021291,
+                "bad_backdrop": 0,
+                "well_pass": 0,
+                "well_coverage": 0.11848958333333334
+              }
+            }
+          }
+        },
+        "actions": {
+          "socket_tracks": [
+            {
+              "object": "Otis portable chart",
+              "actor": "narrator",
+              "socket": 1,
+              "rotation_deg": [
+                0,
+                0,
+                0
+              ],
+              "offset": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "object": "narrator yellow pencil",
+              "actor": "narrator",
+              "socket": 0,
+              "rotation_deg": [
+                0,
+                0,
+                0
+              ],
+              "offset": [
+                0,
+                0,
+                0.07
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "camera_fit": {
+      "position": [
+        1.0552217773694688,
+        -5.603081785606689,
+        4.939322538614273
+      ],
+      "target": [
+        0.16120150685310364,
+        -1.3970471024513245,
+        2.015322538614273
+      ],
+      "lens": 100.47095436133118,
+      "azimuth_offset": 20,
+      "sequence_samples": [
+        0,
+        5,
+        10,
+        13,
+        17,
+        22,
+        27
+      ],
+      "sequence_fit_proof": {
+        "bad_head": 0,
+        "bad_face": 0,
+        "bad_axis": 0,
+        "min_own": 0.7333333333333334,
+        "max_external": 0,
+        "min_scale": 0.18376022577285767,
+        "min_ratio": 0.9305561194021291,
+        "bad_backdrop": 0,
+        "well_pass": 0,
+        "well_coverage": 0.11848958333333334
+      }
+    }
+  }
+}
