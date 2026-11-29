@@ -739,6 +739,18 @@ def stage_pair_v7(task,trial,prior=None):
         p["static_roll_deg"]=sign*([0,0,0,0,0,8,12,12,0,8,12,12][j])
     return t
 
+def evaluated_standing_sole_vertices(actor):
+    """Full evaluated low-sole vertex footprint for both locked leg groups."""
+    from r6_character import mesh_points,dominant_group
+    v=mesh_points(actor.body);feet=[]
+    for b in actor.legs:
+        ids=[i.index for i in actor.body.data.vertices if dominant_group(actor.body,i)==b.name]
+        assert ids
+        low=min(v[i].z for i in ids)
+        feet.append([v[i] for i in ids if v[i].z<=low+.025])
+    assert len(feet)==2 and all(feet)
+    return feet
+
 def build_interaction_support(policy,actors=None):
     if not policy.get("support"):return
     import bpy
@@ -748,14 +760,14 @@ def build_interaction_support(policy,actors=None):
     root=bpy.data.objects[policy["scenery_root"]]
     dims=tuple(q["dimensions"])
     if q.get("evaluated_sole_support"):
-        from character_motion import soles
         assert actors is not None and z>0
-        a=actors[q["actor"]];feet=soles(a)
-        assert len(feet)==2 and max(abs(v.z-z) for v in feet)<=.055,("standing foot plane",list(map(tuple,feet)),z)
-        # A footprint based on the actual evaluated sole centres, with
-        # positive edge allowance rather than an arbitrary wide platform.
-        lo=[min(v[k] for v in feet)-.27 for k in range(2)]
-        hi=[max(v[k] for v in feet)+.27 for k in range(2)]
+        feet=evaluated_standing_sole_vertices(actors[q["actor"]])
+        err=max(abs(min(v.z for v in foot)-z) for foot in feet)
+        assert err<=.055,("standing foot plane error",err,z)
+        # Fit the physical platform to the full measured sole footprints.
+        pts=[v for foot in feet for v in foot]
+        lo=[min(v[k] for v in pts)-.08 for k in range(2)]
+        hi=[max(v[k] for v in pts)+.08 for k in range(2)]
         x,y=[(lo[k]+hi[k])/2 for k in range(2)]
         dims=(hi[0]-lo[0],hi[1]-lo[1],z)
     cube("Piazza cobblestone interview step",(x,y,z/2),dims,mat,root,bevel=.015 if q.get("evaluated_sole_support") else .025)
@@ -787,7 +799,7 @@ def fit_sequence_v7(scene,cam,actors,spec,frame,sample_pose,n):
     proof=[]
     for j in idx:
         sample_pose(j);q=physical_clearance(actors,p);a=axis_measure(actors,cam,p)
-        proof.append({"index":j,"inter_actor":q["inter_actor_triangle_pairs"],"actor_well":q["actor_well_triangle_pairs"],"gap":a["face_center_gap"],"axis_pass":a["pass"],"head3d":partner_facing_3d(actors,p) if p.get("support") or p.get("require_3d_facing") else 1.,"physical_pass":q["pass"],"seat_support":{k:v for k,v in q.items() if k.startswith("seat") or k.startswith("other_actor_seat")},"collision_details":{"inter_actor":q.get("inter_actor_details",[]),"actor_well":q.get("actor_well_details",[]),"fixtures":q.get("seat_fixture_details",[])}})
+        proof.append({"index":j,"inter_actor":q["inter_actor_triangle_pairs"],"actor_well":q["actor_well_triangle_pairs"],"gap":a["face_center_gap"],"axis_pass":a["pass"],"head3d":partner_facing_3d(actors,p) if p.get("support") or p.get("require_3d_facing") else 1.,"physical_pass":q["pass"],"seat_support":{k:v for k,v in q.items() if k.startswith("seat") or k.startswith("other_actor_seat") or k.startswith("standing_support") or k.startswith("standing_sole")},"collision_details":{"inter_actor":q.get("inter_actor_details",[]),"actor_well":q.get("actor_well_details",[]),"fixtures":q.get("seat_fixture_details",[])}})
     if any(x["inter_actor"] or x["actor_well"] or not x.get("physical_pass",True) or x["gap"]<.30 or not x["axis_pass"] or x["head3d"]<.72 for x in proof):
         import json
         print("R12_PHYSICAL_REJECT "+json.dumps(proof),flush=True)
@@ -1121,13 +1133,12 @@ def complete_physical_clearance(actors,policy):
         out["pass"]=out["pass"] and fp==0 and sp==0 and support_ok
     q=policy.get("support")
     if q and q.get("evaluated_sole_support"):
-        from character_motion import soles
         cid=q["actor"];other=l if cid==h else h
         step=bpy.data.objects.get("Piazza cobblestone interview step")
         assert step is not None
-        lo,hi=box(step);feet=soles(actors[cid])
-        foot_error=max(abs(v.z-hi.z) for v in feet)
-        foot_inside=all(lo.x+.04<=v.x<=hi.x-.04 and lo.y+.04<=v.y<=hi.y-.04 for v in feet)
+        lo,hi=box(step);feet=evaluated_standing_sole_vertices(actors[cid])
+        foot_error=max(abs(min(v.z for v in foot)-hi.z) for foot in feet)
+        foot_inside=all(lo.x+.04<=v.x<=hi.x-.04 and lo.y+.04<=v.y<=hi.y-.04 for foot in feet for v in foot)
         other_pairs,other_details=overlap(objects[other],meshes(step))
         well_pairs,well_details=overlap(meshes(step),wm)
         # Check physical steps against other seat fixtures as well.
