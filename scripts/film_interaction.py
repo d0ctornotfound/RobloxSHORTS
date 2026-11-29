@@ -10,22 +10,25 @@ def stage_pair(task,trial):
     h=b["principal"];l=next(k for k,a in b["actors"].items() if a["state"]=="LISTENING")
     # A declared location and pair axis, independent of the camera angle.
     # Adjacent shots in the same interview keep the same physical marks.
-    mode=p["interaction_mode"];rad=rotate((0,-1),p["rim_azimuth_deg"]+[0,-8,8,0][trial]);axis=(-rad[1],rad[0])
-    rr=[1.39,1.49,1.34,1.60][trial]
-    sep=([1.50,1.72,1.86,1.35] if mode.endswith("single") else [.86,1.00,.76,1.13] if mode.startswith("ots") else [.78,.88,.68,.98])[trial]
+    mode=p["interaction_mode"];rad=rotate((0,-1),p["rim_azimuth_deg"]+[0,-12,12,0][trial]);axis=(-rad[1],rad[0])
+    # Mirror the single/OTS staging to expose the unobstructed side of a locked gesture.
+    # Keep the first three compositions on the same screen-direction side.
+    if trial in (1,3) and (i>=3 and mode!="wide"):axis=tuple(-v for v in axis)
+    rr=[1.40,1.58,1.33,1.68][trial]
+    sep=([1.70,1.85,1.55,1.95] if mode.endswith("single") else [.72,.84,.66,.96] if mode.startswith("ots") else [.54,.62,.45,.70] if mode=="wide" else [.75,.84,.68,.90])[trial]
     mid=tuple(v*rr for v in rad)
     hp=[mid[j]-axis[j]*sep/2 for j in range(2)]+[0]
     lp=[mid[j]+axis[j]*sep/2 for j in range(2)]+[0]
     # Modest theatrical open-out (15 degrees or less), never camera-facing address.
-    open_deg=[16,18,17,18][trial]
+    open_deg=[18,19,16,19][trial]
     hv=norm(tuple(axis[j]*math.cos(math.radians(open_deg))+rad[j]*math.sin(math.radians(open_deg)) for j in range(2)))
     lv=norm(tuple(-axis[j]*math.cos(math.radians(open_deg))+rad[j]*math.sin(math.radians(open_deg)) for j in range(2)))
     sc=s["declared_scene"];sc["standing"][h].update(position=hp,yaw_deg=yaw(hv))
     if l in sc["standing"]:sc["standing"][l].update(position=lp,yaw_deg=yaw(lv))
     else:sc.setdefault("seat_marks",{})[l]={"xyz":lp,"yaw_deg":yaw(lv)}
-    offset={"profile":0,"open_two":-13,"wide":0,"ots_listener":32,"ots_speaker":-32,"speaker_single":62,"listener_single":-62}[mode]
+    offset={"profile":0,"open_two":-13,"wide":15,"ots_listener":32,"ots_speaker":-32,"speaker_single":62,"listener_single":-62}[mode]
     ca=norm(tuple(rad[j]*math.cos(math.radians(offset))+axis[j]*math.sin(math.radians(offset)) for j in range(2)))
-    p.update(trial=trial,interaction_axis=list(axis),camera_axis=[*ca,0],camera_offset_deg=offset,marks={h:hp,l:lp},root_yaws={h:yaw(hv),l:yaw(lv)},pair=[h,l],rim_center=[0,0,0],rim_radius=1.08)
+    p.update(sequence_fit=True,trial=trial,interaction_axis=list(axis),camera_axis=[*ca,0],camera_offset_deg=offset,marks={h:hp,l:lp},root_yaws={h:yaw(hv),l:yaw(lv)},pair=[h,l],rim_center=[0,0,0],rim_radius=1.08)
     p.pop("locked_camera",None)
     return t
 
@@ -239,3 +242,158 @@ def fit(scene,cam,actors,spec,frame):
     probes=[Vector((x,y,z)) for x in (-1.2,0,1.2) for y in (-1.2,0,1.2) for z in (.25,.85)]
     f={"position":list(pos),"target":list(target),"lens":lens,"azimuth_offset":off,"score":list(rank)}
     return dict(position=pos,target=target,lens=lens,selected_angle=off,probes=probes,composition_fit=f)
+
+def fit_sequence(scene,cam,actors,spec,frame,sample_pose,n):
+    """Multi-pose static fit; exact locked drift is replayed for shortlist checks.
+    No motion keys, pose bases, timing or drift settings are changed."""
+    import numpy as np
+    import bpy
+    from mathutils import Vector
+    from film_direction import face_points,face_facing
+    from library_camera import project
+    from saying_hi_correction import meshes,object_visibility
+    from film_composition import backdrop
+    from film_behaviour import camera_calibrated
+    p=spec["composition"];h,l=p["pair"];mode=p["interaction_mode"];single=mode.endswith("single")
+    focus=l if mode in ("listener_single","ots_speaker") else h
+    other=l if focus==h else h
+    required=[focus] if single else [h,l]
+    readable=[focus] if single or mode.startswith("ots") else required
+    own_min=.80 if single else .72 if mode.startswith("ots") else .65
+    idx=sorted(set(round((n-1)*v) for v in (0,.18,.36,.48,.62,.82,1)))
+    # Exact evaluated vertices at sampled gesture poses, not a front-facing proxy.
+    snaps=[]
+    for j in idx:
+        sample_pose(j)
+        snaps.append({k:{"face":np.asarray([tuple(v) for v in face_points(actors[k])]),"head":np.asarray([tuple(v) for v in head_points(actors[k])])} for k in (h,l)})
+    sample_pose(0)
+    hc={k:np.concatenate([s[k]["head"] for s in snaps]) for k in (h,l)}
+    target0=np.mean([(v.min(axis=0)+v.max(axis=0))/2 for k,v in hc.items() if k in required],axis=0)
+    well=bpy.data.objects[p["landmark_object"]];wm=meshes(well)
+    wp=np.asarray([tuple(o.matrix_world@Vector(v)) for o in wm for v in o.bound_box])
+    op=np.asarray([tuple(o.matrix_world@Vector(v)) for o in wm if "opening" in o.name.lower() or "rim" in o.name.lower() for v in o.bound_box])
+    base=p["camera_axis"][:2];axis=np.asarray((*p["interaction_axis"],0))
+    mid=np.mean([p["marks"][h],p["marks"][l]],axis=0)
+    # Horizontal sensor fit: exact perspective projection, vectorized.
+    sw=float(cam.data.sensor_width);aspect=scene.render.resolution_x/scene.render.resolution_y
+    if cam.data.sensor_fit=="VERTICAL":sw=float(cam.data.sensor_height)*aspect
+    def view(points,pos,right,up,forward):
+        a=points-pos;d=a@forward
+        if np.min(d)<=.01:return None
+        return np.column_stack(((a@right)/d,(a@up)/d))
+    def bounds(v,lens):
+        q=v*np.asarray((lens/sw,lens/sw*aspect))+.5
+        return np.array((q[:,0].min(),q[:,0].max(),q[:,1].min(),q[:,1].max()))
+    def area(b):
+        return max(0,min(1,b[1])-max(0,b[0]))*max(0,min(1,b[3])-max(0,b[2]))
+    def crop(b,m=.045):return max(0,m-b[0])+max(0,b[1]-1+m)+max(0,m-b[2])+max(0,b[3]-1+m)
+    def axis_deficit(a):
+        if mode in ("profile","wide"):return max(0,abs(a)-.33)
+        if mode=="open_two":return max(0,abs(a)-.53)
+        return max(0,.40-a*(1 if mode in ("ots_listener","speaker_single") else -1))
+    candidates=[]
+    offs=(-32,-24,-16,-8,0,8,16,24,32) if single else (-20,-12,-6,0,6,12,20)
+    for off in offs:
+        v=np.asarray((*rotate(base,off),0.));lat=np.asarray((-v[1],v[0],0.))
+        for dist in (2.4,3.2,4.3,5.7):
+            for elev in (.02,.14,.27,.40,.54,.68):
+                for drop in ((-.10,.04,.18,.32) if single else (.06,.24,.42,.60,.78)):
+                    for side in (-.32,-.16,0,.16,.32):
+                        target=target0+lat*side-np.asarray((0,0,drop))
+                        pos=target+v*dist+np.asarray((0,0,elev*dist))
+                        cp=pos-mid;cp[2]=0;ad=axis_deficit(float(cp@axis/np.linalg.norm(cp)))
+                        if ad>.025:continue
+                        forward=target-pos;forward/=np.linalg.norm(forward)
+                        right=np.cross(forward,np.asarray((0,0,1.)));right/=np.linalg.norm(right);up=np.cross(right,forward)
+                        hv={k:view(hc[k],pos,right,up,forward) for k in (h,l)}
+                        fv={k:[view(s[k]["face"],pos,right,up,forward) for s in snaps] for k in (h,l)}
+                        if any(hv[k] is None or any(q is None for q in fv[k]) for k in required):continue
+                        unit={k:[float(np.ptp(q[:,1]))*aspect/sw for q in fv[k]] for k in required}
+                        denom=min(min(v) for v in unit.values())
+                        if denom<=1e-8:continue
+                        wv=view(wp,pos,right,up,forward);ov=view(op,pos,right,up,forward)
+                        if wv is None or ov is None:continue
+                        for want in ((.249,.260,.278,.300) if single else (.184,.190,.200,.215)):
+                            lens=want/denom
+                            if not 12<=lens<=125:continue
+                            hb={k:bounds(hv[k],lens) for k in required}
+                            hs=sum(crop(b) for b in hb.values())
+                            fb={k:[bounds(q,lens) for q in fv[k]] for k in required}
+                            fs=sum(max(crop(b) for b in vs) for vs in fb.values())
+                            ratio=1 if single else min(min(a,b)/max(a,b) for a,b in zip(unit[h],unit[l]))
+                            scale_def=max(0,.70-ratio)
+                            other_pen=0
+                            if single and hv[other] is not None:
+                                oh= bounds(hv[other],lens);other_pen=area(oh)/max(1e-8,(oh[1]-oh[0])*(oh[3]-oh[2]))
+                            if not single:
+                                a,z=hb[h],hb[l];other_pen=max(0,min(a[1],z[1])-max(a[0],z[0]))*max(0,min(a[3],z[3])-max(a[2],z[2]))
+                            w=bounds(wv,lens);o=bounds(ov,lens)
+                            well_def=max(0,.20-area(w))+max(0,.05-area(o))
+                            # A central opening can be above or below the heads; prefer its
+                            # visible region rather than camera elevation for its own sake.
+                            well_def+=.25*max(0,abs((o[0]+o[1])/2-.5)-.28)
+                            facing=0
+                            for k in readable:
+                                for s in snaps:
+                                    f=s[k]["face"];normal=np.cross(f[1]-f[0],f[3]-f[0]);normal/=np.linalg.norm(normal)
+                                    to=pos-f.mean(axis=0);to/=np.linalg.norm(to)
+                                    facing=max(facing,max(0,(.42 if single or mode.startswith("ots") else .15)-float(normal@to)))
+                            score=5000*hs+2000*fs+2500*ad+500*scale_def+300*other_pen+300*facing+200*well_def
+                            candidates.append((score,tuple(pos),tuple(target),float(lens),off,elev,dist))
+    if not candidates:raise RuntimeError("no multi-pose camera candidates")
+    # Diverse shortlist: retain different elevations/azimuths before filling
+    # from lowest envelope errors. Real evaluated ray visibility breaks ties.
+    ordered=sorted(candidates,key=lambda x:x[0]);short=[];seen=set();chosen=set()
+    for c in ordered:
+        key=(c[4],c[5])
+        if key in seen:continue
+        seen.add(key);short.append(c);chosen.add(c)
+        if len(short)>=24:break
+    for c in ordered:
+        if c in chosen:continue
+        short.append(c)
+        if len(short)>=40:break
+    probes=[Vector((x,y,z)) for x in (-1.2,0,1.2) for y in (-1.2,0,1.2) for z in (.25,.85)]
+    records=[{"candidate":c,"bad_head":0,"bad_face":0,"bad_axis":0,"min_own":1.,"max_external":0,"min_scale":1.,"min_ratio":1.,"bad_backdrop":0,"well_pass":0,"well_coverage":0.} for c in short]
+    def place(c,j):
+        _,pos,target,lens,off,_,_=c
+        state=dict(position=Vector(pos),target=Vector(target),lens=lens,selected_angle=off,probes=probes)
+        camera_calibrated(scene,cam,actors,spec,frame,state,j,n)
+    # Evaluate all candidate cameras at the same deterministic sample poses.
+    for j in idx:
+        sample_pose(j)
+        for r in records:
+            place(r["candidate"],j)
+            heads=head_bounds(scene,cam,actors,p)
+            r["bad_head"]+=sum(not heads[k]["safe"] for k in required)
+            a=axis_measure(actors,cam,p);r["bad_axis"]+=not a["pass"] or axis_deficit(a["camera_axis_dot"])>.025
+            q={k:object_visibility(scene,cam,[actors[k].face],7,meshes(actors[k].root)) for k in required}
+            own={k:object_visibility(scene,cam,[actors[k].face],7) for k in readable}
+            r["max_external"]=max(r["max_external"],max(x["blocked"] for x in q.values()))
+            r["min_own"]=min(r["min_own"],min(x["visible_fraction"] for x in own.values()))
+            heights={k:project(scene,cam,face_points(actors[k])) for k in (h,l)}
+            heights={k:max(0,b[3]-b[2]) for k,b in heights.items()}
+            r["min_scale"]=min(r["min_scale"],min(heights[k] for k in required))
+            r["bad_face"]+=sum(not x["safe"] for x in q.values())
+            if not single:r["min_ratio"]=min(r["min_ratio"],min(heights.values())/max(1e-8,max(heights.values())))
+            if single and heads[other]["safe"]:r["bad_face"]+=1
+            if j==idx[len(idx)//2]:
+                r["bad_backdrop"]+=not backdrop(scene,cam,p)["pass"]
+                lm=landmark_screen(scene,cam,p);r["well_pass"]+=lm["pass"];r["well_coverage"]+=lm["coverage"]
+    def quality(r):
+        return (bool(r["bad_backdrop"]),bool(r["bad_axis"]),bool(r["bad_head"]),bool(r["bad_face"]),r["min_scale"]<(.24 if single else .18),r["min_ratio"]<.67 if not single else False,r["max_external"]>0,r["min_own"]<own_min)
+    def rank(r):
+        return (sum(quality(r)),quality(r),r["bad_head"]+r["bad_face"],r["max_external"],max(0,own_min-r["min_own"]),-r["well_pass"],-r["well_coverage"],r["candidate"][0])
+    finalists=sorted(records,key=rank)[:12]
+    # Actual feature visibility at the same three frames as the preflight stills.
+    for j in sorted(set((0,n-1))):
+        sample_pose(j)
+        for r in finalists:
+            place(r["candidate"],j)
+            lm=landmark_screen(scene,cam,p);r["well_pass"]+=lm["pass"];r["well_coverage"]+=lm["coverage"]
+    def final_rank(r):
+        return (sum(quality(r)),quality(r),r["bad_head"]+r["bad_face"],r["max_external"],max(0,own_min-r["min_own"]),-r["well_pass"],-r["well_coverage"],r["candidate"][0])
+    best=min(finalists,key=final_rank);_,pos,target,lens,off,_,_=best["candidate"]
+    sample_pose(0)
+    proof={k:v for k,v in best.items() if k!="candidate"}
+    return {"position":list(pos),"target":list(target),"lens":lens,"azimuth_offset":off,"sequence_samples":idx,"sequence_fit_proof":proof}

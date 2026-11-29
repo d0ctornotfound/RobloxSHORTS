@@ -155,6 +155,20 @@ def main():
         camera_search={"selected":best["override"],"candidates":[{k:(sorted(v) if k=="blockers" else v) for k,v in q.items() if k not in ("state","spec")} for q in trials]}
         spec["direction"]={**raw,**best["override"]};spec["direction"].pop("camera_candidates")
         print("CAMERA_SEARCH",json.dumps(camera_search),flush=True)
+    if a.preflight and interaction.get("sequence_fit") and not interaction.get("locked_camera"):
+        from film_interaction import fit_sequence
+        assert behaviour and not spec.get("walk") and not spec.get("actors")
+        def sample_interaction_pose(ix):
+            gf=unit_start+ix;shot=next(s for s in plan["shots"] if round(s["edit_in"]*30)<=gf<round(s["edit_out"]*30))
+            n=int(shot["sentence_ids"][0]);u=(gf-round(shot["edit_in"]*30))/max(1,round(shot["edit_out"]*30)-round(shot["edit_in"]*30)-1);t=ix/30
+            scene.frame_set(gf+1);d.update(n,u,t,ix,gf/30>=shot["audio_out"])
+            if action_tracks:action_tracks.before_performance(ix)
+            behaviour_apply(d.actors,behaviour,ix,unit_end-unit_start,gf/30,pose_signature)
+            if action_tracks:action_tracks.after_performance(ix)
+            if spec.get("direction",{}).get("hand_props"):directed_hand_props(d.actors,spec["direction"],t)
+            bpy.context.view_layer.update()
+        interaction["locked_camera"]=fit_sequence(scene,cam,d.actors,behaviour,frame,sample_interaction_pose,unit_end-unit_start)
+        print("SEQUENCE_CAMERA_FIT",json.dumps(interaction["locked_camera"]),flush=True)
     for gf in range(unit_start,end):
         shot=next(s for s in plan["shots"] if round(s["edit_in"]*30)<=gf<round(s["edit_out"]*30))
         n=int(shot["sentence_ids"][0]);u=(gf-round(shot["edit_in"]*30))/max(1,round(shot["edit_out"]*30)-round(shot["edit_in"]*30)-1);t=(gf-unit_start)/30

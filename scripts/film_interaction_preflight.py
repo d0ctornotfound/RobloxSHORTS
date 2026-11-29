@@ -60,15 +60,17 @@ def main():
         t=json.loads(a.task);trials=[]
         # Reuse an exact prior native still only if it meets the stronger gate.
         # Preserve all bytes and document source; no new pixel claims.
-        oldroot=Path("assets/saying_hi_review/round12_pilot/preflight/iteration2")/("composition-"+t["key"])
+        oldroot=Path("assets/saying_hi_review/round12_pilot/preflight/iteration3")/("composition-"+t["key"])
         if (oldroot/"selection.json").exists():
             old=read(oldroot/"selection.json").get("selected")
             if old and old["pass"]:
                 u=old["task"];d=oldroot/f'trial-{old["trial"]}';m=read(d/"manifest.json");q=assess(m,u)
                 if q["pass"]:
-                    dest=out/d.name;shutil.copytree(d,dest,dirs_exist_ok=True)
-                    q.update(task=u,camera_fit=old["camera_fit"],still_sha256={x.name:sha(x) for x in dest.glob("frame_*.png")},reused_from=str(d))
-                    write(out/"selection.json",{"key":t["key"],"trials":[q],"selected":q});return
+                    dest=out/("trial-"+str(10+old["trial"]));shutil.copytree(d,dest,dirs_exist_ok=True)
+                    q.update(trial=10+old["trial"],task=u,camera_fit=old["camera_fit"],still_sha256={x.name:sha(x) for x in dest.glob("frame_*.png")},reused_from=str(d))
+                    if q["landmark_recognition_proxy_pass"] or q["mode"].endswith("single"):
+                        write(out/"selection.json",{"key":t["key"],"trials":[q],"selected":q});return
+                    trials.append(q)
         for i in range(4):
             u=stage_pair(t,i);d=out/f"trial-{i}";d.mkdir(exist_ok=True)
             with (d/"render.log").open("w") as f:
@@ -77,10 +79,10 @@ def main():
                 trials.append({"trial":i,"error":"native preflight failed","returncode":proc.returncode});continue
             m=read(d/"manifest.json");assert len(m["rows"])==t["end"]-t["start"] and len(m["rendered"])==3
             q=assess(m,u);q["still_sha256"]={x.name:sha(x) for x in d.glob("frame_*.png")};assert len(q["still_sha256"])==3
-            q["task"]=u;q["camera_fit"]=m["rows"][0]["composition"]["camera_fit"];trials.append(q)
+            q["task"]=m["task"];q["camera_fit"]=m["rows"][0]["composition"]["camera_fit"];trials.append(q)
             if q["pass"] and q["landmark_recognition_proxy_pass"]:break
         valid=[x for x in trials if "task" in x]
-        best=min(valid,key=lambda x:(not x["pass"],not x["landmark_recognition_proxy_pass"],not x["framing_pass"],-sum(s["screen"]["coverage"] for s in x["landmark_samples"]))) if valid else None
+        best=min(valid,key=lambda x:(not x["pass"],not x["framing_pass"],not x["landmark_recognition_proxy_pass"],not x.get("full_head_safe",False),not x.get("self_clear",False),sum(v["external_max"] for v in x["faces"].values()),-sum(s["screen"]["coverage"] for s in x["landmark_samples"]))) if valid else None
         write(out/"selection.json",{"key":t["key"],"trials":trials,"selected":best});return
     sel=[read(x) for x in sorted(Path(a.inputs).glob("*/selection.json"))];chosen=[x["selected"] for x in sel if x["selected"] is not None];g=gate(chosen,classes)
     report={"pass":all(g.values()),"gates":g,"selections":sel,"motion_lock":True,"semantic_visual_review_required":True,"well_proxy_pass_compositions":sum(q["landmark_recognition_proxy_pass"] for q in chosen)}
