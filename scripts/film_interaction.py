@@ -847,6 +847,7 @@ def fit_sequence_v7(scene,cam,actors,spec,frame,sample_pose,n):
     roll_options=p.get("static_fit_options",{}).get("rolls",[p.get("static_roll_deg",0.)])
     assert roll_options and all(abs(float(r))<=32 for r in roll_options)
     dynamic_roll="rolls" in p.get("static_fit_options",{})
+    exact_finalists=bool(p.get("exact_finalist_fit"))
     radial=mid.copy();radial[2]=0;radial/=np.linalg.norm(radial)
     if mode in ("profile","wide"):offs=(-19,-15,-10,-5,0,5,10,15,19)
     elif mode=="open_two":offs=(-32,-26,-18,-10,0,10,18,26,32)
@@ -871,7 +872,7 @@ def fit_sequence_v7(scene,cam,actors,spec,frame,sample_pose,n):
         for dist in opts.get("distances",(2.2,3.0,4.0,5.5,7.4,9.5)):
             for elev in opts.get("elevations",(-.12,-.04,.04,.12,.20,.30,.42,.54,.66)):
                 for drop in (0.,):
-                    for cy in (.42,.52,.62,.70):
+                    for cy in opts.get("head_center_y",(.42,.52,.62,.70)):
                         side=0.
                         target=target0+lat*side-np.asarray((0,0,drop))
                         pos=mid+v*dist+np.asarray((0,0,target[2]+elev*dist))
@@ -948,7 +949,15 @@ def fit_sequence_v7(scene,cam,actors,spec,frame,sample_pose,n):
     # projected well bounding box. These rays are a search heuristic only.
     if p.get("landmark_profile")=="draw_well_v2" and not single:
         sample_pose(idx[len(idx)//2]);seen_land=set();land=[]
-        for c in ordered:
+        ray_order=ordered
+        if exact_finalists:
+            diverse=[];families=set()
+            for c in ordered:
+                family=(c[5],c[9],c[4])
+                if family not in families:
+                    families.add(family);diverse.append(c)
+            ray_order=diverse+ordered
+        for c in ray_order:
             _,pos,target,lens,off,elev,dist,sx,sy,cy,roll_deg=c
             k=(off,elev,dist,cy,roll_deg)
             if k in seen_land:continue
@@ -959,9 +968,12 @@ def fit_sequence_v7(scene,cam,actors,spec,frame,sample_pose,n):
             lm=landmark_screen(scene,cam,p,grid=(16,24));ft=lm["feature_counts"]
             # Keep a strong envelope penalty; prioritize a real opening/rim.
             ls=c[0]+100*(ft["opening"]==0)+45*(ft["rim"]==0)+30*(ft["shaft"]==0)-min(20,ft["opening"])*2-20*lm["coverage"]
+            if exact_finalists:
+                # Coarse rays rank only; native 32x48 and RGB gates are unchanged.
+                ls=c[0]+500*max(0,.70-lm["central_fraction"])+180*(ft["shaft"]<2)+160*(ft["opening"]<1)+100*(ft["rim"]<2)+150*max(0,.12-lm["height"])+100*max(0,.26-lm["width"])-40*lm["coverage"]
             land.append((ls,c))
-            if len(land)>=112:break
-        for _,c in sorted(land,key=lambda x:x[0])[:24]:
+            if len(land)>=(180 if exact_finalists else 112):break
+        for _,c in sorted(land,key=lambda x:x[0])[:(32 if exact_finalists else 24)]:
             short.append(c);chosen.add(c)
         sample_pose(0)
     for c in ordered:
@@ -1016,6 +1028,37 @@ def fit_sequence_v7(scene,cam,actors,spec,frame,sample_pose,n):
             lm=landmark_screen(scene,cam,p);r["well_pass"]+=lm["pass"];r["well_coverage"]+=lm["coverage"]
     def final_rank(r):
         return (sum(quality(r)),quality(r),r["bad_head"]+r["bad_face"],r["max_external"],max(0,own_min-r["min_own"]),-r["well_pass"],-r["well_coverage"],r["candidate"][0])
+    if exact_finalists:
+        # Replay strongest finalist cameras on every locked pose before choosing.
+        exact=[]
+        for q in sorted(finalists,key=final_rank)[:6]:
+            exact.append({"candidate":q["candidate"],"bad_head":0,"bad_face":0,"bad_axis":0,"min_own":1.,"max_external":0,"min_scale":1.,"min_ratio":1.,"bad_backdrop":0,"min_camera_face_dot":1.,"well_pass":0,"well_coverage":0.})
+        for j in range(n):
+            sample_pose(j)
+            for r in exact:
+                place(r["candidate"],j)
+                heads=head_bounds(scene,cam,actors,p)
+                r["bad_head"]+=sum(not heads[k]["safe"] for k in required)
+                a=axis_measure(actors,cam,p)
+                ca=a["camera_axis_dot"]
+                axis_ok=abs(ca)<=.35 if mode in ("profile","wide") else abs(ca)<=.55 if mode=="open_two" else ca>=.38 if mode in ("ots_listener","speaker_single") else ca<=-.38
+                r["bad_axis"]+=not a["pass"] or not axis_ok
+                q={k:object_visibility(scene,cam,[actors[k].face],7,meshes(actors[k].root)) for k in required}
+                own={k:object_visibility(scene,cam,[actors[k].face],7) for k in readable}
+                r["max_external"]=max(r["max_external"],max(x["blocked"] for x in q.values()))
+                r["min_own"]=min(r["min_own"],min(x["visible_fraction"] for x in own.values()))
+                r["min_camera_face_dot"]=min(r["min_camera_face_dot"],min(face_facing(actors[k],cam) for k in readable))
+                heights={k:project(scene,cam,face_points(actors[k])) for k in (h,l)}
+                r["bad_face"]+=sum(not x["safe"] for x in q.values())
+                if single:
+                    ob=heights[other];r["bad_face"]+=bool(ob[4]>0 and .025<=ob[0]<=ob[1]<=.975 and .025<=ob[2]<=ob[3]<=.975 and ob[3]-ob[2]>=.08)
+                heights={k:max(0,b[3]-b[2]) for k,b in heights.items()}
+                r["min_scale"]=min(r["min_scale"],min(heights[k] for k in required))
+                if not single:r["min_ratio"]=min(r["min_ratio"],min(heights.values())/max(1e-8,max(heights.values())))
+                r["bad_backdrop"]+=not backdrop(scene,cam,p)["pass"]
+                if j in (0,n//2,n-1):
+                    lm=landmark_screen(scene,cam,p);r["well_pass"]+=lm["pass"];r["well_coverage"]+=lm["coverage"]
+        finalists=exact
     best=min(finalists,key=final_rank);_,pos,target,lens,off,_,_,sx,sy,_,roll_deg=best["candidate"]
     if dynamic_roll:p["static_roll_deg"]=roll_deg
     sample_pose(0)
