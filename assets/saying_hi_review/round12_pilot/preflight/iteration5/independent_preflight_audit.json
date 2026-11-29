@@ -1,0 +1,632 @@
+{
+  "audit_type": "independent preflight evidence audit; not native pilot verification",
+  "run_id": 46248287959,
+  "source_commit": "704c6f43704c1ccd7ae59bba68f9993a60e5d6ac",
+  "publication_commit": "0718311beeadb4b44c452e97ff242cbf063ab452",
+  "workflow_conclusion": "success",
+  "composition_gate_pass": false,
+  "proof": {
+    "downloaded_composition_artifacts": 11,
+    "selected_png_sha256_matches": 33,
+    "selected_png_committed_git_blob_matches": 33,
+    "gate_report_git_blob_match": true,
+    "frame_sheet_git_blob_match": true,
+    "gate_report_artifact_id": 15304948994,
+    "gate_report_sha256": "e3dafa6d8432520287459bc6482e8cd257fe0f35401166333cc05e4d6bf33f32",
+    "frame_sheet_sha256": "f31f6d949b903f31cfae7375db86fab866c733c550f544a17530795ffbf62ac6"
+  },
+  "gates": {
+    "all_11": true,
+    "angle_rotation": true,
+    "interaction_axis": true,
+    "role_appropriate_framing": false,
+    "paired_listener_scale": true,
+    "well_majority": true,
+    "wides_well": true,
+    "square_backdrop": true,
+    "darkness": true,
+    "physical_clearance": false,
+    "camera_face_readability": true
+  },
+  "motion_lock_preflight": true,
+  "decoded_motion_metrics": null,
+  "native_pilot_rendered": false,
+  "full_film_rendered": false,
+  "visual_review": "Well clearly recognizable in nine compositions including both wides; cropped heads and character intersections remain. The fifth candidate set did not satisfy all locked gates. No general impossibility claim.",
+  "selected": [
+    {
+      "key": "sh23-1609",
+      "id": 15305371105,
+      "trial": 1,
+      "selection_blob": "843f0858fe404d59aa84e44ef8e377205ab5bef8",
+      "hashes": {
+        "frame_01609.png": "721dbe4185e7f479032b4067addbdc0dcce893c62f25e5782bde4d11cc7d8960",
+        "frame_01633.png": "7b00f8f12be671e5f6056483f4cc2859e967e81e8cbacd7a9fb05330136cb43f",
+        "frame_01656.png": "e0f3c9b8cf3f3e4a5618004870eb05107783fbe2fd2a9c73461664db1fa26038"
+      },
+      "mode": "open_two",
+      "pass": false,
+      "framing": false,
+      "full_head": false,
+      "clearance": false,
+      "well": true,
+      "axis": true,
+      "camera_axis": true,
+      "camera_face": true,
+      "faces": {
+        "narrator": {
+          "min_height": 0.18360522389411926,
+          "safe": true,
+          "external_max": 0,
+          "pass": true
+        },
+        "ava": {
+          "min_height": 0.1920023262500763,
+          "safe": true,
+          "external_max": 5,
+          "pass": false
+        }
+      },
+      "head_dot": 0.9152783155441284,
+      "body_dot": 0.9455185681581497,
+      "self_clear": false,
+      "backdrop": true,
+      "max_near_black": 0.007716049382716049,
+      "collisions": [
+        {
+          "inter_actor": 1306,
+          "actor_well": 114
+        },
+        {
+          "inter_actor": 1235,
+          "actor_well": 114
+        },
+        {
+          "inter_actor": 1325,
+          "actor_well": 114
+        }
+      ],
+      "trials": 4
+    },
+    {
+      "key": "sh24-1657",
+      "id": 15304329336,
+      "trial": 3,
+      "selection_blob": "a826dd8f502e2930041e5cabc0ba64577366310c",
+      "hashes": {
+        "frame_01657.png": "6fb1f695f113a292d04826ba1156d6240a907c3c4492c58289e1fa24ac3777e3",
+        "frame_01676.png": "c1f7258057635053ab83f8c1bc092fd3f86d5aed622121667c2c14d1cf27c1fe",
+        "frame_01667.png": "e5624483d513e6b6d390bd457a7930ff584ae59e95bd3c4feb30783ae0ae96b7"
+      },
+      "mode": "profile",
+      "pass": false,
+      "framing": false,
+      "full_head": false,
+      "clearance": true,
+      "well": true,
+      "axis": true,
+      "camera_axis": true,
+      "camera_face": true,
+      "faces": {
+        "narrator": {
+          "min_height": 0.18399137258529663,
+          "safe": true,
+          "external_max": 0,
+          "pass": true
+        },
+        "ava": {
+          "min_height": 0.18662571907043457,
+          "safe": true,
+          "external_max": 0,
+          "pass": true
+        }
+      },
+      "head_dot": 0.9294813945889473,
+      "body_dot": 0.9455186128616333,
+      "self_clear": true,
+      "backdrop": true,
+      "max_near_black": 0.017554012345679014,
+      "collisions": [
+        {
+          "inter_actor": 0,
+          "actor_well": 0
+        },
+        {
+          "inter_actor": 0,
+          "actor_well": 0
+        },
+        {
+          "inter_actor": 0,
+          "actor_well": 0
+        }
+      ],
+      "trials": 4
+    },
+    {
+      "key": "sh25-1677",
+      "id": 15305356382,
+      "trial": 1,
+      "selection_blob": "ed2a0c7ab83f868f4843d285e7a0d48a33d7cece",
+      "hashes": {
+        "frame_01677.png": "5cc658880c3bb0e5f7b0d6822f2de46a47ca75cbfb6f6762d2373771db35172b",
+        "frame_01711.png": "a8334390fb74c4d6e715758b1a0e89fe4d0543981e72e5329b26895cee453ae1",
+        "frame_01744.png": "3aaf8811afb4d5453beda8911e862aedd29fe8fde6dc30c4bcd5cef4803aed81"
+      },
+      "mode": "ots_listener",
+      "pass": false,
+      "framing": false,
+      "full_head": false,
+      "clearance": false,
+      "well": true,
+      "axis": true,
+      "camera_axis": true,
+      "camera_face": true,
+      "faces": {
+        "narrator": {
+          "min_height": 0.18309882283210754,
+          "safe": true,
+          "external_max": 0,
+          "pass": true
+        },
+        "ava": {
+          "min_height": 0.22654989361763,
+          "safe": true,
+          "external_max": 0,
+          "pass": true
+        }
+      },
+      "head_dot": 0.9220680147409439,
+      "body_dot": 0.945518581662327,
+      "self_clear": true,
+      "backdrop": true,
+      "max_near_black": 0.052083333333333336,
+      "collisions": [
+        {
+          "inter_actor": 739,
+          "actor_well": 56
+        },
+        {
+          "inter_actor": 157,
+          "actor_well": 56
+        },
+        {
+          "inter_actor": 767,
+          "actor_well": 56
+        }
+      ],
+      "trials": 4
+    },
+    {
+      "key": "sh26-1745",
+      "id": 15304948279,
+      "trial": 3,
+      "selection_blob": "64c557a9b2da407d48665f413f17fcbc3850ef93",
+      "hashes": {
+        "frame_01745.png": "762733a1203b5856561672b64440c8f307a94e80d99bb6d46bbc8f527bcfc4b7",
+        "frame_01806.png": "2dc19e4c738c3bddb59c88b3938277570df699c92a9d5958d7b3b99e66fe5360",
+        "frame_01776.png": "d0a10deda61875d7db83e4c1caf5e15200bf88132e757099755f62e6baee8255"
+      },
+      "mode": "wide",
+      "pass": false,
+      "framing": false,
+      "full_head": false,
+      "clearance": true,
+      "well": true,
+      "axis": true,
+      "camera_axis": true,
+      "camera_face": true,
+      "faces": {
+        "narrator": {
+          "min_height": 0.18393367528915405,
+          "safe": true,
+          "external_max": 0,
+          "pass": true
+        },
+        "bella": {
+          "min_height": 0.22363895177841187,
+          "safe": true,
+          "external_max": 0,
+          "pass": true
+        }
+      },
+      "head_dot": 0.8477045968174934,
+      "body_dot": 0.9455185756087303,
+      "self_clear": true,
+      "backdrop": true,
+      "max_near_black": 0.037037037037037035,
+      "collisions": [
+        {
+          "inter_actor": 0,
+          "actor_well": 0
+        },
+        {
+          "inter_actor": 0,
+          "actor_well": 0
+        },
+        {
+          "inter_actor": 0,
+          "actor_well": 0
+        }
+      ],
+      "trials": 4
+    },
+    {
+      "key": "sh27-1807",
+      "id": 15305600542,
+      "trial": 3,
+      "selection_blob": "b8780b6d463fc66a45f3e84f615638644a298913",
+      "hashes": {
+        "frame_01882.png": "8e49f25fc9acc476075a3c12a49aea9aded2db01f78cc11d31551ce99626d096",
+        "frame_01845.png": "ca956044bb76d312dab03625036b92d8494086c2abd08b20a1704de6597e95c4",
+        "frame_01807.png": "5a7267885e2b4d6fc4073fa8ed8b80fc4ca57b4f382652abe9d7c63d70d9008c"
+      },
+      "mode": "ots_speaker",
+      "pass": false,
+      "framing": false,
+      "full_head": false,
+      "clearance": false,
+      "well": true,
+      "axis": true,
+      "camera_axis": true,
+      "camera_face": true,
+      "faces": {
+        "narrator": {
+          "min_height": 0.21919378638267517,
+          "safe": true,
+          "external_max": 0,
+          "pass": true
+        },
+        "cleo": {
+          "min_height": 0.18311786651611328,
+          "safe": true,
+          "external_max": 0,
+          "pass": true
+        }
+      },
+      "head_dot": 0.9276125133037567,
+      "body_dot": 0.9455186016857624,
+      "self_clear": true,
+      "backdrop": true,
+      "max_near_black": 0.22762345679012344,
+      "collisions": [
+        {
+          "inter_actor": 0,
+          "actor_well": 0
+        },
+        {
+          "inter_actor": 0,
+          "actor_well": 56
+        },
+        {
+          "inter_actor": 0,
+          "actor_well": 0
+        }
+      ],
+      "trials": 4
+    },
+    {
+      "key": "sh28-1883",
+      "id": 15304603990,
+      "trial": 2,
+      "selection_blob": "0404b6e6e154391111203cc2929a0e7c49738b17",
+      "hashes": {
+        "frame_01933.png": "327f0a161769c19825e14bc282294f4c9b679d1757e6cadb875642b731a3c005",
+        "frame_01908.png": "0c5c449fb34911d2d24ddbfdbea5d238669151030e75d1ba9640062b8920ef92",
+        "frame_01883.png": "d9b1ef8e2215cfefd0d8c1920e689c4b4b64794e3449f848835cf68c373bf073"
+      },
+      "mode": "speaker_single",
+      "pass": false,
+      "framing": false,
+      "full_head": true,
+      "clearance": false,
+      "well": false,
+      "axis": true,
+      "camera_axis": true,
+      "camera_face": true,
+      "faces": {
+        "narrator": {
+          "min_height": 0.2460644543170929,
+          "safe": true,
+          "external_max": 0,
+          "pass": true
+        },
+        "daisy": {
+          "min_height": 0.5095454826951027,
+          "safe": false,
+          "external_max": 0,
+          "pass": false
+        }
+      },
+      "head_dot": 0.9400091795250773,
+      "body_dot": 0.9612616896629333,
+      "self_clear": true,
+      "backdrop": true,
+      "max_near_black": 0.5204475308641975,
+      "collisions": [
+        {
+          "inter_actor": 0,
+          "actor_well": 302
+        },
+        {
+          "inter_actor": 0,
+          "actor_well": 290
+        },
+        {
+          "inter_actor": 0,
+          "actor_well": 290
+        }
+      ],
+      "trials": 4
+    },
+    {
+      "key": "sh29-1934",
+      "id": 15304224929,
+      "trial": 2,
+      "selection_blob": "dd69157a3737a9f409fcf483fc72605cf6375160",
+      "hashes": {
+        "frame_01934.png": "e5d5a2ec55af89716a4adaa6627477f84411a49886734b90dcdb921dd540d364",
+        "frame_01956.png": "3730799b2ce237f2b8e42160defc9332361af9caa656ba253896c8a53f59ee5d",
+        "frame_01977.png": "be62b46dfe645aa66fa11b2832a9d145f0ddcbd6ef4c9f4737aaebc1590b2e0e"
+      },
+      "mode": "profile",
+      "pass": false,
+      "framing": false,
+      "full_head": false,
+      "clearance": false,
+      "well": true,
+      "axis": true,
+      "camera_axis": true,
+      "camera_face": true,
+      "faces": {
+        "narrator": {
+          "min_height": 0.18377450108528137,
+          "safe": true,
+          "external_max": 0,
+          "pass": true
+        },
+        "ella": {
+          "min_height": 0.18490952253341675,
+          "safe": true,
+          "external_max": 0,
+          "pass": true
+        }
+      },
+      "head_dot": 0.9295118600130081,
+      "body_dot": 0.9612617194652557,
+      "self_clear": true,
+      "backdrop": true,
+      "max_near_black": 0.10493827160493827,
+      "collisions": [
+        {
+          "inter_actor": 0,
+          "actor_well": 600
+        },
+        {
+          "inter_actor": 461,
+          "actor_well": 550
+        },
+        {
+          "inter_actor": 0,
+          "actor_well": 660
+        }
+      ],
+      "trials": 4
+    },
+    {
+      "key": "sh30-1978",
+      "id": 15305208391,
+      "trial": 3,
+      "selection_blob": "93b2fd7d86db88b64a7d17d474824abb05bd02ac",
+      "hashes": {
+        "frame_01978.png": "190da11888e19199a1f3c1a41c56d0deecc06b2d8f8e4384891cb19c41ffcd67",
+        "frame_01992.png": "bbd8c5228a1e7ad4dbf3def365ffd3349554b500039326318d42631130bc3984",
+        "frame_02005.png": "cd8b3c1fa73e673b3ed6ab056da5851aef7a90a2e7b81f84eb55158afdc15e4b"
+      },
+      "mode": "ots_listener",
+      "pass": false,
+      "framing": false,
+      "full_head": false,
+      "clearance": true,
+      "well": true,
+      "axis": true,
+      "camera_axis": true,
+      "camera_face": true,
+      "faces": {
+        "narrator": {
+          "min_height": 0.18366780877113342,
+          "safe": true,
+          "external_max": 0,
+          "pass": true
+        },
+        "faye": {
+          "min_height": 0.22817817330360413,
+          "safe": true,
+          "external_max": 0,
+          "pass": true
+        }
+      },
+      "head_dot": 0.9209874663501978,
+      "body_dot": 0.9455185085535049,
+      "self_clear": false,
+      "backdrop": true,
+      "max_near_black": 0.06828703703703703,
+      "collisions": [
+        {
+          "inter_actor": 0,
+          "actor_well": 0
+        },
+        {
+          "inter_actor": 0,
+          "actor_well": 0
+        },
+        {
+          "inter_actor": 0,
+          "actor_well": 0
+        }
+      ],
+      "trials": 4
+    },
+    {
+      "key": "sh30-2006",
+      "id": 15305316926,
+      "trial": 3,
+      "selection_blob": "286dcd26f6156508319ec5c4068161a04e3ab9a2",
+      "hashes": {
+        "frame_02032.png": "0578afca18370a1d192b5341d1f3adda50507c04def157bb116c0c73f559a066",
+        "frame_02019.png": "6fa58686f12f3a84896612db625cc27c07792f35284e9f665fdd8e58b5314931",
+        "frame_02006.png": "9e371d1360916116c81bbd7db9c99824e3e4e034582c2571fad2c53ca6d9f751"
+      },
+      "mode": "wide",
+      "pass": false,
+      "framing": false,
+      "full_head": false,
+      "clearance": false,
+      "well": true,
+      "axis": true,
+      "camera_axis": true,
+      "camera_face": true,
+      "faces": {
+        "narrator": {
+          "min_height": 0.18368127942085266,
+          "safe": true,
+          "external_max": 0,
+          "pass": true
+        },
+        "gia": {
+          "min_height": 0.21135514974594116,
+          "safe": true,
+          "external_max": 0,
+          "pass": true
+        }
+      },
+      "head_dot": 0.8619850687682629,
+      "body_dot": 0.9455185681581497,
+      "self_clear": true,
+      "backdrop": true,
+      "max_near_black": 0.08873456790123457,
+      "collisions": [
+        {
+          "inter_actor": 0,
+          "actor_well": 59
+        },
+        {
+          "inter_actor": 0,
+          "actor_well": 59
+        },
+        {
+          "inter_actor": 0,
+          "actor_well": 59
+        }
+      ],
+      "trials": 4
+    },
+    {
+      "key": "sh30-2033",
+      "id": 15304483528,
+      "trial": 1,
+      "selection_blob": "4d668a3c1f59a1ffe164423e6b0c5677fcb08818",
+      "hashes": {
+        "frame_02046.png": "7654ae62bf627a88bb6395d0ce4e8385f8db263999e3a2f9a623c51084125e76",
+        "frame_02059.png": "00769da7c23aefccb0f9f30cb3efbfa3adb5f26453951179c0424032f8dd78de",
+        "frame_02033.png": "86f1821d2370000fca587cb55177a32f590f1add3556ea8e0e8f5b7d769a1b94"
+      },
+      "mode": "listener_single",
+      "pass": true,
+      "framing": true,
+      "full_head": true,
+      "clearance": true,
+      "well": false,
+      "axis": true,
+      "camera_axis": true,
+      "camera_face": true,
+      "faces": {
+        "narrator": {
+          "min_height": 0.37533095479011536,
+          "safe": false,
+          "external_max": 0,
+          "pass": false
+        },
+        "hana": {
+          "min_height": 0.24863246083259583,
+          "safe": true,
+          "external_max": 0,
+          "pass": true
+        }
+      },
+      "head_dot": 0.9312622528523207,
+      "body_dot": 0.945518521592021,
+      "self_clear": true,
+      "backdrop": true,
+      "max_near_black": 0.2320601851851852,
+      "collisions": [
+        {
+          "inter_actor": 0,
+          "actor_well": 0
+        },
+        {
+          "inter_actor": 0,
+          "actor_well": 0
+        },
+        {
+          "inter_actor": 0,
+          "actor_well": 0
+        }
+      ],
+      "trials": 2
+    },
+    {
+      "key": "sh30-2060",
+      "id": 15305262095,
+      "trial": 2,
+      "selection_blob": "2678e9bef498ba14e3fc36ef667ea0cf112858be",
+      "hashes": {
+        "frame_02087.png": "17432f87032ba9526fcb806f5444a63c9a0dd9c3ba22a8a585e54392ad8878a7",
+        "frame_02074.png": "0dc8ddc1d98bf9f16875b0c55759517e4303fcd995fbd1dfb757ac8cf5491244",
+        "frame_02060.png": "1330a86f94b8588f5ad5149ab2c44b1a9cf537557a4e6dce0e09920d0ee74d63"
+      },
+      "mode": "open_two",
+      "pass": false,
+      "framing": false,
+      "full_head": false,
+      "clearance": false,
+      "well": true,
+      "axis": true,
+      "camera_axis": true,
+      "camera_face": true,
+      "faces": {
+        "narrator": {
+          "min_height": 0.18374168872833252,
+          "safe": true,
+          "external_max": 0,
+          "pass": true
+        },
+        "ivy": {
+          "min_height": 0.1980854570865631,
+          "safe": true,
+          "external_max": 0,
+          "pass": true
+        }
+      },
+      "head_dot": 0.9427933972328901,
+      "body_dot": 0.9612616449594498,
+      "self_clear": true,
+      "backdrop": true,
+      "max_near_black": 0.02546296296296296,
+      "collisions": [
+        {
+          "inter_actor": 207,
+          "actor_well": 469
+        },
+        {
+          "inter_actor": 222,
+          "actor_well": 459
+        },
+        {
+          "inter_actor": 749,
+          "actor_well": 475
+        }
+      ],
+      "trials": 4
+    }
+  ]
+}
