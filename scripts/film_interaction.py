@@ -775,7 +775,7 @@ def fit_sequence_v7(scene,cam,actors,spec,frame,sample_pose,n):
     proof=[]
     for j in idx:
         sample_pose(j);q=physical_clearance(actors,p);a=axis_measure(actors,cam,p)
-        proof.append({"index":j,"inter_actor":q["inter_actor_triangle_pairs"],"actor_well":q["actor_well_triangle_pairs"],"gap":a["face_center_gap"],"axis_pass":a["pass"],"head3d":partner_facing_3d(actors,p) if p.get("support") or p.get("require_3d_facing") else 1.,"physical_pass":q["pass"],"seat_support":{k:v for k,v in q.items() if k.startswith("seat") or k.startswith("other_actor_seat")}})
+        proof.append({"index":j,"inter_actor":q["inter_actor_triangle_pairs"],"actor_well":q["actor_well_triangle_pairs"],"gap":a["face_center_gap"],"axis_pass":a["pass"],"head3d":partner_facing_3d(actors,p) if p.get("support") or p.get("require_3d_facing") else 1.,"physical_pass":q["pass"],"seat_support":{k:v for k,v in q.items() if k.startswith("seat") or k.startswith("other_actor_seat")},"collision_details":{"inter_actor":q.get("inter_actor_details",[]),"actor_well":q.get("actor_well_details",[]),"fixtures":q.get("seat_fixture_details",[])}})
     if any(x["inter_actor"] or x["actor_well"] or not x.get("physical_pass",True) or x["gap"]<.30 or not x["axis_pass"] or x["head3d"]<.72 for x in proof):
         import json
         print("R12_PHYSICAL_REJECT "+json.dumps(proof),flush=True)
