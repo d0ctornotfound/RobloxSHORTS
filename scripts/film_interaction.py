@@ -818,10 +818,19 @@ def fit_sequence_v7(scene,cam,actors,spec,frame,sample_pose,n):
     else:
         sign=1 if mode in ("ots_listener","speaker_single") else -1
         offs=tuple(sign*x for x in (25,32,40,48,56,64,70,76))
+    # V10 uses a genuinely orthogonal interaction-axis camera basis.
+    # The static camera search is refined around the measured failed azimuth,
+    # never by changing motion keys or widening the permitted axis sector.
+    opts=p.get("static_fit_options",{})
+    if opts.get("orthogonal_axis"):
+        perp=np.asarray((axis[1],-axis[0],0.))
+        if perp@radial<0:perp=-perp
+        radial=perp/np.linalg.norm(perp)
+    offs=tuple(opts.get("offsets",offs))
     for off in offs:
         v=radial*math.cos(math.radians(off))+axis*math.sin(math.radians(off));lat=np.asarray((-v[1],v[0],0.))
-        for dist in (2.2,3.0,4.0,5.5,7.4,9.5):
-            for elev in (-.12,-.04,.04,.12,.20,.30,.42,.54,.66):
+        for dist in opts.get("distances",(2.2,3.0,4.0,5.5,7.4,9.5)):
+            for elev in opts.get("elevations",(-.12,-.04,.04,.12,.20,.30,.42,.54,.66)):
                 for drop in (0.,):
                     for cy in (.42,.52,.62,.70):
                         side=0.
