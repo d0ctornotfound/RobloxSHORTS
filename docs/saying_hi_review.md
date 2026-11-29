@@ -728,3 +728,5 @@ Round 9 native behaviour pilot run 46222825609: False. Measured report: assets/s
 
 
 Round 10 source: calibration only, original 479 frames, 11 compositions, 3 pointed reactions. Performer keys scaled to 40–45% of R9 displacement and reduced to one broad arc; brief restrained phase. Camera drift .17 nominal; static world probe projections separate camera-only motion from decoded global phase correlation. Rim marks near radius 2.28, lateral spacing .86, seated support solved by existing adapter; camera fit checks five-sample pose envelopes and native well/face rays. All final metrics must be from rendered frames, no claim of pass before rendering. No full-film render.
+
+Round 10 native behaviour pilot run 46225926593: False. Measured report: assets/saying_hi_review/round10_pilot/behaviour_qc.json. Supervisor playback required. No full render.
