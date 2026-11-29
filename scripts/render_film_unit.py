@@ -216,6 +216,9 @@ def main():
             external=vis(scene,cam,[actor.face],7,meshes(actor.root))
             quality[cid]={"bounds":list(b),"safe":safe(b),"vertical_coverage":b[3]-b[2],"face_all":face,"face_external":external,"own_ray_difference":max(0,face["blocked"]-external["blocked"])}
         row={"frame":gf,"shot":shot["id"],"unit_window":[unit_start,unit_end],"actor_qc":quality,"geometry":m,**({"direction":direction_sample(scene,cam,d.actors,spec["direction"],frame_grade,vis,meshes)} if spec.get("direction") else {})}
+        if behaviour and behaviour.get("composition"):
+            from film_composition import backdrop
+            row["composition"]={"angle_class":behaviour["composition"]["class"],"pose_variant":behaviour["actors"][behaviour["principal"]].get("composition_pose"),"placement_trial":behaviour["composition"].get("trial"),"backdrop":backdrop(scene,cam,behaviour["composition"]),"camera_fit":camera_state.get("composition_fit",{})}
         if behaviour_records is not None:
             row["behaviour"]={"actors":behaviour_records,"camera":behaviour_camera_record,"cut_cue":behaviour["cut_cue"],"principal":behaviour["principal"]}
         if idle_records is not None and "direction" in row:

@@ -141,7 +141,12 @@ def apply(actors,spec,index,n,seconds,signature):
             actor.set_bone(bone,tuple(x+y for x,y in zip(base,action_at(tracks[bone],u))) if bone in tracks else tuple(base))
         arms={**q.get("arms",{}),**h.get("arms",{})}
         for arm,v in arms.items():
-            name="arm"+str(arm);actor.aim_arm(int(arm),action_at(tracks[name],u) if name in tracks else tuple(v))
+            name="arm"+str(arm);aim=action_at(tracks[name],u) if name in tracks else tuple(v)
+            if name in tracks and name in a.get("composition_arm_base",{}):
+                from mathutils import Vector
+                rot=Vector(tracks[name][0][1]).normalized().rotation_difference(Vector(a["composition_arm_base"][name]).normalized())
+                aim=rot@Vector(aim)
+            actor.aim_arm(int(arm),aim)
         actor.pose(h["expression"])
         bpy.context.view_layer.update()
         out[cid]={"state":a["state"],"hold_start":h["start"],"pose_name":h["pose"],"expression":h["expression"],"cue":h.get("cue"),"action_cue":a.get("action_cue"),"base_pose":signature(actor),"breath_rad":0.0}
@@ -230,6 +235,9 @@ def camera_calibrated(scene,cam,actors,spec,frame,state,index,n):
     from library_camera import project
     from saying_hi_correction import object_visibility,meshes
     from r6_character import mesh_points
+    if not state and spec.get("composition"):
+        from film_composition import fit
+        state.update(fit(scene,cam,actors,spec,frame))
     if not state:
         hero=actors[spec["principal"]];others=[a for k,a in actors.items() if k!=spec["principal"] and spec["actors"][k]["state"]=="LISTENING"]
         aa=[hero]+others
