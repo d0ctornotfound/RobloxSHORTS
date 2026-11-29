@@ -961,7 +961,7 @@ def fit_sequence_v7(scene,cam,actors,spec,frame,sample_pose,n):
     ordered=sorted(candidates,key=lambda x:x[0]);short=[];seen=set();chosen=set()
     # Broaden the shortlist by actual opening visibility, not merely the
     # projected well bounding box. These rays are a search heuristic only.
-    if p.get("landmark_profile")=="draw_well_v2" and not single:
+    if p.get("landmark_profile")=="draw_well_v2" and (not single or p.get("swept_optics_fit")):
         sample_pose(idx[len(idx)//2]);seen_land=set();land=[]
         ray_order=ordered
         if exact_finalists:
@@ -1024,6 +1024,9 @@ def fit_sequence_v7(scene,cam,actors,spec,frame,sample_pose,n):
         cam.data.shift_x=sx;cam.data.shift_y=sy
         state=dict(position=Vector(pos),target=Vector(target),lens=lens,selected_angle=off,probes=probes)
         camera_calibrated(scene,cam,actors,spec,frame,state,j,n)
+    def feature_ratio(lm):
+        f=lm["feature_counts"]
+        return min(lm["central_fraction"]/.70,lm["coverage"]/(.055 if mode=="wide" else .033),lm["width"]/.26,lm["height"]/.12,f["rim"]/5,f["opening"]/4,f["shaft"]/8)
     # Evaluate all candidate cameras at the same deterministic sample poses.
     for j in idx:
         sample_pose(j)
@@ -1045,20 +1048,20 @@ def fit_sequence_v7(scene,cam,actors,spec,frame,sample_pose,n):
             if single and heads[other]["safe"]:r["bad_face"]+=1
             if j==idx[len(idx)//2]:
                 r["bad_backdrop"]+=not backdrop(scene,cam,p)["pass"]
-                lm=landmark_screen(scene,cam,p);r["well_pass"]+=lm["pass"];r["well_coverage"]+=lm["coverage"]
+                lm=landmark_screen(scene,cam,p);r["well_pass"]+=lm["pass"];r["well_coverage"]+=lm["coverage"];r["well_feature_min"]=min(r.get("well_feature_min",10.),feature_ratio(lm))
     def quality(r):
         return (bool(r["bad_backdrop"]),bool(r["bad_axis"]),bool(r["bad_head"]),bool(r["bad_face"]),r["min_scale"]<(.24 if single else .18),r["min_ratio"]<.67 if not single else False,r["max_external"]>0,r["min_own"]<own_min,r["min_camera_face_dot"]<(.35 if single or mode.startswith("ots") else .12))
     def rank(r):
-        return (sum(quality(r)),quality(r),r["bad_head"]+r["bad_face"],r["max_external"],max(0,own_min-r["min_own"]),-r["well_pass"],-r["well_coverage"],r["candidate"][0])
+        return (sum(quality(r)),quality(r),r["bad_head"]+r["bad_face"],r["max_external"],max(0,own_min-r["min_own"]),-r["well_pass"],-r.get("well_feature_min",0.) if p.get("swept_optics_fit") else 0.,-r["well_coverage"],r["candidate"][0])
     finalists=sorted(records,key=rank)[:(16 if exact_finalists else 12)]
     # Actual feature visibility at the same three frames as the preflight stills.
     for j in sorted(set((0,n-1))):
         sample_pose(j)
         for r in finalists:
             place(r["candidate"],j)
-            lm=landmark_screen(scene,cam,p);r["well_pass"]+=lm["pass"];r["well_coverage"]+=lm["coverage"]
+            lm=landmark_screen(scene,cam,p);r["well_pass"]+=lm["pass"];r["well_coverage"]+=lm["coverage"];r["well_feature_min"]=min(r.get("well_feature_min",10.),feature_ratio(lm))
     def final_rank(r):
-        return (sum(quality(r)),quality(r),r["bad_head"]+r["bad_face"],r["max_external"],max(0,own_min-r["min_own"]),-r["well_pass"],-r["well_coverage"],r["candidate"][0])
+        return (sum(quality(r)),quality(r),r["bad_head"]+r["bad_face"],r["max_external"],max(0,own_min-r["min_own"]),-r["well_pass"],-r.get("well_feature_min",0.) if p.get("swept_optics_fit") else 0.,-r["well_coverage"],r["candidate"][0])
     if exact_finalists:
         # Replay strongest finalist cameras on every locked pose before choosing.
         exact=[]
@@ -1088,7 +1091,7 @@ def fit_sequence_v7(scene,cam,actors,spec,frame,sample_pose,n):
                 if not single:r["min_ratio"]=min(r["min_ratio"],min(heights.values())/max(1e-8,max(heights.values())))
                 r["bad_backdrop"]+=not backdrop(scene,cam,p)["pass"]
                 if j in (0,n//2,n-1):
-                    lm=landmark_screen(scene,cam,p);r["well_pass"]+=lm["pass"];r["well_coverage"]+=lm["coverage"]
+                    lm=landmark_screen(scene,cam,p);r["well_pass"]+=lm["pass"];r["well_coverage"]+=lm["coverage"];r["well_feature_min"]=min(r.get("well_feature_min",10.),feature_ratio(lm))
         finalists=exact
     best=min(finalists,key=final_rank);_,pos,target,lens,off,_,_,sx,sy,_,roll_deg=best["candidate"]
     if dynamic_roll:p["static_roll_deg"]=roll_deg
