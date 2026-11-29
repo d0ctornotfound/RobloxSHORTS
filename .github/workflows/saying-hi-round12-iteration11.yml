@@ -25,8 +25,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          until test "$(gh run view 46262004407 --repo "$GITHUB_REPOSITORY" --json status -q .status)" = completed; do sleep 30; done
-          gh run view 46262004407 --repo "$GITHUB_REPOSITORY" --json status,conclusion,headSha
+          # Iteration 10 is already terminal and published. Retry transient
+          # GitHub API failures instead of aborting on one 502 response.
+          for attempt in $(seq 1 10); do
+            if gh run view 46262004407 --repo "$GITHUB_REPOSITORY" --json status,conclusion,headSha > /tmp/r12-iteration10-run.json && python3 -c 'import json; q=json.load(open("/tmp/r12-iteration10-run.json")); assert q["status"]=="completed" and q["conclusion"]=="success" and q["headSha"]=="f15db364b8acda4b75f3b098c227f947ab82c4d4"'; then
+              cat /tmp/r12-iteration10-run.json
+              break
+            fi
+            test "$attempt" -lt 10
+            sleep 15
+          done
       - uses: actions/checkout@v4
         with:
           ref: production/saying-hi
@@ -37,13 +45,21 @@ jobs:
           set -euo pipefail
           RUN=46262004407
           OUT=assets/saying_hi_review/round12_pilot/preflight/iteration10
-          SOURCE=$(gh run view "$RUN" --repo "$GITHUB_REPOSITORY" --json headSha -q .headSha)
+          SOURCE=f15db364b8acda4b75f3b098c227f947ab82c4d4
           git fetch --depth=30 origin production/saying-hi
           git reset --hard FETCH_HEAD
           EVIDENCE=$(git log -1 --format=%H --fixed-strings --grep="Publish Round 12 iteration 10 interaction preflight proof $RUN")
-          test -n "$EVIDENCE"
-          gh run download "$RUN" --repo "$GITHUB_REPOSITORY" --pattern 'composition-*' --dir /tmp/iteration10
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/artifacts?per_page=100" > /tmp/iteration10-artifacts.json
+          test "$EVIDENCE" = 58a611f7796f0a187820cc2c62cace254f8345cf
+          test -f "$OUT/independent_preflight_audit.json"
+          for attempt in $(seq 1 5); do
+            DIR="/tmp/iteration10-attempt-$attempt"
+            if gh run download "$RUN" --repo "$GITHUB_REPOSITORY" --pattern 'composition-*' --dir "$DIR" && gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/artifacts?per_page=100" > /tmp/iteration10-artifacts.json; then
+              mv "$DIR" /tmp/iteration10
+              break
+            fi
+            test "$attempt" -lt 5
+            sleep 15
+          done
           python3 scripts/audit_interaction_preflight_archive.py --download-dir /tmp/iteration10 --evidence-commit "$EVIDENCE" --source-commit "$SOURCE" --run "$RUN" --iteration 10 --artifacts /tmp/iteration10-artifacts.json --output "$OUT/independent_archive_audit.json"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
