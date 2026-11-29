@@ -27,6 +27,10 @@ def main():
     streams=json.loads(subprocess.check_output(["ffprobe","-v","error","-show_streams","-of","json",str(film)]))["streams"]
     assert any(x["codec_type"]=="audio" for x in streams)
     audit=read(o/"independent"/"audit.json")
-    audit.update(recomputed_decoded_motion=recomputed,native_source_hash_count=len(source_hashes),distinct_source_hashes=len(set(source_hashes)),all_frame_physical_clearance=all_frame_physical,temporary_narration_audio_present=True,full_film_render_authorized=False)
+    assert q["native_source_frame_count"]==len(source_hashes) and q["distinct_native_source_hashes"]==len(set(source_hashes))
+    assert q["calibration_gates"]["distinct_native_samples"]==(len(source_hashes)==len(set(source_hashes))==479)
+    assert q["calibration_gates"]["physical_clearance_all_frames"]==all_frame_physical
+    release_pass=bool(q["numerical_pass"] and all(q["calibration_gates"].values()) and all_frame_physical and len(set(source_hashes))==479)
+    audit.update(recomputed_decoded_motion=recomputed,native_source_hash_count=len(source_hashes),distinct_source_hashes=len(set(source_hashes)),all_frame_physical_clearance=all_frame_physical,temporary_narration_audio_present=True,full_film_render_authorized=False,independent_native_release_pass=release_pass)
     write(o/"independent"/"audit.json",audit)
 if __name__=="__main__":main()
