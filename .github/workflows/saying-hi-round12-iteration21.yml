@@ -47,7 +47,7 @@ jobs:
           set -euo pipefail
           RUN=46295701194
           OUT=assets/saying_hi_review/round12_pilot/preflight/iteration20
-          SOURCE=895be41067cf73a3cb5bc5ed9e65156c15c1cef4
+          SOURCE=0811f18de0e1ef1178e0d7acccb13c3a1ad79841
           git fetch --depth=30 origin production/saying-hi
           git reset --hard FETCH_HEAD
           EVIDENCE=$(git log -1 --format=%H --fixed-strings --grep="Publish Round 12 iteration 20 interaction preflight proof $RUN")
