@@ -723,3 +723,5 @@ Round 8 native behaviour pilot run 46217597724: False. Measured report: assets/s
 
 
 Round 9 supervisor correction: continuous purposeful performance replaces held poses; reference mean frame difference 3.45–5.50 vs R8 .04; camera median .17–.41px. Round 9 pilot only sh23–30, all original native timing and narration. New geometry camera search uses actor projections, actual face/landmark rays, fixed start solution plus monotonic subtle drift. Standing listeners are depth-staggered; calibrated seated marks preserved. New decoded pixel motion QC and actor contrast; no weakened gates. Three montage boundaries remain provisional until independently word-aligned. No full-film authority.
+
+Round 9 native behaviour pilot run 46222825609: False. Measured report: assets/saying_hi_review/round9_pilot/behaviour_qc.json. Supervisor playback required. No full render.
