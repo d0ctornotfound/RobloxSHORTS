@@ -702,6 +702,34 @@ def v20_candidates(t,old,older,roots):
         if not v["stage"]["behaviour"]["composition"].get("locked_camera"):
             yield configure(v,v["stage"]["behaviour"]["composition"].get("static_fit_options",{}).get("camera_side",1))
 
+
+def v20_unique_candidates(t,old,older,roots):
+    """Reject duplicated search inputs, never a previously failed candidate's
+    native result. Every emitted stage still needs a new Blender render."""
+    seen=set()
+    for u in v20_candidates(t,old,older,roots):
+        b=u["stage"]["behaviour"];p=b["composition"];original=t["stage"]["behaviour"]
+        assert b["actors"]==original["actors"], "locked actor motion changed"
+        assert p["interaction_mode"]==original["composition"]["interaction_mode"]
+        assert p["class"]==original["composition"]["class"]
+        assert (u["start"],u["end"])==(t["start"],t["end"])
+        for k in ("drift_px_per_frame","drift_sign","angle","principal"):
+            assert b.get(k)==original.get(k), "locked "+k+" changed"
+        signature={k:p.get(k) for k in ("marks","root_yaws","pair","interaction_axis","camera_axis","support","seat_staging","seat_foot_support","compact_seat","static_roll_deg","static_fit_options","exact_finalist_fit","fit_version","locked_camera")}
+        # Diagnostic metadata cannot turn a duplicate into a new stage.
+        if signature["locked_camera"]:
+            signature["locked_camera"]={k:v for k,v in signature["locked_camera"].items() if k in ("position","target","lens","shift_x","shift_y","roll_deg","azimuth_offset","readable_feasibility_max_lens_ratio")}
+        signature["declared_scene"]=u["stage"]["declared_scene"]
+        sig=json.dumps(signature,sort_keys=True,separators=(",",":"))
+        if sig in seen:continue
+        seen.add(sig)
+        yield u
+
+def v20_inputs(t):
+    roots=[Path("assets/saying_hi_review/round12_pilot/preflight")/i/("composition-"+t["key"]) for i in ("iteration19","iteration18")]
+    reports=[read(r/"selection.json") if (r/"selection.json").exists() else {"trials":[],"selected":None} for r in roots]
+    return reports[0],reports[1],roots
+
 def main():
     p=argparse.ArgumentParser();p.add_argument("mode",choices=["plan","preflight","gate"]);p.add_argument("--config",required=True);p.add_argument("--task");p.add_argument("--map");p.add_argument("--out",default="preflight");p.add_argument("--inputs");a=p.parse_args();c=read(a.config)
     classes=motion_lock(c,read("stories/saying_hi_round10_pilot.json"))
@@ -711,6 +739,16 @@ def main():
     for x,y in zip(old,new):
         assert x["stage"]["behaviour"]["actors"]==y["stage"]["behaviour"]["actors"]
     if a.mode=="plan":
+        # Exercise the actual candidate generator with committed predecessor
+        # manifests before expensive Blender jobs begin, while keeping stdout
+        # exclusively the workflow matrix.
+        import sys
+        for t in new:
+            old,older,roots=v20_inputs(t)
+            if (roots[0]/"selection.json").exists():
+                count=sum(1 for _ in v20_unique_candidates(t,old,older,roots))
+                assert count>0, "empty candidate generator "+t["key"]
+                print("R12_V20_GENERATOR_VALIDATED",t["key"],count,file=sys.stderr)
         print(json.dumps({"include":[{"key":t["key"],"task":json.dumps(t,separators=(",",":"))} for t in new]},separators=(",",":")));return
     out=Path(a.out);out.mkdir(parents=True,exist_ok=True)
     if a.mode=="preflight":
@@ -720,7 +758,7 @@ def main():
         old=read(oldroot/"selection.json") if (oldroot/"selection.json").exists() else {"trials":[],"selected":None}
         older=read(olderroot/"selection.json") if (olderroot/"selection.json").exists() else {"trials":[],"selected":None}
         sel=old.get("selected")
-        for i,u in enumerate(v20_candidates(t,old,older,(oldroot,olderroot))):
+        for i,u in enumerate(v20_unique_candidates(t,old,older,(oldroot,olderroot))):
             pol=u["stage"]["behaviour"]["composition"]
             pol.update(trial=i,complete_actor_mesh_qc=True,fit_version=7)
             assert u["stage"]["behaviour"]["actors"]==t["stage"]["behaviour"]["actors"]
