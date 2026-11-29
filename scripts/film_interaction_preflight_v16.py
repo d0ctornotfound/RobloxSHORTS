@@ -1,0 +1,363 @@
+"""Round 12 role-aware native still gate. Preserve all unsuccessful trials."""
+import argparse,collections,copy,json,subprocess,shutil,math
+from pathlib import Path
+from film_timeline import read,write,sha
+from film_composition_preflight import units,motion_lock
+from film_direction_pilot import tasks
+from film_interaction import stage_pair,stage_pair_v6,stage_pair_v7,stage_pair_v8,stage_pair_v9,rotate,norm,yaw
+
+def assess(m,t,require_three=True):
+    rows=m["rows"];b=t["stage"]["behaviour"];p=b["composition"];h,l=p["pair"];mode=p["interaction_mode"];single=mode.endswith("single")
+    focus=l if mode=="listener_single" else h
+    def face(k,minimum):
+        q=[r["direction"]["actors"][k] for r in rows];e=[r["actor_qc"][k]["face_external"] for r in rows]
+        return {"min_height":min(x["face_height"] for x in q),"safe":all(x["face_safe"] for x in q),"external_max":max(x["blocked"] for x in e),"pass":all(x["face_safe"] and x["face_height"]>=minimum for x in q) and all(x["blocked"]==0 for x in e)}
+    faces={h:face(h,.24 if single and focus==h else .18),l:face(l,.24 if focus==l and single else .18)}
+    required=[focus] if single else [h,l]
+    full_head=all(r["interaction"]["head_bounds"][k]["safe"] for r in rows for k in required)
+    axis=all(r["interaction"]["pass"] for r in rows);a=[r["interaction"]["camera_axis_dot"] for r in rows]
+    camera_pass=all(abs(x)<=.35 for x in a) if mode in ("profile","wide") else all(x>=.38 for x in a) if mode in ("ots_listener","speaker_single") else all(x<=-.38 for x in a) if mode in ("ots_speaker","listener_single") else all(abs(x)<=.55 for x in a)
+    ratio=min(min(r["direction"]["actors"][h]["face_height"],r["direction"]["actors"][l]["face_height"])/max(1e-8,r["direction"]["actors"][h]["face_height"],r["direction"]["actors"][l]["face_height"]) for r in rows)
+    if single:
+        other=l if focus==h else h
+        framing=faces[focus]["pass"] and all(r["direction"]["actors"][other]["face_height"]<.08 or not r["direction"]["actors"][other]["face_safe"] for r in rows)
+        framing=framing and all(r["direction"]["actors"][focus]["face_facing_dot"]>=.35 for r in rows)
+    else:
+        framing=all(q["pass"] for q in faces.values()) and ratio>=.67
+        if mode.startswith("ots"):
+            far=h if mode=="ots_listener" else l
+            framing=framing and all(r["direction"]["actors"][far]["face_facing_dot"]>=.35 for r in rows)
+    readable=[focus] if single else ([h] if mode=="ots_listener" else [l] if mode=="ots_speaker" else [h,l])
+    own_min={k:min(r["actor_qc"][k]["face_all"]["visible_fraction"] for r in rows) for k in readable}
+    own_threshold=.80 if single else .72 if mode.startswith("ots") else .65
+    self_clear=all(v>=own_threshold for v in own_min.values())
+    camera_face_min={k:min(r["direction"]["actors"][k]["face_facing_dot"] for r in rows) for k in readable}
+    camera_face_threshold=.35 if single or mode.startswith("ots") else .12
+    camera_face_clear=all(v>=camera_face_threshold for v in camera_face_min.values())
+    physical=[r["interaction"]["physical_clearance"] for r in rows if "physical_clearance" in r["interaction"]]
+    min_gap=min(r["interaction"].get("face_center_gap",0.) for r in rows)
+    physical_ok=len(physical)>=3 and all(x["pass"] for x in physical) and min_gap>=.30 if p.get("landmark_profile")=="draw_well_v2" else False
+    all_physical=len(physical)==len(rows) and physical_ok
+    if p.get("complete_actor_mesh_qc"):
+        physical_ok=physical_ok and all(q.get("complete_actor_mesh_inventory",False) for q in physical)
+        all_physical=all_physical and physical_ok
+    partner3d=min((r["interaction"].get("head_to_partner_3d_min",1.) for r in rows),default=0.)
+    if p.get("fit_version")==7:physical_ok=physical_ok and all_physical
+    if p.get("support") or p.get("require_3d_facing"):axis=axis and partner3d>=.72
+    if p.get("seat_staging"):
+        sid=p["seat_staging"]["actor"];ground=p["seat_staging"]["declared_ground_z"]
+        seat_rows=[dict(r["geometry"].get("static_seating",[])).get(sid,{}) for r in rows]
+        physical_ok=physical_ok and all(len(q.get("foot_plane_gaps",[]))==2 and max(abs(z-ground) for z in q["foot_plane_gaps"])<=.055 for q in seat_rows)
+        all_physical=all_physical and physical_ok
+    framing=framing and full_head and self_clear and camera_face_clear and physical_ok
+    samples=[{"frame":r["frame"],"screen":r["interaction"]["landmark_screen"]} for r in rows if "landmark_screen" in r["interaction"]]
+    pix={r["frame"]:r.get("landmark_pixels",{}) for r in m["rendered"]}
+    for s in samples:s["pixels"]=pix.get(s["frame"],{})
+    recognized=len(samples)==3 and all(s["screen"]["pass"] and s["pixels"].get("pass",False) for s in samples)
+    darkness=max(r["near_black_percent"] for r in m["rendered"])
+    backdrop=all(r["composition"]["backdrop"]["pass"] for r in rows)
+    return {"key":t.get("key"),"mode":mode,"class":p["class"],"trial":p["trial"],"frames":len(rows),"faces":faces,"face_ratio_min":ratio,"framing_pass":framing,"full_head_safe":full_head,"own_face_visible_min":own_min,"own_face_visible_threshold":own_threshold,"self_clear":self_clear,"camera_face_min":camera_face_min,"camera_face_threshold":camera_face_threshold,"camera_face_clear":camera_face_clear,"physical_clearance_pass":physical_ok,"physical_clearance_all_frames":all_physical,"head_to_partner_3d_min":partner3d,"face_center_gap_min":min_gap,"physical_clearance_samples":physical,"legacy_narrator_24_percent":faces[h]["min_height"]>=.24,"axis_pass":axis,"min_head_to_partner":min(x["head_to_partner_dot"] for r in rows for x in r["interaction"]["actors"].values()),"min_body_to_partner":min(x["body_to_partner_dot"] for r in rows for x in r["interaction"]["actors"].values()),"camera_axis_dot_range":[min(a),max(a)],"camera_axis_pass":camera_pass,"landmark_samples":[{"frame":s["frame"],"screen":{k:v for k,v in s["screen"].items() if k!="sample_pixels"},"pixels":s["pixels"]} for s in samples],"landmark_recognition_proxy_pass":recognized,"backdrop_pass":backdrop,"max_near_black":darkness,"pass":axis and camera_pass and framing and backdrop and darkness<=2 and (mode!="wide" or recognized)}
+def gate(chosen,classes):
+    wide=[q for q in chosen if q["mode"]=="wide"]
+    paired=[q for q in chosen if not q["mode"].endswith("single")]
+    g={"all_11":len(chosen)==11,"angle_rotation":all(a!=b for a,b in zip(classes,classes[1:])) and max(collections.Counter(classes).values())<=3,"interaction_axis":all(q["axis_pass"] and q["camera_axis_pass"] for q in chosen),"role_appropriate_framing":all(q["framing_pass"] for q in chosen),"paired_listener_scale":len(paired)==9 and all(min(x["min_height"] for x in q["faces"].values())>=.18 and q["face_ratio_min"]>=.67 for q in paired),"well_majority":sum(q["landmark_recognition_proxy_pass"] for q in chosen)>=6,"wides_well":len(wide)==2 and all(q["landmark_recognition_proxy_pass"] for q in wide),"square_backdrop":all(q["backdrop_pass"] for q in chosen),"darkness":all(q["max_near_black"]<=2 for q in chosen),"physical_clearance":all(q["physical_clearance_pass"] for q in chosen),"physical_clearance_all_frames":all(q.get("physical_clearance_all_frames",False) for q in chosen),"camera_face_readability":all(q["camera_face_clear"] for q in chosen)}
+    return g
+
+
+def local_stage(t,seed,trial,variant):
+    """Independent mark/yaw/height variables around measured viable edges.
+    Upper-body behaviour, motion keys, cut times and camera drift are unchanged."""
+    u=copy.deepcopy(seed if seed is not None else stage_pair_v9(t,0))
+    s=u["stage"];p=s["behaviour"]["composition"];sc=s["declared_scene"]
+    h,l=p["pair"];mode=p["interaction_mode"]
+    p.update(trial=trial,staging_version=10,complete_actor_mesh_qc=True,fit_version=7,sequence_fit=True)
+    p.pop("locked_camera",None)
+    key=t["key"]
+    if mode.endswith("single"):return u
+    # Camera-only trial of the closest complete-mesh candidate: a positive
+    # azimuth rotation toward the narrator increases narrator face-facing dot.
+    if variant[0]=="camera":
+        deg,source=variant[1:]
+        fit=copy.deepcopy(source)
+        mid=[(p["marks"][h][k]+p["marks"][l][k])/2 for k in range(3)]
+        for k in ("position","target"):
+            v=fit[k];w=rotate((v[0]-mid[0],v[1]-mid[1]),deg)
+            fit[k]=[w[0]+mid[0],w[1]+mid[1],v[2]]
+        fit["azimuth_offset"]=fit.get("azimuth_offset",0)+deg
+        fit.pop("sequence_fit_proof",None)
+        p["locked_camera"]=fit
+        p["static_camera_azimuth_delta_deg"]=deg
+        return u
+    # Explicitly decouple yaw, radius, separation, seating level and roll.
+    # Round 9 coupled these variables, missing the close clearance boundary.
+    _,sep,level,turn,axis_delta,roll,standing=variant
+    mid=[(p["marks"][h][k]+p["marks"][l][k])/2 for k in range(3)]
+    rad=norm(tuple(mid[:2]));mid=[v*max(2.53,math.hypot(*mid[:2])) for v in rad]
+    axis=rotate(tuple(p["interaction_axis"]),axis_delta)
+    perp=(-axis[1],axis[0])
+    if sum(a*b for a,b in zip(perp,rad))<0:perp=tuple(-v for v in perp)
+    hd,ld=turn
+    hv=norm(tuple(axis[k]*math.cos(math.radians(hd))+perp[k]*math.sin(math.radians(hd)) for k in range(2)))
+    lv=norm(tuple(-axis[k]*math.cos(math.radians(ld))+perp[k]*math.sin(math.radians(ld)) for k in range(2)))
+    hp=[mid[k]-axis[k]*sep/2 for k in range(2)]+[0.]
+    lp=[mid[k]+axis[k]*sep/2 for k in range(2)]+[level]
+    sc["standing"][h].update(position=hp,yaw_deg=yaw(hv))
+    p.pop("seat_staging",None);p.pop("seat_foot_support",None);p["support"]=None
+    # Original seated characters remain seated. Only previously standing
+    # listeners can use the alternate supported standing family.
+    if standing and l in t["stage"]["declared_scene"]["standing"]:
+        sc["seated"]=[k for k in sc["seated"] if k!=l]
+        sc.get("seat_marks",{}).pop(l,None)
+        sc["standing"][l]={"position":lp,"yaw_deg":yaw(lv),"expression":"neutral"}
+        if level:p["support"]={"actor":l,"top_z":level,"position":lp[:2],"dimensions":[.98,.96,level]}
+    else:
+        sc["standing"].pop(l,None)
+        if l not in sc["seated"]:sc["seated"].append(l)
+        sc.setdefault("seat_marks",{})[l]={"xyz":lp,"yaw_deg":yaw(lv)}
+        p["seat_staging"]={"actor":l,"static_leg_adapter":True,"declared_ground_z":level}
+        if level:p["seat_foot_support"]={"actor":l,"top_z":level}
+    p.update(marks={h:hp,l:lp},root_yaws={h:yaw(hv),l:yaw(lv)},interaction_axis=list(axis),camera_axis=[*perp,0.],require_3d_facing=True,static_roll_deg=roll)
+    if mode=="wide":
+        # Both wide shots preserve the prior rim/camera family and search
+        # small static azimuth adjustments first, with remaining legal angles.
+        offsets=[-5,-3,-1,1,3,5,8,12,16,19,-10,-15,-19]
+    elif mode=="profile":offsets=[-19,-16,-12,-8,-4,0,4,8,12,16,19]
+    elif mode=="open_two":offsets=[-32,-28,-24,-18,-12,-6,0,6,12,18,24,28,32]
+    else:
+        sign=1 if mode=="ots_listener" else -1
+        offsets=[sign*x for x in (24,28,34,40,48,56,64,70,76)]
+    p["static_fit_options"]={"orthogonal_axis":True,"offsets":offsets,
+        "distances":[2.2,3.0,4.0,5.5,7.4,8.5,9.5],
+        "elevations":[-.18,-.08,.04,.16,.28,.40,.52,.60,.66,.72,.80]}
+    return u
+
+def joint_camera(u):
+    """Search static azimuth, distance, elevation, lens and roll jointly.
+    All existing exact all-frame and native still gates remain unchanged."""
+    p=u["stage"]["behaviour"]["composition"];mode=p["interaction_mode"]
+    p.update(staging_version=12,fit_version=7,complete_actor_mesh_qc=True,sequence_fit=True)
+    p.pop("locked_camera",None)
+    p["static_roll_deg"]=0.
+    offsets=list(range(-18,19,6)) if mode in ("profile","wide") else list(range(-30,31,10)) if mode=="open_two" else ([30,40,50,60,70] if mode in ("ots_listener","speaker_single") else [-30,-40,-50,-60,-70])
+    p["static_fit_options"]={"orthogonal_axis":True,"offsets":offsets,
+        "distances":[2.5,4.,6.,8.,9.5],
+        "elevations":[-.12,.0,.16,.32,.48,.64,.76],
+        "rolls":[0,-10,10,-20,20,-28,28,-32,32]}
+    return u
+
+def refine_stage(t,seed,ds,dh,dl,turn,rolls):
+    """Perturb actual measured staging boundaries, never the local gesture
+    tracks. Both actors must remain physically supported in every frame."""
+    u=copy.deepcopy(seed);s=u["stage"];p=s["behaviour"]["composition"];sc=s["declared_scene"]
+    h,l=p["pair"];axis=p["interaction_axis"];perp=p["camera_axis"][:2]
+    # Adjust separation symmetrically; keep the real landmark fixed.
+    hp=list(p["marks"][h]);lp=list(p["marks"][l])
+    for j in range(2):hp[j]-=axis[j]*ds/2;lp[j]+=axis[j]*ds/2
+    hp[2]=max(0.,hp[2]+dh);lp[2]=max(0.,lp[2]+dl)
+    # Existing standing support geometry is used only on one actor;
+    # a seated actor uses its own calibrated hip and foot support.
+    if l in sc["standing"] and hp[2] and lp[2]:return None
+    hd,ld=turn
+    ca,sa=math.cos(math.radians(hd)),math.sin(math.radians(hd))
+    cb,sb=math.cos(math.radians(ld)),math.sin(math.radians(ld))
+    hv=norm(tuple(ca*axis[j]+sa*perp[j] for j in range(2)))
+    lv=norm(tuple(-cb*axis[j]+sb*perp[j] for j in range(2)))
+    sc["standing"][h].update(position=hp,yaw_deg=yaw(hv))
+    p.pop("seat_foot_support",None);p["support"]=None
+    if l in sc["standing"]:
+        sc["standing"][l].update(position=lp,yaw_deg=yaw(lv))
+        p.pop("seat_staging",None);p.pop("compact_seat",None)
+    else:
+        sc["seat_marks"][l].update(xyz=lp,yaw_deg=yaw(lv))
+        p["seat_staging"]={"actor":l,"static_leg_adapter":True,"declared_ground_z":lp[2]}
+        if lp[2]:p["seat_foot_support"]={"actor":l,"top_z":lp[2]}
+    for cid,pos in ((h,hp),(l,lp)):
+        if cid in sc["standing"] and pos[2]>0:
+            p["support"]={"actor":cid,"top_z":pos[2],"position":pos[:2],
+                          "dimensions":[.98,.96,pos[2]],"evaluated_sole_support":True}
+    old_side=p.get("static_fit_options",{}).get("camera_side",1)
+    p.update(marks={h:hp,l:lp},root_yaws={h:yaw(hv),l:yaw(lv)},require_3d_facing=True)
+    u=joint_camera(u);p["staging_version"]=13
+    # A large Dutch tilt is not a solution to ordinary dialogue staging.
+    p["static_fit_options"].update(rolls=rolls,camera_side=old_side,
+                                  elevations=[-.20,-.10,0.,.10,.22,.36,.50,.64,.76])
+    mode=p["interaction_mode"]
+    if mode in ("profile","wide"):p["static_fit_options"]["offsets"]=[-19,-16,-12,-8,-4,0,4,8,12,16,19]
+    elif mode=="open_two":p["static_fit_options"]["offsets"]=[-32,-28,-24,-16,-8,0,8,16,24,28,32]
+    p["v13_refinement"]={"separation_delta":ds,"speaker_level_delta":dh,"listener_level_delta":dl,"open_out":list(turn)}
+    return u
+
+def v16_candidates(t,old,older):
+    b=t["stage"]["behaviour"];mode=b["composition"]["interaction_mode"];h=b["principal"]
+    # Prefer a genuine previously passing composition with a natural
+    # horizon. Shot 25's V12 32-degree tilt did not improve well recognition.
+    valid=[q for r in (old,older) for q in r.get("trials",[]) if q.get("task") and q.get("pass") and q.get("physical_clearance_all_frames") and q.get("trial")!=99 and not q.get("reused_from")]
+    valid.sort(key=lambda q:(not q["landmark_recognition_proxy_pass"],abs(q["camera_fit"].get("roll_deg") or 0)>15,abs(q["camera_fit"].get("roll_deg") or 0)))
+    if valid:
+        q=valid[0];u=copy.deepcopy(q["task"]);p=u["stage"]["behaviour"]["composition"]
+        p.update(trial=0,complete_actor_mesh_qc=True,fit_version=7,locked_camera=copy.deepcopy(q["camera_fit"]))
+        yield u
+        if mode.endswith("single") or q["landmark_recognition_proxy_pass"]:return
+        if mode.startswith("ots"):
+            if q.get("pass") and not q["landmark_recognition_proxy_pass"]:
+                # Rotate the already measured clear pair as a rigid static
+                # staging arrangement so the actual well is behind the far
+                # actor rather than off-camera. Relative poses/spacing
+                # remain exact; fresh physical and native QC is mandatory.
+                for angle in (-45.,45.,-30.,30.,-18.,18.):
+                    v=copy.deepcopy(q["task"]);st=v["stage"];pol=st["behaviour"]["composition"];sc=st["declared_scene"]
+                    a,b=pol["pair"];mid=[(pol["marks"][a][j]+pol["marks"][b][j])/2 for j in range(2)]
+                    radial=norm(tuple(mid));outward=rotate(radial,angle)
+                    desired=outward if mode=="ots_listener" else tuple(-x for x in outward)
+                    axis=pol["interaction_axis"]
+                    deg=math.degrees(math.atan2(desired[1],desired[0])-math.atan2(axis[1],axis[0]))
+                    centre=[x*max(2.85,math.hypot(*mid)) for x in radial]
+                    def move(pos):
+                        xy=rotate(tuple(pos[j]-mid[j] for j in range(2)),deg)
+                        return [xy[j]+centre[j] for j in range(2)]+list(pos[2:])
+                    for cid in (a,b):
+                        pos=move(pol["marks"][cid]);yaw_deg=pol["root_yaws"][cid]+deg
+                        pol["marks"][cid]=pos;pol["root_yaws"][cid]=yaw_deg
+                        if cid in sc["standing"]:sc["standing"][cid].update(position=pos,yaw_deg=yaw_deg)
+                        else:sc["seat_marks"][cid].update(xyz=pos,yaw_deg=yaw_deg)
+                    if pol.get("support"):
+                        pol["support"]["position"]=move(pol["support"]["position"])[:2]
+                    pol["interaction_axis"]=list(desired)
+                    pol["camera_axis"]=[*rotate(tuple(pol["camera_axis"][:2]),deg),0.]
+                    v=joint_camera(v);pol["staging_version"]=13
+                    pol["static_fit_options"].update(rolls=[0,-6,6,-12,12],distances=[2.5,4.,6.,8.],elevations=[.0,.12,.24,.40,.58,.72],offsets=([35,48,60,70,76] if mode=="ots_listener" else [-35,-48,-60,-70,-76]))
+                    yield v
+            return
+    if mode.endswith("single"):
+        for i in range(3):yield stage_pair_v9(t,i)
+        return
+    # Select measured V12 collision-boundary or focal-boundary candidates.
+    # Reject any stale fallback certificate; rejected tasks only supply geometry.
+    def rank(q):
+        if q.get("focal_precheck"):
+            return (0,-q["focal_precheck"].get("readable_ratio",0))
+        if q.get("physical_precheck"):
+            rows=q["physical_precheck"]
+            bad=max(x["inter_actor"]+x["actor_well"]+x.get("seat_support",{}).get("other_actor_seat_triangle_pairs",0) for x in rows)
+            return (1,bad+10000*sum(not x["axis_pass"] or x["head3d"]<.72 or x["gap"]<.30 for x in rows))
+        return (2,0)
+    rejected=sorted([q for q in old.get("trials",[]) if q.get("rejected_task") and (q.get("physical_precheck") or q.get("focal_precheck"))],key=rank)
+    clear=[q for r in (old,older) for q in r.get("trials",[]) if q.get("task") and q.get("physical_clearance_all_frames") and q.get("trial")!=99 and not q.get("reused_from")]
+    clear.sort(key=lambda q:(not q["landmark_recognition_proxy_pass"],
+        sum(max(0,.18-v["min_height"]) for v in q["faces"].values())*2+
+        sum(max(0,.12-v) for v in q["camera_face_min"].values())+
+        .025*(not q["full_head_safe"])))
+    seeds=[];seen=set()
+    for q in rejected[:4]+clear[:3]:
+        seed=q.get("rejected_task",q.get("task"));p=seed["stage"]["behaviour"]["composition"]
+        k=json.dumps([p["marks"],p["root_yaws"],p.get("compact_seat"),p.get("static_fit_options",{}).get("camera_side",1)],sort_keys=True)
+        if k in seen:continue
+        seen.add(k);seeds.append(seed)
+        if len(seeds)>=3:break
+    if not seeds:seeds=[stage_pair_v9(t,0)]
+    # Iteration 14: dense physical-boundary search. Do not carry a failed
+    # fallback forward. Expand relative spacing and depth as well as height,
+    # then re-fit camera against the actual physical well for every trial.
+    dense=[
+        (.08,0,0,(19.8,19.8)),(.14,0,0,(19.8,19.8)),(.22,0,0,(19.8,19.8)),
+        (-.08,0,0,(19.8,19.8)),(-.14,0,0,(19.8,19.8)),
+        (.04,.16,0,(19.8,19.8)),(.04,0,.16,(19.8,19.8)),
+        (-.04,.24,0,(19.8,19.8)),(-.04,0,.24,(19.8,19.8)),
+        (-.08,.36,0,(19.8,19.8)),(-.08,0,.36,(19.8,19.8)),
+        (.02,.32,.16,(14,19.8)),(.02,.16,.32,(19.8,14)),
+        (-.10,.42,.18,(14,19.8)),(-.10,.18,.42,(19.8,14)),
+        (.12,.28,.28,(19.8,19.8)),(-.12,.28,.28,(19.8,19.8)),
+        (.18,.40,.40,(19.8,19.8)),(-.18,.40,.40,(19.8,19.8)),
+        # Larger but still support-tested separation changes for residual
+        # body/seat triangle intersections and focal-envelope edge cases.
+        (.28,0,0,(19.8,19.8)),(.36,0,0,(19.8,19.8)),
+        (.44,0,0,(19.8,19.8)),(-.20,0,0,(19.8,19.8)),
+        (.28,.18,0,(14,19.8)),(.28,0,.18,(19.8,14)),
+        (.36,.28,0,(14,19.8)),(.36,0,.28,(19.8,14)),
+    ]
+    # Diagonal blocking with a physical vertical difference is distinct
+    # from tilting the camera excessively. Test both directions and fine
+    # separation changes at the already measured mesh-clearance boundary.
+    near=[
+        (.035,0,0,(19.8,19.8)),
+        (.075,0,0,(19.8,19.8)),
+        (-.06,.16,0,(19.8,19.8)),
+        (-.06,0,.20,(19.8,19.8)),
+        (-.10,.28,0,(19.8,19.8)),
+        (-.10,0,.35,(19.8,19.8)),
+        (-.14,.40,0,(19.8,19.8)),
+        (-.14,0,.48,(19.8,19.8)),
+        (-.04,0,.12,(14,19.8)),
+        (-.04,.12,0,(19.8,14)),
+        (.025,.20,0,(19.8,19.8)),
+        (.025,0,.20,(19.8,19.8)),
+    ]
+    # Use both coarse and near-boundary perturbations; every result is
+    # rerendered with full physical and camera-envelope checks.
+    expanded=dense+near
+    for i,seed in enumerate(seeds):
+        for ds,dh,dl,turn in (expanded if i==0 else expanded[::2]):
+            u=refine_stage(t,seed,ds,dh,dl,turn,[0,-6,6,-12,12,-18,18])
+            if u is not None:yield u
+
+def main():
+    p=argparse.ArgumentParser();p.add_argument("mode",choices=["plan","preflight","gate"]);p.add_argument("--config",required=True);p.add_argument("--task");p.add_argument("--map");p.add_argument("--out",default="preflight");p.add_argument("--inputs");a=p.parse_args();c=read(a.config)
+    classes=motion_lock(c,read("stories/saying_hi_round10_pilot.json"))
+    # In addition to Round 10 track comparison, preserve the full Round 11
+    # rotated pose bases, actor dictionaries and exact cut/timing/grade settings.
+    old=units(read("stories/saying_hi_round11_pilot.json"));new=units(c)
+    for x,y in zip(old,new):
+        assert x["stage"]["behaviour"]["actors"]==y["stage"]["behaviour"]["actors"]
+    if a.mode=="plan":
+        print(json.dumps({"include":[{"key":t["key"],"task":json.dumps(t,separators=(",",":"))} for t in new]},separators=(",",":")));return
+    out=Path(a.out);out.mkdir(parents=True,exist_ok=True)
+    if a.mode=="preflight":
+        t=json.loads(a.task);trials=[]
+        oldroot=Path("assets/saying_hi_review/round12_pilot/preflight/iteration15")/("composition-"+t["key"])
+        olderroot=Path("assets/saying_hi_review/round12_pilot/preflight/iteration14")/("composition-"+t["key"])
+        old=read(oldroot/"selection.json") if (oldroot/"selection.json").exists() else {"trials":[],"selected":None}
+        older=read(olderroot/"selection.json") if (olderroot/"selection.json").exists() else {"trials":[],"selected":None}
+        sel=old.get("selected")
+        for i,u in enumerate(v16_candidates(t,old,older)):
+            pol=u["stage"]["behaviour"]["composition"]
+            pol.update(trial=i,complete_actor_mesh_qc=True,fit_version=7)
+            assert u["stage"]["behaviour"]["actors"]==t["stage"]["behaviour"]["actors"]
+            d=out/f"trial-{i}";d.mkdir(exist_ok=True)
+            with (d/"render.log").open("w") as f:
+                proc=subprocess.run(["timeout","--kill-after=20s","12m","blender","-b","--python-exit-code","1","--python","scripts/render_film_unit.py","--","--config",a.config,"--task",json.dumps(u),"--map",a.map,"--output",str(d),"--preflight"],stdout=f,stderr=subprocess.STDOUT)
+            if proc.returncode or not (d/"manifest.json").exists():
+                rejection=next((line.split("R12_PHYSICAL_REJECT ",1)[1] for line in (d/"render.log").read_text(errors="replace").splitlines() if line.startswith("R12_PHYSICAL_REJECT ")),None)
+                focal=next((line.split("R12_FOCAL_REJECT ",1)[1] for line in (d/"render.log").read_text(errors="replace").splitlines() if line.startswith("R12_FOCAL_REJECT ")),None)
+                trials.append({"trial":i,"rejected_task":u,"error":"physical precheck failed" if rejection else "focal envelope infeasible" if focal else "native preflight failed","physical_precheck":json.loads(rejection) if rejection else None,"focal_precheck":json.loads(focal) if focal else None,"returncode":proc.returncode});continue
+            m=read(d/"manifest.json");assert len(m["rows"])==t["end"]-t["start"] and len(m["rendered"])==3
+            q=assess(m,u);q["still_sha256"]={x.name:sha(x) for x in d.glob("frame_*.png")};assert len(q["still_sha256"])==3
+            q["task"]=m["task"];q["camera_fit"]=m["rows"][0]["composition"]["camera_fit"];trials.append(q)
+            if q["pass"] and (q["landmark_recognition_proxy_pass"] or q["mode"].endswith("single") or (q["mode"].startswith("ots") and t["key"] not in ("sh25-1677","sh30-1978"))):break
+        valid=[x for x in trials if "task" in x]
+        # A selected composition must be a fresh, fully passing candidate.
+        # Preserve failed attempts in trials for diagnosis, but never promote
+        # a failed candidate or prior fallback into selection.json selected.
+        passing=[x for x in valid if x.get("pass") and x.get("physical_clearance_all_frames") and not x.get("reused_from") and x.get("trial")!=99]
+        best=min(passing,key=lambda x:(not x["framing_pass"],not x["landmark_recognition_proxy_pass"],not x.get("full_head_safe",False),not x.get("self_clear",False),abs(x.get("camera_fit",{}).get("roll_deg") or 0)>15,abs(x.get("camera_fit",{}).get("roll_deg") or 0),sum(v["external_max"] for v in x["faces"].values()),-sum(s["screen"]["coverage"] for s in x["landmark_samples"]))) if passing else None
+        # Fail closed: do not copy a previously rejected selection into a new
+        # iteration. A missing fresh candidate stays null and the gate fails.
+        write(out/"selection.json",{"key":t["key"],"trials":trials,"selected":best});return
+    sel=[read(x) for x in sorted(Path(a.inputs).glob("*/selection.json"))];chosen=[x["selected"] for x in sel if x["selected"] is not None];g=gate(chosen,classes)
+    report={"pass":all(g.values()),"gates":g,"selections":sel,"motion_lock":True,"semantic_visual_review_required":True,"well_proxy_pass_compositions":sum(q["landmark_recognition_proxy_pass"] for q in chosen)}
+    write(out/"composition_preflight.json",report)
+    # Exact selected stills form a separate sheet, including failed selections.
+    from PIL import Image,ImageDraw
+    sheet=Image.new("RGB",(648,410*max(1,len(chosen))),(28,28,28));draw=ImageDraw.Draw(sheet)
+    for i,q in enumerate(chosen):
+        d=Path(a.inputs)/("composition-"+q["key"])/("trial-"+str(q["trial"]))
+        for j,path in enumerate(sorted(d.glob("frame_*.png"))):
+            sheet.paste(Image.open(path).convert("RGB").resize((216,384)),(j*216,i*410))
+            draw.text((j*216+3,i*410+386),q["key"]+" "+q["mode"],fill="white")
+    sheet.save(out/"frame_sheet.png")
+    if not report["pass"]:return
+    by={q["key"]:q for q in chosen};matrix=[]
+    for t in tasks(c):
+        q=by[f'{t["shot"]}-{t["unit_start"]}'];st=copy.deepcopy(q["task"]["stage"]);st["behaviour"]["composition"]["locked_camera"]=q["camera_fit"]
+        t={**t,"stage":st};matrix.append({"key":t["key"],"task":json.dumps(t,separators=(",",":"))})
+    write(out/"matrix.json",{"include":matrix})
+if __name__=="__main__":main()
