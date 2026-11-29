@@ -99,9 +99,10 @@ def main():
         base=resolve(spec.get("driver",conf["default_driver"]));d=make_driver(base,conf,task,scene,cam,cast,stage,a.map)
     interaction=spec.get("behaviour",{}).get("composition",{})
     if interaction.get("interaction_mode"):
-        from film_interaction import build_landmark,build_interaction_support
+        from film_interaction import build_landmark,build_interaction_support,build_seated_foot_support
         build_landmark(interaction)
         build_interaction_support(interaction)
+        build_seated_foot_support(interaction,d.actors)
     if idle:d.film_idle_calibrated=True
     actor_points=resolve(conf["actor_points"]);frame=resolve(conf["camera_function"])
     if interaction.get("static_roll_deg"):
@@ -254,7 +255,7 @@ def main():
             from film_interaction import axis_measure,landmark_screen,head_bounds,physical_clearance,partner_facing_3d
             row["interaction"]=axis_measure(d.actors,cam,interaction)
             row["interaction"]["head_bounds"]=head_bounds(scene,cam,d.actors,interaction)
-            if interaction.get("support"):row["interaction"]["head_to_partner_3d_min"]=partner_facing_3d(d.actors,interaction)
+            if interaction.get("support") or interaction.get("require_3d_facing"):row["interaction"]["head_to_partner_3d_min"]=partner_facing_3d(d.actors,interaction)
             sample=gf in (unit_start,(unit_start+unit_end)//2,unit_end-1)
             if sample:row["interaction"]["landmark_screen"]=landmark_screen(scene,cam,interaction)
             if interaction.get("landmark_profile")=="draw_well_v2" and (sample or interaction.get("fit_version")==7 or not a.preflight):

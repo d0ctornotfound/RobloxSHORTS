@@ -754,7 +754,7 @@ def fit_sequence_v7(scene,cam,actors,spec,frame,sample_pose,n):
     proof=[]
     for j in idx:
         sample_pose(j);q=physical_clearance(actors,p);a=axis_measure(actors,cam,p)
-        proof.append({"index":j,"inter_actor":q["inter_actor_triangle_pairs"],"actor_well":q["actor_well_triangle_pairs"],"gap":a["face_center_gap"],"axis_pass":a["pass"],"head3d":partner_facing_3d(actors,p) if p.get("support") else 1.})
+        proof.append({"index":j,"inter_actor":q["inter_actor_triangle_pairs"],"actor_well":q["actor_well_triangle_pairs"],"gap":a["face_center_gap"],"axis_pass":a["pass"],"head3d":partner_facing_3d(actors,p) if p.get("support") or p.get("require_3d_facing") else 1.})
     if any(x["inter_actor"] or x["actor_well"] or x["gap"]<.30 or not x["axis_pass"] or x["head3d"]<.72 for x in proof):
         import json
         print("R12_PHYSICAL_REJECT "+json.dumps(proof),flush=True)
@@ -947,3 +947,73 @@ def fit_sequence_v7(scene,cam,actors,spec,frame,sample_pose,n):
     proof={k:v for k,v in best.items() if k!="candidate"}
     return {"position":list(pos),"target":list(target),"lens":lens,"azimuth_offset":off,"shift_x":sx,"shift_y":sy,"geometric_feasibility_max_lens_ratio":best_feas,"readable_feasibility_max_lens_ratio":best_readable_feas,"roll_deg":p.get("static_roll_deg",0.),"sequence_samples":idx,"sequence_fit_proof":proof}
 
+
+
+def stage_pair_v8(task,trial):
+    """Static sit/stand interview geometry. Existing seat adapter is used
+    without editing rig, actor action keys, expression cues or pose bases.
+    Staging at two physical levels separates the full head/arm envelopes."""
+    t=stage_pair_v7(task,trial%12)
+    s=t["stage"];p=s["behaviour"]["composition"];h,l=p["pair"];mode=p["interaction_mode"];ordinal=p["ordinal"]
+    j=trial%16
+    p.update(trial=trial,fit_version=7,sequence_fit=True,staging_version=8,static_roll_deg=0.,support=None,require_3d_facing=True)
+    p.pop("locked_camera",None)
+    if mode.endswith("single"):return t
+    sc=s["declared_scene"]
+    # The listener is seated using the already validated static leg/seat
+    # geometry. The unchanged behaviour layer still owns the upper body.
+    # In the first interview (23–25), the same seat family is available
+    # across all three compositions.
+    if l in sc["standing"]:sc["standing"].pop(l)
+    if l not in sc["seated"]:sc["seated"].append(l)
+    rad=rotate((0,-1),p["rim_azimuth_deg"]+[0,0,0,0,-8,8,-12,12,0,0,-8,8,-12,12,0,0][j]);axis=(-rad[1],rad[0])
+    if ordinal>=3 and j in (5,7,9,11,13,15) and mode!="wide":axis=tuple(-v for v in axis)
+    sep=[.60,.68,.76,.84,.68,.78,.90,1.02,.72,.82,.92,1.04,.78,.90,1.02,1.14][j]
+    rr=[2.42,2.50,2.58,2.66,2.42,2.55,2.65,2.76,2.45,2.55,2.65,2.76,2.45,2.58,2.70,2.82][j]
+    if mode.startswith("ots"):
+        sep+=.18
+    if mode=="wide":
+        sep-=.04
+    # Different levels change the physical swept volumes, not actor scale.
+    # Only a few variants use a raised narrator, with a real plaza step.
+    nz=[0,0,0,0,0,0,0,0,.12,.18,.24,.30,.18,.24,.30,.36][j]
+    lz=[0,0,0,0,.12,.12,.18,.18,0,0,0,0,.12,.12,.18,.18][j]
+    if mode=="wide":nz=0.;lz=0.
+    mid=tuple(v*rr for v in rad)
+    hp=[mid[k]-axis[k]*sep/2 for k in range(2)]+[nz]
+    lp=[mid[k]+axis[k]*sep/2 for k in range(2)]+[lz]
+    # Offset the two shoulder envelopes using asymmetric open-outs. Body
+    # facing still must clear .94 and evaluated head facing .72.
+    hd,ld=[(19.8,19.8),(12,19.8),(19.8,12),(19.8,19.8),(19.8,5),(5,19.8),(19.8,-6),(-6,19.8),(19.8,19.8),(15,19.8),(19.8,15),(19.8,19.8),(19.8,5),(5,19.8),(19.8,-6),(-6,19.8)][j]
+    hv=norm(tuple(axis[k]*math.cos(math.radians(hd))+rad[k]*math.sin(math.radians(hd)) for k in range(2)))
+    lv=norm(tuple(-axis[k]*math.cos(math.radians(ld))+rad[k]*math.sin(math.radians(ld)) for k in range(2)))
+    sc["standing"][h].update(position=hp,yaw_deg=yaw(hv))
+    sc.setdefault("seat_marks",{})[l]={"xyz":lp,"yaw_deg":yaw(lv)}
+    off={"profile":0,"open_two":-10,"wide":0,"ots_listener":48,"ots_speaker":-48}[mode]
+    ca=norm(tuple(rad[k]*math.cos(math.radians(off))+axis[k]*math.sin(math.radians(off)) for k in range(2)))
+    p.update(interaction_axis=list(axis),camera_axis=[*ca,0],camera_offset_deg=off,marks={h:hp,l:lp},root_yaws={h:yaw(hv),l:yaw(lv)},seat_staging={"actor":l,"static_leg_adapter":True,"declared_ground_z":lz})
+    if nz:
+        p["support"]={"actor":h,"top_z":nz,"position":hp[:2],"dimensions":[.98,.96,nz]}
+    # Seat sole support is explicit when the seat is on a raised plaza level.
+    if lz:p["seat_foot_support"]={"actor":l,"top_z":lz}
+    return t
+
+
+def build_seated_foot_support(policy,actors):
+    if not policy.get("seat_foot_support"):return
+    import bpy
+    from mathutils import Vector
+    from render_demo import cube,material
+    from r6_character import mesh_points
+    q=policy["seat_foot_support"];a=actors[q["actor"]];z=q["top_z"]
+    # Use all evaluated leg vertices at the static supported pose.
+    pts=[]
+    for ob in a.root.children_recursive:
+        if ob.type=="MESH" and not ob.hide_render and "leg" in ob.name.lower():
+            pts.extend(mesh_points(ob))
+    if not pts:raise RuntimeError("missing evaluated seated leg support geometry")
+    lo=[min(v[k] for v in pts) for k in range(3)];hi=[max(v[k] for v in pts) for k in range(3)]
+    if abs(lo[2]-z)>.10:raise RuntimeError("raised seat sole plane not supported")
+    root=bpy.data.objects[policy["scenery_root"]];mat=material("R12 plaza seat step stone",(.52,.46,.35))
+    cube("Piazza cobblestone seated foot step",((lo[0]+hi[0])/2,(lo[1]+hi[1])/2,z/2),(hi[0]-lo[0]+.12,hi[1]-lo[1]+.12,z),mat,root,bevel=.015)
+    bpy.context.view_layer.update()

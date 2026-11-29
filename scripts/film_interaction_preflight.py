@@ -40,7 +40,7 @@ def assess(m,t,require_three=True):
     all_physical=len(physical)==len(rows) and physical_ok
     partner3d=min((r["interaction"].get("head_to_partner_3d_min",1.) for r in rows),default=0.)
     if p.get("fit_version")==7:physical_ok=physical_ok and all_physical
-    if p.get("support"):axis=axis and partner3d>=.72
+    if p.get("support") or p.get("require_3d_facing"):axis=axis and partner3d>=.72
     framing=framing and full_head and self_clear and camera_face_clear and physical_ok
     samples=[{"frame":r["frame"],"screen":r["interaction"]["landmark_screen"]} for r in rows if "landmark_screen" in r["interaction"]]
     pix={r["frame"]:r.get("landmark_pixels",{}) for r in m["rendered"]}
