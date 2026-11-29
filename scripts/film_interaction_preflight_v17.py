@@ -147,14 +147,16 @@ def joint_camera(u):
         "rolls":[0,-10,10,-20,20,-28,28,-32,32]}
     return u
 
-def refine_stage(t,seed,ds,dh,dl,turn,rolls):
+def refine_stage(t,seed,ds,dh,dl,turn,rolls,shift=(0.,0.)):
     """Perturb actual measured staging boundaries, never the local gesture
     tracks. Both actors must remain physically supported in every frame."""
     u=copy.deepcopy(seed);s=u["stage"];p=s["behaviour"]["composition"];sc=s["declared_scene"]
     h,l=p["pair"];axis=p["interaction_axis"];perp=p["camera_axis"][:2]
     # Adjust separation symmetrically; keep the real landmark fixed.
     hp=list(p["marks"][h]);lp=list(p["marks"][l])
-    for j in range(2):hp[j]-=axis[j]*ds/2;lp[j]+=axis[j]*ds/2
+    for j in range(2):
+        hp[j]=hp[j]-axis[j]*ds/2+shift[j]
+        lp[j]=lp[j]+axis[j]*ds/2+shift[j]
     hp[2]=max(0.,hp[2]+dh);lp[2]=max(0.,lp[2]+dl)
     # Existing standing support geometry is used only on one actor;
     # a seated actor uses its own calibrated hip and foot support.
@@ -252,6 +254,24 @@ def v17_candidates(t,old,older):
         sum(max(0,.18-v["min_height"]) for v in q["faces"].values())*2+
         sum(max(0,.12-v) for v in q["camera_face_min"].values())+
         .025*(not q["full_head_safe"])))
+    # Derive a static pair-centre correction from the actual support
+    # polygon recorded by the failed physical preflight. This is a placement
+    # correction only; the action curves and timing remain untouched.
+    support_shift=(0.,0.)
+    for rec in rejected:
+        rt=rec.get("rejected_task");pp=rec.get("physical_precheck")
+        if not rt or not pp:continue
+        pol=rt["stage"]["behaviour"]["composition"];scene=rt["stage"]["declared_scene"]
+        h0,l0=pol["pair"]
+        if h0 not in scene.get("standing",{}) or l0 not in scene.get("standing",{}):continue
+        rows=pp if isinstance(pp,list) else [pp]
+        bounds=next((x.get("seat_support",{}).get("standing_support_bounds") for x in rows if x.get("seat_support",{}).get("standing_support_bounds")),None)
+        if not bounds:continue
+        span_x=bounds["max"][0]-bounds["min"][0];span_y=bounds["max"][1]-bounds["min"][1]
+        if max(span_x,span_y)>1.5:continue
+        mid=[(pol["marks"][h0][j]+pol["marks"][l0][j])/2 for j in range(2)]
+        centre=[(bounds["min"][j]+bounds["max"][j])/2 for j in range(2)]
+        support_shift=(centre[0]-mid[0],centre[1]-mid[1]);break
     seeds=[];seen=set()
     for q in rejected[:4]+clear[:3]:
         seed=q.get("rejected_task",q.get("task"));p=seed["stage"]["behaviour"]["composition"]
@@ -281,6 +301,12 @@ def v17_candidates(t,old,older):
         (.36,.28,0,(14,19.8)),(.36,0,.28,(19.8,14)),
         (.52,0,0,(19.8,19.8)),(.60,0,0,(19.8,19.8)),
         (.68,0,0,(19.8,19.8)),
+        # Tighten actors back onto the measured well-rim support polygon;
+        # elevation/yaw are tested separately to clear the swept meshes.
+        (-.32,0,0,(19.8,19.8)),(-.44,0,0,(19.8,19.8)),
+        (-.56,0,0,(19.8,19.8)),(-.68,0,0,(19.8,19.8)),
+        (-.56,.24,0,(14,19.8)),(-.56,0,.24,(19.8,14)),
+        (-.68,.32,0,(14,19.8)),(-.68,0,.32,(19.8,14)),
     ]
     # Diagonal blocking with a physical vertical difference is distinct
     # from tilting the camera excessively. Test both directions and fine
@@ -304,14 +330,14 @@ def v17_candidates(t,old,older):
     expanded=dense+near
     for i,seed in enumerate(seeds):
         for ds,dh,dl,turn in (expanded if i==0 else expanded[::2]):
-            u=refine_stage(t,seed,ds,dh,dl,turn,[0,-6,6,-12,12,-18,18])
+            u=refine_stage(t,seed,ds,dh,dl,turn,[0,-6,6,-12,12,-18,18],support_shift)
             if u is not None:yield u
     # Decouple actor yaw from the spacing sweep for shots whose face-read
     # envelope, rather than mesh clearance, remains limiting.
     yaw_sweeps=[(0,0),(5,5),(10,10),(30,30),(35,35),(40,40),(10,30),(30,10)] if mode in ("profile","wide","open_two") else [(0,0),(10,10),(30,30),(40,40)]
     for seed in seeds[:2]:
         for turn in yaw_sweeps:
-            u=refine_stage(t,seed,0,0,0,turn,[0,-6,6,-12,12])
+            u=refine_stage(t,seed,0,0,0,turn,[0,-6,6,-12,12],support_shift)
             if u is not None:yield u
 
 def main():
