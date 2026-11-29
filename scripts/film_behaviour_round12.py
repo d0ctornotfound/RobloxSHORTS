@@ -5,7 +5,7 @@ from pathlib import Path
 from film_timeline import read,write,sha
 from film_direction_pilot import tasks
 from film_composition_preflight import motion_lock
-from film_interaction_preflight import assess,gate
+from film_interaction_preflight_v19 import assess,gate
 import film_behaviour_round11 as prior
 
 def main():
@@ -15,15 +15,19 @@ def main():
     if a.command!="assemble":return
     c=read(a.config);out=Path(c["output_dir"]);report=read(out/"behaviour_qc.json")
     if report["missing_chunks"]:return
-    groups={}
+    groups={};source_hashes=[]
     for t in tasks(c):
-        m=read(Path(a.chunks)/t["key"]/"manifest.json");k=(t["shot"],t["unit_start"],t["unit_end"])
+        d=Path(a.chunks)/t["key"];source_hashes.extend(read(d/"source_hashes.json").values())
+        m=read(d/"manifest.json");k=(t["shot"],t["unit_start"],t["unit_end"])
         g=groups.setdefault(k,{"task":m["task"],"rows":[],"rendered":[]});g["rows"].extend(m["rows"]);g["rendered"].extend(m["rendered"])
     q=[assess(g,g["task"]) for g in groups.values()]
     classes=motion_lock(c,read("stories/saying_hi_round10_pilot.json"))
     report["round11_legacy_geometry_gates"]=report["calibration_gates"]
     active={k:report["calibration_gates"][k] for k in ("frame_diff","global_shift","listener_budget","cut_count","pose_variety","darkness")}
-    active.update(gate(q,classes));report["calibration_gates"]=active;report["interaction_qc"]=q;report["numerical_pass"]=all(active.values());report["semantic_visual_review_required"]=True
+    active.update(gate(q,classes))
+    report["native_source_frame_count"]=len(source_hashes);report["distinct_native_source_hashes"]=len(set(source_hashes))
+    active["distinct_native_samples"]=len(source_hashes)==len(set(source_hashes))==479
+    report["calibration_gates"]=active;report["interaction_qc"]=q;report["numerical_pass"]=all(active.values());report["semantic_visual_review_required"]=True
     write(out/"behaviour_qc.json",report)
     # Replace only this new round's generated manifest; previous rounds untouched.
     paths=[x for x in sorted(out.rglob("*")) if x.is_file() and x.name!="SHA256SUMS"]
