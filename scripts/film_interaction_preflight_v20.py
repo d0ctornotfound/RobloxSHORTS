@@ -542,6 +542,41 @@ def v20_candidates(t,old,older,roots):
         else:
             yield from v19_candidates(t,old,older)
         return
+    # Focal-rejected stages have already cleared the seven-pose physical
+    # and facing precheck. Preserve those measured marks as distinct seeds:
+    # do not let the physical-rejection seed list crowd out the best focal
+    # frontier. Re-render each new static candidate with unchanged gates.
+    frontier=sorted([q for q,_ in records if q.get("rejected_task") and q.get("focal_precheck")],key=lambda q:-q["focal_precheck"].get("readable_ratio",0))
+    frontier_seen=set()
+    for q in frontier:
+        seed=copy.deepcopy(q["rejected_task"]);p=seed["stage"]["behaviour"]["composition"];h,l=p["pair"]
+        axis=norm(tuple(p["interaction_axis"]));mid=[(p["marks"][h][j]+p["marks"][l][j])/2 for j in range(2)]
+        radial=norm(tuple(mid));perp=(-axis[1],axis[0])
+        if sum(a*b for a,b in zip(perp,radial))<0:perp=tuple(-v for v in perp)
+        p["camera_axis"]=[*perp,0.]
+        side=p.get("static_fit_options",{}).get("camera_side",1)
+        def turn(cid,sign):
+            th=math.radians(p["root_yaws"][cid]);v=(math.sin(th),-math.cos(th))
+            return math.degrees(math.atan2(sum(v[j]*perp[j] for j in range(2)),sum(sign*v[j]*axis[j] for j in range(2))))
+        hd,ld=turn(h,1),turn(l,-1)
+        sig=json.dumps([p["marks"],p["root_yaws"],side],sort_keys=True)
+        if sig in frontier_seen:continue
+        frontier_seen.add(sig)
+        # Search the actual physical-to-focal boundary from the previously
+        # cleared stage. Expanded static roll options were already legal in
+        # v18; preference remains for the smallest roll among valid cameras.
+        for ds,dh,dl,ah,al in [(0.,0.,0.,0.,0.),(-.04,0.,0.,0.,0.),(-.08,0.,0.,0.,0.),(-.12,0.,0.,0.,0.),(-.10,0.,-.04,0.,0.),(-.10,0.,.04,0.,0.),(-.10,0.,0.,-side*2.,-side*2.),(-.06,0.,-.06,-side*4.,0.),(-.06,0.,.06,0.,-side*4.)]:
+            angles=(max(-19.8,min(19.8,hd+ah)),max(-19.8,min(19.8,ld+al)))
+            u=refine_stage(t,seed,ds,dh,dl,angles,[0,-6,6,-12,12,-18,18,-24,24,-30,30])
+            if u is None:continue
+            u=configure(u,side);pol=u["stage"]["behaviour"]["composition"]
+            opt=pol["static_fit_options"]
+            opt.update(rolls=[0,-6,6,-12,12,-18,18,-24,24,-30,30],distances=[2.,3.,4.5,6.5,9.5,12.],elevations=[-.18,-.08,0.,.10,.20,.32,.44,.56,.68,.80])
+            if mode in ("profile","wide"):opt["offsets"]=[-19.5,-18,-14,-10,-5,0,5,10,14,18,19.5]
+            elif mode=="open_two":opt["offsets"]=[-32,-29,-24,-16,-8,0,8,16,24,29,32]
+            pol["v20_focal_frontier"]={"source_trial":q["trial"],"source_ratio":q["focal_precheck"]["readable_ratio"],"spacing_delta":ds,"height_delta":[dh,dl],"yaw_delta":[ah,al]}
+            yield u
+        if len(frontier_seen)>=2:break
     # A small residual mesh intersection is a *rejected* measurement, not
     # a valid composition. Try independent, sub-decimetre changes around
     # near-clear poses before the wider zero-collision seed sweep.
