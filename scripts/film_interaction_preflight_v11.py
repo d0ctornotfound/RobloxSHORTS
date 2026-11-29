@@ -139,7 +139,16 @@ def v11_candidates(t,old,older):
     mode=p["interaction_mode"];h=behaviour["principal"]
     l=next(k for k,a in behaviour["actors"].items() if a["state"]=="LISTENING")
     valid=[x for x in old.get("trials",[]) if x.get("task") and x.get("physical_clearance_all_frames") and x.get("trial")!=99]
-    valid.sort(key=lambda x:(not x["pass"],not x["landmark_recognition_proxy_pass"],not x["full_head_safe"]))
+    def deficit(q):
+        # Rank failed seeds by measured deficiencies, not generation order.
+        # This is a search heuristic only; assess() and gate() are unchanged.
+        faces=q["faces"]
+        scale=sum(max(0,.18-v["min_height"]) for v in faces.values())
+        facing=sum(max(0,.12-v) for v in q["camera_face_min"].values())
+        return (not q["pass"],not q["landmark_recognition_proxy_pass"],
+                2*scale+facing+.025*(not q["full_head_safe"])+.025*(not q["self_clear"]),
+                not q["full_head_safe"])
+    valid.sort(key=deficit)
     if valid and valid[0]["pass"]:
         u=copy.deepcopy(valid[0]["task"]);pol=u["stage"]["behaviour"]["composition"]
         pol.update(trial=0,complete_actor_mesh_qc=True,fit_version=7,locked_camera=copy.deepcopy(valid[0]["camera_fit"]))
@@ -152,10 +161,26 @@ def v11_candidates(t,old,older):
         for i in range(3):yield stage_pair_v9(t,i)
         return
     if mode=="wide" and valid:
-        for q in valid[:2]:
+        # Test the nearest complete-clearance seed and the actual selected
+        # near miss. The latter can differ from the old selection rank.
+        refs=list(valid[:1])
+        chosen=old.get("selected")
+        if chosen and chosen.get("physical_clearance_all_frames") and chosen.get("camera_fit") and all(q["trial"]!=chosen["trial"] for q in refs):
+            refs.append(chosen)
+        for q in refs:
             if not q.get("camera_fit"):continue
-            for delta in (2,-2,4,-4,6,-6):
-                yield local_stage(t,q["task"],0,("camera",delta,q["camera_fit"]))
+            # Azimuth, elevation, roll and focal length vary together. Static
+            # roll compacts the two head envelopes diagonally; a modest
+            # elevation reduction reduces downward-looking foreshortening.
+            # All candidates must re-render and pass the same all-frame gates.
+            for delta,drop,roll,zoom in ((.75,.10,8,1.027),(1.5,.18,12,1.035),(-.75,.18,-12,1.025),(2.5,.35,12,1.015),(-2.5,.35,-12,1.015),(0,.55,8,1.0)):
+                u=local_stage(t,q["task"],0,("camera",delta,q["camera_fit"]))
+                pol=u["stage"]["behaviour"]["composition"];fit=pol["locked_camera"]
+                fit["position"][2]-=drop
+                fit["lens"]*=zoom
+                pol["static_roll_deg"]=roll;fit["roll_deg"]=roll
+                pol["static_camera_refinement"]={"azimuth_delta_deg":delta,"height_delta":-drop,"roll_deg":roll,"lens_multiplier":zoom,"seed_trial":q["trial"]}
+                yield u
     # Marks now denote actual torso/root centres, rather than feet.
     # Swivel the static seated lower body relative to the torso, with real
     # planted soles and a compact physical seat under the rear-hip footprint.
