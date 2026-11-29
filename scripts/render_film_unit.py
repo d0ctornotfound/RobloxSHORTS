@@ -51,7 +51,13 @@ def make_driver(base,conf,task,scene,cam,cast,stage,local_map):
                     a=self.actor(cid)
                     fixture=bpy.data.objects.get("seat "+cid)
                     if fixture is not None:fixture.rotation_euler.z=math.radians(mark["yaw_deg"])
-                    art,cloth,metrics=seat_actor(a,mark);a.pose("neutral")
+                    policy=spec.get("behaviour",{}).get("composition",{}).get("compact_seat",{})
+                    if cid in policy:
+                        from film_interaction_compact_seat import compact_seat_actor
+                        art,cloth,metrics=compact_seat_actor(a,mark,policy[cid])
+                    else:
+                        art,cloth,metrics=seat_actor(a,mark)
+                    a.pose("neutral")
                     # Film-local evaluated lower-limb data from the unchanged
                     # seat adapter. The true sole bounds drive support geometry.
                     metrics["sole_world"]=[list(v) for v in art.soles()]
