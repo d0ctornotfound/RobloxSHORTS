@@ -21,8 +21,12 @@ def main():
         assert subprocess.check_output(["git","show",f"{evidence}:{f}"])==f.read_bytes()
     changed=subprocess.check_output(["git","diff","--name-only",evidence,"HEAD","--","scripts","stories"],text=True).splitlines()
     assert not set(changed)-{"scripts/film_round12_native_plan.py","scripts/film_round12_native_verify.py"},changed
+    archive=read(path/"independent_archive_audit.json")
+    assert archive["evidence_commit"]==evidence and archive["numeric_gate_pass"] is True
+    assert archive["verified_stills"]==33 and not archive["unselected_compositions"] and not archive["fallback_without_all_frame_clearance"]
     q=read(report);assert q["pass"] and all(q["gates"].values())
     chosen=[x["selected"] for x in q["selections"]];assert len(chosen)==11 and all(s["pass"] and s["full_head_safe"] and s["physical_clearance_all_frames"] for s in chosen)
+    assert all(s.get("trial")!=99 and not s.get("reused_from") for s in chosen)
     assert sum(s["landmark_recognition_proxy_pass"] for s in chosen)>=6 and sum(s["mode"]=="wide" and s["landmark_recognition_proxy_pass"] for s in chosen)==2
     assert all(s["mode"].endswith("single") or s["camera_fit"]["readable_feasibility_max_lens_ratio"]>=1.0 for s in chosen)
     by={s["key"]:s for s in chosen};assert len(by)==11
