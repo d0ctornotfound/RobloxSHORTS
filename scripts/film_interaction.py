@@ -898,7 +898,7 @@ def fit_sequence_v7(scene,cam,actors,spec,frame,sample_pose,n):
                                     min_dot=min(min_dot,float(normal@toward))
                             if min_dot>=(.35 if single or mode.startswith("ots") else .12):
                                 best_readable_feas=max(best_readable_feas,maxlens/minlens)
-                            if maxlens/minlens<.975:continue
+                            if maxlens/minlens<1.0:continue
                             wv=view(wp,pos,right,up,forward);ov=view(op,pos,right,up,forward)
                             if wv is None or ov is None:continue
                             for want in ((.244,.250,.265,.285) if single else (.1808,.182,.185,.191,.200)):
@@ -932,10 +932,10 @@ def fit_sequence_v7(scene,cam,actors,spec,frame,sample_pose,n):
                                         facing=max(facing,max(0,(.42 if single or mode.startswith("ots") else .15)-float(normal@to)))
                                 score=6000*hs+3000*fs+2500*ad+500*scale_def+850*other_pen+2800*facing+180*well_def+15*abs(sx)+6*abs(sy)+(0.45*abs(roll_deg) if dynamic_roll else 0.)
                                 candidates.append((score,tuple(pos),tuple(target),float(lens),off,elev,dist,float(sx),float(sy),cy,float(roll_deg)))
-    if not candidates:
+    if not candidates or best_readable_feas<1.0:
         import json
-        print("R12_FOCAL_REJECT "+json.dumps({"max_ratio":best_feas,"readable_ratio":best_readable_feas}),flush=True)
-        raise RuntimeError("no head-safe focal envelope")
+        print("R12_FOCAL_REJECT "+json.dumps({"max_ratio":best_feas,"readable_ratio":best_readable_feas,"required_readable_ratio":1.0}),flush=True)
+        raise RuntimeError("no readable head-safe focal envelope at the required 1.0 ratio")
     print("R12_ENVELOPE_FEASIBILITY",best_feas,flush=True)
     # Diverse shortlist: retain different elevations/azimuths before filling
     # from lowest envelope errors. Real evaluated ray visibility breaks ties.
