@@ -197,8 +197,37 @@ def v13_candidates(t,old,older):
         q=valid[0];u=copy.deepcopy(q["task"]);p=u["stage"]["behaviour"]["composition"]
         p.update(trial=0,complete_actor_mesh_qc=True,fit_version=7,locked_camera=copy.deepcopy(q["camera_fit"]))
         yield u
-        if mode.endswith("single") or mode.startswith("ots"):return
-        if q["landmark_recognition_proxy_pass"]:return
+        if mode.endswith("single") or q["landmark_recognition_proxy_pass"]:return
+        if mode.startswith("ots"):
+            if t["key"] in ("sh25-1677","sh30-1978"):
+                # Rotate the already measured clear pair as a rigid static
+                # staging arrangement so the actual well is behind the far
+                # actor rather than off-camera. Relative poses/spacing
+                # remain exact; fresh physical and native QC is mandatory.
+                for angle in (-36.,36.,-18.,18.):
+                    v=copy.deepcopy(q["task"]);st=v["stage"];pol=st["behaviour"]["composition"];sc=st["declared_scene"]
+                    a,b=pol["pair"];mid=[(pol["marks"][a][j]+pol["marks"][b][j])/2 for j in range(2)]
+                    radial=norm(tuple(mid));outward=rotate(radial,angle)
+                    desired=outward if mode=="ots_listener" else tuple(-x for x in outward)
+                    axis=pol["interaction_axis"]
+                    deg=math.degrees(math.atan2(desired[1],desired[0])-math.atan2(axis[1],axis[0]))
+                    centre=[x*max(2.85,math.hypot(*mid)) for x in radial]
+                    def move(pos):
+                        xy=rotate(tuple(pos[j]-mid[j] for j in range(2)),deg)
+                        return [xy[j]+centre[j] for j in range(2)]+list(pos[2:])
+                    for cid in (a,b):
+                        pos=move(pol["marks"][cid]);yaw_deg=pol["root_yaws"][cid]+deg
+                        pol["marks"][cid]=pos;pol["root_yaws"][cid]=yaw_deg
+                        if cid in sc["standing"]:sc["standing"][cid].update(position=pos,yaw_deg=yaw_deg)
+                        else:sc["seat_marks"][cid].update(xyz=pos,yaw_deg=yaw_deg)
+                    if pol.get("support"):
+                        pol["support"]["position"]=move(pol["support"]["position"])[:2]
+                    pol["interaction_axis"]=list(desired)
+                    pol["camera_axis"]=[*rotate(tuple(pol["camera_axis"][:2]),deg),0.]
+                    v=joint_camera(v);pol["staging_version"]=13
+                    pol["static_fit_options"].update(rolls=[0,-6,6,-12,12],distances=[2.5,4.,6.,8.],elevations=[.0,.12,.24,.40,.58,.72],offsets=([35,48,60,70,76] if mode=="ots_listener" else [-35,-48,-60,-70,-76]))
+                    yield v
+            return
     if mode.endswith("single"):
         for i in range(3):yield stage_pair_v9(t,i)
         return
