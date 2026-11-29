@@ -496,21 +496,24 @@ def v20_candidates(t,old,older,roots):
     # as the actors/camera rotate together around the actors' midpoint.
     # Existing wide shots had zero shaft rays because the well sat directly
     # in front of the pair. Test oblique orientations before refitting.
-    if mode=="wide":
+    if mode=="wide" or mode.startswith("ots"):
         wide_seeds=[q for q,_ in rendered if q.get("readable_focal_pass") and q.get("physical_clearance_all_frames")]
-        wide_seeds.sort(key=lambda q:(not q.get("full_head_safe"),not q.get("framing_pass"),-q.get("readable_focal_feasibility_ratio",0),-well_rank(q)))
+        wide_seeds.sort(key=lambda q:(not q.get("full_head_safe"),not q.get("framing_pass"),-well_rank(q),-q.get("readable_focal_feasibility_ratio",0)))
         used=set()
         for q in wide_seeds:
             source=q["task"];p0=source["stage"]["behaviour"]["composition"]
             sig=json.dumps([p0["marks"],p0["root_yaws"],q["camera_fit"]["position"]],sort_keys=True)
             if sig in used:continue
             used.add(sig)
-            for deg in (-16.,16.,-26.,26.,-10.,10.,-36.,36.):
+            variants=[(-16.,0.,0.),(16.,0.,0.),(-26.,0.,0.),(26.,0.,0.),(-10.,0.,0.),(10.,0.,0.),(-36.,0.,0.),(36.,0.,0.)] if mode=="wide" else [(0.,-.15,0.),(0.,-.30,0.),(-12.,0.,0.),(12.,0.,0.),(-22.,-.12,0.),(22.,-.12,0.),(0.,0.,-.15),(0.,0.,.15)]
+            for deg,radial_delta,lateral_delta in variants:
                 v=copy.deepcopy(source);st=v["stage"];p=st["behaviour"]["composition"];sc=st["declared_scene"]
                 h,l=p["pair"];mid=[(p["marks"][h][j]+p["marks"][l][j])/2 for j in range(2)]
+                radial=norm(tuple(mid));lateral=(-radial[1],radial[0])
+                delta=[radial_delta*radial[j]+lateral_delta*lateral[j] for j in range(2)]
                 def move(pos):
                     xy=rotate((pos[0]-mid[0],pos[1]-mid[1]),deg)
-                    return [xy[0]+mid[0],xy[1]+mid[1]]+list(pos[2:])
+                    return [xy[j]+mid[j]+delta[j] for j in range(2)]+list(pos[2:])
                 for cid in (h,l):
                     xyz=move(p["marks"][cid]);y=p["root_yaws"][cid]+deg
                     p["marks"][cid]=xyz;p["root_yaws"][cid]=y
@@ -525,7 +528,7 @@ def v20_candidates(t,old,older,roots):
                 fit.update(position=move(fit["position"]),target=move(fit["target"]))
                 fit.pop("sequence_fit_proof",None)
                 p.update(locked_camera=fit,staging_version=21,complete_actor_mesh_qc=True,fit_version=7,
-                         v20_wide_relative_orbit={"source_trial":q["trial"],"degrees":deg,"fixed_world_landmark":True})
+                         v20_relative_orbit={"source_trial":q["trial"],"degrees":deg,"radial_delta":radial_delta,"lateral_delta":lateral_delta,"fixed_world_landmark":True})
                 yield v
             if len(used)>=2:break
     # Exact screen-space optical shift: use the entire previous native
