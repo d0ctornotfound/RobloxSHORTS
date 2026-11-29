@@ -869,8 +869,12 @@ def main():
         for t in new:
             old,older,roots=v20_inputs(t)
             if (roots[0]/"selection.json").exists():
-                count=sum(1 for _ in v20_unique_candidates(t,old,older,roots))
+                candidates=list(v20_unique_candidates(t,old,older,roots))
+                count=len(candidates)
                 assert count>0, "empty candidate generator "+t["key"]
+                if t["key"]=="sh29-1934":
+                    assert any(x["stage"]["behaviour"]["composition"].get("v21_sh29_trial3_seed_priority") for x in candidates), "shot 29 trial 3 optical seed was not emitted"
+                    print("R12_V21_SH29_TRIAL3_SEED_VALIDATED",file=sys.stderr)
                 print("R12_V21_GENERATOR_VALIDATED",t["key"],count,file=sys.stderr)
         print(json.dumps({"include":[{"key":t["key"],"task":json.dumps(t,separators=(",",":"))} for t in new]},separators=(",",":")));return
     out=Path(a.out);out.mkdir(parents=True,exist_ok=True)
