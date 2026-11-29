@@ -14,6 +14,7 @@ jobs:
     timeout-minutes: 12
     outputs:
       matrix: ${{ steps.matrix.outputs.matrix }}
+      render_source: ${{ steps.matrix.outputs.render_source }}
       out: ${{ steps.matrix.outputs.out }}
       map_url: ${{ steps.matrix.outputs.map_url }}
       map_blob: ${{ steps.matrix.outputs.map_blob }}
@@ -44,6 +45,8 @@ jobs:
       R6_KNEE_BLEND: '1'
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.plan.outputs.render_source }}
       - name: Install EEVEE and pinned scenery
         run: |
           set -euo pipefail
