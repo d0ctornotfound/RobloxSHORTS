@@ -248,7 +248,7 @@ def v18_candidates(t,old,older):
             bad=max(x["inter_actor"]+x["actor_well"]+x.get("seat_support",{}).get("other_actor_seat_triangle_pairs",0) for x in rows)
             return (1,bad+10000*sum(not x["axis_pass"] or x["head3d"]<.72 or x["gap"]<.30 for x in rows))
         return (2,0)
-    rejected=sorted([q for q in old.get("trials",[]) if q.get("rejected_task") and (q.get("physical_precheck") or q.get("focal_precheck"))],key=rank)
+    rejected=sorted([q for r in (old,older) for q in r.get("trials",[]) if q.get("rejected_task") and (q.get("physical_precheck") or q.get("focal_precheck"))],key=rank)
     clear=[q for r in (old,older) for q in r.get("trials",[]) if q.get("task") and q.get("physical_clearance_all_frames") and q.get("trial")!=99 and not q.get("reused_from")]
     clear.sort(key=lambda q:(not q["landmark_recognition_proxy_pass"],
         sum(max(0,.18-v["min_height"]) for v in q["faces"].values())*2+
