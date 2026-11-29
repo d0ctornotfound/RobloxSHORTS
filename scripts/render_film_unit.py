@@ -99,10 +99,19 @@ def main():
         base=resolve(spec.get("driver",conf["default_driver"]));d=make_driver(base,conf,task,scene,cam,cast,stage,a.map)
     interaction=spec.get("behaviour",{}).get("composition",{})
     if interaction.get("interaction_mode"):
-        from film_interaction import build_landmark
+        from film_interaction import build_landmark,build_interaction_support
         build_landmark(interaction)
+        build_interaction_support(interaction)
     if idle:d.film_idle_calibrated=True
     actor_points=resolve(conf["actor_points"]);frame=resolve(conf["camera_function"])
+    if interaction.get("static_roll_deg"):
+        from mathutils import Quaternion
+        base_frame=frame
+        roll=math.radians(interaction["static_roll_deg"])
+        def frame(scene,cam,pos,target,lens,*args,**kwargs):
+            base_frame(scene,cam,pos,target,lens,*args,**kwargs)
+            cam.rotation_euler=(cam.rotation_euler.to_quaternion()@Quaternion((0,0,1),roll)).to_euler()
+            bpy.context.view_layer.update()
     grade=apply_grade(scene,conf["grade_preset"]) if conf.get("grade_preset") else None
     vis=resolve(conf["visibility_function"]);meshes=resolve(conf["meshes_function"])
     action_tracks=None
@@ -156,7 +165,7 @@ def main():
         spec["direction"]={**raw,**best["override"]};spec["direction"].pop("camera_candidates")
         print("CAMERA_SEARCH",json.dumps(camera_search),flush=True)
     if a.preflight and interaction.get("sequence_fit") and not interaction.get("locked_camera"):
-        from film_interaction import fit_sequence,fit_sequence_v6
+        from film_interaction import fit_sequence,fit_sequence_v6,fit_sequence_v7
         assert behaviour and not spec.get("walk") and not spec.get("actors")
         def sample_interaction_pose(ix):
             gf=unit_start+ix;shot=next(s for s in plan["shots"] if round(s["edit_in"]*30)<=gf<round(s["edit_out"]*30))
@@ -167,7 +176,7 @@ def main():
             if action_tracks:action_tracks.after_performance(ix)
             if spec.get("direction",{}).get("hand_props"):directed_hand_props(d.actors,spec["direction"],t)
             bpy.context.view_layer.update()
-        fitter=fit_sequence_v6 if interaction.get("fit_version")==6 else fit_sequence
+        fitter=fit_sequence_v7 if interaction.get("fit_version")==7 else fit_sequence_v6 if interaction.get("fit_version")==6 else fit_sequence
         interaction["locked_camera"]=fitter(scene,cam,d.actors,behaviour,frame,sample_interaction_pose,unit_end-unit_start)
         print("SEQUENCE_CAMERA_FIT",json.dumps(interaction["locked_camera"]),flush=True)
     if interaction.get("locked_camera"):
@@ -242,12 +251,14 @@ def main():
             from film_composition import backdrop
             row["composition"]={"angle_class":behaviour["composition"]["class"],"pose_variant":behaviour["actors"][behaviour["principal"]].get("composition_pose"),"placement_trial":behaviour["composition"].get("trial"),"backdrop":backdrop(scene,cam,behaviour["composition"]),"camera_fit":camera_state.get("composition_fit",{})}
         if interaction.get("interaction_mode"):
-            from film_interaction import axis_measure,landmark_screen,head_bounds,physical_clearance
+            from film_interaction import axis_measure,landmark_screen,head_bounds,physical_clearance,partner_facing_3d
             row["interaction"]=axis_measure(d.actors,cam,interaction)
             row["interaction"]["head_bounds"]=head_bounds(scene,cam,d.actors,interaction)
-            if gf in (unit_start,(unit_start+unit_end)//2,unit_end-1):
-                row["interaction"]["landmark_screen"]=landmark_screen(scene,cam,interaction)
-                if interaction.get("landmark_profile")=="draw_well_v2":row["interaction"]["physical_clearance"]=physical_clearance(d.actors,interaction)
+            if interaction.get("support"):row["interaction"]["head_to_partner_3d_min"]=partner_facing_3d(d.actors,interaction)
+            sample=gf in (unit_start,(unit_start+unit_end)//2,unit_end-1)
+            if sample:row["interaction"]["landmark_screen"]=landmark_screen(scene,cam,interaction)
+            if interaction.get("landmark_profile")=="draw_well_v2" and (sample or interaction.get("fit_version")==7 or not a.preflight):
+                row["interaction"]["physical_clearance"]=physical_clearance(d.actors,interaction)
         if behaviour_records is not None:
             row["behaviour"]={"actors":behaviour_records,"camera":behaviour_camera_record,"cut_cue":behaviour["cut_cue"],"principal":behaviour["principal"]}
         if idle_records is not None and "direction" in row:
