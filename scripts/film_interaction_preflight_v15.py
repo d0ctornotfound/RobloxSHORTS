@@ -325,7 +325,11 @@ def main():
             q["task"]=m["task"];q["camera_fit"]=m["rows"][0]["composition"]["camera_fit"];trials.append(q)
             if q["pass"] and (q["landmark_recognition_proxy_pass"] or q["mode"].endswith("single") or (q["mode"].startswith("ots") and t["key"] not in ("sh25-1677","sh30-1978"))):break
         valid=[x for x in trials if "task" in x]
-        best=min(valid,key=lambda x:(not x["pass"],not x["framing_pass"],not x["landmark_recognition_proxy_pass"],not x.get("full_head_safe",False),not x.get("self_clear",False),abs(x.get("camera_fit",{}).get("roll_deg") or 0)>15,abs(x.get("camera_fit",{}).get("roll_deg") or 0),sum(v["external_max"] for v in x["faces"].values()),-sum(s["screen"]["coverage"] for s in x["landmark_samples"]))) if valid else None
+        # A selected composition must be a fresh, fully passing candidate.
+        # Preserve failed attempts in trials for diagnosis, but never promote
+        # a failed candidate or prior fallback into selection.json selected.
+        passing=[x for x in valid if x.get("pass") and x.get("physical_clearance_all_frames") and not x.get("reused_from") and x.get("trial")!=99]
+        best=min(passing,key=lambda x:(not x["framing_pass"],not x["landmark_recognition_proxy_pass"],not x.get("full_head_safe",False),not x.get("self_clear",False),abs(x.get("camera_fit",{}).get("roll_deg") or 0)>15,abs(x.get("camera_fit",{}).get("roll_deg") or 0),sum(v["external_max"] for v in x["faces"].values()),-sum(s["screen"]["coverage"] for s in x["landmark_samples"]))) if passing else None
         # Fail closed: do not copy a previously rejected selection into a new
         # iteration. A missing fresh candidate stays null and the gate fails.
         write(out/"selection.json",{"key":t["key"],"trials":trials,"selected":best});return
