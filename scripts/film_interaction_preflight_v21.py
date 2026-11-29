@@ -820,7 +820,7 @@ def v21_candidates(t,old,older,roots):
     # not merely a predicted centrality or a boolean pass bit. All proposals
     # still receive fresh native Blender renders and the unchanged gates.
     seen=set()
-    for slack,feature_score,well,q,source_iteration in sorted(optical,key=lambda x:(x[4]==20 and x[3].get("key")=="sh29-1934" and x[3].get("trial")==3,x[1],x[2],x[0]),reverse=True):
+    for slack,feature_score,well,q,source_iteration in sorted(optical,key=lambda x:(x[4]==20 and x[3].get("key")=="sh29-1934" and x[3].get("trial")==3,x[4]==20 and x[3].get("key")=="sh25-1677" and x[3].get("trial") in (1,2),x[1],x[2],x[0]),reverse=True):
         u=copy.deepcopy(q["task"]);p=u["stage"]["behaviour"]["composition"]
         sig=json.dumps([p["marks"],p["root_yaws"],p.get("seat_staging"),p.get("support",{}),q["camera_fit"]["position"]],sort_keys=True)
         if sig in seen:continue
