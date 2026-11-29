@@ -553,7 +553,7 @@ def v20_candidates(t,old,older,roots):
     # head envelope plus the actual feature ray positions, not a guessed
     # aim. All modified cameras are rendered anew and assessed independently.
     shifted=[]
-    for q,root in rendered[:5]:
+    for q,root in rendered:
         path=root/("trial-"+str(q["trial"]))/"manifest.json"
         if not path.exists():continue
         m=read(path);p=q["task"]["stage"]["behaviour"]["composition"];h,l=p["pair"]
@@ -574,17 +574,21 @@ def v20_candidates(t,old,older,roots):
                 fs={k:[(x+dx,y+dy) for x,y in pts if 0<=x+dx<=1 and 0<=y+dy<=1] for k,pts in s.items()}
                 pts=[v for vs in fs.values() for v in vs]
                 central=sum(.12<=x<=.88 and .10<=y<=.90 for x,y in pts)/max(1,len(pts))
-                scores.append(min(central/.70,1.)+min(len(fs["shaft"])/8,1.)+min(len(fs["opening"])/4,1.)+min(len(fs["rim"])/5,1.)+min(len(pts)/(1536*(.055 if mode=="wide" else .033)),1.))
+                width=max((x for x,y in pts),default=0)-min((x for x,y in pts),default=0)
+                height=max((y for x,y in pts),default=0)-min((y for x,y in pts),default=0)
+                scores.append(min(central/.70,len(fs["shaft"])/8,len(fs["opening"])/4,len(fs["rim"])/5,len(pts)/(1536*(.055 if mode=="wide" else .033)),width/.26,height/.12))
             return min(scores)
         ranked=sorted([(score(dx,dy),dx,dy) for dx in grid(xlo,xhi) for dy in grid(ylo,yhi) if abs(dx)+abs(dy)>.003],reverse=True)
-        for _,dx,dy in ranked[:2]:
+        for predicted,dx,dy in ranked[:2]:
             v=copy.deepcopy(q["task"]);pol=v["stage"]["behaviour"]["composition"];fit=copy.deepcopy(q["camera_fit"])
             fit["shift_x"]=fit.get("shift_x",0.)-dx;fit["shift_y"]=fit.get("shift_y",0.)-dy/(540/960)
             if abs(fit["shift_x"])>.45 or abs(fit["shift_y"])>.65:continue
             fit.pop("sequence_fit_proof",None)
             pol.update(locked_camera=fit,staging_version=21,v20_optical_shift={"screen_dx":dx,"screen_dy":dy,"source_trial":q["trial"],"source_head_bounds":[x0,x1,y0,y1]})
-            shifted.append(v)
-    yield from shifted[:6]
+            shifted.append((predicted,q["framing_pass"],v))
+    # Rank across ALL rendered source trials by the weakest projected feature
+    # gate, not the unshifted centrality. A prediction never approves a still.
+    for _,_,v in sorted(shifted,key=lambda x:(x[0],x[1]),reverse=True)[:8]:yield v
     # Retry actual collision-free rendered staging with improved camera search.
     seen=set()
     for q,_ in rendered[:3]:
