@@ -1,0 +1,2286 @@
+{
+  "key": "sh30-1978",
+  "trials": [
+    {
+      "key": "sh30-1978",
+      "trial": 0,
+      "class": "over_shoulder",
+      "pose": "chart_raised",
+      "frames": 28,
+      "speaker_safe": true,
+      "speaker_min_height": 0.25164657831192017,
+      "listener_safe": false,
+      "speaker_external_max": 0,
+      "listener_external_max": 3,
+      "well_frames": 28,
+      "backdrop_pass": true,
+      "forbidden_objects": [],
+      "square_objects": [
+        "Town #77543d-0 / Town / Itlay original scenery",
+        "Town #b5b1a5-0 / Town / Itlay original scenery",
+        "Town #c4b59c-0 / Town / Itlay original scenery",
+        "Town #ef9f95-0 / Town / Itlay original scenery",
+        "Town #f3dc94-0 / Town / Itlay original scenery"
+      ],
+      "unknown_objects": [
+        "Stair alley #9a8f7c-0 / Stair alley / Itlay original scenery",
+        "Stair alley #e6dcc8-0-rubble / Stair alley / Itlay original scenery"
+      ],
+      "wide_identifiable": true,
+      "max_near_black": 0.6003086419753086,
+      "still_sha256": {
+        "frame_02005.png": "44c86122bf7137785e8a910214059d154f32f2e611720e58989f4697b2427075",
+        "frame_01978.png": "5b4f31f5d9f0ce5d16e5f10280c755a86c1f059fbcea953ca5466cce3c449446",
+        "frame_01992.png": "1cf252be2380d842c812ac55190dbf0ad8ac3ab916bb36ffef7813324aa3aa17"
+      },
+      "task": {
+        "key": "sh30-1978",
+        "shot": "sh30",
+        "start": 1978,
+        "end": 2006,
+        "unit_start": 1978,
+        "unit_end": 2006,
+        "sentence_ids": [
+          30
+        ],
+        "stage": {
+          "unit": "declared",
+          "setup_ids": [
+            14
+          ],
+          "segment_performance": true,
+          "declared_scene": {
+            "standing": {
+              "narrator": {
+                "position": [
+                  -1.9359735667718756,
+                  0.4459891800936221,
+                  0
+                ],
+                "yaw_deg": -42.0,
+                "expression": "happy"
+              },
+              "faye": {
+                "position": [
+                  -1.2434641720639108,
+                  1.5020974844507968,
+                  0
+                ],
+                "yaw_deg": 15.999999999999996,
+                "expression": "neutral"
+              }
+            },
+            "seated": [],
+            "visible_props": [
+              "Otis portable chart",
+              "narrator yellow pencil"
+            ],
+            "empty": false
+          },
+          "qc_actors": [
+            "narrator",
+            "faye"
+          ],
+          "direction": {
+            "beat_type": "interview",
+            "principal": "narrator",
+            "listeners": [
+              "faye"
+            ],
+            "camera_move": "drift",
+            "grade_fill": {
+              "energy": 500,
+              "distance": 3,
+              "size": 3.8,
+              "height": 0.65,
+              "color": [
+                1,
+                0.88,
+                0.75
+              ],
+              "exposure": 0
+            },
+            "landmarks": [
+              {
+                "id": "well",
+                "objects": [
+                  "Piazza fountain"
+                ],
+                "min_visible_fraction": 0.25,
+                "min_width": 0.06,
+                "min_height": 0.04
+              }
+            ],
+            "motivation": "over_shoulder / chart_raised; square-side composition, R10 motion locked"
+          },
+          "behaviour": {
+            "principal": "narrator",
+            "angle_set": [
+              "front_mcu",
+              "side_profile",
+              "over_shoulder",
+              "geography_wide",
+              "reverse"
+            ],
+            "angle": "over_shoulder",
+            "camera_axis": [
+              -0.4357589354556224,
+              -0.9000634145273224,
+              0
+            ],
+            "camera_elevation": 0.13,
+            "distance": 3.8,
+            "target_offset": [
+              0.21601521948655736,
+              -0.10458214450934937,
+              -0.08
+            ],
+            "cut_cue": "Six, seven, eight, nine, hi, a seat, hi, hi.",
+            "cut_alignment": "sentence_onset",
+            "actors": {
+              "narrator": {
+                "state": "PERFORMING",
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_explain",
+                    "expression": "happy",
+                    "cue": "Six, seven, eight, nine, hi, a seat, hi, hi.",
+                    "arms": {
+                      "0": [
+                        0.22,
+                        -0.6,
+                        -0.68
+                      ],
+                      "1": [
+                        -0.2,
+                        -0.65,
+                        -0.7
+                      ]
+                    }
+                  }
+                ],
+                "action_cue": "Six, seven, eight, nine, hi, a seat, hi, hi. \u2014 count six",
+                "action_tracks": {
+                  "head": [
+                    [
+                      0,
+                      [
+                        0.008,
+                        0,
+                        -0.04000000000000001
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        0.072,
+                        -0.048,
+                        -0.064
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.016,
+                        0.04000000000000001,
+                        0.024
+                      ]
+                    ]
+                  ],
+                  "torso": [
+                    [
+                      0,
+                      [
+                        0.006,
+                        0,
+                        -0.028000000000000004
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.014000000000000002,
+                        -0.022000000000000002,
+                        -0.036
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.010000000000000002,
+                        0.008,
+                        0.016
+                      ]
+                    ]
+                  ],
+                  "arm0": [
+                    [
+                      0,
+                      [
+                        0.18,
+                        -0.5,
+                        -0.84
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        0.316,
+                        -0.64,
+                        -0.5359999999999999
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.204,
+                        -0.48,
+                        -0.84
+                      ]
+                    ]
+                  ],
+                  "arm1": [
+                    [
+                      0,
+                      [
+                        -0.2,
+                        -0.62,
+                        -0.72
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.252,
+                        -0.664,
+                        -0.64
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.192,
+                        -0.628,
+                        -0.712
+                      ]
+                    ]
+                  ]
+                },
+                "composition_pose": "chart_raised",
+                "composition_arm_base": {
+                  "arm0": [
+                    0.25,
+                    -0.7,
+                    -0.4
+                  ],
+                  "arm1": [
+                    -0.12,
+                    -0.9,
+                    -0.08
+                  ]
+                }
+              },
+              "faye": {
+                "state": "LISTENING",
+                "seat_supported": false,
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_neutral",
+                    "expression": "neutral",
+                    "arms": {
+                      "0": [
+                        0.06,
+                        0,
+                        -1
+                      ],
+                      "1": [
+                        -0.06,
+                        0,
+                        -1
+                      ]
+                    }
+                  }
+                ],
+                "breath_rad": 0.0007
+              }
+            },
+            "model": "continuous_v2",
+            "camera_mode": "drift",
+            "drift_px_per_frame": 0.17,
+            "drift_sign": 1,
+            "calibration": "round10",
+            "angle_azimuth": 0,
+            "composition": {
+              "class": "over_shoulder",
+              "ordinal": 7,
+              "landmark_object": "Piazza fountain",
+              "scenery_root": "Itlay original scenery",
+              "square_tags": "piazza|plaza|square|pav|cobble|building|facade|house|tree|street|roof|wall|arch|palazzo|shop|balcon|stone|ground|floor|window|door|planter|fountain|town",
+              "forbidden_tags": "canal|waterfront|pier|dock|harbou?r|boat|lagoon|marina|quay|river|gondola|ocean|sea water|water plane|seawall|bridge",
+              "camera_axis": [
+                -0.4067366430758002,
+                -0.9135454576426009,
+                0
+              ],
+              "elevations": [
+                0.1,
+                0.23,
+                0.38
+              ],
+              "trial": 0,
+              "iteration": 2,
+              "landmark_side": 1
+            }
+          },
+          "actions": {
+            "socket_tracks": [
+              {
+                "object": "Otis portable chart",
+                "actor": "narrator",
+                "socket": 1,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "object": "narrator yellow pencil",
+                "actor": "narrator",
+                "socket": 0,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0.07
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "camera_fit": {
+        "score": [
+          false,
+          1,
+          false,
+          2,
+          -1.0,
+          0.16400000000000003
+        ],
+        "position": [
+          -2.4756979942321777,
+          -2.6902780532836914,
+          2.6036810874938965
+        ],
+        "target": [
+          -1.74800705909729,
+          0.7332385778427124,
+          1.7986811399459839
+        ],
+        "lens": 93.25054159629933,
+        "azimuth_offset": 12,
+        "entry_faces": [
+          {
+            "samples": 24,
+            "blocked": 0,
+            "bounds": [
+              0.1213456317782402,
+              0.4815577268600464,
+              0.38676372170448303,
+              0.6617637872695923,
+              2.747098922729492
+            ],
+            "safe": true,
+            "visible_fraction": 1.0,
+            "blockers": []
+          },
+          {
+            "samples": 26,
+            "blocked": 2,
+            "bounds": [
+              0.658642590045929,
+              0.9110804200172424,
+              0.5296573042869568,
+              0.7059710621833801,
+              3.9896087646484375
+            ],
+            "safe": true,
+            "visible_fraction": 0.9230769230769231,
+            "blockers": [
+              "narrator / head knitted beanie crown",
+              "narrator / head knitted beanie folded brim"
+            ]
+          }
+        ],
+        "entry_landmark": {
+          "samples": 8,
+          "blocked": 0,
+          "bounds": [
+            0.860986053943634,
+            3.2370729446411133,
+            -0.863736629486084,
+            0.3026384711265564,
+            2.2913756370544434
+          ],
+          "safe": false,
+          "visible_fraction": 1.0,
+          "blockers": []
+        },
+        "entry_backdrop": {
+          "pass": true,
+          "square_hits": 23,
+          "forbidden_hits": 0,
+          "unknown_hits": 2,
+          "native_hits": 25,
+          "square_objects": [
+            "Town #b5b1a5-0 / Town / Itlay original scenery",
+            "Town #c4b59c-0 / Town / Itlay original scenery",
+            "Town #ef9f95-0 / Town / Itlay original scenery",
+            "Town #f3dc94-0 / Town / Itlay original scenery"
+          ],
+          "forbidden_objects": [],
+          "unknown_objects": [
+            "Stair alley #9a8f7c-0 / Stair alley / Itlay original scenery",
+            "Stair alley #e6dcc8-0-rubble / Stair alley / Itlay original scenery"
+          ],
+          "rays": 25
+        }
+      }
+    },
+    {
+      "key": "sh30-1978",
+      "trial": 1,
+      "class": "over_shoulder",
+      "pose": "chart_raised",
+      "frames": 28,
+      "speaker_safe": true,
+      "speaker_min_height": 0.25233060121536255,
+      "listener_safe": false,
+      "speaker_external_max": 0,
+      "listener_external_max": 5,
+      "well_frames": 0,
+      "backdrop_pass": true,
+      "forbidden_objects": [],
+      "square_objects": [
+        "Town #425535-0 / Town / Itlay original scenery",
+        "Town #4f6b34-0 / Town / Itlay original scenery",
+        "Town #b5b1a5-0 / Town / Itlay original scenery",
+        "Town #b86a4b-0 / Town / Itlay original scenery",
+        "Town #c9dfa6-0 / Town / Itlay original scenery",
+        "Town #f2d27a-0 / Town / Itlay original scenery"
+      ],
+      "unknown_objects": [
+        "Outer districts #9a9288-0 / Outer districts / Itlay original scenery"
+      ],
+      "wide_identifiable": true,
+      "max_near_black": 0.6396604938271605,
+      "still_sha256": {
+        "frame_02005.png": "2b4f0ef8394d4bd031a58a69351cf6a9a5c6c5df21457c931dc99a4d3f9c029d",
+        "frame_01978.png": "f735d410decb5909d1a70f68b1e2eaf0779523637887361b6609698a10e07a36",
+        "frame_01992.png": "80f0864e2d127b0d8aca39338a51ee30cd2fc702068a9ee3588c243ef4872d2f"
+      },
+      "task": {
+        "key": "sh30-1978",
+        "shot": "sh30",
+        "start": 1978,
+        "end": 2006,
+        "unit_start": 1978,
+        "unit_end": 2006,
+        "sentence_ids": [
+          30
+        ],
+        "stage": {
+          "unit": "declared",
+          "setup_ids": [
+            14
+          ],
+          "segment_performance": true,
+          "declared_scene": {
+            "standing": {
+              "narrator": {
+                "position": [
+                  1.8863328509792552,
+                  -1.0614840438350803,
+                  0
+                ],
+                "yaw_deg": -18.0,
+                "expression": "happy"
+              },
+              "faye": {
+                "position": [
+                  1.9900311607323875,
+                  0.40825969592173306,
+                  0
+                ],
+                "yaw_deg": -76.0,
+                "expression": "neutral"
+              }
+            },
+            "seated": [],
+            "visible_props": [
+              "Otis portable chart",
+              "narrator yellow pencil"
+            ],
+            "empty": false
+          },
+          "qc_actors": [
+            "narrator",
+            "faye"
+          ],
+          "direction": {
+            "beat_type": "interview",
+            "principal": "narrator",
+            "listeners": [
+              "faye"
+            ],
+            "camera_move": "drift",
+            "grade_fill": {
+              "energy": 500,
+              "distance": 3,
+              "size": 3.8,
+              "height": 0.65,
+              "color": [
+                1,
+                0.88,
+                0.75
+              ],
+              "exposure": 0
+            },
+            "landmarks": [
+              {
+                "id": "well",
+                "objects": [
+                  "Piazza fountain"
+                ],
+                "min_visible_fraction": 0.25,
+                "min_width": 0.06,
+                "min_height": 0.04
+              }
+            ],
+            "motivation": "over_shoulder / chart_raised; square-side composition, R10 motion locked"
+          },
+          "behaviour": {
+            "principal": "narrator",
+            "angle_set": [
+              "front_mcu",
+              "side_profile",
+              "over_shoulder",
+              "geography_wide",
+              "reverse"
+            ],
+            "angle": "over_shoulder",
+            "camera_axis": [
+              -0.4357589354556224,
+              -0.9000634145273224,
+              0
+            ],
+            "camera_elevation": 0.13,
+            "distance": 3.8,
+            "target_offset": [
+              0.21601521948655736,
+              -0.10458214450934937,
+              -0.08
+            ],
+            "cut_cue": "Six, seven, eight, nine, hi, a seat, hi, hi.",
+            "cut_alignment": "sentence_onset",
+            "actors": {
+              "narrator": {
+                "state": "PERFORMING",
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_explain",
+                    "expression": "happy",
+                    "cue": "Six, seven, eight, nine, hi, a seat, hi, hi.",
+                    "arms": {
+                      "0": [
+                        0.22,
+                        -0.6,
+                        -0.68
+                      ],
+                      "1": [
+                        -0.2,
+                        -0.65,
+                        -0.7
+                      ]
+                    }
+                  }
+                ],
+                "action_cue": "Six, seven, eight, nine, hi, a seat, hi, hi. \u2014 count six",
+                "action_tracks": {
+                  "head": [
+                    [
+                      0,
+                      [
+                        0.008,
+                        0,
+                        -0.04000000000000001
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        0.072,
+                        -0.048,
+                        -0.064
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.016,
+                        0.04000000000000001,
+                        0.024
+                      ]
+                    ]
+                  ],
+                  "torso": [
+                    [
+                      0,
+                      [
+                        0.006,
+                        0,
+                        -0.028000000000000004
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.014000000000000002,
+                        -0.022000000000000002,
+                        -0.036
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.010000000000000002,
+                        0.008,
+                        0.016
+                      ]
+                    ]
+                  ],
+                  "arm0": [
+                    [
+                      0,
+                      [
+                        0.18,
+                        -0.5,
+                        -0.84
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        0.316,
+                        -0.64,
+                        -0.5359999999999999
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.204,
+                        -0.48,
+                        -0.84
+                      ]
+                    ]
+                  ],
+                  "arm1": [
+                    [
+                      0,
+                      [
+                        -0.2,
+                        -0.62,
+                        -0.72
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.252,
+                        -0.664,
+                        -0.64
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.192,
+                        -0.628,
+                        -0.712
+                      ]
+                    ]
+                  ]
+                },
+                "composition_pose": "chart_raised",
+                "composition_arm_base": {
+                  "arm0": [
+                    0.25,
+                    -0.7,
+                    -0.4
+                  ],
+                  "arm1": [
+                    -0.12,
+                    -0.9,
+                    -0.08
+                  ]
+                }
+              },
+              "faye": {
+                "state": "LISTENING",
+                "seat_supported": false,
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_neutral",
+                    "expression": "neutral",
+                    "arms": {
+                      "0": [
+                        0.06,
+                        0,
+                        -1
+                      ],
+                      "1": [
+                        -0.06,
+                        0,
+                        -1
+                      ]
+                    }
+                  }
+                ],
+                "breath_rad": 0.0007
+              }
+            },
+            "model": "continuous_v2",
+            "camera_mode": "drift",
+            "drift_px_per_frame": 0.17,
+            "drift_sign": 1,
+            "calibration": "round10",
+            "angle_azimuth": 0,
+            "composition": {
+              "class": "over_shoulder",
+              "ordinal": 7,
+              "landmark_object": "Piazza fountain",
+              "scenery_root": "Itlay original scenery",
+              "square_tags": "piazza|plaza|square|pav|cobble|building|facade|house|tree|street|roof|wall|arch|palazzo|shop|balcon|stone|ground|floor|window|door|planter|fountain|town",
+              "forbidden_tags": "canal|waterfront|pier|dock|harbou?r|boat|lagoon|marina|quay|river|gondola|ocean|sea water|water plane|seawall|bridge",
+              "camera_axis": [
+                -0.5877852522924731,
+                -0.8090169943749475,
+                0
+              ],
+              "elevations": [
+                0.1,
+                0.23,
+                0.38
+              ],
+              "trial": 1,
+              "iteration": 2,
+              "landmark_side": -1
+            }
+          },
+          "actions": {
+            "socket_tracks": [
+              {
+                "object": "Otis portable chart",
+                "actor": "narrator",
+                "socket": 1,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "object": "narrator yellow pencil",
+                "actor": "narrator",
+                "socket": 0,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0.07
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "camera_fit": {
+        "score": [
+          false,
+          0,
+          true,
+          0,
+          -1.0,
+          1.1798386975526811
+        ],
+        "position": [
+          0.5609776973724365,
+          -3.8049678802490234,
+          2.3036811351776123
+        ],
+        "target": [
+          1.984555959701538,
+          -0.6075587272644043,
+          1.4986811876296997
+        ],
+        "lens": 91.9576704993585,
+        "azimuth_offset": 12,
+        "entry_faces": [
+          {
+            "samples": 25,
+            "blocked": 0,
+            "bounds": [
+              0.41816991567611694,
+              0.9234245419502258,
+              0.5310842990875244,
+              0.8060842156410217,
+              2.6299264430999756
+            ],
+            "safe": true,
+            "visible_fraction": 1.0,
+            "blockers": []
+          },
+          {
+            "samples": 25,
+            "blocked": 0,
+            "bounds": [
+              0.05161387100815773,
+              0.20473483204841614,
+              0.6372604370117188,
+              0.8090395331382751,
+              3.99017071723938
+            ],
+            "safe": true,
+            "visible_fraction": 1.0,
+            "blockers": []
+          }
+        ],
+        "entry_landmark": {
+          "samples": 8,
+          "blocked": 0,
+          "bounds": [
+            -2.2553298473358154,
+            0.043856218457221985,
+            -0.5935733318328857,
+            0.4366607367992401,
+            2.3850629329681396
+          ],
+          "safe": false,
+          "visible_fraction": 1.0,
+          "blockers": []
+        },
+        "entry_backdrop": {
+          "pass": true,
+          "square_hits": 24,
+          "forbidden_hits": 0,
+          "unknown_hits": 1,
+          "native_hits": 25,
+          "square_objects": [
+            "Town #425535-0 / Town / Itlay original scenery",
+            "Town #4f6b34-0 / Town / Itlay original scenery",
+            "Town #b5b1a5-0 / Town / Itlay original scenery",
+            "Town #c9dfa6-0 / Town / Itlay original scenery",
+            "Town #f2d27a-0 / Town / Itlay original scenery"
+          ],
+          "forbidden_objects": [],
+          "unknown_objects": [
+            "Outer districts #9a9288-0 / Outer districts / Itlay original scenery"
+          ],
+          "rays": 25
+        }
+      }
+    },
+    {
+      "key": "sh30-1978",
+      "trial": 2,
+      "class": "over_shoulder",
+      "pose": "chart_raised",
+      "frames": 28,
+      "speaker_safe": true,
+      "speaker_min_height": 0.25182121992111206,
+      "listener_safe": false,
+      "speaker_external_max": 0,
+      "listener_external_max": 26,
+      "well_frames": 28,
+      "backdrop_pass": true,
+      "forbidden_objects": [],
+      "square_objects": [
+        "Town #b5b1a5-0 / Town / Itlay original scenery",
+        "Town #c4b59c-0 / Town / Itlay original scenery",
+        "Town #e58e72-0 / Town / Itlay original scenery"
+      ],
+      "unknown_objects": [
+        "Stair alley #9a8f7c-0 / Stair alley / Itlay original scenery",
+        "Stair alley #c4b59c-0 / Stair alley / Itlay original scenery",
+        "Stair alley #e6dcc8-0-rubble / Stair alley / Itlay original scenery"
+      ],
+      "wide_identifiable": true,
+      "max_near_black": 0.996141975308642,
+      "still_sha256": {
+        "frame_02005.png": "35b24adcbcc013209d3203794083a79375ca03c89e03c033639a497507dccde8",
+        "frame_01978.png": "72bd6be4bb963b38f0cc9e8b0a8b6fbd08ff9d9d7cebb984c5f4a050206adfe9",
+        "frame_01992.png": "2167dab61f519e1756e411d97b78088aa5f4a6055f7c58458eed47186d15d522"
+      },
+      "task": {
+        "key": "sh30-1978",
+        "shot": "sh30",
+        "start": 1978,
+        "end": 2006,
+        "unit_start": 1978,
+        "unit_end": 2006,
+        "sentence_ids": [
+          30
+        ],
+        "stage": {
+          "unit": "declared",
+          "setup_ids": [
+            14
+          ],
+          "segment_performance": true,
+          "declared_scene": {
+            "standing": {
+              "narrator": {
+                "position": [
+                  -1.9423997521733787,
+                  -0.38455585128404646,
+                  0
+                ],
+                "yaw_deg": -30.0,
+                "expression": "happy"
+              },
+              "faye": {
+                "position": [
+                  -1.8807886699550844,
+                  0.514911622483494,
+                  0
+                ],
+                "yaw_deg": 28.0,
+                "expression": "neutral"
+              }
+            },
+            "seated": [],
+            "visible_props": [
+              "Otis portable chart",
+              "narrator yellow pencil"
+            ],
+            "empty": false
+          },
+          "qc_actors": [
+            "narrator",
+            "faye"
+          ],
+          "direction": {
+            "beat_type": "interview",
+            "principal": "narrator",
+            "listeners": [
+              "faye"
+            ],
+            "camera_move": "drift",
+            "grade_fill": {
+              "energy": 500,
+              "distance": 3,
+              "size": 3.8,
+              "height": 0.65,
+              "color": [
+                1,
+                0.88,
+                0.75
+              ],
+              "exposure": 0
+            },
+            "landmarks": [
+              {
+                "id": "well",
+                "objects": [
+                  "Piazza fountain"
+                ],
+                "min_visible_fraction": 0.25,
+                "min_width": 0.06,
+                "min_height": 0.04
+              }
+            ],
+            "motivation": "over_shoulder / chart_raised; square-side composition, R10 motion locked"
+          },
+          "behaviour": {
+            "principal": "narrator",
+            "angle_set": [
+              "front_mcu",
+              "side_profile",
+              "over_shoulder",
+              "geography_wide",
+              "reverse"
+            ],
+            "angle": "over_shoulder",
+            "camera_axis": [
+              -0.4357589354556224,
+              -0.9000634145273224,
+              0
+            ],
+            "camera_elevation": 0.13,
+            "distance": 3.8,
+            "target_offset": [
+              0.21601521948655736,
+              -0.10458214450934937,
+              -0.08
+            ],
+            "cut_cue": "Six, seven, eight, nine, hi, a seat, hi, hi.",
+            "cut_alignment": "sentence_onset",
+            "actors": {
+              "narrator": {
+                "state": "PERFORMING",
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_explain",
+                    "expression": "happy",
+                    "cue": "Six, seven, eight, nine, hi, a seat, hi, hi.",
+                    "arms": {
+                      "0": [
+                        0.22,
+                        -0.6,
+                        -0.68
+                      ],
+                      "1": [
+                        -0.2,
+                        -0.65,
+                        -0.7
+                      ]
+                    }
+                  }
+                ],
+                "action_cue": "Six, seven, eight, nine, hi, a seat, hi, hi. \u2014 count six",
+                "action_tracks": {
+                  "head": [
+                    [
+                      0,
+                      [
+                        0.008,
+                        0,
+                        -0.04000000000000001
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        0.072,
+                        -0.048,
+                        -0.064
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.016,
+                        0.04000000000000001,
+                        0.024
+                      ]
+                    ]
+                  ],
+                  "torso": [
+                    [
+                      0,
+                      [
+                        0.006,
+                        0,
+                        -0.028000000000000004
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.014000000000000002,
+                        -0.022000000000000002,
+                        -0.036
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.010000000000000002,
+                        0.008,
+                        0.016
+                      ]
+                    ]
+                  ],
+                  "arm0": [
+                    [
+                      0,
+                      [
+                        0.18,
+                        -0.5,
+                        -0.84
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        0.316,
+                        -0.64,
+                        -0.5359999999999999
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.204,
+                        -0.48,
+                        -0.84
+                      ]
+                    ]
+                  ],
+                  "arm1": [
+                    [
+                      0,
+                      [
+                        -0.2,
+                        -0.62,
+                        -0.72
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.252,
+                        -0.664,
+                        -0.64
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.192,
+                        -0.628,
+                        -0.712
+                      ]
+                    ]
+                  ]
+                },
+                "composition_pose": "chart_raised",
+                "composition_arm_base": {
+                  "arm0": [
+                    0.25,
+                    -0.7,
+                    -0.4
+                  ],
+                  "arm1": [
+                    -0.12,
+                    -0.9,
+                    -0.08
+                  ]
+                }
+              },
+              "faye": {
+                "state": "LISTENING",
+                "seat_supported": false,
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_neutral",
+                    "expression": "neutral",
+                    "arms": {
+                      "0": [
+                        0.06,
+                        0,
+                        -1
+                      ],
+                      "1": [
+                        -0.06,
+                        0,
+                        -1
+                      ]
+                    }
+                  }
+                ],
+                "breath_rad": 0.0007
+              }
+            },
+            "model": "continuous_v2",
+            "camera_mode": "drift",
+            "drift_px_per_frame": 0.17,
+            "drift_sign": 1,
+            "calibration": "round10",
+            "angle_azimuth": 0,
+            "composition": {
+              "class": "over_shoulder",
+              "ordinal": 7,
+              "landmark_object": "Piazza fountain",
+              "scenery_root": "Itlay original scenery",
+              "square_tags": "piazza|plaza|square|pav|cobble|building|facade|house|tree|street|roof|wall|arch|palazzo|shop|balcon|stone|ground|floor|window|door|planter|fountain|town",
+              "forbidden_tags": "canal|waterfront|pier|dock|harbou?r|boat|lagoon|marina|quay|river|gondola|ocean|sea water|water plane|seawall|bridge",
+              "camera_axis": [
+                -0.20791169081775934,
+                -0.9781476007338057,
+                0
+              ],
+              "elevations": [
+                0.1,
+                0.23,
+                0.38
+              ],
+              "trial": 2,
+              "iteration": 2,
+              "landmark_side": 1
+            }
+          },
+          "actions": {
+            "socket_tracks": [
+              {
+                "object": "Otis portable chart",
+                "actor": "narrator",
+                "socket": 1,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "object": "narrator yellow pencil",
+                "actor": "narrator",
+                "socket": 0,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0.07
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "camera_fit": {
+        "score": [
+          false,
+          1,
+          false,
+          22,
+          -1.0,
+          1.9200843855395093
+        ],
+        "position": [
+          -1.796357274055481,
+          -5.003274917602539,
+          2.752681255340576
+        ],
+        "target": [
+          -1.796357274055481,
+          -0.20327474176883698,
+          1.6486811637878418
+        ],
+        "lens": 139.09844307415867,
+        "azimuth_offset": 12,
+        "entry_faces": [
+          {
+            "samples": 25,
+            "blocked": 0,
+            "bounds": [
+              0.09396284073591232,
+              0.46169596910476685,
+              0.4751474857330322,
+              0.7501475214958191,
+              4.182659149169922
+            ],
+            "safe": true,
+            "visible_fraction": 1.0,
+            "blockers": []
+          },
+          {
+            "samples": 25,
+            "blocked": 22,
+            "bounds": [
+              0.3746738135814667,
+              0.6793672442436218,
+              0.5819830298423767,
+              0.7871583104133606,
+              5.154687881469727
+            ],
+            "safe": true,
+            "visible_fraction": 0.12,
+            "blockers": [
+              "narrator / face decal",
+              "narrator / head knitted beanie crown",
+              "narrator / head knitted beanie folded brim",
+              "narrator / head skinned"
+            ]
+          }
+        ],
+        "entry_landmark": {
+          "samples": 7,
+          "blocked": 0,
+          "bounds": [
+            0.7612186670303345,
+            2.901728630065918,
+            -0.4958677291870117,
+            0.41971495747566223,
+            4.1042327880859375
+          ],
+          "safe": false,
+          "visible_fraction": 1.0,
+          "blockers": []
+        },
+        "entry_backdrop": {
+          "pass": true,
+          "square_hits": 21,
+          "forbidden_hits": 0,
+          "unknown_hits": 4,
+          "native_hits": 25,
+          "square_objects": [
+            "Town #b5b1a5-0 / Town / Itlay original scenery",
+            "Town #e58e72-0 / Town / Itlay original scenery"
+          ],
+          "forbidden_objects": [],
+          "unknown_objects": [
+            "Stair alley #9a8f7c-0 / Stair alley / Itlay original scenery",
+            "Stair alley #c4b59c-0 / Stair alley / Itlay original scenery",
+            "Stair alley #e6dcc8-0-rubble / Stair alley / Itlay original scenery"
+          ],
+          "rays": 25
+        }
+      }
+    },
+    {
+      "key": "sh30-1978",
+      "trial": 3,
+      "class": "over_shoulder",
+      "pose": "chart_raised",
+      "frames": 28,
+      "speaker_safe": true,
+      "speaker_min_height": 0.25179725885391235,
+      "listener_safe": false,
+      "speaker_external_max": 0,
+      "listener_external_max": 2,
+      "well_frames": 28,
+      "backdrop_pass": true,
+      "forbidden_objects": [],
+      "square_objects": [
+        "Town #b5b1a5-0 / Town / Itlay original scenery",
+        "Town #c4b59c-0 / Town / Itlay original scenery",
+        "Town #c9dfa6-0 / Town / Itlay original scenery",
+        "Town #ef9f95-0 / Town / Itlay original scenery",
+        "Town #f3dc94-0 / Town / Itlay original scenery"
+      ],
+      "unknown_objects": [
+        "Outer districts #aba18f-0 / Outer districts / Itlay original scenery",
+        "Stair alley #e6dcc8-0-rubble / Stair alley / Itlay original scenery"
+      ],
+      "wide_identifiable": true,
+      "max_near_black": 0.7710262345679012,
+      "still_sha256": {
+        "frame_02005.png": "b640113f227286032811a62c7d7570af49512cb91142efc0e0c9d004dc7f9f9a",
+        "frame_01978.png": "ae7d9b5bf8653c93d5992d75a8ce64c066a495efed71bbeab90e9bae78ef014d",
+        "frame_01992.png": "f5989de849a1651b630a4356168f930520390eef61fa53f23e6420f316058b5f"
+      },
+      "task": {
+        "key": "sh30-1978",
+        "shot": "sh30",
+        "start": 1978,
+        "end": 2006,
+        "unit_start": 1978,
+        "unit_end": 2006,
+        "sentence_ids": [
+          30
+        ],
+        "stage": {
+          "unit": "declared",
+          "setup_ids": [
+            14
+          ],
+          "segment_performance": true,
+          "declared_scene": {
+            "standing": {
+              "narrator": {
+                "position": [
+                  1.359534637736223,
+                  1.5292369236960754,
+                  0
+                ],
+                "yaw_deg": -6.0000000000000036,
+                "expression": "happy"
+              },
+              "faye": {
+                "position": [
+                  1.1085185513093505,
+                  2.7356327643532525,
+                  0
+                ],
+                "yaw_deg": -64.0,
+                "expression": "neutral"
+              }
+            },
+            "seated": [],
+            "visible_props": [
+              "Otis portable chart",
+              "narrator yellow pencil"
+            ],
+            "empty": false
+          },
+          "qc_actors": [
+            "narrator",
+            "faye"
+          ],
+          "direction": {
+            "beat_type": "interview",
+            "principal": "narrator",
+            "listeners": [
+              "faye"
+            ],
+            "camera_move": "drift",
+            "grade_fill": {
+              "energy": 500,
+              "distance": 3,
+              "size": 3.8,
+              "height": 0.65,
+              "color": [
+                1,
+                0.88,
+                0.75
+              ],
+              "exposure": 0
+            },
+            "landmarks": [
+              {
+                "id": "well",
+                "objects": [
+                  "Piazza fountain"
+                ],
+                "min_visible_fraction": 0.25,
+                "min_width": 0.06,
+                "min_height": 0.04
+              }
+            ],
+            "motivation": "over_shoulder / chart_raised; square-side composition, R10 motion locked"
+          },
+          "behaviour": {
+            "principal": "narrator",
+            "angle_set": [
+              "front_mcu",
+              "side_profile",
+              "over_shoulder",
+              "geography_wide",
+              "reverse"
+            ],
+            "angle": "over_shoulder",
+            "camera_axis": [
+              -0.4357589354556224,
+              -0.9000634145273224,
+              0
+            ],
+            "camera_elevation": 0.13,
+            "distance": 3.8,
+            "target_offset": [
+              0.21601521948655736,
+              -0.10458214450934937,
+              -0.08
+            ],
+            "cut_cue": "Six, seven, eight, nine, hi, a seat, hi, hi.",
+            "cut_alignment": "sentence_onset",
+            "actors": {
+              "narrator": {
+                "state": "PERFORMING",
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_explain",
+                    "expression": "happy",
+                    "cue": "Six, seven, eight, nine, hi, a seat, hi, hi.",
+                    "arms": {
+                      "0": [
+                        0.22,
+                        -0.6,
+                        -0.68
+                      ],
+                      "1": [
+                        -0.2,
+                        -0.65,
+                        -0.7
+                      ]
+                    }
+                  }
+                ],
+                "action_cue": "Six, seven, eight, nine, hi, a seat, hi, hi. \u2014 count six",
+                "action_tracks": {
+                  "head": [
+                    [
+                      0,
+                      [
+                        0.008,
+                        0,
+                        -0.04000000000000001
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        0.072,
+                        -0.048,
+                        -0.064
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.016,
+                        0.04000000000000001,
+                        0.024
+                      ]
+                    ]
+                  ],
+                  "torso": [
+                    [
+                      0,
+                      [
+                        0.006,
+                        0,
+                        -0.028000000000000004
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.014000000000000002,
+                        -0.022000000000000002,
+                        -0.036
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.010000000000000002,
+                        0.008,
+                        0.016
+                      ]
+                    ]
+                  ],
+                  "arm0": [
+                    [
+                      0,
+                      [
+                        0.18,
+                        -0.5,
+                        -0.84
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        0.316,
+                        -0.64,
+                        -0.5359999999999999
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.204,
+                        -0.48,
+                        -0.84
+                      ]
+                    ]
+                  ],
+                  "arm1": [
+                    [
+                      0,
+                      [
+                        -0.2,
+                        -0.62,
+                        -0.72
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.252,
+                        -0.664,
+                        -0.64
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.192,
+                        -0.628,
+                        -0.712
+                      ]
+                    ]
+                  ]
+                },
+                "composition_pose": "chart_raised",
+                "composition_arm_base": {
+                  "arm0": [
+                    0.25,
+                    -0.7,
+                    -0.4
+                  ],
+                  "arm1": [
+                    -0.12,
+                    -0.9,
+                    -0.08
+                  ]
+                }
+              },
+              "faye": {
+                "state": "LISTENING",
+                "seat_supported": false,
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_neutral",
+                    "expression": "neutral",
+                    "arms": {
+                      "0": [
+                        0.06,
+                        0,
+                        -1
+                      ],
+                      "1": [
+                        -0.06,
+                        0,
+                        -1
+                      ]
+                    }
+                  }
+                ],
+                "breath_rad": 0.0007
+              }
+            },
+            "model": "continuous_v2",
+            "camera_mode": "drift",
+            "drift_px_per_frame": 0.17,
+            "drift_sign": 1,
+            "calibration": "round10",
+            "angle_azimuth": 0,
+            "composition": {
+              "class": "over_shoulder",
+              "ordinal": 7,
+              "landmark_object": "Piazza fountain",
+              "scenery_root": "Itlay original scenery",
+              "square_tags": "piazza|plaza|square|pav|cobble|building|facade|house|tree|street|roof|wall|arch|palazzo|shop|balcon|stone|ground|floor|window|door|planter|fountain|town",
+              "forbidden_tags": "canal|waterfront|pier|dock|harbou?r|boat|lagoon|marina|quay|river|gondola|ocean|sea water|water plane|seawall|bridge",
+              "camera_axis": [
+                -0.4067366430758002,
+                -0.9135454576426009,
+                0
+              ],
+              "elevations": [
+                0.1,
+                0.23,
+                0.38
+              ],
+              "trial": 3,
+              "iteration": 2,
+              "landmark_side": -1
+            }
+          },
+          "actions": {
+            "socket_tracks": [
+              {
+                "object": "Otis portable chart",
+                "actor": "narrator",
+                "socket": 1,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "object": "narrator yellow pencil",
+                "actor": "narrator",
+                "socket": 0,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0.07
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "camera_fit": {
+        "score": [
+          false,
+          1,
+          false,
+          0,
+          -1.0,
+          29.679982508659357
+        ],
+        "position": [
+          0.3398228883743286,
+          -2.827838897705078,
+          2.6026811599731445
+        ],
+        "target": [
+          1.337799072265625,
+          1.8672693967819214,
+          1.4986811876296997
+        ],
+        "lens": 143.01718536887788,
+        "azimuth_offset": 12,
+        "entry_faces": [
+          {
+            "samples": 25,
+            "blocked": 0,
+            "bounds": [
+              0.4134412407875061,
+              0.9239036440849304,
+              0.5469068884849548,
+              0.8219068050384521,
+              4.089104652404785
+            ],
+            "safe": true,
+            "visible_fraction": 1.0,
+            "blockers": []
+          },
+          {
+            "samples": 26,
+            "blocked": 0,
+            "bounds": [
+              -0.043386608362197876,
+              0.14792819321155548,
+              0.6527031660079956,
+              0.864594042301178,
+              5.198877334594727
+            ],
+            "safe": false,
+            "visible_fraction": 1.0,
+            "blockers": []
+          }
+        ],
+        "entry_landmark": {
+          "samples": 9,
+          "blocked": 0,
+          "bounds": [
+            -2.794790744781494,
+            1.0376396179199219,
+            -2.2088005542755127,
+            0.07872398942708969,
+            1.8517980575561523
+          ],
+          "safe": false,
+          "visible_fraction": 1.0,
+          "blockers": []
+        },
+        "entry_backdrop": {
+          "pass": true,
+          "square_hits": 24,
+          "forbidden_hits": 0,
+          "unknown_hits": 1,
+          "native_hits": 25,
+          "square_objects": [
+            "Town #b5b1a5-0 / Town / Itlay original scenery",
+            "Town #c4b59c-0 / Town / Itlay original scenery",
+            "Town #c9dfa6-0 / Town / Itlay original scenery",
+            "Town #ef9f95-0 / Town / Itlay original scenery",
+            "Town #f3dc94-0 / Town / Itlay original scenery"
+          ],
+          "forbidden_objects": [],
+          "unknown_objects": [
+            "Stair alley #e6dcc8-0-rubble / Stair alley / Itlay original scenery"
+          ],
+          "rays": 25
+        }
+      }
+    }
+  ],
+  "selected": {
+    "key": "sh30-1978",
+    "trial": 3,
+    "class": "over_shoulder",
+    "pose": "chart_raised",
+    "frames": 28,
+    "speaker_safe": true,
+    "speaker_min_height": 0.25179725885391235,
+    "listener_safe": false,
+    "speaker_external_max": 0,
+    "listener_external_max": 2,
+    "well_frames": 28,
+    "backdrop_pass": true,
+    "forbidden_objects": [],
+    "square_objects": [
+      "Town #b5b1a5-0 / Town / Itlay original scenery",
+      "Town #c4b59c-0 / Town / Itlay original scenery",
+      "Town #c9dfa6-0 / Town / Itlay original scenery",
+      "Town #ef9f95-0 / Town / Itlay original scenery",
+      "Town #f3dc94-0 / Town / Itlay original scenery"
+    ],
+    "unknown_objects": [
+      "Outer districts #aba18f-0 / Outer districts / Itlay original scenery",
+      "Stair alley #e6dcc8-0-rubble / Stair alley / Itlay original scenery"
+    ],
+    "wide_identifiable": true,
+    "max_near_black": 0.7710262345679012,
+    "still_sha256": {
+      "frame_02005.png": "b640113f227286032811a62c7d7570af49512cb91142efc0e0c9d004dc7f9f9a",
+      "frame_01978.png": "ae7d9b5bf8653c93d5992d75a8ce64c066a495efed71bbeab90e9bae78ef014d",
+      "frame_01992.png": "f5989de849a1651b630a4356168f930520390eef61fa53f23e6420f316058b5f"
+    },
+    "task": {
+      "key": "sh30-1978",
+      "shot": "sh30",
+      "start": 1978,
+      "end": 2006,
+      "unit_start": 1978,
+      "unit_end": 2006,
+      "sentence_ids": [
+        30
+      ],
+      "stage": {
+        "unit": "declared",
+        "setup_ids": [
+          14
+        ],
+        "segment_performance": true,
+        "declared_scene": {
+          "standing": {
+            "narrator": {
+              "position": [
+                1.359534637736223,
+                1.5292369236960754,
+                0
+              ],
+              "yaw_deg": -6.0000000000000036,
+              "expression": "happy"
+            },
+            "faye": {
+              "position": [
+                1.1085185513093505,
+                2.7356327643532525,
+                0
+              ],
+              "yaw_deg": -64.0,
+              "expression": "neutral"
+            }
+          },
+          "seated": [],
+          "visible_props": [
+            "Otis portable chart",
+            "narrator yellow pencil"
+          ],
+          "empty": false
+        },
+        "qc_actors": [
+          "narrator",
+          "faye"
+        ],
+        "direction": {
+          "beat_type": "interview",
+          "principal": "narrator",
+          "listeners": [
+            "faye"
+          ],
+          "camera_move": "drift",
+          "grade_fill": {
+            "energy": 500,
+            "distance": 3,
+            "size": 3.8,
+            "height": 0.65,
+            "color": [
+              1,
+              0.88,
+              0.75
+            ],
+            "exposure": 0
+          },
+          "landmarks": [
+            {
+              "id": "well",
+              "objects": [
+                "Piazza fountain"
+              ],
+              "min_visible_fraction": 0.25,
+              "min_width": 0.06,
+              "min_height": 0.04
+            }
+          ],
+          "motivation": "over_shoulder / chart_raised; square-side composition, R10 motion locked"
+        },
+        "behaviour": {
+          "principal": "narrator",
+          "angle_set": [
+            "front_mcu",
+            "side_profile",
+            "over_shoulder",
+            "geography_wide",
+            "reverse"
+          ],
+          "angle": "over_shoulder",
+          "camera_axis": [
+            -0.4357589354556224,
+            -0.9000634145273224,
+            0
+          ],
+          "camera_elevation": 0.13,
+          "distance": 3.8,
+          "target_offset": [
+            0.21601521948655736,
+            -0.10458214450934937,
+            -0.08
+          ],
+          "cut_cue": "Six, seven, eight, nine, hi, a seat, hi, hi.",
+          "cut_alignment": "sentence_onset",
+          "actors": {
+            "narrator": {
+              "state": "PERFORMING",
+              "holds": [
+                {
+                  "start": 0,
+                  "pose": "stand_explain",
+                  "expression": "happy",
+                  "cue": "Six, seven, eight, nine, hi, a seat, hi, hi.",
+                  "arms": {
+                    "0": [
+                      0.22,
+                      -0.6,
+                      -0.68
+                    ],
+                    "1": [
+                      -0.2,
+                      -0.65,
+                      -0.7
+                    ]
+                  }
+                }
+              ],
+              "action_cue": "Six, seven, eight, nine, hi, a seat, hi, hi. \u2014 count six",
+              "action_tracks": {
+                "head": [
+                  [
+                    0,
+                    [
+                      0.008,
+                      0,
+                      -0.04000000000000001
+                    ]
+                  ],
+                  [
+                    0.48,
+                    [
+                      0.072,
+                      -0.048,
+                      -0.064
+                    ]
+                  ],
+                  [
+                    1,
+                    [
+                      -0.016,
+                      0.04000000000000001,
+                      0.024
+                    ]
+                  ]
+                ],
+                "torso": [
+                  [
+                    0,
+                    [
+                      0.006,
+                      0,
+                      -0.028000000000000004
+                    ]
+                  ],
+                  [
+                    0.48,
+                    [
+                      -0.014000000000000002,
+                      -0.022000000000000002,
+                      -0.036
+                    ]
+                  ],
+                  [
+                    1,
+                    [
+                      0.010000000000000002,
+                      0.008,
+                      0.016
+                    ]
+                  ]
+                ],
+                "arm0": [
+                  [
+                    0,
+                    [
+                      0.18,
+                      -0.5,
+                      -0.84
+                    ]
+                  ],
+                  [
+                    0.48,
+                    [
+                      0.316,
+                      -0.64,
+                      -0.5359999999999999
+                    ]
+                  ],
+                  [
+                    1,
+                    [
+                      0.204,
+                      -0.48,
+                      -0.84
+                    ]
+                  ]
+                ],
+                "arm1": [
+                  [
+                    0,
+                    [
+                      -0.2,
+                      -0.62,
+                      -0.72
+                    ]
+                  ],
+                  [
+                    0.48,
+                    [
+                      -0.252,
+                      -0.664,
+                      -0.64
+                    ]
+                  ],
+                  [
+                    1,
+                    [
+                      -0.192,
+                      -0.628,
+                      -0.712
+                    ]
+                  ]
+                ]
+              },
+              "composition_pose": "chart_raised",
+              "composition_arm_base": {
+                "arm0": [
+                  0.25,
+                  -0.7,
+                  -0.4
+                ],
+                "arm1": [
+                  -0.12,
+                  -0.9,
+                  -0.08
+                ]
+              }
+            },
+            "faye": {
+              "state": "LISTENING",
+              "seat_supported": false,
+              "holds": [
+                {
+                  "start": 0,
+                  "pose": "stand_neutral",
+                  "expression": "neutral",
+                  "arms": {
+                    "0": [
+                      0.06,
+                      0,
+                      -1
+                    ],
+                    "1": [
+                      -0.06,
+                      0,
+                      -1
+                    ]
+                  }
+                }
+              ],
+              "breath_rad": 0.0007
+            }
+          },
+          "model": "continuous_v2",
+          "camera_mode": "drift",
+          "drift_px_per_frame": 0.17,
+          "drift_sign": 1,
+          "calibration": "round10",
+          "angle_azimuth": 0,
+          "composition": {
+            "class": "over_shoulder",
+            "ordinal": 7,
+            "landmark_object": "Piazza fountain",
+            "scenery_root": "Itlay original scenery",
+            "square_tags": "piazza|plaza|square|pav|cobble|building|facade|house|tree|street|roof|wall|arch|palazzo|shop|balcon|stone|ground|floor|window|door|planter|fountain|town",
+            "forbidden_tags": "canal|waterfront|pier|dock|harbou?r|boat|lagoon|marina|quay|river|gondola|ocean|sea water|water plane|seawall|bridge",
+            "camera_axis": [
+              -0.4067366430758002,
+              -0.9135454576426009,
+              0
+            ],
+            "elevations": [
+              0.1,
+              0.23,
+              0.38
+            ],
+            "trial": 3,
+            "iteration": 2,
+            "landmark_side": -1
+          }
+        },
+        "actions": {
+          "socket_tracks": [
+            {
+              "object": "Otis portable chart",
+              "actor": "narrator",
+              "socket": 1,
+              "rotation_deg": [
+                0,
+                0,
+                0
+              ],
+              "offset": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "object": "narrator yellow pencil",
+              "actor": "narrator",
+              "socket": 0,
+              "rotation_deg": [
+                0,
+                0,
+                0
+              ],
+              "offset": [
+                0,
+                0,
+                0.07
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "camera_fit": {
+      "score": [
+        false,
+        1,
+        false,
+        0,
+        -1.0,
+        29.679982508659357
+      ],
+      "position": [
+        0.3398228883743286,
+        -2.827838897705078,
+        2.6026811599731445
+      ],
+      "target": [
+        1.337799072265625,
+        1.8672693967819214,
+        1.4986811876296997
+      ],
+      "lens": 143.01718536887788,
+      "azimuth_offset": 12,
+      "entry_faces": [
+        {
+          "samples": 25,
+          "blocked": 0,
+          "bounds": [
+            0.4134412407875061,
+            0.9239036440849304,
+            0.5469068884849548,
+            0.8219068050384521,
+            4.089104652404785
+          ],
+          "safe": true,
+          "visible_fraction": 1.0,
+          "blockers": []
+        },
+        {
+          "samples": 26,
+          "blocked": 0,
+          "bounds": [
+            -0.043386608362197876,
+            0.14792819321155548,
+            0.6527031660079956,
+            0.864594042301178,
+            5.198877334594727
+          ],
+          "safe": false,
+          "visible_fraction": 1.0,
+          "blockers": []
+        }
+      ],
+      "entry_landmark": {
+        "samples": 9,
+        "blocked": 0,
+        "bounds": [
+          -2.794790744781494,
+          1.0376396179199219,
+          -2.2088005542755127,
+          0.07872398942708969,
+          1.8517980575561523
+        ],
+        "safe": false,
+        "visible_fraction": 1.0,
+        "blockers": []
+      },
+      "entry_backdrop": {
+        "pass": true,
+        "square_hits": 24,
+        "forbidden_hits": 0,
+        "unknown_hits": 1,
+        "native_hits": 25,
+        "square_objects": [
+          "Town #b5b1a5-0 / Town / Itlay original scenery",
+          "Town #c4b59c-0 / Town / Itlay original scenery",
+          "Town #c9dfa6-0 / Town / Itlay original scenery",
+          "Town #ef9f95-0 / Town / Itlay original scenery",
+          "Town #f3dc94-0 / Town / Itlay original scenery"
+        ],
+        "forbidden_objects": [],
+        "unknown_objects": [
+          "Stair alley #e6dcc8-0-rubble / Stair alley / Itlay original scenery"
+        ],
+        "rays": 25
+      }
+    }
+  }
+}
