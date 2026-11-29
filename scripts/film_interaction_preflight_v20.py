@@ -490,6 +490,48 @@ def v20_candidates(t,old,older,roots):
         return min(min(x["screen"]["central_fraction"]/.70,1.)+min(x["screen"]["feature_counts"]["shaft"]/8,1.)+min(x["screen"]["feature_counts"]["opening"]/4,1.)+min(x["screen"]["feature_counts"]["rim"]/5,1.)+min(x["screen"]["coverage"]/(.055 if mode=="wide" else .033),1.) for x in ss)
     rendered=[(q,root) for q,root in records if q.get("task") and q.get("physical_clearance_all_frames") and q.get("axis_pass") and q.get("camera_axis_pass")]
     rendered.sort(key=lambda qr:(not qr[0].get("framing_pass"),-well_rank(qr[0]),-qr[0].get("readable_focal_feasibility_ratio",0)))
+    # Exact screen-space optical shift: use the entire previous native
+    # head envelope plus the actual feature ray positions, not a guessed
+    # aim. All modified cameras are rendered anew and assessed independently.
+    shifted=[]
+    for q,root in rendered:
+        path=root/("trial-"+str(q["trial"]))/"manifest.json"
+        if not path.exists():continue
+        m=read(path);p=q["task"]["stage"]["behaviour"]["composition"];h,l=p["pair"]
+        required=[l if mode=="listener_single" else h] if mode.endswith("single") else [h,l]
+        bounds=[r["interaction"]["head_bounds"][k]["bounds"] for r in m["rows"] for k in required]
+        if not bounds or any(b[4]<=0 for b in bounds):continue
+        x0,x1,y0,y1=min(b[0] for b in bounds),max(b[1] for b in bounds),min(b[2] for b in bounds),max(b[3] for b in bounds)
+        # .025 is still the final margin. Reserve .0005 for drift arithmetic.
+        xlo,xhi=.0255-x0,.9745-x1;ylo,yhi=.0255-y0,.9745-y1
+        if xlo>xhi or ylo>yhi:continue
+        samples=[r["interaction"]["landmark_screen"]["sample_pixels"] for r in m["rows"] if "landmark_screen" in r["interaction"]]
+        if len(samples)!=3:continue
+        def grid(lo,hi):
+            return sorted(set([lo,hi,(lo+hi)/2,min(hi,max(lo,0.))]+[lo+(hi-lo)*i/8 for i in range(1,8)]))
+        def score(dx,dy):
+            scores=[]
+            for s in samples:
+                fs={k:[(x+dx,y+dy) for x,y in pts if 0<=x+dx<=1 and 0<=y+dy<=1] for k,pts in s.items()}
+                pts=[v for vs in fs.values() for v in vs]
+                central=sum(.12<=x<=.88 and .10<=y<=.90 for x,y in pts)/max(1,len(pts))
+                width=max((x for x,y in pts),default=0)-min((x for x,y in pts),default=0)
+                height=max((y for x,y in pts),default=0)-min((y for x,y in pts),default=0)
+                scores.append(min(central/.70,len(fs["shaft"])/8,len(fs["opening"])/4,len(fs["rim"])/5,len(pts)/(1536*(.055 if mode=="wide" else .033)),width/.26,height/.12))
+            return min(scores)
+        ranked=sorted([(score(dx,dy),dx,dy) for dx in grid(xlo,xhi) for dy in grid(ylo,yhi) if abs(dx)+abs(dy)>.003],reverse=True)
+        for predicted,dx,dy in ranked[:2]:
+            v=copy.deepcopy(q["task"]);pol=v["stage"]["behaviour"]["composition"];fit=copy.deepcopy(q["camera_fit"])
+            fit["shift_x"]=fit.get("shift_x",0.)-dx;fit["shift_y"]=fit.get("shift_y",0.)-dy/(540/960)
+            if abs(fit["shift_x"])>.45 or abs(fit["shift_y"])>.65:continue
+            fit.pop("sequence_fit_proof",None)
+            pol.update(locked_camera=fit,staging_version=21,v20_optical_shift={"screen_dx":dx,"screen_dy":dy,"source_trial":q["trial"],"source_head_bounds":[x0,x1,y0,y1]})
+            shifted.append((predicted,q["framing_pass"],v))
+    # Rank across ALL rendered source trials by the weakest projected feature
+    # gate, not the unshifted centrality. A prediction never approves a still.
+    ordered_shifts=sorted(shifted,key=lambda x:(x[0],x[1]),reverse=True)[:8]
+    for predicted,_,v in ordered_shifts:
+        if predicted>=1.:yield v
     # A rigid relative-stage/camera orbit keeps the actual face envelopes,
     # camera-axis angle, relative pose tracks and focal feasibility intact.
     # The physical well is NOT rotated or moved: its image moves sideways
@@ -549,46 +591,8 @@ def v20_candidates(t,old,older,roots):
                     pp["v20_lower_outward_camera"]=True
                     yield u
             if len(used)>=2:break
-    # Exact screen-space optical shift: use the entire previous native
-    # head envelope plus the actual feature ray positions, not a guessed
-    # aim. All modified cameras are rendered anew and assessed independently.
-    shifted=[]
-    for q,root in rendered:
-        path=root/("trial-"+str(q["trial"]))/"manifest.json"
-        if not path.exists():continue
-        m=read(path);p=q["task"]["stage"]["behaviour"]["composition"];h,l=p["pair"]
-        required=[l if mode=="listener_single" else h] if mode.endswith("single") else [h,l]
-        bounds=[r["interaction"]["head_bounds"][k]["bounds"] for r in m["rows"] for k in required]
-        if not bounds or any(b[4]<=0 for b in bounds):continue
-        x0,x1,y0,y1=min(b[0] for b in bounds),max(b[1] for b in bounds),min(b[2] for b in bounds),max(b[3] for b in bounds)
-        # .025 is still the final margin. Reserve .0005 for drift arithmetic.
-        xlo,xhi=.0255-x0,.9745-x1;ylo,yhi=.0255-y0,.9745-y1
-        if xlo>xhi or ylo>yhi:continue
-        samples=[r["interaction"]["landmark_screen"]["sample_pixels"] for r in m["rows"] if "landmark_screen" in r["interaction"]]
-        if len(samples)!=3:continue
-        def grid(lo,hi):
-            return sorted(set([lo,hi,(lo+hi)/2,min(hi,max(lo,0.))]+[lo+(hi-lo)*i/8 for i in range(1,8)]))
-        def score(dx,dy):
-            scores=[]
-            for s in samples:
-                fs={k:[(x+dx,y+dy) for x,y in pts if 0<=x+dx<=1 and 0<=y+dy<=1] for k,pts in s.items()}
-                pts=[v for vs in fs.values() for v in vs]
-                central=sum(.12<=x<=.88 and .10<=y<=.90 for x,y in pts)/max(1,len(pts))
-                width=max((x for x,y in pts),default=0)-min((x for x,y in pts),default=0)
-                height=max((y for x,y in pts),default=0)-min((y for x,y in pts),default=0)
-                scores.append(min(central/.70,len(fs["shaft"])/8,len(fs["opening"])/4,len(fs["rim"])/5,len(pts)/(1536*(.055 if mode=="wide" else .033)),width/.26,height/.12))
-            return min(scores)
-        ranked=sorted([(score(dx,dy),dx,dy) for dx in grid(xlo,xhi) for dy in grid(ylo,yhi) if abs(dx)+abs(dy)>.003],reverse=True)
-        for predicted,dx,dy in ranked[:2]:
-            v=copy.deepcopy(q["task"]);pol=v["stage"]["behaviour"]["composition"];fit=copy.deepcopy(q["camera_fit"])
-            fit["shift_x"]=fit.get("shift_x",0.)-dx;fit["shift_y"]=fit.get("shift_y",0.)-dy/(540/960)
-            if abs(fit["shift_x"])>.45 or abs(fit["shift_y"])>.65:continue
-            fit.pop("sequence_fit_proof",None)
-            pol.update(locked_camera=fit,staging_version=21,v20_optical_shift={"screen_dx":dx,"screen_dy":dy,"source_trial":q["trial"],"source_head_bounds":[x0,x1,y0,y1]})
-            shifted.append((predicted,q["framing_pass"],v))
-    # Rank across ALL rendered source trials by the weakest projected feature
-    # gate, not the unshifted centrality. A prediction never approves a still.
-    for _,_,v in sorted(shifted,key=lambda x:(x[0],x[1]),reverse=True)[:8]:yield v
+    for predicted,_,v in ordered_shifts:
+        if predicted<1.:yield v
     # Retry actual collision-free rendered staging with improved camera search.
     seen=set()
     for q,_ in rendered[:3]:
