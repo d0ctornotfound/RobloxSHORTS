@@ -787,7 +787,7 @@ def v21_candidates(t,old,older,roots):
             if pol.get("support"):pol["support"].update(evaluated_sole_support=True,swept_sole_support=True,sole_margin=.10)
             pol["v21_measured_facing_boundary"]={"source_trial":q["trial"],"source_dot":min(z["head3d"] for z in q["physical_precheck"]),"deltas":[ds,dh,dl,ah,al]}
             yield u
-    records=[(q,root) for report,root in zip((old,older),roots)
+    records=[(q,root,iteration) for iteration,(report,root) in zip((20,19),zip((old,older),roots))
              for q in report.get("trials",[]) if q.get("task") and q.get("trial")!=99 and not q.get("reused_from")
              and q.get("physical_clearance_all_frames") and q.get("axis_pass") and q.get("camera_axis_pass") and q.get("camera_fit")]
     def well_feature_score(q):
@@ -802,7 +802,7 @@ def v21_candidates(t,old,older,roots):
                 f.get("rim",0)/5,f.get("opening",0)/4,f.get("shaft",0)/8))
         return min(scores)
     optical=[]
-    for q,root in records:
+    for q,root,source_iteration in records:
         path=root/("trial-"+str(q["trial"]))/"manifest.json"
         if not path.exists():continue
         m=read(path);p=q["task"]["stage"]["behaviour"]["composition"];mode=p["interaction_mode"];h,l=p["pair"]
@@ -814,13 +814,13 @@ def v21_candidates(t,old,older,roots):
         need=.24 if mode.endswith("single") else .18
         slack=.95/max(width,height,1e-9)*face/need
         if slack<.85:continue
-        optical.append((slack,well_feature_score(q),q["landmark_recognition_proxy_pass"],q))
+        optical.append((slack,well_feature_score(q),q["landmark_recognition_proxy_pass"],q,source_iteration))
     # Prioritize the explicitly requested shot-29 seed; otherwise use the
     # strongest actually rendered rim/opening/shaft + centrality score,
     # not merely a predicted centrality or a boolean pass bit. All proposals
     # still receive fresh native Blender renders and the unchanged gates.
     seen=set()
-    for slack,feature_score,well,q in sorted(optical,key=lambda x:(x[3].get("key")=="sh29-1934" and x[3].get("trial")==3,x[1],x[2],x[0]),reverse=True):
+    for slack,feature_score,well,q,source_iteration in sorted(optical,key=lambda x:(x[4]==20 and x[3].get("key")=="sh29-1934" and x[3].get("trial")==3,x[1],x[2],x[0]),reverse=True):
         u=copy.deepcopy(q["task"]);p=u["stage"]["behaviour"]["composition"]
         sig=json.dumps([p["marks"],p["root_yaws"],p.get("seat_staging"),p.get("support",{}),q["camera_fit"]["position"]],sort_keys=True)
         if sig in seen:continue
@@ -831,8 +831,9 @@ def v21_candidates(t,old,older,roots):
         opts.update(orthogonal_axis=True,head_center_y=[.36,.48,.60,.70,.78],distances=[2.5,4.,6.,8.,10.,12.],elevations=[-.08,.04,.16,.28,.40,.52,.64,.76],rolls=[0,-6,6,-12,12,-18,18])
         p["swept_optics_source"]={"trial":q["trial"],"previous_envelope_feasibility":slack}
         p["v21_well_seed_source_trial"]=q["trial"]
+        p["v21_well_seed_source_iteration"]=source_iteration
         p["v21_well_seed_feature_score"]=feature_score
-        if q.get("key")=="sh29-1934" and q.get("trial")==3:
+        if q.get("key")=="sh29-1934" and q.get("trial")==3 and source_iteration==20:
             p["v21_sh29_trial3_seed_priority"]=True
         yield u
         if len(seen)>=3:break
@@ -887,10 +888,10 @@ def main():
                 count=len(candidates)
                 assert count>0, "empty candidate generator "+t["key"]
                 if t["key"]=="sh29-1934":
-                    assert any(x["stage"]["behaviour"]["composition"].get("v21_sh29_trial3_seed_priority") for x in candidates), "shot 29 trial 3 optical seed was not emitted"
+                    assert any(x["stage"]["behaviour"]["composition"].get("v21_sh29_trial3_seed_priority") and x["stage"]["behaviour"]["composition"].get("v21_well_seed_source_iteration")==20 for x in candidates), "shot 29 iteration 20 trial 3 optical seed was not emitted"
                     print("R12_V21_SH29_TRIAL3_SEED_VALIDATED",file=sys.stderr)
                 if t["key"]=="sh25-1677":
-                    assert any(x["stage"]["behaviour"]["composition"].get("v21_well_seed_source_trial") in (1,2) for x in candidates), "shot 25 strongest measured well-feature seed was not emitted"
+                    assert any(x["stage"]["behaviour"]["composition"].get("v21_well_seed_source_iteration")==20 and x["stage"]["behaviour"]["composition"].get("v21_well_seed_source_trial") in (1,2) for x in candidates), "shot 25 iteration 20 strongest measured well-feature seed was not emitted"
                     print("R12_V21_SH25_FEATURE_SEED_VALIDATED",file=sys.stderr)
                 print("R12_V21_GENERATOR_VALIDATED",t["key"],count,file=sys.stderr)
         print(json.dumps({"include":[{"key":t["key"],"task":json.dumps(t,separators=(",",":"))} for t in new]},separators=(",",":")));return
