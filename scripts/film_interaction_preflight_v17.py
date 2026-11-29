@@ -308,7 +308,7 @@ def v17_candidates(t,old,older):
             if u is not None:yield u
     # Decouple actor yaw from the spacing sweep for shots whose face-read
     # envelope, rather than mesh clearance, remains limiting.
-    yaw_sweeps=[(10,10),(30,30),(10,30),(30,10)] if mode in ("profile","wide","open_two") else [(10,10),(30,30)]
+    yaw_sweeps=[(0,0),(5,5),(10,10),(30,30),(35,35),(40,40),(10,30),(30,10)] if mode in ("profile","wide","open_two") else [(0,0),(10,10),(30,30),(40,40)]
     for seed in seeds[:2]:
         for turn in yaw_sweeps:
             u=refine_stage(t,seed,0,0,0,turn,[0,-6,6,-12,12])
