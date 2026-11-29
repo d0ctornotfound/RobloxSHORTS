@@ -131,6 +131,9 @@ def apply(actors,spec,index,n,seconds,signature):
     validate(spec,n)
     if set(actors)!=set(spec["actors"]):raise ValueError("undeclared actor")
     u=index/max(1,n-1);out={}
+    if spec.get("calibration")=="round10":
+        # Slow the middle restraint region without a zero-velocity plateau.
+        u=action_at([[0,[0]],[.40,[.48]],[.55,[.50]],[1,[1]]],u)[0]
     for cid,actor in actors.items():
         a=spec["actors"][cid];h=hold_at(a["holds"],index);q=POSES[h["pose"]];tracks=a.get("action_tracks",{})
         for bone in ("head","torso"):
@@ -161,6 +164,7 @@ def camera(scene,cam,actors,spec,frame,state,index=0,n=1):
     from film_direction import face_points,center
     from library_camera import project
     from saying_hi_correction import object_visibility,meshes
+    if spec.get("calibration")=="round10":return camera_calibrated(scene,cam,actors,spec,frame,state,index,n)
     if not state:
         hero=actors[spec["principal"]];hp=face_points(hero);others=[a for k,a in actors.items() if k!=spec["principal"] and spec["actors"][k]["state"]=="LISTENING"]
         faces=[hp]+[face_points(a) for a in others];allpts=[p for group in faces for p in group]
@@ -215,3 +219,92 @@ def camera(scene,cam,actors,spec,frame,state,index=0,n=1):
         pos+=lateral*travel*.15*sign*(u-.5)
     frame(scene,cam,pos,target,lens)
     return {"angle":spec["angle"],"selected_azimuth_deg":state["selected_angle"],"matrix":[float(x) for row in cam.matrix_world for x in row],"lens":float(cam.data.lens),"mode":spec.get("camera_mode","drift")}
+
+def camera_calibrated(scene,cam,actors,spec,frame,state,index,n):
+    """Calibrate the existing per-beat camera fit with margin and rim visibility.
+    Static world probes isolate camera movement from actor performance."""
+    import bpy
+    from mathutils import Vector
+    from bpy_extras.object_utils import world_to_camera_view
+    from film_direction import face_points,center,pose_signature
+    from library_camera import project
+    from saying_hi_correction import object_visibility,meshes
+    from r6_character import mesh_points
+    if not state:
+        hero=actors[spec["principal"]];others=[a for k,a in actors.items() if k!=spec["principal"] and spec["actors"][k]["state"]=="LISTENING"]
+        aa=[hero]+others
+        # Evaluate actual pose envelopes at five beat samples. Restore the
+        # first sample before ray checks; final per-frame QC is authoritative.
+        envelopes=[[] for a in aa]
+        for ix in sorted(set(round((n-1)*v) for v in (0,.25,.5,.75,1))):
+            apply(actors,spec,ix,n,ix/30,pose_signature)
+            for j,a in enumerate(aa):envelopes[j].extend(face_points(a))
+        apply(actors,spec,0,n,0,pose_signature)
+        hp=face_points(hero);mid=center([p for group in envelopes for p in group])
+        axis=Vector(spec["camera_axis"]);axis.z=0;axis.normalize()
+        angle=float(spec.get("angle_azimuth",{"front_mcu":0,"side_profile":35,"over_shoulder":-30,"geography_wide":0}[spec["angle"]]))
+        well=bpy.data.objects.get(spec.get("landmark_object","Piazza fountain"));wm=meshes(well) if well else []
+        # Bounding boxes for search, exact ray sampling for finalists.
+        wp=[o.matrix_world@Vector(v) for o in wm for v in o.bound_box]
+        if not wp:raise ValueError("missing rim landmark")
+        candidates=[]
+        for deg in (angle,angle-8,angle+8,angle-16,angle+16):
+            th=math.radians(deg);v=Vector((axis.x*math.cos(th)-axis.y*math.sin(th),axis.x*math.sin(th)+axis.y*math.cos(th),0))
+            lat=Vector((-v.y,v.x,0))
+            for dist in (3.0,4.2,5.4):
+                for drop in (.16,.30,.44):
+                    for side in (-.08,0,.08):
+                        target=mid-Vector((0,0,drop))+lat*side
+                        pos=target+v*dist+Vector((0,0,.11*dist))
+                        frame(scene,cam,pos,target,35)
+                        b=project(scene,cam,hp);height=b[3]-b[2]
+                        if b[4]<=0 or height<=0:continue
+                        for desired in (.267,.285):
+                            lens=max(12,min(180,35*desired/height))
+                            frame(scene,cam,pos,target,lens)
+                            bb=[project(scene,cam,p) for p in envelopes]
+                            crop=sum(max(0,.045-x[0])+max(0,x[1]-.955)+max(0,.045-x[2])+max(0,x[3]-.955) for x in bb)
+                            if any(x[4]<=0 for x in bb):crop+=10
+                            hb=project(scene,cam,hp);faceh=hb[3]-hb[2]
+                            # Overlap of projected face envelopes discourages
+                            # placing the listener directly behind the hero.
+                            overlap=0
+                            for x in bb[1:]:
+                                overlap+=max(0,min(bb[0][1],x[1])-max(bb[0][0],x[0]))*max(0,min(bb[0][3],x[3])-max(bb[0][2],x[2]))
+                            w=project(scene,cam,wp);ww=max(0,min(1,w[1])-max(0,w[0]));wh=max(0,min(1,w[3])-max(0,w[2]))
+                            deficit=max(0,.12-ww)+max(0,.08-wh)
+                            score=150*crop+100*overlap+40*max(0,.26-faceh)+12*deficit+abs(deg-angle)*.008+abs(desired-.275)
+                            candidates.append((score,pos.copy(),target.copy(),lens,deg))
+        if not candidates:raise ValueError("no calibrated camera candidates")
+        # Retain a varied shortlist rather than 20 nearly identical lenses.
+        shortlist=[];seen=set()
+        for c in sorted(candidates,key=lambda x:x[0]):
+            key=(c[4],round((c[1]-c[2]).length,1),round(c[2].z,1))
+            if key in seen:continue
+            seen.add(key);shortlist.append(c)
+            if len(shortlist)>=28:break
+        best=None
+        for score,pos,target,lens,deg in shortlist:
+            frame(scene,cam,pos,target,lens)
+            fv=[object_visibility(scene,cam,[a.face],5,meshes(a.root)) for a in aa]
+            w=object_visibility(scene,cam,wm,5)
+            b=w["bounds"];ww=max(0,min(1,b[1])-max(0,b[0]));wh=max(0,min(1,b[3])-max(0,b[2]))
+            wp_ok=w["samples"]>0 and w["visible_fraction"]>=.25 and ww>=.06 and wh>=.04
+            ray=sum(x["blocked"] for x in fv)
+            rank=score+ray*.8+(0 if wp_ok else 4)+sum(4 for x in fv if not x["safe"])
+            if best is None or rank<best[0]:best=(rank,pos,target,lens,deg)
+        _,pos,target,lens,deg=best
+        # Use fixed landmark points, not actor or prop positions.
+        probes=[Vector((x,y,z)) for x in (-1.2,0,1.2) for y in (-1.2,0,1.2) for z in (.25,.85)]
+        state.update(position=pos.copy(),target=target.copy(),lens=lens,selected_angle=deg,probes=probes)
+    u=index/max(1,n-1);pos=state["position"].copy();target=state["target"].copy();lens=state["lens"]
+    axis=(pos-target).normalized();lat=Vector((-axis.y,axis.x,0)).normalized()
+    # Deliberate gentle ease during restraint region, otherwise linear pan.
+    phase=action_at([[0,[0]],[.40,[.48]],[.55,[.50]],[1,[1]]],u)[0]
+    span=(pos-target).length*cam.data.sensor_width/lens
+    travel=float(spec.get("drift_px_per_frame",.18))*max(1,n-1)*span/180
+    sign=float(spec.get("drift_sign",1))
+    target+=lat*travel*sign*(phase-.5);pos+=lat*travel*.15*sign*(phase-.5)
+    frame(scene,cam,pos,target,lens)
+    projected=[world_to_camera_view(scene,cam,p) for p in state["probes"]]
+    return {"angle":spec["angle"],"selected_azimuth_deg":state["selected_angle"],"matrix":[float(x) for row in cam.matrix_world for x in row],"lens":float(cam.data.lens),"mode":"drift","static_probe_pixels":[[float(v.x*180),float(v.y*320),float(v.z)] for v in projected]}

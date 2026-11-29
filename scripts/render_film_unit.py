@@ -43,7 +43,17 @@ def make_driver(base,conf,task,scene,cam,cast,stage,local_map):
             # Scene geometry remains the adapter responsibility. Story-owned
             # marks and explicit actor lists replace legacy template blocking.
             scene_spec=spec["declared_scene"]
-            for cid in scene_spec.get("seated",[]):self.seat(cid)
+            for cid in scene_spec.get("seated",[]):
+                if cid in scene_spec.get("seat_marks",{}):
+                    # Film-local declared support, using unchanged seat solver.
+                    from render_saying_hi_smoke import seat_actor
+                    mark={**self.mark(cid),**scene_spec["seat_marks"][cid]}
+                    a=self.actor(cid)
+                    fixture=bpy.data.objects.get("seat "+cid)
+                    if fixture is not None:fixture.rotation_euler.z=math.radians(mark["yaw_deg"])
+                    art,cloth,metrics=seat_actor(a,mark);a.pose("neutral")
+                    self.static.append((cid,metrics))
+                else:self.seat(cid)
             for cid,m in scene_spec.get("standing",{}).items():
                 self.place(cid,m["position"],math.radians(m["yaw_deg"]),m.get("expression","neutral"))
             for name in scene_spec.get("visible_props",[]):
