@@ -1,0 +1,5021 @@
+{
+  "key": "sh27-1807",
+  "trials": [
+    {
+      "key": "sh27-1807",
+      "mode": "ots_speaker",
+      "class": "reverse",
+      "trial": 0,
+      "frames": 76,
+      "faces": {
+        "narrator": {
+          "min_height": 0.2341734766960144,
+          "safe": true,
+          "external_max": 0,
+          "pass": true
+        },
+        "cleo": {
+          "min_height": 0.1815045177936554,
+          "safe": true,
+          "external_max": 6,
+          "pass": false
+        }
+      },
+      "face_ratio_min": 0.7190942809899011,
+      "framing_pass": false,
+      "full_head_safe": true,
+      "own_face_visible_min": {
+        "cleo": 0.76
+      },
+      "own_face_visible_threshold": 0.72,
+      "self_clear": true,
+      "camera_face_min": {
+        "cleo": 0.9101282730698586
+      },
+      "camera_face_threshold": 0.35,
+      "camera_face_clear": true,
+      "physical_clearance_pass": true,
+      "face_center_gap_min": 0.9439035753598025,
+      "physical_clearance_samples": [
+        {
+          "inter_actor_triangle_pairs": 0,
+          "actor_well_triangle_pairs": 0,
+          "inter_actor_details": [],
+          "actor_well_details": [],
+          "pass": true
+        },
+        {
+          "inter_actor_triangle_pairs": 0,
+          "actor_well_triangle_pairs": 0,
+          "inter_actor_details": [],
+          "actor_well_details": [],
+          "pass": true
+        },
+        {
+          "inter_actor_triangle_pairs": 0,
+          "actor_well_triangle_pairs": 0,
+          "inter_actor_details": [],
+          "actor_well_details": [],
+          "pass": true
+        }
+      ],
+      "legacy_narrator_24_percent": false,
+      "axis_pass": true,
+      "min_head_to_partner": 0.9282741546630859,
+      "min_body_to_partner": 0.9455185979604721,
+      "camera_axis_dot_range": [
+        -0.9705371633172035,
+        -0.9700533971190453
+      ],
+      "camera_axis_pass": true,
+      "landmark_samples": [
+        {
+          "frame": 1807,
+          "screen": {
+            "pass": false,
+            "coverage": 0.0,
+            "width": 0,
+            "height": 0,
+            "central_fraction": 0.0,
+            "feature_counts": {
+              "rim": 0,
+              "opening": 0,
+              "shaft": 0,
+              "structure": 0
+            },
+            "grid": [
+              32,
+              48
+            ]
+          },
+          "pixels": {
+            "pass": false,
+            "rim_opening_rgb_distance": 0.0,
+            "feature_rgb_means": {}
+          }
+        },
+        {
+          "frame": 1845,
+          "screen": {
+            "pass": false,
+            "coverage": 0.0,
+            "width": 0,
+            "height": 0,
+            "central_fraction": 0.0,
+            "feature_counts": {
+              "rim": 0,
+              "opening": 0,
+              "shaft": 0,
+              "structure": 0
+            },
+            "grid": [
+              32,
+              48
+            ]
+          },
+          "pixels": {
+            "pass": false,
+            "rim_opening_rgb_distance": 0.0,
+            "feature_rgb_means": {}
+          }
+        },
+        {
+          "frame": 1882,
+          "screen": {
+            "pass": false,
+            "coverage": 0.0,
+            "width": 0,
+            "height": 0,
+            "central_fraction": 0.0,
+            "feature_counts": {
+              "rim": 0,
+              "opening": 0,
+              "shaft": 0,
+              "structure": 0
+            },
+            "grid": [
+              32,
+              48
+            ]
+          },
+          "pixels": {
+            "pass": false,
+            "rim_opening_rgb_distance": 0.0,
+            "feature_rgb_means": {}
+          }
+        }
+      ],
+      "landmark_recognition_proxy_pass": false,
+      "backdrop_pass": true,
+      "max_near_black": 0.5243055555555556,
+      "pass": false,
+      "still_sha256": {
+        "frame_01882.png": "8de85463813e763e0537540200e8788b59c270dc8f094324a5b2b01295d938c7",
+        "frame_01845.png": "7c52dde5ad7f2438e9499a348defa615282c11becc781ffac04872b0119d89b6",
+        "frame_01807.png": "ac30535a9d9975d43bf2e1912814aefc15cb03a88ac22e4c5e7f47f0bc3f245d"
+      },
+      "task": {
+        "key": "sh27-1807",
+        "shot": "sh27",
+        "start": 1807,
+        "end": 1883,
+        "unit_start": 1807,
+        "unit_end": 1883,
+        "sentence_ids": [
+          27
+        ],
+        "stage": {
+          "unit": "declared",
+          "setup_ids": [
+            14
+          ],
+          "segment_performance": true,
+          "declared_scene": {
+            "standing": {
+              "narrator": {
+                "position": [
+                  -0.2206829327640386,
+                  -2.5209718449809513,
+                  0
+                ],
+                "yaw_deg": 83.0,
+                "expression": "happy"
+              },
+              "cleo": {
+                "position": [
+                  1.226975516321994,
+                  -2.213262542570668,
+                  0
+                ],
+                "yaw_deg": -59.00000000000001,
+                "expression": "neutral"
+              }
+            },
+            "seated": [],
+            "visible_props": [
+              "Otis portable chart",
+              "narrator yellow pencil"
+            ],
+            "empty": false
+          },
+          "qc_actors": [
+            "narrator",
+            "cleo"
+          ],
+          "direction": {
+            "beat_type": "interview",
+            "principal": "narrator",
+            "listeners": [
+              "cleo"
+            ],
+            "camera_move": "drift",
+            "grade_fill": {
+              "energy": 500,
+              "distance": 3,
+              "size": 3.8,
+              "height": 0.65,
+              "color": [
+                1,
+                0.88,
+                0.75
+              ],
+              "exposure": 0
+            },
+            "landmarks": [
+              {
+                "id": "well",
+                "objects": [
+                  "Round12 draw well"
+                ],
+                "min_visible_fraction": 0.25,
+                "min_width": 0.06,
+                "min_height": 0.04
+              }
+            ],
+            "motivation": "reverse / arms_at_sides; square-side composition, R10 motion locked"
+          },
+          "behaviour": {
+            "principal": "narrator",
+            "angle_set": [
+              "front_mcu",
+              "side_profile",
+              "over_shoulder",
+              "geography_wide",
+              "reverse"
+            ],
+            "angle": "reverse",
+            "camera_axis": [
+              -0.9730462972193475,
+              0.23060985119399674,
+              0
+            ],
+            "camera_elevation": 0.13,
+            "distance": 3.8,
+            "target_offset": [
+              -0.055346364286559216,
+              -0.2335311113326434,
+              -0.08
+            ],
+            "cut_cue": "The third girl said, Kai said hi.",
+            "cut_alignment": "sentence_onset",
+            "actors": {
+              "narrator": {
+                "state": "PERFORMING",
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_neutral",
+                    "expression": "happy",
+                    "cue": "The third girl said, Kai said hi.",
+                    "arms": {
+                      "0": [
+                        0.22,
+                        -0.6,
+                        -0.68
+                      ],
+                      "1": [
+                        -0.2,
+                        -0.65,
+                        -0.7
+                      ]
+                    }
+                  }
+                ],
+                "action_cue": "The third girl said, Kai said hi. \u2014 small greeting gesture and head turn",
+                "action_tracks": {
+                  "head": [
+                    [
+                      0,
+                      [
+                        0.009000000000000001,
+                        0,
+                        0.045000000000000005
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        0.081,
+                        0.054,
+                        0.07200000000000001
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.018000000000000002,
+                        -0.045000000000000005,
+                        -0.027
+                      ]
+                    ]
+                  ],
+                  "torso": [
+                    [
+                      0,
+                      [
+                        0.00675,
+                        0,
+                        0.03150000000000001
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.015750000000000004,
+                        0.02475,
+                        0.0405
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.011250000000000001,
+                        -0.009000000000000001,
+                        -0.018000000000000002
+                      ]
+                    ]
+                  ],
+                  "arm0": [
+                    [
+                      0,
+                      [
+                        0.18,
+                        -0.5,
+                        -0.84
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.135,
+                        -0.6575,
+                        -0.49799999999999994
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.207,
+                        -0.4775,
+                        -0.84
+                      ]
+                    ]
+                  ],
+                  "arm1": [
+                    [
+                      0,
+                      [
+                        -0.2,
+                        -0.62,
+                        -0.72
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.2585,
+                        -0.6695,
+                        -0.63
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.191,
+                        -0.629,
+                        -0.711
+                      ]
+                    ]
+                  ]
+                },
+                "composition_pose": "arms_at_sides",
+                "composition_arm_base": {
+                  "arm0": [
+                    0.1,
+                    -0.08,
+                    -1
+                  ],
+                  "arm1": [
+                    -0.1,
+                    -0.1,
+                    -1
+                  ]
+                }
+              },
+              "cleo": {
+                "state": "LISTENING",
+                "seat_supported": false,
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_neutral",
+                    "expression": "neutral",
+                    "arms": {
+                      "0": [
+                        0.06,
+                        0,
+                        -1
+                      ],
+                      "1": [
+                        -0.06,
+                        0,
+                        -1
+                      ]
+                    }
+                  },
+                  {
+                    "start": 38,
+                    "pose": "stand_neutral",
+                    "expression": "happy",
+                    "arms": {
+                      "0": [
+                        0.06,
+                        0,
+                        -1
+                      ],
+                      "1": [
+                        -0.06,
+                        0,
+                        -1
+                      ]
+                    },
+                    "head": [
+                      0.055,
+                      0,
+                      0.045
+                    ],
+                    "cue": "pointed response to The third girl said, Kai said hi."
+                  }
+                ],
+                "breath_rad": 0.0007
+              }
+            },
+            "model": "continuous_v2",
+            "camera_mode": "drift",
+            "drift_px_per_frame": 0.17,
+            "drift_sign": -1,
+            "calibration": "round10",
+            "angle_azimuth": 32,
+            "composition": {
+              "class": "reverse",
+              "ordinal": 4,
+              "landmark_object": "Round12 draw well",
+              "scenery_root": "Itlay original scenery",
+              "square_tags": "piazza|plaza|square|pav|cobble|building|facade|house|tree|street|roof|wall|arch|palazzo|shop|balcon|stone|ground|floor|window|door|planter|fountain|town",
+              "forbidden_tags": "canal|waterfront|pier|dock|harbou?r|boat|lagoon|marina|quay|river|gondola|ocean|sea water|water plane|seawall|bridge",
+              "camera_axis": [
+                -0.6819983600624984,
+                -0.7313537016191706,
+                0
+              ],
+              "elevations": [
+                0.06,
+                0.14,
+                0.22
+              ],
+              "interaction_mode": "ots_speaker",
+              "rim_azimuth_deg": 12,
+              "source_landmark": "Piazza fountain",
+              "landmark_profile": "draw_well_v2",
+              "sequence_fit": true,
+              "trial": 0,
+              "interaction_axis": [
+                0.9781476007338057,
+                0.20791169081775934
+              ],
+              "camera_offset_deg": -55,
+              "marks": {
+                "narrator": [
+                  -0.2206829327640386,
+                  -2.5209718449809513,
+                  0
+                ],
+                "cleo": [
+                  1.226975516321994,
+                  -2.213262542570668,
+                  0
+                ]
+              },
+              "root_yaws": {
+                "narrator": 83.0,
+                "cleo": -59.00000000000001
+              },
+              "pair": [
+                "narrator",
+                "cleo"
+              ],
+              "rim_center": [
+                0,
+                0,
+                0
+              ],
+              "rim_radius": 1.3824,
+              "fit_version": 6,
+              "locked_camera": {
+                "position": [
+                  -5.9681708415750245,
+                  -5.523389450657167,
+                  4.85257664179802
+                ],
+                "target": [
+                  0.49826694279909134,
+                  -2.370608687400818,
+                  2.1165766417980194
+                ],
+                "lens": 204.52258444692112,
+                "azimuth_offset": -76,
+                "shift_x": -0.09356149418173992,
+                "shift_y": -0.04691950540693806,
+                "geometric_feasibility_max_lens_ratio": 1.1394402094603846,
+                "sequence_samples": [
+                  0,
+                  14,
+                  27,
+                  36,
+                  46,
+                  61,
+                  75
+                ],
+                "sequence_fit_proof": {
+                  "bad_head": 0,
+                  "bad_face": 0,
+                  "bad_axis": 0,
+                  "min_own": 0.76,
+                  "max_external": 6,
+                  "min_scale": 0.18150722980499268,
+                  "min_ratio": 0.7191047374064291,
+                  "bad_backdrop": 0,
+                  "min_camera_face_dot": 0.9101282730698586,
+                  "well_pass": 0,
+                  "well_coverage": 0.0
+                }
+              }
+            }
+          },
+          "actions": {
+            "socket_tracks": [
+              {
+                "object": "Otis portable chart",
+                "actor": "narrator",
+                "socket": 1,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "object": "narrator yellow pencil",
+                "actor": "narrator",
+                "socket": 0,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0.07
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "camera_fit": {
+        "position": [
+          -5.9681708415750245,
+          -5.523389450657167,
+          4.85257664179802
+        ],
+        "target": [
+          0.49826694279909134,
+          -2.370608687400818,
+          2.1165766417980194
+        ],
+        "lens": 204.52258444692112,
+        "azimuth_offset": -76,
+        "shift_x": -0.09356149418173992,
+        "shift_y": -0.04691950540693806,
+        "geometric_feasibility_max_lens_ratio": 1.1394402094603846,
+        "sequence_samples": [
+          0,
+          14,
+          27,
+          36,
+          46,
+          61,
+          75
+        ],
+        "sequence_fit_proof": {
+          "bad_head": 0,
+          "bad_face": 0,
+          "bad_axis": 0,
+          "min_own": 0.76,
+          "max_external": 6,
+          "min_scale": 0.18150722980499268,
+          "min_ratio": 0.7191047374064291,
+          "bad_backdrop": 0,
+          "min_camera_face_dot": 0.9101282730698586,
+          "well_pass": 0,
+          "well_coverage": 0.0
+        }
+      }
+    },
+    {
+      "key": "sh27-1807",
+      "mode": "ots_speaker",
+      "class": "reverse",
+      "trial": 1,
+      "frames": 76,
+      "faces": {
+        "narrator": {
+          "min_height": 0.2168709933757782,
+          "safe": true,
+          "external_max": 0,
+          "pass": true
+        },
+        "cleo": {
+          "min_height": 0.18122297525405884,
+          "safe": true,
+          "external_max": 5,
+          "pass": false
+        }
+      },
+      "face_ratio_min": 0.7713873325126627,
+      "framing_pass": false,
+      "full_head_safe": false,
+      "own_face_visible_min": {
+        "cleo": 0.8
+      },
+      "own_face_visible_threshold": 0.72,
+      "self_clear": true,
+      "camera_face_min": {
+        "cleo": 0.9445206103846431
+      },
+      "camera_face_threshold": 0.35,
+      "camera_face_clear": true,
+      "physical_clearance_pass": true,
+      "face_center_gap_min": 1.115722263576618,
+      "physical_clearance_samples": [
+        {
+          "inter_actor_triangle_pairs": 0,
+          "actor_well_triangle_pairs": 0,
+          "inter_actor_details": [],
+          "actor_well_details": [],
+          "pass": true
+        },
+        {
+          "inter_actor_triangle_pairs": 0,
+          "actor_well_triangle_pairs": 0,
+          "inter_actor_details": [],
+          "actor_well_details": [],
+          "pass": true
+        },
+        {
+          "inter_actor_triangle_pairs": 0,
+          "actor_well_triangle_pairs": 0,
+          "inter_actor_details": [],
+          "actor_well_details": [],
+          "pass": true
+        }
+      ],
+      "legacy_narrator_24_percent": false,
+      "axis_pass": true,
+      "min_head_to_partner": 0.9173426385968924,
+      "min_body_to_partner": 0.9455185532569885,
+      "camera_axis_dot_range": [
+        -0.9705358743667603,
+        -0.9700546264648438
+      ],
+      "camera_axis_pass": true,
+      "landmark_samples": [
+        {
+          "frame": 1807,
+          "screen": {
+            "pass": false,
+            "coverage": 0.0,
+            "width": 0,
+            "height": 0,
+            "central_fraction": 0.0,
+            "feature_counts": {
+              "rim": 0,
+              "opening": 0,
+              "shaft": 0,
+              "structure": 0
+            },
+            "grid": [
+              32,
+              48
+            ]
+          },
+          "pixels": {
+            "pass": false,
+            "rim_opening_rgb_distance": 0.0,
+            "feature_rgb_means": {}
+          }
+        },
+        {
+          "frame": 1845,
+          "screen": {
+            "pass": false,
+            "coverage": 0.0,
+            "width": 0,
+            "height": 0,
+            "central_fraction": 0.0,
+            "feature_counts": {
+              "rim": 0,
+              "opening": 0,
+              "shaft": 0,
+              "structure": 0
+            },
+            "grid": [
+              32,
+              48
+            ]
+          },
+          "pixels": {
+            "pass": false,
+            "rim_opening_rgb_distance": 0.0,
+            "feature_rgb_means": {}
+          }
+        },
+        {
+          "frame": 1882,
+          "screen": {
+            "pass": false,
+            "coverage": 0.0,
+            "width": 0,
+            "height": 0,
+            "central_fraction": 0.0,
+            "feature_counts": {
+              "rim": 0,
+              "opening": 0,
+              "shaft": 0,
+              "structure": 0
+            },
+            "grid": [
+              32,
+              48
+            ]
+          },
+          "pixels": {
+            "pass": false,
+            "rim_opening_rgb_distance": 0.0,
+            "feature_rgb_means": {}
+          }
+        }
+      ],
+      "landmark_recognition_proxy_pass": false,
+      "backdrop_pass": true,
+      "max_near_black": 0.8481867283950617,
+      "pass": false,
+      "still_sha256": {
+        "frame_01882.png": "69c18d15134b39f33a7b888f0301ef89aa54b66b4796cc3cd63b8139ee52ad22",
+        "frame_01845.png": "ee0bc330965bc8bea87cb5be3b423975096037389206b6adc27700184d4f88bd",
+        "frame_01807.png": "4a161dfa5e5d0a30aff20af52e9101afd49393117f0f91ad91c86db00c3c85d4"
+      },
+      "task": {
+        "key": "sh27-1807",
+        "shot": "sh27",
+        "start": 1807,
+        "end": 1883,
+        "unit_start": 1807,
+        "unit_end": 1883,
+        "sentence_ids": [
+          27
+        ],
+        "stage": {
+          "unit": "declared",
+          "setup_ids": [
+            14
+          ],
+          "segment_performance": true,
+          "declared_scene": {
+            "standing": {
+              "narrator": {
+                "position": [
+                  0.825,
+                  -2.58,
+                  0
+                ],
+                "yaw_deg": -80.0,
+                "expression": "happy"
+              },
+              "cleo": {
+                "position": [
+                  -0.825,
+                  -2.58,
+                  0
+                ],
+                "yaw_deg": 71.0,
+                "expression": "neutral"
+              }
+            },
+            "seated": [],
+            "visible_props": [
+              "Otis portable chart",
+              "narrator yellow pencil"
+            ],
+            "empty": false
+          },
+          "qc_actors": [
+            "narrator",
+            "cleo"
+          ],
+          "direction": {
+            "beat_type": "interview",
+            "principal": "narrator",
+            "listeners": [
+              "cleo"
+            ],
+            "camera_move": "drift",
+            "grade_fill": {
+              "energy": 500,
+              "distance": 3,
+              "size": 3.8,
+              "height": 0.65,
+              "color": [
+                1,
+                0.88,
+                0.75
+              ],
+              "exposure": 0
+            },
+            "landmarks": [
+              {
+                "id": "well",
+                "objects": [
+                  "Round12 draw well"
+                ],
+                "min_visible_fraction": 0.25,
+                "min_width": 0.06,
+                "min_height": 0.04
+              }
+            ],
+            "motivation": "reverse / arms_at_sides; square-side composition, R10 motion locked"
+          },
+          "behaviour": {
+            "principal": "narrator",
+            "angle_set": [
+              "front_mcu",
+              "side_profile",
+              "over_shoulder",
+              "geography_wide",
+              "reverse"
+            ],
+            "angle": "reverse",
+            "camera_axis": [
+              -0.9730462972193475,
+              0.23060985119399674,
+              0
+            ],
+            "camera_elevation": 0.13,
+            "distance": 3.8,
+            "target_offset": [
+              -0.055346364286559216,
+              -0.2335311113326434,
+              -0.08
+            ],
+            "cut_cue": "The third girl said, Kai said hi.",
+            "cut_alignment": "sentence_onset",
+            "actors": {
+              "narrator": {
+                "state": "PERFORMING",
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_neutral",
+                    "expression": "happy",
+                    "cue": "The third girl said, Kai said hi.",
+                    "arms": {
+                      "0": [
+                        0.22,
+                        -0.6,
+                        -0.68
+                      ],
+                      "1": [
+                        -0.2,
+                        -0.65,
+                        -0.7
+                      ]
+                    }
+                  }
+                ],
+                "action_cue": "The third girl said, Kai said hi. \u2014 small greeting gesture and head turn",
+                "action_tracks": {
+                  "head": [
+                    [
+                      0,
+                      [
+                        0.009000000000000001,
+                        0,
+                        0.045000000000000005
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        0.081,
+                        0.054,
+                        0.07200000000000001
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.018000000000000002,
+                        -0.045000000000000005,
+                        -0.027
+                      ]
+                    ]
+                  ],
+                  "torso": [
+                    [
+                      0,
+                      [
+                        0.00675,
+                        0,
+                        0.03150000000000001
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.015750000000000004,
+                        0.02475,
+                        0.0405
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.011250000000000001,
+                        -0.009000000000000001,
+                        -0.018000000000000002
+                      ]
+                    ]
+                  ],
+                  "arm0": [
+                    [
+                      0,
+                      [
+                        0.18,
+                        -0.5,
+                        -0.84
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.135,
+                        -0.6575,
+                        -0.49799999999999994
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.207,
+                        -0.4775,
+                        -0.84
+                      ]
+                    ]
+                  ],
+                  "arm1": [
+                    [
+                      0,
+                      [
+                        -0.2,
+                        -0.62,
+                        -0.72
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.2585,
+                        -0.6695,
+                        -0.63
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.191,
+                        -0.629,
+                        -0.711
+                      ]
+                    ]
+                  ]
+                },
+                "composition_pose": "arms_at_sides",
+                "composition_arm_base": {
+                  "arm0": [
+                    0.1,
+                    -0.08,
+                    -1
+                  ],
+                  "arm1": [
+                    -0.1,
+                    -0.1,
+                    -1
+                  ]
+                }
+              },
+              "cleo": {
+                "state": "LISTENING",
+                "seat_supported": false,
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_neutral",
+                    "expression": "neutral",
+                    "arms": {
+                      "0": [
+                        0.06,
+                        0,
+                        -1
+                      ],
+                      "1": [
+                        -0.06,
+                        0,
+                        -1
+                      ]
+                    }
+                  },
+                  {
+                    "start": 38,
+                    "pose": "stand_neutral",
+                    "expression": "happy",
+                    "arms": {
+                      "0": [
+                        0.06,
+                        0,
+                        -1
+                      ],
+                      "1": [
+                        -0.06,
+                        0,
+                        -1
+                      ]
+                    },
+                    "head": [
+                      0.055,
+                      0,
+                      0.045
+                    ],
+                    "cue": "pointed response to The third girl said, Kai said hi."
+                  }
+                ],
+                "breath_rad": 0.0007
+              }
+            },
+            "model": "continuous_v2",
+            "camera_mode": "drift",
+            "drift_px_per_frame": 0.17,
+            "drift_sign": -1,
+            "calibration": "round10",
+            "angle_azimuth": 32,
+            "composition": {
+              "class": "reverse",
+              "ordinal": 4,
+              "landmark_object": "Round12 draw well",
+              "scenery_root": "Itlay original scenery",
+              "square_tags": "piazza|plaza|square|pav|cobble|building|facade|house|tree|street|roof|wall|arch|palazzo|shop|balcon|stone|ground|floor|window|door|planter|fountain|town",
+              "forbidden_tags": "canal|waterfront|pier|dock|harbou?r|boat|lagoon|marina|quay|river|gondola|ocean|sea water|water plane|seawall|bridge",
+              "camera_axis": [
+                0.8191520442889918,
+                -0.5735764363510462,
+                0
+              ],
+              "elevations": [
+                0.06,
+                0.14,
+                0.22
+              ],
+              "interaction_mode": "ots_speaker",
+              "rim_azimuth_deg": 12,
+              "source_landmark": "Piazza fountain",
+              "landmark_profile": "draw_well_v2",
+              "sequence_fit": true,
+              "trial": 1,
+              "interaction_axis": [
+                -1.0,
+                -0.0
+              ],
+              "camera_offset_deg": -55,
+              "marks": {
+                "narrator": [
+                  0.825,
+                  -2.58,
+                  0
+                ],
+                "cleo": [
+                  -0.825,
+                  -2.58,
+                  0
+                ]
+              },
+              "root_yaws": {
+                "narrator": -80.0,
+                "cleo": 71.0
+              },
+              "pair": [
+                "narrator",
+                "cleo"
+              ],
+              "rim_center": [
+                0,
+                0,
+                0
+              ],
+              "rim_radius": 1.3824,
+              "fit_version": 6,
+              "locked_camera": {
+                "position": [
+                  6.986129229187175,
+                  -4.321837648317607,
+                  4.060576552391052
+                ],
+                "target": [
+                  -0.009098753333091736,
+                  -2.5667014718055725,
+                  2.1165765523910522
+                ],
+                "lens": 199.50026670512756,
+                "azimuth_offset": -76,
+                "shift_x": 0.10001592117822578,
+                "shift_y": -0.37734430574208694,
+                "geometric_feasibility_max_lens_ratio": 1.0324470052711334,
+                "sequence_samples": [
+                  0,
+                  14,
+                  27,
+                  36,
+                  46,
+                  61,
+                  75
+                ],
+                "sequence_fit_proof": {
+                  "bad_head": 6,
+                  "bad_face": 0,
+                  "bad_axis": 0,
+                  "min_own": 0.8,
+                  "max_external": 5,
+                  "min_scale": 0.18122297525405884,
+                  "min_ratio": 0.7713873325126627,
+                  "bad_backdrop": 0,
+                  "min_camera_face_dot": 0.9445206103846431,
+                  "well_pass": 0,
+                  "well_coverage": 0.0
+                }
+              }
+            }
+          },
+          "actions": {
+            "socket_tracks": [
+              {
+                "object": "Otis portable chart",
+                "actor": "narrator",
+                "socket": 1,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "object": "narrator yellow pencil",
+                "actor": "narrator",
+                "socket": 0,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0.07
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "camera_fit": {
+        "position": [
+          6.986129229187175,
+          -4.321837648317607,
+          4.060576552391052
+        ],
+        "target": [
+          -0.009098753333091736,
+          -2.5667014718055725,
+          2.1165765523910522
+        ],
+        "lens": 199.50026670512756,
+        "azimuth_offset": -76,
+        "shift_x": 0.10001592117822578,
+        "shift_y": -0.37734430574208694,
+        "geometric_feasibility_max_lens_ratio": 1.0324470052711334,
+        "sequence_samples": [
+          0,
+          14,
+          27,
+          36,
+          46,
+          61,
+          75
+        ],
+        "sequence_fit_proof": {
+          "bad_head": 6,
+          "bad_face": 0,
+          "bad_axis": 0,
+          "min_own": 0.8,
+          "max_external": 5,
+          "min_scale": 0.18122297525405884,
+          "min_ratio": 0.7713873325126627,
+          "bad_backdrop": 0,
+          "min_camera_face_dot": 0.9445206103846431,
+          "well_pass": 0,
+          "well_coverage": 0.0
+        }
+      }
+    },
+    {
+      "key": "sh27-1807",
+      "mode": "ots_speaker",
+      "class": "reverse",
+      "trial": 2,
+      "frames": 76,
+      "faces": {
+        "narrator": {
+          "min_height": 0.23838967084884644,
+          "safe": true,
+          "external_max": 0,
+          "pass": true
+        },
+        "cleo": {
+          "min_height": 0.18122059106826782,
+          "safe": true,
+          "external_max": 6,
+          "pass": false
+        }
+      },
+      "face_ratio_min": 0.6937993689793684,
+      "framing_pass": false,
+      "full_head_safe": false,
+      "own_face_visible_min": {
+        "cleo": 0.76
+      },
+      "own_face_visible_threshold": 0.72,
+      "self_clear": true,
+      "camera_face_min": {
+        "cleo": 0.9514734968543053
+      },
+      "camera_face_threshold": 0.35,
+      "camera_face_clear": true,
+      "physical_clearance_pass": true,
+      "face_center_gap_min": 1.2561117965885895,
+      "physical_clearance_samples": [
+        {
+          "inter_actor_triangle_pairs": 0,
+          "actor_well_triangle_pairs": 0,
+          "inter_actor_details": [],
+          "actor_well_details": [],
+          "pass": true
+        },
+        {
+          "inter_actor_triangle_pairs": 0,
+          "actor_well_triangle_pairs": 0,
+          "inter_actor_details": [],
+          "actor_well_details": [],
+          "pass": true
+        },
+        {
+          "inter_actor_triangle_pairs": 0,
+          "actor_well_triangle_pairs": 0,
+          "inter_actor_details": [],
+          "actor_well_details": [],
+          "pass": true
+        }
+      ],
+      "legacy_narrator_24_percent": false,
+      "axis_pass": true,
+      "min_head_to_partner": 0.9176476206630468,
+      "min_body_to_partner": 0.9455186054110527,
+      "camera_axis_dot_range": [
+        -0.9705336093902588,
+        -0.9700568616390228
+      ],
+      "camera_axis_pass": true,
+      "landmark_samples": [
+        {
+          "frame": 1807,
+          "screen": {
+            "pass": false,
+            "coverage": 0.0,
+            "width": 0,
+            "height": 0,
+            "central_fraction": 0.0,
+            "feature_counts": {
+              "rim": 0,
+              "opening": 0,
+              "shaft": 0,
+              "structure": 0
+            },
+            "grid": [
+              32,
+              48
+            ]
+          },
+          "pixels": {
+            "pass": false,
+            "rim_opening_rgb_distance": 0.0,
+            "feature_rgb_means": {}
+          }
+        },
+        {
+          "frame": 1845,
+          "screen": {
+            "pass": false,
+            "coverage": 0.0,
+            "width": 0,
+            "height": 0,
+            "central_fraction": 0.0,
+            "feature_counts": {
+              "rim": 0,
+              "opening": 0,
+              "shaft": 0,
+              "structure": 0
+            },
+            "grid": [
+              32,
+              48
+            ]
+          },
+          "pixels": {
+            "pass": false,
+            "rim_opening_rgb_distance": 0.0,
+            "feature_rgb_means": {}
+          }
+        },
+        {
+          "frame": 1882,
+          "screen": {
+            "pass": false,
+            "coverage": 0.0,
+            "width": 0,
+            "height": 0,
+            "central_fraction": 0.0,
+            "feature_counts": {
+              "rim": 0,
+              "opening": 0,
+              "shaft": 0,
+              "structure": 0
+            },
+            "grid": [
+              32,
+              48
+            ]
+          },
+          "pixels": {
+            "pass": false,
+            "rim_opening_rgb_distance": 0.0,
+            "feature_rgb_means": {}
+          }
+        }
+      ],
+      "landmark_recognition_proxy_pass": false,
+      "backdrop_pass": true,
+      "max_near_black": 0.21315586419753088,
+      "pass": false,
+      "still_sha256": {
+        "frame_01882.png": "33a330a7b23ccac81f936267636f789d8ed31d173d2a9e7fca036238256041ab",
+        "frame_01845.png": "b08d840197c33c95ca4b3f6bf53610b8005153efe26d71485b04b4e3f6245db0",
+        "frame_01807.png": "087fe1c00a0672a7eb9e2729b490226aa89073121444183ddd9c3a77a57029e7"
+      },
+      "task": {
+        "key": "sh27-1807",
+        "shot": "sh27",
+        "start": 1807,
+        "end": 1883,
+        "unit_start": 1807,
+        "unit_end": 1883,
+        "sentence_ids": [
+          27
+        ],
+        "stage": {
+          "unit": "declared",
+          "setup_ids": [
+            14
+          ],
+          "segment_performance": true,
+          "declared_scene": {
+            "standing": {
+              "narrator": {
+                "position": [
+                  0.3085369558723836,
+                  -2.90571935101465,
+                  0
+                ],
+                "yaw_deg": 95.0,
+                "expression": "happy"
+              },
+              "cleo": {
+                "position": [
+                  1.9529187796290652,
+                  -2.17359339347821,
+                  0
+                ],
+                "yaw_deg": -54.0,
+                "expression": "neutral"
+              }
+            },
+            "seated": [],
+            "visible_props": [
+              "Otis portable chart",
+              "narrator yellow pencil"
+            ],
+            "empty": false
+          },
+          "qc_actors": [
+            "narrator",
+            "cleo"
+          ],
+          "direction": {
+            "beat_type": "interview",
+            "principal": "narrator",
+            "listeners": [
+              "cleo"
+            ],
+            "camera_move": "drift",
+            "grade_fill": {
+              "energy": 500,
+              "distance": 3,
+              "size": 3.8,
+              "height": 0.65,
+              "color": [
+                1,
+                0.88,
+                0.75
+              ],
+              "exposure": 0
+            },
+            "landmarks": [
+              {
+                "id": "well",
+                "objects": [
+                  "Round12 draw well"
+                ],
+                "min_visible_fraction": 0.25,
+                "min_width": 0.06,
+                "min_height": 0.04
+              }
+            ],
+            "motivation": "reverse / arms_at_sides; square-side composition, R10 motion locked"
+          },
+          "behaviour": {
+            "principal": "narrator",
+            "angle_set": [
+              "front_mcu",
+              "side_profile",
+              "over_shoulder",
+              "geography_wide",
+              "reverse"
+            ],
+            "angle": "reverse",
+            "camera_axis": [
+              -0.9730462972193475,
+              0.23060985119399674,
+              0
+            ],
+            "camera_elevation": 0.13,
+            "distance": 3.8,
+            "target_offset": [
+              -0.055346364286559216,
+              -0.2335311113326434,
+              -0.08
+            ],
+            "cut_cue": "The third girl said, Kai said hi.",
+            "cut_alignment": "sentence_onset",
+            "actors": {
+              "narrator": {
+                "state": "PERFORMING",
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_neutral",
+                    "expression": "happy",
+                    "cue": "The third girl said, Kai said hi.",
+                    "arms": {
+                      "0": [
+                        0.22,
+                        -0.6,
+                        -0.68
+                      ],
+                      "1": [
+                        -0.2,
+                        -0.65,
+                        -0.7
+                      ]
+                    }
+                  }
+                ],
+                "action_cue": "The third girl said, Kai said hi. \u2014 small greeting gesture and head turn",
+                "action_tracks": {
+                  "head": [
+                    [
+                      0,
+                      [
+                        0.009000000000000001,
+                        0,
+                        0.045000000000000005
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        0.081,
+                        0.054,
+                        0.07200000000000001
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.018000000000000002,
+                        -0.045000000000000005,
+                        -0.027
+                      ]
+                    ]
+                  ],
+                  "torso": [
+                    [
+                      0,
+                      [
+                        0.00675,
+                        0,
+                        0.03150000000000001
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.015750000000000004,
+                        0.02475,
+                        0.0405
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.011250000000000001,
+                        -0.009000000000000001,
+                        -0.018000000000000002
+                      ]
+                    ]
+                  ],
+                  "arm0": [
+                    [
+                      0,
+                      [
+                        0.18,
+                        -0.5,
+                        -0.84
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.135,
+                        -0.6575,
+                        -0.49799999999999994
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.207,
+                        -0.4775,
+                        -0.84
+                      ]
+                    ]
+                  ],
+                  "arm1": [
+                    [
+                      0,
+                      [
+                        -0.2,
+                        -0.62,
+                        -0.72
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.2585,
+                        -0.6695,
+                        -0.63
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.191,
+                        -0.629,
+                        -0.711
+                      ]
+                    ]
+                  ]
+                },
+                "composition_pose": "arms_at_sides",
+                "composition_arm_base": {
+                  "arm0": [
+                    0.1,
+                    -0.08,
+                    -1
+                  ],
+                  "arm1": [
+                    -0.1,
+                    -0.1,
+                    -1
+                  ]
+                }
+              },
+              "cleo": {
+                "state": "LISTENING",
+                "seat_supported": false,
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_neutral",
+                    "expression": "neutral",
+                    "arms": {
+                      "0": [
+                        0.06,
+                        0,
+                        -1
+                      ],
+                      "1": [
+                        -0.06,
+                        0,
+                        -1
+                      ]
+                    }
+                  },
+                  {
+                    "start": 38,
+                    "pose": "stand_neutral",
+                    "expression": "happy",
+                    "arms": {
+                      "0": [
+                        0.06,
+                        0,
+                        -1
+                      ],
+                      "1": [
+                        -0.06,
+                        0,
+                        -1
+                      ]
+                    },
+                    "head": [
+                      0.055,
+                      0,
+                      0.045
+                    ],
+                    "cue": "pointed response to The third girl said, Kai said hi."
+                  }
+                ],
+                "breath_rad": 0.0007
+              }
+            },
+            "model": "continuous_v2",
+            "camera_mode": "drift",
+            "drift_px_per_frame": 0.17,
+            "drift_sign": -1,
+            "calibration": "round10",
+            "angle_azimuth": 32,
+            "composition": {
+              "class": "reverse",
+              "ordinal": 4,
+              "landmark_object": "Round12 draw well",
+              "scenery_root": "Itlay original scenery",
+              "square_tags": "piazza|plaza|square|pav|cobble|building|facade|house|tree|street|roof|wall|arch|palazzo|shop|balcon|stone|ground|floor|window|door|planter|fountain|town",
+              "forbidden_tags": "canal|waterfront|pier|dock|harbou?r|boat|lagoon|marina|quay|river|gondola|ocean|sea water|water plane|seawall|bridge",
+              "camera_axis": [
+                -0.5150380749100543,
+                -0.8571673007021123,
+                0
+              ],
+              "elevations": [
+                0.06,
+                0.14,
+                0.22
+              ],
+              "interaction_mode": "ots_speaker",
+              "rim_azimuth_deg": 12,
+              "source_landmark": "Piazza fountain",
+              "landmark_profile": "draw_well_v2",
+              "sequence_fit": true,
+              "trial": 2,
+              "interaction_axis": [
+                0.9135454576426009,
+                0.4067366430758002
+              ],
+              "camera_offset_deg": -55,
+              "marks": {
+                "narrator": [
+                  0.3085369558723836,
+                  -2.90571935101465,
+                  0
+                ],
+                "cleo": [
+                  1.9529187796290652,
+                  -2.17359339347821,
+                  0
+                ]
+              },
+              "root_yaws": {
+                "narrator": 95.0,
+                "cleo": -54.0
+              },
+              "pair": [
+                "narrator",
+                "cleo"
+              ],
+              "rim_center": [
+                0,
+                0,
+                0
+              ],
+              "rim_radius": 1.3824,
+              "fit_version": 6,
+              "locked_camera": {
+                "position": [
+                  -4.542949558217673,
+                  -6.972418994591169,
+                  4.06057652258873
+                ],
+                "target": [
+                  1.1315882252529263,
+                  -2.5618833899497986,
+                  2.11657652258873
+                ],
+                "lens": 200.6952693871941,
+                "azimuth_offset": -76,
+                "shift_x": -0.13351054945740837,
+                "shift_y": -0.3832377971041898,
+                "geometric_feasibility_max_lens_ratio": 1.0690150999570003,
+                "sequence_samples": [
+                  0,
+                  14,
+                  27,
+                  36,
+                  46,
+                  61,
+                  75
+                ],
+                "sequence_fit_proof": {
+                  "bad_head": 2,
+                  "bad_face": 0,
+                  "bad_axis": 0,
+                  "min_own": 0.76,
+                  "max_external": 6,
+                  "min_scale": 0.18122059106826782,
+                  "min_ratio": 0.6938105534967147,
+                  "bad_backdrop": 0,
+                  "min_camera_face_dot": 0.9514734968543053,
+                  "well_pass": 0,
+                  "well_coverage": 0.0
+                }
+              }
+            }
+          },
+          "actions": {
+            "socket_tracks": [
+              {
+                "object": "Otis portable chart",
+                "actor": "narrator",
+                "socket": 1,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "object": "narrator yellow pencil",
+                "actor": "narrator",
+                "socket": 0,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0.07
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "camera_fit": {
+        "position": [
+          -4.542949558217673,
+          -6.972418994591169,
+          4.06057652258873
+        ],
+        "target": [
+          1.1315882252529263,
+          -2.5618833899497986,
+          2.11657652258873
+        ],
+        "lens": 200.6952693871941,
+        "azimuth_offset": -76,
+        "shift_x": -0.13351054945740837,
+        "shift_y": -0.3832377971041898,
+        "geometric_feasibility_max_lens_ratio": 1.0690150999570003,
+        "sequence_samples": [
+          0,
+          14,
+          27,
+          36,
+          46,
+          61,
+          75
+        ],
+        "sequence_fit_proof": {
+          "bad_head": 2,
+          "bad_face": 0,
+          "bad_axis": 0,
+          "min_own": 0.76,
+          "max_external": 6,
+          "min_scale": 0.18122059106826782,
+          "min_ratio": 0.6938105534967147,
+          "bad_backdrop": 0,
+          "min_camera_face_dot": 0.9514734968543053,
+          "well_pass": 0,
+          "well_coverage": 0.0
+        }
+      }
+    },
+    {
+      "key": "sh27-1807",
+      "mode": "ots_speaker",
+      "class": "reverse",
+      "trial": 3,
+      "frames": 76,
+      "faces": {
+        "narrator": {
+          "min_height": 0.21982821822166443,
+          "safe": true,
+          "external_max": 0,
+          "pass": true
+        },
+        "cleo": {
+          "min_height": 0.18121933937072754,
+          "safe": true,
+          "external_max": 11,
+          "pass": false
+        }
+      },
+      "face_ratio_min": 0.763191756084361,
+      "framing_pass": false,
+      "full_head_safe": true,
+      "own_face_visible_min": {
+        "cleo": 0.56
+      },
+      "own_face_visible_threshold": 0.72,
+      "self_clear": false,
+      "camera_face_min": {
+        "cleo": 0.9437369420193136
+      },
+      "camera_face_threshold": 0.35,
+      "camera_face_clear": true,
+      "physical_clearance_pass": true,
+      "face_center_gap_min": 0.8878317527630507,
+      "physical_clearance_samples": [
+        {
+          "inter_actor_triangle_pairs": 0,
+          "actor_well_triangle_pairs": 0,
+          "inter_actor_details": [],
+          "actor_well_details": [],
+          "pass": true
+        },
+        {
+          "inter_actor_triangle_pairs": 0,
+          "actor_well_triangle_pairs": 0,
+          "inter_actor_details": [],
+          "actor_well_details": [],
+          "pass": true
+        },
+        {
+          "inter_actor_triangle_pairs": 0,
+          "actor_well_triangle_pairs": 0,
+          "inter_actor_details": [],
+          "actor_well_details": [],
+          "pass": true
+        }
+      ],
+      "legacy_narrator_24_percent": false,
+      "axis_pass": true,
+      "min_head_to_partner": 0.92777687497437,
+      "min_body_to_partner": 0.9455185420811176,
+      "camera_axis_dot_range": [
+        -0.9705386366695166,
+        -0.9700518995523453
+      ],
+      "camera_axis_pass": true,
+      "landmark_samples": [
+        {
+          "frame": 1807,
+          "screen": {
+            "pass": false,
+            "coverage": 0.0,
+            "width": 0,
+            "height": 0,
+            "central_fraction": 0.0,
+            "feature_counts": {
+              "rim": 0,
+              "opening": 0,
+              "shaft": 0,
+              "structure": 0
+            },
+            "grid": [
+              32,
+              48
+            ]
+          },
+          "pixels": {
+            "pass": false,
+            "rim_opening_rgb_distance": 0.0,
+            "feature_rgb_means": {}
+          }
+        },
+        {
+          "frame": 1845,
+          "screen": {
+            "pass": false,
+            "coverage": 0.0,
+            "width": 0,
+            "height": 0,
+            "central_fraction": 0.0,
+            "feature_counts": {
+              "rim": 0,
+              "opening": 0,
+              "shaft": 0,
+              "structure": 0
+            },
+            "grid": [
+              32,
+              48
+            ]
+          },
+          "pixels": {
+            "pass": false,
+            "rim_opening_rgb_distance": 0.0,
+            "feature_rgb_means": {}
+          }
+        },
+        {
+          "frame": 1882,
+          "screen": {
+            "pass": false,
+            "coverage": 0.0,
+            "width": 0,
+            "height": 0,
+            "central_fraction": 0.0,
+            "feature_counts": {
+              "rim": 0,
+              "opening": 0,
+              "shaft": 0,
+              "structure": 0
+            },
+            "grid": [
+              32,
+              48
+            ]
+          },
+          "pixels": {
+            "pass": false,
+            "rim_opening_rgb_distance": 0.0,
+            "feature_rgb_means": {}
+          }
+        }
+      ],
+      "landmark_recognition_proxy_pass": false,
+      "backdrop_pass": true,
+      "max_near_black": 0.16358024691358025,
+      "pass": false,
+      "still_sha256": {
+        "frame_01882.png": "aa277b4bc7b3ff238d920cbfa6a254156a0f97980a0e0f34676a29e9d09094b7",
+        "frame_01845.png": "6916d2ad14592eb7452c4565631d479fbd45d609c35bab2657e28acb8a317623",
+        "frame_01807.png": "39cd2e4c521197793203377c41d3af9532944b2d489289ca8221928a8fcd5ef7"
+      },
+      "task": {
+        "key": "sh27-1807",
+        "shot": "sh27",
+        "start": 1807,
+        "end": 1883,
+        "unit_start": 1807,
+        "unit_end": 1883,
+        "sentence_ids": [
+          27
+        ],
+        "stage": {
+          "unit": "declared",
+          "setup_ids": [
+            14
+          ],
+          "segment_performance": true,
+          "declared_scene": {
+            "standing": {
+              "narrator": {
+                "position": [
+                  1.1976310882999797,
+                  -2.2194998932952004,
+                  0
+                ],
+                "yaw_deg": -59.00000000000001,
+                "expression": "happy"
+              },
+              "cleo": {
+                "position": [
+                  -0.1913385047420244,
+                  -2.5147344942564187,
+                  0
+                ],
+                "yaw_deg": 83.0,
+                "expression": "neutral"
+              }
+            },
+            "seated": [],
+            "visible_props": [
+              "Otis portable chart",
+              "narrator yellow pencil"
+            ],
+            "empty": false
+          },
+          "qc_actors": [
+            "narrator",
+            "cleo"
+          ],
+          "direction": {
+            "beat_type": "interview",
+            "principal": "narrator",
+            "listeners": [
+              "cleo"
+            ],
+            "camera_move": "drift",
+            "grade_fill": {
+              "energy": 500,
+              "distance": 3,
+              "size": 3.8,
+              "height": 0.65,
+              "color": [
+                1,
+                0.88,
+                0.75
+              ],
+              "exposure": 0
+            },
+            "landmarks": [
+              {
+                "id": "well",
+                "objects": [
+                  "Round12 draw well"
+                ],
+                "min_visible_fraction": 0.25,
+                "min_width": 0.06,
+                "min_height": 0.04
+              }
+            ],
+            "motivation": "reverse / arms_at_sides; square-side composition, R10 motion locked"
+          },
+          "behaviour": {
+            "principal": "narrator",
+            "angle_set": [
+              "front_mcu",
+              "side_profile",
+              "over_shoulder",
+              "geography_wide",
+              "reverse"
+            ],
+            "angle": "reverse",
+            "camera_axis": [
+              -0.9730462972193475,
+              0.23060985119399674,
+              0
+            ],
+            "camera_elevation": 0.13,
+            "distance": 3.8,
+            "target_offset": [
+              -0.055346364286559216,
+              -0.2335311113326434,
+              -0.08
+            ],
+            "cut_cue": "The third girl said, Kai said hi.",
+            "cut_alignment": "sentence_onset",
+            "actors": {
+              "narrator": {
+                "state": "PERFORMING",
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_neutral",
+                    "expression": "happy",
+                    "cue": "The third girl said, Kai said hi.",
+                    "arms": {
+                      "0": [
+                        0.22,
+                        -0.6,
+                        -0.68
+                      ],
+                      "1": [
+                        -0.2,
+                        -0.65,
+                        -0.7
+                      ]
+                    }
+                  }
+                ],
+                "action_cue": "The third girl said, Kai said hi. \u2014 small greeting gesture and head turn",
+                "action_tracks": {
+                  "head": [
+                    [
+                      0,
+                      [
+                        0.009000000000000001,
+                        0,
+                        0.045000000000000005
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        0.081,
+                        0.054,
+                        0.07200000000000001
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.018000000000000002,
+                        -0.045000000000000005,
+                        -0.027
+                      ]
+                    ]
+                  ],
+                  "torso": [
+                    [
+                      0,
+                      [
+                        0.00675,
+                        0,
+                        0.03150000000000001
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.015750000000000004,
+                        0.02475,
+                        0.0405
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.011250000000000001,
+                        -0.009000000000000001,
+                        -0.018000000000000002
+                      ]
+                    ]
+                  ],
+                  "arm0": [
+                    [
+                      0,
+                      [
+                        0.18,
+                        -0.5,
+                        -0.84
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.135,
+                        -0.6575,
+                        -0.49799999999999994
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.207,
+                        -0.4775,
+                        -0.84
+                      ]
+                    ]
+                  ],
+                  "arm1": [
+                    [
+                      0,
+                      [
+                        -0.2,
+                        -0.62,
+                        -0.72
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.2585,
+                        -0.6695,
+                        -0.63
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.191,
+                        -0.629,
+                        -0.711
+                      ]
+                    ]
+                  ]
+                },
+                "composition_pose": "arms_at_sides",
+                "composition_arm_base": {
+                  "arm0": [
+                    0.1,
+                    -0.08,
+                    -1
+                  ],
+                  "arm1": [
+                    -0.1,
+                    -0.1,
+                    -1
+                  ]
+                }
+              },
+              "cleo": {
+                "state": "LISTENING",
+                "seat_supported": false,
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_neutral",
+                    "expression": "neutral",
+                    "arms": {
+                      "0": [
+                        0.06,
+                        0,
+                        -1
+                      ],
+                      "1": [
+                        -0.06,
+                        0,
+                        -1
+                      ]
+                    }
+                  },
+                  {
+                    "start": 38,
+                    "pose": "stand_neutral",
+                    "expression": "happy",
+                    "arms": {
+                      "0": [
+                        0.06,
+                        0,
+                        -1
+                      ],
+                      "1": [
+                        -0.06,
+                        0,
+                        -1
+                      ]
+                    },
+                    "head": [
+                      0.055,
+                      0,
+                      0.045
+                    ],
+                    "cue": "pointed response to The third girl said, Kai said hi."
+                  }
+                ],
+                "breath_rad": 0.0007
+              }
+            },
+            "model": "continuous_v2",
+            "camera_mode": "drift",
+            "drift_px_per_frame": 0.17,
+            "drift_sign": -1,
+            "calibration": "round10",
+            "angle_azimuth": 32,
+            "composition": {
+              "class": "reverse",
+              "ordinal": 4,
+              "landmark_object": "Round12 draw well",
+              "scenery_root": "Itlay original scenery",
+              "square_tags": "piazza|plaza|square|pav|cobble|building|facade|house|tree|street|roof|wall|arch|palazzo|shop|balcon|stone|ground|floor|window|door|planter|fountain|town",
+              "forbidden_tags": "canal|waterfront|pier|dock|harbou?r|boat|lagoon|marina|quay|river|gondola|ocean|sea water|water plane|seawall|bridge",
+              "camera_axis": [
+                0.9205048534524404,
+                -0.3907311284892739,
+                0
+              ],
+              "elevations": [
+                0.06,
+                0.14,
+                0.22
+              ],
+              "interaction_mode": "ots_speaker",
+              "rim_azimuth_deg": 12,
+              "source_landmark": "Piazza fountain",
+              "landmark_profile": "draw_well_v2",
+              "sequence_fit": true,
+              "trial": 3,
+              "interaction_axis": [
+                -0.9781476007338057,
+                -0.20791169081775934
+              ],
+              "camera_offset_deg": -55,
+              "marks": {
+                "narrator": [
+                  1.1976310882999797,
+                  -2.2194998932952004,
+                  0
+                ],
+                "cleo": [
+                  -0.1913385047420244,
+                  -2.5147344942564187,
+                  0
+                ]
+              },
+              "root_yaws": {
+                "narrator": -59.00000000000001,
+                "cleo": 83.0
+              },
+              "pair": [
+                "narrator",
+                "cleo"
+              ],
+              "rim_center": [
+                0,
+                0,
+                0
+              ],
+              "rim_radius": 1.3824,
+              "fit_version": 6,
+              "locked_camera": {
+                "position": [
+                  7.698760246316469,
+                  -2.618393570033816,
+                  4.060576552391052
+                ],
+                "target": [
+                  0.4962713494896889,
+                  -2.3619073629379272,
+                  2.1165765523910522
+                ],
+                "lens": 197.1500431607168,
+                "azimuth_offset": -76,
+                "shift_x": 0.09231820122421486,
+                "shift_y": -0.36776251578051333,
+                "geometric_feasibility_max_lens_ratio": 1.0984712129503993,
+                "sequence_samples": [
+                  0,
+                  14,
+                  27,
+                  36,
+                  46,
+                  61,
+                  75
+                ],
+                "sequence_fit_proof": {
+                  "bad_head": 0,
+                  "bad_face": 0,
+                  "bad_axis": 0,
+                  "min_own": 0.56,
+                  "max_external": 11,
+                  "min_scale": 0.18121933937072754,
+                  "min_ratio": 0.763191756084361,
+                  "bad_backdrop": 0,
+                  "min_camera_face_dot": 0.9437369420193136,
+                  "well_pass": 0,
+                  "well_coverage": 0.0
+                }
+              }
+            }
+          },
+          "actions": {
+            "socket_tracks": [
+              {
+                "object": "Otis portable chart",
+                "actor": "narrator",
+                "socket": 1,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "object": "narrator yellow pencil",
+                "actor": "narrator",
+                "socket": 0,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0.07
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "camera_fit": {
+        "position": [
+          7.698760246316469,
+          -2.618393570033816,
+          4.060576552391052
+        ],
+        "target": [
+          0.4962713494896889,
+          -2.3619073629379272,
+          2.1165765523910522
+        ],
+        "lens": 197.1500431607168,
+        "azimuth_offset": -76,
+        "shift_x": 0.09231820122421486,
+        "shift_y": -0.36776251578051333,
+        "geometric_feasibility_max_lens_ratio": 1.0984712129503993,
+        "sequence_samples": [
+          0,
+          14,
+          27,
+          36,
+          46,
+          61,
+          75
+        ],
+        "sequence_fit_proof": {
+          "bad_head": 0,
+          "bad_face": 0,
+          "bad_axis": 0,
+          "min_own": 0.56,
+          "max_external": 11,
+          "min_scale": 0.18121933937072754,
+          "min_ratio": 0.763191756084361,
+          "bad_backdrop": 0,
+          "min_camera_face_dot": 0.9437369420193136,
+          "well_pass": 0,
+          "well_coverage": 0.0
+        }
+      }
+    },
+    {
+      "key": "sh27-1807",
+      "mode": "ots_speaker",
+      "class": "reverse",
+      "trial": 4,
+      "frames": 76,
+      "faces": {
+        "narrator": {
+          "min_height": 0.22699996829032898,
+          "safe": true,
+          "external_max": 0,
+          "pass": true
+        },
+        "cleo": {
+          "min_height": 0.18150311708450317,
+          "safe": true,
+          "external_max": 8,
+          "pass": false
+        }
+      },
+      "face_ratio_min": 0.7260190250675095,
+      "framing_pass": false,
+      "full_head_safe": false,
+      "own_face_visible_min": {
+        "cleo": 0.6799999999999999
+      },
+      "own_face_visible_threshold": 0.72,
+      "self_clear": false,
+      "camera_face_min": {
+        "cleo": 0.9441715897992253
+      },
+      "camera_face_threshold": 0.35,
+      "camera_face_clear": true,
+      "physical_clearance_pass": true,
+      "face_center_gap_min": 1.1582940210921722,
+      "physical_clearance_samples": [
+        {
+          "inter_actor_triangle_pairs": 0,
+          "actor_well_triangle_pairs": 0,
+          "inter_actor_details": [],
+          "actor_well_details": [],
+          "pass": true
+        },
+        {
+          "inter_actor_triangle_pairs": 0,
+          "actor_well_triangle_pairs": 0,
+          "inter_actor_details": [],
+          "actor_well_details": [],
+          "pass": true
+        },
+        {
+          "inter_actor_triangle_pairs": 0,
+          "actor_well_triangle_pairs": 0,
+          "inter_actor_details": [],
+          "actor_well_details": [],
+          "pass": true
+        }
+      ],
+      "legacy_narrator_24_percent": false,
+      "axis_pass": true,
+      "min_head_to_partner": 0.936739806085825,
+      "min_body_to_partner": 0.9455186203122139,
+      "camera_axis_dot_range": [
+        -0.9705386506393552,
+        -0.9700518706813455
+      ],
+      "camera_axis_pass": true,
+      "landmark_samples": [
+        {
+          "frame": 1807,
+          "screen": {
+            "pass": false,
+            "coverage": 0.0,
+            "width": 0,
+            "height": 0,
+            "central_fraction": 0.0,
+            "feature_counts": {
+              "rim": 0,
+              "opening": 0,
+              "shaft": 0,
+              "structure": 0
+            },
+            "grid": [
+              32,
+              48
+            ]
+          },
+          "pixels": {
+            "pass": false,
+            "rim_opening_rgb_distance": 0.0,
+            "feature_rgb_means": {}
+          }
+        },
+        {
+          "frame": 1845,
+          "screen": {
+            "pass": false,
+            "coverage": 0.0,
+            "width": 0,
+            "height": 0,
+            "central_fraction": 0.0,
+            "feature_counts": {
+              "rim": 0,
+              "opening": 0,
+              "shaft": 0,
+              "structure": 0
+            },
+            "grid": [
+              32,
+              48
+            ]
+          },
+          "pixels": {
+            "pass": false,
+            "rim_opening_rgb_distance": 0.0,
+            "feature_rgb_means": {}
+          }
+        },
+        {
+          "frame": 1882,
+          "screen": {
+            "pass": false,
+            "coverage": 0.0,
+            "width": 0,
+            "height": 0,
+            "central_fraction": 0.0,
+            "feature_counts": {
+              "rim": 0,
+              "opening": 0,
+              "shaft": 0,
+              "structure": 0
+            },
+            "grid": [
+              32,
+              48
+            ]
+          },
+          "pixels": {
+            "pass": false,
+            "rim_opening_rgb_distance": 0.0,
+            "feature_rgb_means": {}
+          }
+        }
+      ],
+      "landmark_recognition_proxy_pass": false,
+      "backdrop_pass": true,
+      "max_near_black": 0.17785493827160492,
+      "pass": false,
+      "still_sha256": {
+        "frame_01882.png": "0de52f2e96e4109886401c041543d7631fb9eea2dfa7df7401c19f33165b45da",
+        "frame_01845.png": "bc4bf6c277bfb6c4b95a1f06520e5f64fde64e654580947f7d9a57dad7aff8d2",
+        "frame_01807.png": "0ca19a340015dcb0e4315213659bd1605494889d4ee3d0ad0ae0631a987aa62c"
+      },
+      "task": {
+        "key": "sh27-1807",
+        "shot": "sh27",
+        "start": 1807,
+        "end": 1883,
+        "unit_start": 1807,
+        "unit_end": 1883,
+        "sentence_ids": [
+          27
+        ],
+        "stage": {
+          "unit": "declared",
+          "setup_ids": [
+            14
+          ],
+          "segment_performance": true,
+          "declared_scene": {
+            "standing": {
+              "narrator": {
+                "position": [
+                  -1.1171176155589313,
+                  -2.4969077341800054,
+                  0
+                ],
+                "yaw_deg": 70.0,
+                "expression": "happy"
+              },
+              "cleo": {
+                "position": [
+                  0.5735696065671332,
+                  -2.674606121735016,
+                  0
+                ],
+                "yaw_deg": -77.0,
+                "expression": "neutral"
+              }
+            },
+            "seated": [],
+            "visible_props": [
+              "Otis portable chart",
+              "narrator yellow pencil"
+            ],
+            "empty": false
+          },
+          "qc_actors": [
+            "narrator",
+            "cleo"
+          ],
+          "direction": {
+            "beat_type": "interview",
+            "principal": "narrator",
+            "listeners": [
+              "cleo"
+            ],
+            "camera_move": "drift",
+            "grade_fill": {
+              "energy": 500,
+              "distance": 3,
+              "size": 3.8,
+              "height": 0.65,
+              "color": [
+                1,
+                0.88,
+                0.75
+              ],
+              "exposure": 0
+            },
+            "landmarks": [
+              {
+                "id": "well",
+                "objects": [
+                  "Round12 draw well"
+                ],
+                "min_visible_fraction": 0.25,
+                "min_width": 0.06,
+                "min_height": 0.04
+              }
+            ],
+            "motivation": "reverse / arms_at_sides; square-side composition, R10 motion locked"
+          },
+          "behaviour": {
+            "principal": "narrator",
+            "angle_set": [
+              "front_mcu",
+              "side_profile",
+              "over_shoulder",
+              "geography_wide",
+              "reverse"
+            ],
+            "angle": "reverse",
+            "camera_axis": [
+              -0.9730462972193475,
+              0.23060985119399674,
+              0
+            ],
+            "camera_elevation": 0.13,
+            "distance": 3.8,
+            "target_offset": [
+              -0.055346364286559216,
+              -0.2335311113326434,
+              -0.08
+            ],
+            "cut_cue": "The third girl said, Kai said hi.",
+            "cut_alignment": "sentence_onset",
+            "actors": {
+              "narrator": {
+                "state": "PERFORMING",
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_neutral",
+                    "expression": "happy",
+                    "cue": "The third girl said, Kai said hi.",
+                    "arms": {
+                      "0": [
+                        0.22,
+                        -0.6,
+                        -0.68
+                      ],
+                      "1": [
+                        -0.2,
+                        -0.65,
+                        -0.7
+                      ]
+                    }
+                  }
+                ],
+                "action_cue": "The third girl said, Kai said hi. \u2014 small greeting gesture and head turn",
+                "action_tracks": {
+                  "head": [
+                    [
+                      0,
+                      [
+                        0.009000000000000001,
+                        0,
+                        0.045000000000000005
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        0.081,
+                        0.054,
+                        0.07200000000000001
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.018000000000000002,
+                        -0.045000000000000005,
+                        -0.027
+                      ]
+                    ]
+                  ],
+                  "torso": [
+                    [
+                      0,
+                      [
+                        0.00675,
+                        0,
+                        0.03150000000000001
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.015750000000000004,
+                        0.02475,
+                        0.0405
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.011250000000000001,
+                        -0.009000000000000001,
+                        -0.018000000000000002
+                      ]
+                    ]
+                  ],
+                  "arm0": [
+                    [
+                      0,
+                      [
+                        0.18,
+                        -0.5,
+                        -0.84
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.135,
+                        -0.6575,
+                        -0.49799999999999994
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.207,
+                        -0.4775,
+                        -0.84
+                      ]
+                    ]
+                  ],
+                  "arm1": [
+                    [
+                      0,
+                      [
+                        -0.2,
+                        -0.62,
+                        -0.72
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.2585,
+                        -0.6695,
+                        -0.63
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.191,
+                        -0.629,
+                        -0.711
+                      ]
+                    ]
+                  ]
+                },
+                "composition_pose": "arms_at_sides",
+                "composition_arm_base": {
+                  "arm0": [
+                    0.1,
+                    -0.08,
+                    -1
+                  ],
+                  "arm1": [
+                    -0.1,
+                    -0.1,
+                    -1
+                  ]
+                }
+              },
+              "cleo": {
+                "state": "LISTENING",
+                "seat_supported": false,
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_neutral",
+                    "expression": "neutral",
+                    "arms": {
+                      "0": [
+                        0.06,
+                        0,
+                        -1
+                      ],
+                      "1": [
+                        -0.06,
+                        0,
+                        -1
+                      ]
+                    }
+                  },
+                  {
+                    "start": 38,
+                    "pose": "stand_neutral",
+                    "expression": "happy",
+                    "arms": {
+                      "0": [
+                        0.06,
+                        0,
+                        -1
+                      ],
+                      "1": [
+                        -0.06,
+                        0,
+                        -1
+                      ]
+                    },
+                    "head": [
+                      0.055,
+                      0,
+                      0.045
+                    ],
+                    "cue": "pointed response to The third girl said, Kai said hi."
+                  }
+                ],
+                "breath_rad": 0.0007
+              }
+            },
+            "model": "continuous_v2",
+            "camera_mode": "drift",
+            "drift_px_per_frame": 0.17,
+            "drift_sign": -1,
+            "calibration": "round10",
+            "angle_azimuth": 32,
+            "composition": {
+              "class": "reverse",
+              "ordinal": 4,
+              "landmark_object": "Round12 draw well",
+              "scenery_root": "Itlay original scenery",
+              "square_tags": "piazza|plaza|square|pav|cobble|building|facade|house|tree|street|roof|wall|arch|palazzo|shop|balcon|stone|ground|floor|window|door|planter|fountain|town",
+              "forbidden_tags": "canal|waterfront|pier|dock|harbou?r|boat|lagoon|marina|quay|river|gondola|ocean|sea water|water plane|seawall|bridge",
+              "camera_axis": [
+                -0.8746197071393959,
+                -0.48480962024633706,
+                0
+              ],
+              "elevations": [
+                0.06,
+                0.14,
+                0.22
+              ],
+              "interaction_mode": "ots_speaker",
+              "rim_azimuth_deg": 12,
+              "source_landmark": "Piazza fountain",
+              "landmark_profile": "draw_well_v2",
+              "sequence_fit": true,
+              "trial": 4,
+              "interaction_axis": [
+                0.9945218953682733,
+                -0.10452846326765347
+              ],
+              "camera_offset_deg": -55,
+              "marks": {
+                "narrator": [
+                  -1.1171176155589313,
+                  -2.4969077341800054,
+                  0
+                ],
+                "cleo": [
+                  0.5735696065671332,
+                  -2.674606121735016,
+                  0
+                ]
+              },
+              "root_yaws": {
+                "narrator": 70.0,
+                "cleo": -77.0
+              },
+              "pair": [
+                "narrator",
+                "cleo"
+              ],
+              "rim_center": [
+                0,
+                0,
+                0
+              ],
+              "rim_radius": 1.3824,
+              "fit_version": 6,
+              "locked_camera": {
+                "position": [
+                  -7.4017040994352055,
+                  -3.587803254869982,
+                  4.060576462984085
+                ],
+                "target": [
+                  -0.27649328112602234,
+                  -2.5896763801574707,
+                  2.116576462984085
+                ],
+                "lens": 196.79930649770145,
+                "azimuth_offset": -76,
+                "shift_x": -0.10389726587692749,
+                "shift_y": -0.37641166791909725,
+                "geometric_feasibility_max_lens_ratio": 1.0771442616168623,
+                "sequence_samples": [
+                  0,
+                  14,
+                  27,
+                  36,
+                  46,
+                  61,
+                  75
+                ],
+                "sequence_fit_proof": {
+                  "bad_head": 1,
+                  "bad_face": 0,
+                  "bad_axis": 0,
+                  "min_own": 0.72,
+                  "max_external": 7,
+                  "min_scale": 0.18150478601455688,
+                  "min_ratio": 0.7260552364627844,
+                  "bad_backdrop": 0,
+                  "min_camera_face_dot": 0.9441715897992253,
+                  "well_pass": 0,
+                  "well_coverage": 0.0
+                }
+              }
+            }
+          },
+          "actions": {
+            "socket_tracks": [
+              {
+                "object": "Otis portable chart",
+                "actor": "narrator",
+                "socket": 1,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "object": "narrator yellow pencil",
+                "actor": "narrator",
+                "socket": 0,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0.07
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "camera_fit": {
+        "position": [
+          -7.4017040994352055,
+          -3.587803254869982,
+          4.060576462984085
+        ],
+        "target": [
+          -0.27649328112602234,
+          -2.5896763801574707,
+          2.116576462984085
+        ],
+        "lens": 196.79930649770145,
+        "azimuth_offset": -76,
+        "shift_x": -0.10389726587692749,
+        "shift_y": -0.37641166791909725,
+        "geometric_feasibility_max_lens_ratio": 1.0771442616168623,
+        "sequence_samples": [
+          0,
+          14,
+          27,
+          36,
+          46,
+          61,
+          75
+        ],
+        "sequence_fit_proof": {
+          "bad_head": 1,
+          "bad_face": 0,
+          "bad_axis": 0,
+          "min_own": 0.72,
+          "max_external": 7,
+          "min_scale": 0.18150478601455688,
+          "min_ratio": 0.7260552364627844,
+          "bad_backdrop": 0,
+          "min_camera_face_dot": 0.9441715897992253,
+          "well_pass": 0,
+          "well_coverage": 0.0
+        }
+      }
+    },
+    {
+      "key": "sh27-1807",
+      "mode": "ots_speaker",
+      "class": "reverse",
+      "trial": 5,
+      "frames": 76,
+      "faces": {
+        "narrator": {
+          "min_height": 0.2125301957130432,
+          "safe": true,
+          "external_max": 0,
+          "pass": true
+        },
+        "cleo": {
+          "min_height": 0.18149805068969727,
+          "safe": true,
+          "external_max": 14,
+          "pass": false
+        }
+      },
+      "face_ratio_min": 0.8044153987768714,
+      "framing_pass": false,
+      "full_head_safe": true,
+      "own_face_visible_min": {
+        "cleo": 0.43999999999999995
+      },
+      "own_face_visible_threshold": 0.72,
+      "self_clear": false,
+      "camera_face_min": {
+        "cleo": 0.9944147851783782
+      },
+      "camera_face_threshold": 0.35,
+      "camera_face_clear": true,
+      "physical_clearance_pass": true,
+      "face_center_gap_min": 1.0130551257144347,
+      "physical_clearance_samples": [
+        {
+          "inter_actor_triangle_pairs": 0,
+          "actor_well_triangle_pairs": 0,
+          "inter_actor_details": [],
+          "actor_well_details": [],
+          "pass": true
+        },
+        {
+          "inter_actor_triangle_pairs": 0,
+          "actor_well_triangle_pairs": 0,
+          "inter_actor_details": [],
+          "actor_well_details": [],
+          "pass": true
+        },
+        {
+          "inter_actor_triangle_pairs": 0,
+          "actor_well_triangle_pairs": 0,
+          "inter_actor_details": [],
+          "actor_well_details": [],
+          "pass": true
+        }
+      ],
+      "legacy_narrator_24_percent": false,
+      "axis_pass": true,
+      "min_head_to_partner": 0.9220301508903503,
+      "min_body_to_partner": 0.9455186128616333,
+      "camera_axis_dot_range": [
+        -0.970543384552002,
+        -0.9700470566749573
+      ],
+      "camera_axis_pass": true,
+      "landmark_samples": [
+        {
+          "frame": 1807,
+          "screen": {
+            "pass": false,
+            "coverage": 0.0,
+            "width": 0,
+            "height": 0,
+            "central_fraction": 0.0,
+            "feature_counts": {
+              "rim": 0,
+              "opening": 0,
+              "shaft": 0,
+              "structure": 0
+            },
+            "grid": [
+              32,
+              48
+            ]
+          },
+          "pixels": {
+            "pass": false,
+            "rim_opening_rgb_distance": 0.0,
+            "feature_rgb_means": {}
+          }
+        },
+        {
+          "frame": 1845,
+          "screen": {
+            "pass": false,
+            "coverage": 0.0,
+            "width": 0,
+            "height": 0,
+            "central_fraction": 0.0,
+            "feature_counts": {
+              "rim": 0,
+              "opening": 0,
+              "shaft": 0,
+              "structure": 0
+            },
+            "grid": [
+              32,
+              48
+            ]
+          },
+          "pixels": {
+            "pass": false,
+            "rim_opening_rgb_distance": 0.0,
+            "feature_rgb_means": {}
+          }
+        },
+        {
+          "frame": 1882,
+          "screen": {
+            "pass": false,
+            "coverage": 0.0,
+            "width": 0,
+            "height": 0,
+            "central_fraction": 0.0,
+            "feature_counts": {
+              "rim": 0,
+              "opening": 0,
+              "shaft": 0,
+              "structure": 0
+            },
+            "grid": [
+              32,
+              48
+            ]
+          },
+          "pixels": {
+            "pass": false,
+            "rim_opening_rgb_distance": 0.0,
+            "feature_rgb_means": {}
+          }
+        }
+      ],
+      "landmark_recognition_proxy_pass": false,
+      "backdrop_pass": true,
+      "max_near_black": 0.9812885802469137,
+      "pass": false,
+      "still_sha256": {
+        "frame_01882.png": "1b9508189bf9ceb1ada43eeb6789c9cb8c3f9f0c1ba84bc15457fd68c1b61a1e",
+        "frame_01845.png": "deba3cb047f050ad935d7520876155a751646323172c86c6d30276004562989d",
+        "frame_01807.png": "bd1e5d21f322a933d415ba4b9c78e55e1fa1bcead9e490bbb051542b85f5e375"
+      },
+      "task": {
+        "key": "sh27-1807",
+        "shot": "sh27",
+        "start": 1807,
+        "end": 1883,
+        "unit_start": 1807,
+        "unit_end": 1883,
+        "sentence_ids": [
+          27
+        ],
+        "stage": {
+          "unit": "declared",
+          "setup_ids": [
+            14
+          ],
+          "segment_performance": true,
+          "declared_scene": {
+            "standing": {
+              "narrator": {
+                "position": [
+                  2.08616968793294,
+                  -2.063351892709962,
+                  0
+                ],
+                "yaw_deg": -41.00000000000001,
+                "expression": "happy"
+              },
+              "cleo": {
+                "position": [
+                  0.7438303120670599,
+                  -2.8383518927099614,
+                  0
+                ],
+                "yaw_deg": 104.0,
+                "expression": "neutral"
+              }
+            },
+            "seated": [],
+            "visible_props": [
+              "Otis portable chart",
+              "narrator yellow pencil"
+            ],
+            "empty": false
+          },
+          "qc_actors": [
+            "narrator",
+            "cleo"
+          ],
+          "direction": {
+            "beat_type": "interview",
+            "principal": "narrator",
+            "listeners": [
+              "cleo"
+            ],
+            "camera_move": "drift",
+            "grade_fill": {
+              "energy": 500,
+              "distance": 3,
+              "size": 3.8,
+              "height": 0.65,
+              "color": [
+                1,
+                0.88,
+                0.75
+              ],
+              "exposure": 0
+            },
+            "landmarks": [
+              {
+                "id": "well",
+                "objects": [
+                  "Round12 draw well"
+                ],
+                "min_visible_fraction": 0.25,
+                "min_width": 0.06,
+                "min_height": 0.04
+              }
+            ],
+            "motivation": "reverse / arms_at_sides; square-side composition, R10 motion locked"
+          },
+          "behaviour": {
+            "principal": "narrator",
+            "angle_set": [
+              "front_mcu",
+              "side_profile",
+              "over_shoulder",
+              "geography_wide",
+              "reverse"
+            ],
+            "angle": "reverse",
+            "camera_axis": [
+              -0.9730462972193475,
+              0.23060985119399674,
+              0
+            ],
+            "camera_elevation": 0.13,
+            "distance": 3.8,
+            "target_offset": [
+              -0.055346364286559216,
+              -0.2335311113326434,
+              -0.08
+            ],
+            "cut_cue": "The third girl said, Kai said hi.",
+            "cut_alignment": "sentence_onset",
+            "actors": {
+              "narrator": {
+                "state": "PERFORMING",
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_neutral",
+                    "expression": "happy",
+                    "cue": "The third girl said, Kai said hi.",
+                    "arms": {
+                      "0": [
+                        0.22,
+                        -0.6,
+                        -0.68
+                      ],
+                      "1": [
+                        -0.2,
+                        -0.65,
+                        -0.7
+                      ]
+                    }
+                  }
+                ],
+                "action_cue": "The third girl said, Kai said hi. \u2014 small greeting gesture and head turn",
+                "action_tracks": {
+                  "head": [
+                    [
+                      0,
+                      [
+                        0.009000000000000001,
+                        0,
+                        0.045000000000000005
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        0.081,
+                        0.054,
+                        0.07200000000000001
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.018000000000000002,
+                        -0.045000000000000005,
+                        -0.027
+                      ]
+                    ]
+                  ],
+                  "torso": [
+                    [
+                      0,
+                      [
+                        0.00675,
+                        0,
+                        0.03150000000000001
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.015750000000000004,
+                        0.02475,
+                        0.0405
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.011250000000000001,
+                        -0.009000000000000001,
+                        -0.018000000000000002
+                      ]
+                    ]
+                  ],
+                  "arm0": [
+                    [
+                      0,
+                      [
+                        0.18,
+                        -0.5,
+                        -0.84
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.135,
+                        -0.6575,
+                        -0.49799999999999994
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.207,
+                        -0.4775,
+                        -0.84
+                      ]
+                    ]
+                  ],
+                  "arm1": [
+                    [
+                      0,
+                      [
+                        -0.2,
+                        -0.62,
+                        -0.72
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.2585,
+                        -0.6695,
+                        -0.63
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.191,
+                        -0.629,
+                        -0.711
+                      ]
+                    ]
+                  ]
+                },
+                "composition_pose": "arms_at_sides",
+                "composition_arm_base": {
+                  "arm0": [
+                    0.1,
+                    -0.08,
+                    -1
+                  ],
+                  "arm1": [
+                    -0.1,
+                    -0.1,
+                    -1
+                  ]
+                }
+              },
+              "cleo": {
+                "state": "LISTENING",
+                "seat_supported": false,
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_neutral",
+                    "expression": "neutral",
+                    "arms": {
+                      "0": [
+                        0.06,
+                        0,
+                        -1
+                      ],
+                      "1": [
+                        -0.06,
+                        0,
+                        -1
+                      ]
+                    }
+                  },
+                  {
+                    "start": 38,
+                    "pose": "stand_neutral",
+                    "expression": "happy",
+                    "arms": {
+                      "0": [
+                        0.06,
+                        0,
+                        -1
+                      ],
+                      "1": [
+                        -0.06,
+                        0,
+                        -1
+                      ]
+                    },
+                    "head": [
+                      0.055,
+                      0,
+                      0.045
+                    ],
+                    "cue": "pointed response to The third girl said, Kai said hi."
+                  }
+                ],
+                "breath_rad": 0.0007
+              }
+            },
+            "model": "continuous_v2",
+            "camera_mode": "drift",
+            "drift_px_per_frame": 0.17,
+            "drift_sign": -1,
+            "calibration": "round10",
+            "angle_azimuth": 32,
+            "composition": {
+              "class": "reverse",
+              "ordinal": 4,
+              "landmark_object": "Round12 draw well",
+              "scenery_root": "Itlay original scenery",
+              "square_tags": "piazza|plaza|square|pav|cobble|building|facade|house|tree|street|roof|wall|arch|palazzo|shop|balcon|stone|ground|floor|window|door|planter|fountain|town",
+              "forbidden_tags": "canal|waterfront|pier|dock|harbou?r|boat|lagoon|marina|quay|river|gondola|ocean|sea water|water plane|seawall|bridge",
+              "camera_axis": [
+                0.9961946980917455,
+                -0.0871557427476583,
+                0
+              ],
+              "elevations": [
+                0.06,
+                0.14,
+                0.22
+              ],
+              "interaction_mode": "ots_speaker",
+              "rim_azimuth_deg": 12,
+              "source_landmark": "Piazza fountain",
+              "landmark_profile": "draw_well_v2",
+              "sequence_fit": true,
+              "trial": 5,
+              "interaction_axis": [
+                -0.8660254037844387,
+                -0.49999999999999994
+              ],
+              "camera_offset_deg": -55,
+              "marks": {
+                "narrator": [
+                  2.08616968793294,
+                  -2.063351892709962,
+                  0
+                ],
+                "cleo": [
+                  0.7438303120670599,
+                  -2.8383518927099614,
+                  0
+                ]
+              },
+              "root_yaws": {
+                "narrator": -41.00000000000001,
+                "cleo": 104.0
+              },
+              "pair": [
+                "narrator",
+                "cleo"
+              ],
+              "rim_center": [
+                0,
+                0,
+                0
+              ],
+              "rim_radius": 1.3824,
+              "fit_version": 6,
+              "locked_camera": {
+                "position": [
+                  8.336084210755896,
+                  -0.46626293082756765,
+                  2.2605764927864076
+                ],
+                "target": [
+                  1.4116699919104576,
+                  -2.4524965584278107,
+                  2.1165764927864075
+                ],
+                "lens": 186.530099842977,
+                "azimuth_offset": -76,
+                "shift_x": 0.10477643958293503,
+                "shift_y": 0.007951995024431311,
+                "geometric_feasibility_max_lens_ratio": 1.070404971291781,
+                "sequence_samples": [
+                  0,
+                  14,
+                  27,
+                  36,
+                  46,
+                  61,
+                  75
+                ],
+                "sequence_fit_proof": {
+                  "bad_head": 0,
+                  "bad_face": 0,
+                  "bad_axis": 0,
+                  "min_own": 0.43999999999999995,
+                  "max_external": 14,
+                  "min_scale": 0.18149805068969727,
+                  "min_ratio": 0.8044647486300288,
+                  "bad_backdrop": 0,
+                  "min_camera_face_dot": 0.9944147851783782,
+                  "well_pass": 0,
+                  "well_coverage": 0.0
+                }
+              }
+            }
+          },
+          "actions": {
+            "socket_tracks": [
+              {
+                "object": "Otis portable chart",
+                "actor": "narrator",
+                "socket": 1,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "object": "narrator yellow pencil",
+                "actor": "narrator",
+                "socket": 0,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0.07
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "camera_fit": {
+        "position": [
+          8.336084210755896,
+          -0.46626293082756765,
+          2.2605764927864076
+        ],
+        "target": [
+          1.4116699919104576,
+          -2.4524965584278107,
+          2.1165764927864075
+        ],
+        "lens": 186.530099842977,
+        "azimuth_offset": -76,
+        "shift_x": 0.10477643958293503,
+        "shift_y": 0.007951995024431311,
+        "geometric_feasibility_max_lens_ratio": 1.070404971291781,
+        "sequence_samples": [
+          0,
+          14,
+          27,
+          36,
+          46,
+          61,
+          75
+        ],
+        "sequence_fit_proof": {
+          "bad_head": 0,
+          "bad_face": 0,
+          "bad_axis": 0,
+          "min_own": 0.43999999999999995,
+          "max_external": 14,
+          "min_scale": 0.18149805068969727,
+          "min_ratio": 0.8044647486300288,
+          "bad_backdrop": 0,
+          "min_camera_face_dot": 0.9944147851783782,
+          "well_pass": 0,
+          "well_coverage": 0.0
+        }
+      }
+    },
+    {
+      "key": "sh27-1807",
+      "mode": "ots_speaker",
+      "class": "reverse",
+      "trial": 6,
+      "frames": 76,
+      "faces": {
+        "narrator": {
+          "min_height": 0.2341734766960144,
+          "safe": true,
+          "external_max": 0,
+          "pass": true
+        },
+        "cleo": {
+          "min_height": 0.1815045177936554,
+          "safe": true,
+          "external_max": 6,
+          "pass": false
+        }
+      },
+      "face_ratio_min": 0.7190942809899011,
+      "framing_pass": false,
+      "full_head_safe": true,
+      "own_face_visible_min": {
+        "cleo": 0.76
+      },
+      "own_face_visible_threshold": 0.72,
+      "self_clear": true,
+      "camera_face_min": {
+        "cleo": 0.9101282730698586
+      },
+      "camera_face_threshold": 0.35,
+      "camera_face_clear": true,
+      "physical_clearance_pass": true,
+      "face_center_gap_min": 0.9439035753598025,
+      "physical_clearance_samples": [
+        {
+          "inter_actor_triangle_pairs": 0,
+          "actor_well_triangle_pairs": 0,
+          "inter_actor_details": [],
+          "actor_well_details": [],
+          "pass": true
+        },
+        {
+          "inter_actor_triangle_pairs": 0,
+          "actor_well_triangle_pairs": 0,
+          "inter_actor_details": [],
+          "actor_well_details": [],
+          "pass": true
+        },
+        {
+          "inter_actor_triangle_pairs": 0,
+          "actor_well_triangle_pairs": 0,
+          "inter_actor_details": [],
+          "actor_well_details": [],
+          "pass": true
+        }
+      ],
+      "legacy_narrator_24_percent": false,
+      "axis_pass": true,
+      "min_head_to_partner": 0.9282741546630859,
+      "min_body_to_partner": 0.9455185979604721,
+      "camera_axis_dot_range": [
+        -0.9705371633172035,
+        -0.9700533971190453
+      ],
+      "camera_axis_pass": true,
+      "landmark_samples": [
+        {
+          "frame": 1807,
+          "screen": {
+            "pass": false,
+            "coverage": 0.0,
+            "width": 0,
+            "height": 0,
+            "central_fraction": 0.0,
+            "feature_counts": {
+              "rim": 0,
+              "opening": 0,
+              "shaft": 0,
+              "structure": 0
+            },
+            "grid": [
+              32,
+              48
+            ]
+          },
+          "pixels": {
+            "pass": false,
+            "rim_opening_rgb_distance": 0.0,
+            "feature_rgb_means": {}
+          }
+        },
+        {
+          "frame": 1845,
+          "screen": {
+            "pass": false,
+            "coverage": 0.0,
+            "width": 0,
+            "height": 0,
+            "central_fraction": 0.0,
+            "feature_counts": {
+              "rim": 0,
+              "opening": 0,
+              "shaft": 0,
+              "structure": 0
+            },
+            "grid": [
+              32,
+              48
+            ]
+          },
+          "pixels": {
+            "pass": false,
+            "rim_opening_rgb_distance": 0.0,
+            "feature_rgb_means": {}
+          }
+        },
+        {
+          "frame": 1882,
+          "screen": {
+            "pass": false,
+            "coverage": 0.0,
+            "width": 0,
+            "height": 0,
+            "central_fraction": 0.0,
+            "feature_counts": {
+              "rim": 0,
+              "opening": 0,
+              "shaft": 0,
+              "structure": 0
+            },
+            "grid": [
+              32,
+              48
+            ]
+          },
+          "pixels": {
+            "pass": false,
+            "rim_opening_rgb_distance": 0.0,
+            "feature_rgb_means": {}
+          }
+        }
+      ],
+      "landmark_recognition_proxy_pass": false,
+      "backdrop_pass": true,
+      "max_near_black": 0.5243055555555556,
+      "pass": false,
+      "still_sha256": {
+        "frame_01882.png": "5a771533ff1954e3bf52a639eddf544620c70a6fcde63ba0936fed7a6e28008a",
+        "frame_01845.png": "3717879a163ebb28a77f90fee037cf67f12c45c88a757d14009e0919b2ef0852",
+        "frame_01807.png": "e1e9ef70d8c0c57d87c99b2ee245690f08cfe6eca193399768fe32b7950fb114"
+      },
+      "task": {
+        "key": "sh27-1807",
+        "shot": "sh27",
+        "start": 1807,
+        "end": 1883,
+        "unit_start": 1807,
+        "unit_end": 1883,
+        "sentence_ids": [
+          27
+        ],
+        "stage": {
+          "unit": "declared",
+          "setup_ids": [
+            14
+          ],
+          "segment_performance": true,
+          "declared_scene": {
+            "standing": {
+              "narrator": {
+                "position": [
+                  -0.2206829327640386,
+                  -2.5209718449809513,
+                  0
+                ],
+                "yaw_deg": 83.0,
+                "expression": "happy"
+              },
+              "cleo": {
+                "position": [
+                  1.226975516321994,
+                  -2.213262542570668,
+                  0
+                ],
+                "yaw_deg": -59.00000000000001,
+                "expression": "neutral"
+              }
+            },
+            "seated": [],
+            "visible_props": [
+              "Otis portable chart",
+              "narrator yellow pencil"
+            ],
+            "empty": false
+          },
+          "qc_actors": [
+            "narrator",
+            "cleo"
+          ],
+          "direction": {
+            "beat_type": "interview",
+            "principal": "narrator",
+            "listeners": [
+              "cleo"
+            ],
+            "camera_move": "drift",
+            "grade_fill": {
+              "energy": 500,
+              "distance": 3,
+              "size": 3.8,
+              "height": 0.65,
+              "color": [
+                1,
+                0.88,
+                0.75
+              ],
+              "exposure": 0
+            },
+            "landmarks": [
+              {
+                "id": "well",
+                "objects": [
+                  "Round12 draw well"
+                ],
+                "min_visible_fraction": 0.25,
+                "min_width": 0.06,
+                "min_height": 0.04
+              }
+            ],
+            "motivation": "reverse / arms_at_sides; square-side composition, R10 motion locked"
+          },
+          "behaviour": {
+            "principal": "narrator",
+            "angle_set": [
+              "front_mcu",
+              "side_profile",
+              "over_shoulder",
+              "geography_wide",
+              "reverse"
+            ],
+            "angle": "reverse",
+            "camera_axis": [
+              -0.9730462972193475,
+              0.23060985119399674,
+              0
+            ],
+            "camera_elevation": 0.13,
+            "distance": 3.8,
+            "target_offset": [
+              -0.055346364286559216,
+              -0.2335311113326434,
+              -0.08
+            ],
+            "cut_cue": "The third girl said, Kai said hi.",
+            "cut_alignment": "sentence_onset",
+            "actors": {
+              "narrator": {
+                "state": "PERFORMING",
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_neutral",
+                    "expression": "happy",
+                    "cue": "The third girl said, Kai said hi.",
+                    "arms": {
+                      "0": [
+                        0.22,
+                        -0.6,
+                        -0.68
+                      ],
+                      "1": [
+                        -0.2,
+                        -0.65,
+                        -0.7
+                      ]
+                    }
+                  }
+                ],
+                "action_cue": "The third girl said, Kai said hi. \u2014 small greeting gesture and head turn",
+                "action_tracks": {
+                  "head": [
+                    [
+                      0,
+                      [
+                        0.009000000000000001,
+                        0,
+                        0.045000000000000005
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        0.081,
+                        0.054,
+                        0.07200000000000001
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.018000000000000002,
+                        -0.045000000000000005,
+                        -0.027
+                      ]
+                    ]
+                  ],
+                  "torso": [
+                    [
+                      0,
+                      [
+                        0.00675,
+                        0,
+                        0.03150000000000001
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.015750000000000004,
+                        0.02475,
+                        0.0405
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.011250000000000001,
+                        -0.009000000000000001,
+                        -0.018000000000000002
+                      ]
+                    ]
+                  ],
+                  "arm0": [
+                    [
+                      0,
+                      [
+                        0.18,
+                        -0.5,
+                        -0.84
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.135,
+                        -0.6575,
+                        -0.49799999999999994
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        0.207,
+                        -0.4775,
+                        -0.84
+                      ]
+                    ]
+                  ],
+                  "arm1": [
+                    [
+                      0,
+                      [
+                        -0.2,
+                        -0.62,
+                        -0.72
+                      ]
+                    ],
+                    [
+                      0.48,
+                      [
+                        -0.2585,
+                        -0.6695,
+                        -0.63
+                      ]
+                    ],
+                    [
+                      1,
+                      [
+                        -0.191,
+                        -0.629,
+                        -0.711
+                      ]
+                    ]
+                  ]
+                },
+                "composition_pose": "arms_at_sides",
+                "composition_arm_base": {
+                  "arm0": [
+                    0.1,
+                    -0.08,
+                    -1
+                  ],
+                  "arm1": [
+                    -0.1,
+                    -0.1,
+                    -1
+                  ]
+                }
+              },
+              "cleo": {
+                "state": "LISTENING",
+                "seat_supported": false,
+                "holds": [
+                  {
+                    "start": 0,
+                    "pose": "stand_neutral",
+                    "expression": "neutral",
+                    "arms": {
+                      "0": [
+                        0.06,
+                        0,
+                        -1
+                      ],
+                      "1": [
+                        -0.06,
+                        0,
+                        -1
+                      ]
+                    }
+                  },
+                  {
+                    "start": 38,
+                    "pose": "stand_neutral",
+                    "expression": "happy",
+                    "arms": {
+                      "0": [
+                        0.06,
+                        0,
+                        -1
+                      ],
+                      "1": [
+                        -0.06,
+                        0,
+                        -1
+                      ]
+                    },
+                    "head": [
+                      0.055,
+                      0,
+                      0.045
+                    ],
+                    "cue": "pointed response to The third girl said, Kai said hi."
+                  }
+                ],
+                "breath_rad": 0.0007
+              }
+            },
+            "model": "continuous_v2",
+            "camera_mode": "drift",
+            "drift_px_per_frame": 0.17,
+            "drift_sign": -1,
+            "calibration": "round10",
+            "angle_azimuth": 32,
+            "composition": {
+              "class": "reverse",
+              "ordinal": 4,
+              "landmark_object": "Round12 draw well",
+              "scenery_root": "Itlay original scenery",
+              "square_tags": "piazza|plaza|square|pav|cobble|building|facade|house|tree|street|roof|wall|arch|palazzo|shop|balcon|stone|ground|floor|window|door|planter|fountain|town",
+              "forbidden_tags": "canal|waterfront|pier|dock|harbou?r|boat|lagoon|marina|quay|river|gondola|ocean|sea water|water plane|seawall|bridge",
+              "camera_axis": [
+                -0.6819983600624984,
+                -0.7313537016191706,
+                0
+              ],
+              "elevations": [
+                0.06,
+                0.14,
+                0.22
+              ],
+              "interaction_mode": "ots_speaker",
+              "rim_azimuth_deg": 12,
+              "source_landmark": "Piazza fountain",
+              "landmark_profile": "draw_well_v2",
+              "sequence_fit": true,
+              "trial": 6,
+              "interaction_axis": [
+                0.9781476007338057,
+                0.20791169081775934
+              ],
+              "camera_offset_deg": -55,
+              "marks": {
+                "narrator": [
+                  -0.2206829327640386,
+                  -2.5209718449809513,
+                  0
+                ],
+                "cleo": [
+                  1.226975516321994,
+                  -2.213262542570668,
+                  0
+                ]
+              },
+              "root_yaws": {
+                "narrator": 83.0,
+                "cleo": -59.00000000000001
+              },
+              "pair": [
+                "narrator",
+                "cleo"
+              ],
+              "rim_center": [
+                0,
+                0,
+                0
+              ],
+              "rim_radius": 1.3824,
+              "fit_version": 6,
+              "locked_camera": {
+                "position": [
+                  -5.9681708415750245,
+                  -5.523389450657167,
+                  4.85257664179802
+                ],
+                "target": [
+                  0.49826694279909134,
+                  -2.370608687400818,
+                  2.1165766417980194
+                ],
+                "lens": 204.52258444692112,
+                "azimuth_offset": -76,
+                "shift_x": -0.09356149418173992,
+                "shift_y": -0.04691950540693806,
+                "geometric_feasibility_max_lens_ratio": 1.1394402094603846,
+                "sequence_samples": [
+                  0,
+                  14,
+                  27,
+                  36,
+                  46,
+                  61,
+                  75
+                ],
+                "sequence_fit_proof": {
+                  "bad_head": 0,
+                  "bad_face": 0,
+                  "bad_axis": 0,
+                  "min_own": 0.76,
+                  "max_external": 6,
+                  "min_scale": 0.18150722980499268,
+                  "min_ratio": 0.7191047374064291,
+                  "bad_backdrop": 0,
+                  "min_camera_face_dot": 0.9101282730698586,
+                  "well_pass": 0,
+                  "well_coverage": 0.0
+                }
+              }
+            }
+          },
+          "actions": {
+            "socket_tracks": [
+              {
+                "object": "Otis portable chart",
+                "actor": "narrator",
+                "socket": 1,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0
+                ]
+              },
+              {
+                "object": "narrator yellow pencil",
+                "actor": "narrator",
+                "socket": 0,
+                "rotation_deg": [
+                  0,
+                  0,
+                  0
+                ],
+                "offset": [
+                  0,
+                  0,
+                  0.07
+                ]
+              }
+            ]
+          }
+        }
+      },
+      "camera_fit": {
+        "position": [
+          -5.9681708415750245,
+          -5.523389450657167,
+          4.85257664179802
+        ],
+        "target": [
+          0.49826694279909134,
+          -2.370608687400818,
+          2.1165766417980194
+        ],
+        "lens": 204.52258444692112,
+        "azimuth_offset": -76,
+        "shift_x": -0.09356149418173992,
+        "shift_y": -0.04691950540693806,
+        "geometric_feasibility_max_lens_ratio": 1.1394402094603846,
+        "sequence_samples": [
+          0,
+          14,
+          27,
+          36,
+          46,
+          61,
+          75
+        ],
+        "sequence_fit_proof": {
+          "bad_head": 0,
+          "bad_face": 0,
+          "bad_axis": 0,
+          "min_own": 0.76,
+          "max_external": 6,
+          "min_scale": 0.18150722980499268,
+          "min_ratio": 0.7191047374064291,
+          "bad_backdrop": 0,
+          "min_camera_face_dot": 0.9101282730698586,
+          "well_pass": 0,
+          "well_coverage": 0.0
+        }
+      }
+    }
+  ],
+  "selected": {
+    "key": "sh27-1807",
+    "mode": "ots_speaker",
+    "class": "reverse",
+    "trial": 0,
+    "frames": 76,
+    "faces": {
+      "narrator": {
+        "min_height": 0.2341734766960144,
+        "safe": true,
+        "external_max": 0,
+        "pass": true
+      },
+      "cleo": {
+        "min_height": 0.1815045177936554,
+        "safe": true,
+        "external_max": 6,
+        "pass": false
+      }
+    },
+    "face_ratio_min": 0.7190942809899011,
+    "framing_pass": false,
+    "full_head_safe": true,
+    "own_face_visible_min": {
+      "cleo": 0.76
+    },
+    "own_face_visible_threshold": 0.72,
+    "self_clear": true,
+    "camera_face_min": {
+      "cleo": 0.9101282730698586
+    },
+    "camera_face_threshold": 0.35,
+    "camera_face_clear": true,
+    "physical_clearance_pass": true,
+    "face_center_gap_min": 0.9439035753598025,
+    "physical_clearance_samples": [
+      {
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true
+      },
+      {
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true
+      },
+      {
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true
+      }
+    ],
+    "legacy_narrator_24_percent": false,
+    "axis_pass": true,
+    "min_head_to_partner": 0.9282741546630859,
+    "min_body_to_partner": 0.9455185979604721,
+    "camera_axis_dot_range": [
+      -0.9705371633172035,
+      -0.9700533971190453
+    ],
+    "camera_axis_pass": true,
+    "landmark_samples": [
+      {
+        "frame": 1807,
+        "screen": {
+          "pass": false,
+          "coverage": 0.0,
+          "width": 0,
+          "height": 0,
+          "central_fraction": 0.0,
+          "feature_counts": {
+            "rim": 0,
+            "opening": 0,
+            "shaft": 0,
+            "structure": 0
+          },
+          "grid": [
+            32,
+            48
+          ]
+        },
+        "pixels": {
+          "pass": false,
+          "rim_opening_rgb_distance": 0.0,
+          "feature_rgb_means": {}
+        }
+      },
+      {
+        "frame": 1845,
+        "screen": {
+          "pass": false,
+          "coverage": 0.0,
+          "width": 0,
+          "height": 0,
+          "central_fraction": 0.0,
+          "feature_counts": {
+            "rim": 0,
+            "opening": 0,
+            "shaft": 0,
+            "structure": 0
+          },
+          "grid": [
+            32,
+            48
+          ]
+        },
+        "pixels": {
+          "pass": false,
+          "rim_opening_rgb_distance": 0.0,
+          "feature_rgb_means": {}
+        }
+      },
+      {
+        "frame": 1882,
+        "screen": {
+          "pass": false,
+          "coverage": 0.0,
+          "width": 0,
+          "height": 0,
+          "central_fraction": 0.0,
+          "feature_counts": {
+            "rim": 0,
+            "opening": 0,
+            "shaft": 0,
+            "structure": 0
+          },
+          "grid": [
+            32,
+            48
+          ]
+        },
+        "pixels": {
+          "pass": false,
+          "rim_opening_rgb_distance": 0.0,
+          "feature_rgb_means": {}
+        }
+      }
+    ],
+    "landmark_recognition_proxy_pass": false,
+    "backdrop_pass": true,
+    "max_near_black": 0.5243055555555556,
+    "pass": false,
+    "still_sha256": {
+      "frame_01882.png": "8de85463813e763e0537540200e8788b59c270dc8f094324a5b2b01295d938c7",
+      "frame_01845.png": "7c52dde5ad7f2438e9499a348defa615282c11becc781ffac04872b0119d89b6",
+      "frame_01807.png": "ac30535a9d9975d43bf2e1912814aefc15cb03a88ac22e4c5e7f47f0bc3f245d"
+    },
+    "task": {
+      "key": "sh27-1807",
+      "shot": "sh27",
+      "start": 1807,
+      "end": 1883,
+      "unit_start": 1807,
+      "unit_end": 1883,
+      "sentence_ids": [
+        27
+      ],
+      "stage": {
+        "unit": "declared",
+        "setup_ids": [
+          14
+        ],
+        "segment_performance": true,
+        "declared_scene": {
+          "standing": {
+            "narrator": {
+              "position": [
+                -0.2206829327640386,
+                -2.5209718449809513,
+                0
+              ],
+              "yaw_deg": 83.0,
+              "expression": "happy"
+            },
+            "cleo": {
+              "position": [
+                1.226975516321994,
+                -2.213262542570668,
+                0
+              ],
+              "yaw_deg": -59.00000000000001,
+              "expression": "neutral"
+            }
+          },
+          "seated": [],
+          "visible_props": [
+            "Otis portable chart",
+            "narrator yellow pencil"
+          ],
+          "empty": false
+        },
+        "qc_actors": [
+          "narrator",
+          "cleo"
+        ],
+        "direction": {
+          "beat_type": "interview",
+          "principal": "narrator",
+          "listeners": [
+            "cleo"
+          ],
+          "camera_move": "drift",
+          "grade_fill": {
+            "energy": 500,
+            "distance": 3,
+            "size": 3.8,
+            "height": 0.65,
+            "color": [
+              1,
+              0.88,
+              0.75
+            ],
+            "exposure": 0
+          },
+          "landmarks": [
+            {
+              "id": "well",
+              "objects": [
+                "Round12 draw well"
+              ],
+              "min_visible_fraction": 0.25,
+              "min_width": 0.06,
+              "min_height": 0.04
+            }
+          ],
+          "motivation": "reverse / arms_at_sides; square-side composition, R10 motion locked"
+        },
+        "behaviour": {
+          "principal": "narrator",
+          "angle_set": [
+            "front_mcu",
+            "side_profile",
+            "over_shoulder",
+            "geography_wide",
+            "reverse"
+          ],
+          "angle": "reverse",
+          "camera_axis": [
+            -0.9730462972193475,
+            0.23060985119399674,
+            0
+          ],
+          "camera_elevation": 0.13,
+          "distance": 3.8,
+          "target_offset": [
+            -0.055346364286559216,
+            -0.2335311113326434,
+            -0.08
+          ],
+          "cut_cue": "The third girl said, Kai said hi.",
+          "cut_alignment": "sentence_onset",
+          "actors": {
+            "narrator": {
+              "state": "PERFORMING",
+              "holds": [
+                {
+                  "start": 0,
+                  "pose": "stand_neutral",
+                  "expression": "happy",
+                  "cue": "The third girl said, Kai said hi.",
+                  "arms": {
+                    "0": [
+                      0.22,
+                      -0.6,
+                      -0.68
+                    ],
+                    "1": [
+                      -0.2,
+                      -0.65,
+                      -0.7
+                    ]
+                  }
+                }
+              ],
+              "action_cue": "The third girl said, Kai said hi. \u2014 small greeting gesture and head turn",
+              "action_tracks": {
+                "head": [
+                  [
+                    0,
+                    [
+                      0.009000000000000001,
+                      0,
+                      0.045000000000000005
+                    ]
+                  ],
+                  [
+                    0.48,
+                    [
+                      0.081,
+                      0.054,
+                      0.07200000000000001
+                    ]
+                  ],
+                  [
+                    1,
+                    [
+                      -0.018000000000000002,
+                      -0.045000000000000005,
+                      -0.027
+                    ]
+                  ]
+                ],
+                "torso": [
+                  [
+                    0,
+                    [
+                      0.00675,
+                      0,
+                      0.03150000000000001
+                    ]
+                  ],
+                  [
+                    0.48,
+                    [
+                      -0.015750000000000004,
+                      0.02475,
+                      0.0405
+                    ]
+                  ],
+                  [
+                    1,
+                    [
+                      0.011250000000000001,
+                      -0.009000000000000001,
+                      -0.018000000000000002
+                    ]
+                  ]
+                ],
+                "arm0": [
+                  [
+                    0,
+                    [
+                      0.18,
+                      -0.5,
+                      -0.84
+                    ]
+                  ],
+                  [
+                    0.48,
+                    [
+                      -0.135,
+                      -0.6575,
+                      -0.49799999999999994
+                    ]
+                  ],
+                  [
+                    1,
+                    [
+                      0.207,
+                      -0.4775,
+                      -0.84
+                    ]
+                  ]
+                ],
+                "arm1": [
+                  [
+                    0,
+                    [
+                      -0.2,
+                      -0.62,
+                      -0.72
+                    ]
+                  ],
+                  [
+                    0.48,
+                    [
+                      -0.2585,
+                      -0.6695,
+                      -0.63
+                    ]
+                  ],
+                  [
+                    1,
+                    [
+                      -0.191,
+                      -0.629,
+                      -0.711
+                    ]
+                  ]
+                ]
+              },
+              "composition_pose": "arms_at_sides",
+              "composition_arm_base": {
+                "arm0": [
+                  0.1,
+                  -0.08,
+                  -1
+                ],
+                "arm1": [
+                  -0.1,
+                  -0.1,
+                  -1
+                ]
+              }
+            },
+            "cleo": {
+              "state": "LISTENING",
+              "seat_supported": false,
+              "holds": [
+                {
+                  "start": 0,
+                  "pose": "stand_neutral",
+                  "expression": "neutral",
+                  "arms": {
+                    "0": [
+                      0.06,
+                      0,
+                      -1
+                    ],
+                    "1": [
+                      -0.06,
+                      0,
+                      -1
+                    ]
+                  }
+                },
+                {
+                  "start": 38,
+                  "pose": "stand_neutral",
+                  "expression": "happy",
+                  "arms": {
+                    "0": [
+                      0.06,
+                      0,
+                      -1
+                    ],
+                    "1": [
+                      -0.06,
+                      0,
+                      -1
+                    ]
+                  },
+                  "head": [
+                    0.055,
+                    0,
+                    0.045
+                  ],
+                  "cue": "pointed response to The third girl said, Kai said hi."
+                }
+              ],
+              "breath_rad": 0.0007
+            }
+          },
+          "model": "continuous_v2",
+          "camera_mode": "drift",
+          "drift_px_per_frame": 0.17,
+          "drift_sign": -1,
+          "calibration": "round10",
+          "angle_azimuth": 32,
+          "composition": {
+            "class": "reverse",
+            "ordinal": 4,
+            "landmark_object": "Round12 draw well",
+            "scenery_root": "Itlay original scenery",
+            "square_tags": "piazza|plaza|square|pav|cobble|building|facade|house|tree|street|roof|wall|arch|palazzo|shop|balcon|stone|ground|floor|window|door|planter|fountain|town",
+            "forbidden_tags": "canal|waterfront|pier|dock|harbou?r|boat|lagoon|marina|quay|river|gondola|ocean|sea water|water plane|seawall|bridge",
+            "camera_axis": [
+              -0.6819983600624984,
+              -0.7313537016191706,
+              0
+            ],
+            "elevations": [
+              0.06,
+              0.14,
+              0.22
+            ],
+            "interaction_mode": "ots_speaker",
+            "rim_azimuth_deg": 12,
+            "source_landmark": "Piazza fountain",
+            "landmark_profile": "draw_well_v2",
+            "sequence_fit": true,
+            "trial": 0,
+            "interaction_axis": [
+              0.9781476007338057,
+              0.20791169081775934
+            ],
+            "camera_offset_deg": -55,
+            "marks": {
+              "narrator": [
+                -0.2206829327640386,
+                -2.5209718449809513,
+                0
+              ],
+              "cleo": [
+                1.226975516321994,
+                -2.213262542570668,
+                0
+              ]
+            },
+            "root_yaws": {
+              "narrator": 83.0,
+              "cleo": -59.00000000000001
+            },
+            "pair": [
+              "narrator",
+              "cleo"
+            ],
+            "rim_center": [
+              0,
+              0,
+              0
+            ],
+            "rim_radius": 1.3824,
+            "fit_version": 6,
+            "locked_camera": {
+              "position": [
+                -5.9681708415750245,
+                -5.523389450657167,
+                4.85257664179802
+              ],
+              "target": [
+                0.49826694279909134,
+                -2.370608687400818,
+                2.1165766417980194
+              ],
+              "lens": 204.52258444692112,
+              "azimuth_offset": -76,
+              "shift_x": -0.09356149418173992,
+              "shift_y": -0.04691950540693806,
+              "geometric_feasibility_max_lens_ratio": 1.1394402094603846,
+              "sequence_samples": [
+                0,
+                14,
+                27,
+                36,
+                46,
+                61,
+                75
+              ],
+              "sequence_fit_proof": {
+                "bad_head": 0,
+                "bad_face": 0,
+                "bad_axis": 0,
+                "min_own": 0.76,
+                "max_external": 6,
+                "min_scale": 0.18150722980499268,
+                "min_ratio": 0.7191047374064291,
+                "bad_backdrop": 0,
+                "min_camera_face_dot": 0.9101282730698586,
+                "well_pass": 0,
+                "well_coverage": 0.0
+              }
+            }
+          }
+        },
+        "actions": {
+          "socket_tracks": [
+            {
+              "object": "Otis portable chart",
+              "actor": "narrator",
+              "socket": 1,
+              "rotation_deg": [
+                0,
+                0,
+                0
+              ],
+              "offset": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "object": "narrator yellow pencil",
+              "actor": "narrator",
+              "socket": 0,
+              "rotation_deg": [
+                0,
+                0,
+                0
+              ],
+              "offset": [
+                0,
+                0,
+                0.07
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "camera_fit": {
+      "position": [
+        -5.9681708415750245,
+        -5.523389450657167,
+        4.85257664179802
+      ],
+      "target": [
+        0.49826694279909134,
+        -2.370608687400818,
+        2.1165766417980194
+      ],
+      "lens": 204.52258444692112,
+      "azimuth_offset": -76,
+      "shift_x": -0.09356149418173992,
+      "shift_y": -0.04691950540693806,
+      "geometric_feasibility_max_lens_ratio": 1.1394402094603846,
+      "sequence_samples": [
+        0,
+        14,
+        27,
+        36,
+        46,
+        61,
+        75
+      ],
+      "sequence_fit_proof": {
+        "bad_head": 0,
+        "bad_face": 0,
+        "bad_axis": 0,
+        "min_own": 0.76,
+        "max_external": 6,
+        "min_scale": 0.18150722980499268,
+        "min_ratio": 0.7191047374064291,
+        "bad_backdrop": 0,
+        "min_camera_face_dot": 0.9101282730698586,
+        "well_pass": 0,
+        "well_coverage": 0.0
+      }
+    }
+  }
+}
