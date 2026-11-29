@@ -1,5 +1,5 @@
 """Round 12 role-aware native still gate. Preserve all unsuccessful trials."""
-import argparse,collections,copy,json,subprocess
+import argparse,collections,copy,json,subprocess,shutil
 from pathlib import Path
 from film_timeline import read,write,sha
 from film_composition_preflight import units,motion_lock
@@ -27,14 +27,18 @@ def assess(m,t,require_three=True):
         if mode.startswith("ots"):
             far=h if mode=="ots_listener" else l
             framing=framing and all(r["direction"]["actors"][far]["face_facing_dot"]>=.35 for r in rows)
-    framing=framing and full_head
+    readable=[focus] if single else ([h] if mode=="ots_listener" else [l] if mode=="ots_speaker" else [h,l])
+    own_min={k:min(r["actor_qc"][k]["face_all"]["visible_fraction"] for r in rows) for k in readable}
+    own_threshold=.80 if single else .72 if mode.startswith("ots") else .65
+    self_clear=all(v>=own_threshold for v in own_min.values())
+    framing=framing and full_head and self_clear
     samples=[{"frame":r["frame"],"screen":r["interaction"]["landmark_screen"]} for r in rows if "landmark_screen" in r["interaction"]]
     pix={r["frame"]:r.get("landmark_pixels",{}) for r in m["rendered"]}
     for s in samples:s["pixels"]=pix.get(s["frame"],{})
     recognized=len(samples)==3 and all(s["screen"]["pass"] and s["pixels"].get("pass",False) for s in samples)
     darkness=max(r["near_black_percent"] for r in m["rendered"])
     backdrop=all(r["composition"]["backdrop"]["pass"] for r in rows)
-    return {"key":t.get("key"),"mode":mode,"class":p["class"],"trial":p["trial"],"frames":len(rows),"faces":faces,"face_ratio_min":ratio,"framing_pass":framing,"full_head_safe":full_head,"legacy_narrator_24_percent":faces[h]["min_height"]>=.24,"axis_pass":axis,"min_head_to_partner":min(x["head_to_partner_dot"] for r in rows for x in r["interaction"]["actors"].values()),"min_body_to_partner":min(x["body_to_partner_dot"] for r in rows for x in r["interaction"]["actors"].values()),"camera_axis_dot_range":[min(a),max(a)],"camera_axis_pass":camera_pass,"landmark_samples":[{"frame":s["frame"],"screen":{k:v for k,v in s["screen"].items() if k!="sample_pixels"},"pixels":s["pixels"]} for s in samples],"landmark_recognition_proxy_pass":recognized,"backdrop_pass":backdrop,"max_near_black":darkness,"pass":axis and camera_pass and framing and backdrop and darkness<=2 and (mode!="wide" or recognized)}
+    return {"key":t.get("key"),"mode":mode,"class":p["class"],"trial":p["trial"],"frames":len(rows),"faces":faces,"face_ratio_min":ratio,"framing_pass":framing,"full_head_safe":full_head,"own_face_visible_min":own_min,"own_face_visible_threshold":own_threshold,"self_clear":self_clear,"legacy_narrator_24_percent":faces[h]["min_height"]>=.24,"axis_pass":axis,"min_head_to_partner":min(x["head_to_partner_dot"] for r in rows for x in r["interaction"]["actors"].values()),"min_body_to_partner":min(x["body_to_partner_dot"] for r in rows for x in r["interaction"]["actors"].values()),"camera_axis_dot_range":[min(a),max(a)],"camera_axis_pass":camera_pass,"landmark_samples":[{"frame":s["frame"],"screen":{k:v for k,v in s["screen"].items() if k!="sample_pixels"},"pixels":s["pixels"]} for s in samples],"landmark_recognition_proxy_pass":recognized,"backdrop_pass":backdrop,"max_near_black":darkness,"pass":axis and camera_pass and framing and backdrop and darkness<=2 and (mode!="wide" or recognized)}
 def gate(chosen,classes):
     wide=[q for q in chosen if q["mode"]=="wide"]
     paired=[q for q in chosen if not q["mode"].endswith("single")]
@@ -54,6 +58,17 @@ def main():
     out=Path(a.out);out.mkdir(parents=True,exist_ok=True)
     if a.mode=="preflight":
         t=json.loads(a.task);trials=[]
+        # Reuse an exact prior native still only if it meets the stronger gate.
+        # Preserve all bytes and document source; no new pixel claims.
+        oldroot=Path("assets/saying_hi_review/round12_pilot/preflight/iteration2")/("composition-"+t["key"])
+        if (oldroot/"selection.json").exists():
+            old=read(oldroot/"selection.json").get("selected")
+            if old and old["pass"]:
+                u=old["task"];d=oldroot/f'trial-{old["trial"]}';m=read(d/"manifest.json");q=assess(m,u)
+                if q["pass"]:
+                    dest=out/d.name;shutil.copytree(d,dest,dirs_exist_ok=True)
+                    q.update(task=u,camera_fit=old["camera_fit"],still_sha256={x.name:sha(x) for x in dest.glob("frame_*.png")},reused_from=str(d))
+                    write(out/"selection.json",{"key":t["key"],"trials":[q],"selected":q});return
         for i in range(4):
             u=stage_pair(t,i);d=out/f"trial-{i}";d.mkdir(exist_ok=True)
             with (d/"render.log").open("w") as f:

@@ -11,12 +11,13 @@ def stage_pair(task,trial):
     # A declared location and pair axis, independent of the camera angle.
     # Adjacent shots in the same interview keep the same physical marks.
     mode=p["interaction_mode"];rad=rotate((0,-1),p["rim_azimuth_deg"]+[0,-8,8,0][trial]);axis=(-rad[1],rad[0])
-    rr=[1.47,1.60,1.42,1.75][trial];sep=[1.34,1.56,1.72,1.20][trial]
+    rr=[1.39,1.49,1.34,1.60][trial]
+    sep=([1.50,1.72,1.86,1.35] if mode.endswith("single") else [.86,1.00,.76,1.13] if mode.startswith("ots") else [.78,.88,.68,.98])[trial]
     mid=tuple(v*rr for v in rad)
     hp=[mid[j]-axis[j]*sep/2 for j in range(2)]+[0]
     lp=[mid[j]+axis[j]*sep/2 for j in range(2)]+[0]
     # Modest theatrical open-out (15 degrees or less), never camera-facing address.
-    open_deg=[12,15,8,12][trial]
+    open_deg=[16,18,17,18][trial]
     hv=norm(tuple(axis[j]*math.cos(math.radians(open_deg))+rad[j]*math.sin(math.radians(open_deg)) for j in range(2)))
     lv=norm(tuple(-axis[j]*math.cos(math.radians(open_deg))+rad[j]*math.sin(math.radians(open_deg)) for j in range(2)))
     sc=s["declared_scene"];sc["standing"][h].update(position=hp,yaw_deg=yaw(hv))
@@ -139,73 +140,100 @@ def pixel_check(pix,record):
     return {"pass":bool(record["pass"] and contrast>=18),"rim_opening_rgb_distance":contrast,"feature_rgb_means":colors}
 
 def fit(scene,cam,actors,spec,frame):
-    """Search cameras around the interaction axis; explicit shot roles.
-    Motion sampling and drift remain the existing calibrated implementation."""
+    """Fit the whole evaluated head envelope, not just the inward-facing decal.
+    Exact projection at a fixed lens followed by perspective-linear focal
+    scaling enables a wider search without changing motion or camera drift."""
     import bpy
     from mathutils import Vector
     from film_direction import face_points,center,face_facing
     from library_camera import project
     from saying_hi_correction import meshes,object_visibility
     from film_composition import backdrop
-    p=spec["composition"];h,l=p["pair"];mode=p["interaction_mode"];single=mode.endswith("single");focus=l if mode in ("listener_single","ots_speaker") else h
-    other=l if focus==h else h
-    f={k:face_points(actors[k]) for k in (h,l)};c={k:center(v) for k,v in f.items()};heads={k:head_points(actors[k]) for k in (h,l)}
-    well=bpy.data.objects[p["landmark_object"]];wp=[o.matrix_world@Vector(v) for o in meshes(well) for v in o.bound_box]
-    base=Vector(p["camera_axis"]);lat=Vector((-base.y,base.x,0));target0=c[focus] if single else (c[h]+c[l])/2
+    p=spec["composition"];h,l=p["pair"];mode=p["interaction_mode"];single=mode.endswith("single")
+    focus=l if mode in ("listener_single","ots_speaker") else h
+    other=l if focus==h else h;required=[focus] if single else [h,l]
+    readable=[focus] if single or mode.startswith("ots") else required
+    f={k:face_points(actors[k]) for k in (h,l)};heads={k:head_points(actors[k]) for k in (h,l)}
+    c={k:center(f[k]) for k in (h,l)}
+    hc={k:Vector([(min(v[j] for v in heads[k])+max(v[j] for v in heads[k]))/2 for j in range(3)]) for k in (h,l)}
+    target0=(c[focus]+hc[focus])/2 if single else (hc[h]+hc[l])/2
+    well=bpy.data.objects[p["landmark_object"]]
+    wm=meshes(well);wp=[o.matrix_world@Vector(v) for o in wm for v in o.bound_box]
+    opening=[o.matrix_world@Vector(v) for o in wm if "opening" in o.name.lower() or "rim" in o.name.lower() for v in o.bound_box]
+    base=Vector(p["camera_axis"]);axis=Vector((*p["interaction_axis"],0));mid=(Vector(p["marks"][h])+Vector(p["marks"][l]))/2
+    def zoom(b,factor):
+        return tuple(.5+(x-.5)*factor for x in b[:4])+(b[4],)
+    def size(b):return b[3]-b[2]
+    def crop(b,m=.055):
+        return max(0,m-b[0])+max(0,b[1]-1+m)+max(0,m-b[2])+max(0,b[3]-1+m)
+    def visible(b):
+        return max(0,min(1,b[1])-max(0,b[0]))*max(0,min(1,b[3])-max(0,b[2]))
+    def axis_deficit(a):
+        if mode in ("profile","wide"):return max(0,abs(a)-.33)
+        if mode=="open_two":return max(0,abs(a)-.53)
+        return max(0,.40-a*(1 if mode in ("ots_listener","speaker_single") else -1))
     candidates=[]
-    for off in (-12,-6,0,6,12):
+    offs=(-30,-20,-10,0,10,20,30) if single else (-16,-8,0,8,16)
+    elevs=(.10,.24,.40,.55,.70) if single else (.10,.24,.40,.55,.70)
+    for off in offs:
         v=Vector((*rotate((base.x,base.y),off),0));right=Vector((-v.y,v.x,0))
-        for dist in (3.2,4.5,6.0):
-            for elev in ((.30,.45,.60) if mode=="wide" else (.12,.30,.45)):
-                for drop in ((.23,.38,.53,.68) if not single else (.08,.18,.30)):
-                    for side in (-.22,0,.22):
-                        target=target0-Vector((0,0,drop))+right*side;pos=target+v*dist+Vector((0,0,elev*dist));frame(scene,cam,pos,target,35)
-                        b0=project(scene,cam,f[focus]);height=b0[3]-b0[2]
-                        if height<=0 or b0[4]<=0:continue
-                        for want in ((.26,.30,.34) if single else (.185,.20,.22,.245,.26)):
-                            lens=35*want/height
+        for dist in (2.7,3.6,4.8,6.2):
+            for elev in elevs:
+                for drop in ((.06,.18,.30) if single else (.20,.38,.56)):
+                    for side in (-.30,-.15,0,.15,.30):
+                        target=target0-Vector((0,0,drop))+right*side
+                        pos=target+v*dist+Vector((0,0,elev*dist))
+                        cp=pos-mid;cp.z=0;ad=axis_deficit(float(cp.normalized().dot(axis)))
+                        if ad>.10:continue
+                        frame(scene,cam,pos,target,35)
+                        fb={k:project(scene,cam,f[k]) for k in (h,l)}
+                        hb={k:project(scene,cam,heads[k]) for k in (h,l)}
+                        if any(fb[k][4]<=0 or size(fb[k])<=0 for k in required):continue
+                        w0=project(scene,cam,wp);op0=project(scene,cam,opening)
+                        denom=min(size(fb[k]) for k in required)
+                        for want in ((.262,.280,.310,.340) if single else (.194,.204,.216,.232)):
+                            fac=want/denom;lens=35*fac
                             if not 12<=lens<=125:continue
-                            frame(scene,cam,pos,target,lens)
-                            bb={k:project(scene,cam,f[k]) for k in (h,l)}
-                            required=[focus] if single else [h,l]
-                            penalty=0
-                            for k in required:
-                                z=bb[k];minimum=.24 if single else .18
-                                hb=project(scene,cam,heads[k]);penalty+=1600*(max(0,.045-hb[0])+max(0,hb[1]-.955)+max(0,.045-hb[2])+max(0,hb[3]-.955))
-                                penalty+=1000*(max(0,.045-z[0])+max(0,z[1]-.955)+max(0,.045-z[2])+max(0,z[3]-.955)+max(0,minimum+.012-(z[3]-z[2])))
+                            bb={k:zoom(fb[k],fac) for k in (h,l)}
+                            hh={k:zoom(hb[k],fac) for k in (h,l)}
+                            hs=sum(crop(hh[k]) for k in required)
+                            fs=sum(crop(bb[k]) for k in required)
+                            ratio=min(size(bb[h]),size(bb[l]))/max(size(bb[h]),size(bb[l]))
+                            scale_def=max(0,.70-ratio) if not single else 0
+                            w=zoom(w0,fac);op=zoom(op0,fac)
+                            well_def=max(0,.15-visible(w))+max(0,.025-visible(op))
+                            other_pen=0
                             if single:
-                                z=bb[other];penalty+=300*max(0,min(1,z[1])-max(0,z[0]))*max(0,min(1,z[3])-max(0,z[2]))
+                                other_pen=visible(hh[other])/max(1e-8,(hh[other][1]-hh[other][0])*size(hh[other]))
                             else:
-                                a,z=bb[h],bb[l];penalty+=400*max(0,min(a[1],z[1])-max(a[0],z[0]))*max(0,min(a[3],z[3])-max(a[2],z[2]))
-                                penalty+=40*max(0,.55-min(a[3]-a[2],z[3]-z[2])/max(a[3]-a[2],z[3]-z[2]))
-                            w=project(scene,cam,wp);ww=max(0,min(1,w[1])-max(0,w[0]));wh=max(0,min(1,w[3])-max(0,w[2]))
-                            penalty+=70*(max(0,.36-ww)+max(0,.20-wh))
-                            if not single:
-                                # Favor full heads and room between the two faces; aim lower for actual well.
-                                penalty+=8*abs(want-.205)
-                            if mode in ("profile","wide","open_two"):
-                                dot=abs(float(v.dot(Vector((*p["interaction_axis"],0)))))
-                                penalty+=500*max(0,dot-(.30 if mode!="open_two" else .50))
-                            elif mode.startswith("ots"):
-                                dot=float(v.dot(Vector((*p["interaction_axis"],0))))*(1 if mode=="ots_listener" else -1)
-                                penalty+=500*max(0,.40-dot)
-                            if mode in ("ots_listener","ots_speaker") or single:penalty+=50*max(0,.40-face_facing(actors[focus],cam))
-                            candidates.append((penalty+abs(off)*.01,pos.copy(),target.copy(),lens,off))
+                                a,z=hh[h],hh[l]
+                                other_pen=max(0,min(a[1],z[1])-max(a[0],z[0]))*max(0,min(a[3],z[3])-max(a[2],z[2]))
+                            facing=sum(max(0,(.40 if single or mode.startswith("ots") else .13)-face_facing(actors[k],cam)) for k in readable)
+                            # No scale reduction to buy a head-safe shot. Search
+                            # physical marks and aim first, then use actual rays.
+                            penalty=2500*hs+1200*fs+1500*ad+400*scale_def+250*other_pen+250*facing+100*well_def
+                            candidates.append((penalty+abs(off)*.015,pos.copy(),target.copy(),lens,off))
     if not candidates:raise ValueError("no interaction camera candidates")
-    best=None
     seen=set();short=[]
     for cand in sorted(candidates,key=lambda x:x[0]):
         _,pos,target,lens,off=cand;key=(off,round((pos-target).length,1),round(pos.z,1),round(target.z,1),round(lens,0))
         if key in seen:continue
         seen.add(key);short.append(cand)
         if len(short)>=48:break
+    best=None
     for score,pos,target,lens,off in short:
         frame(scene,cam,pos,target,lens)
-        needed=[focus] if single else [h,l]
-        q=[object_visibility(scene,cam,[actors[k].face],7,meshes(actors[k].root)) for k in needed]
-        lm=landmark_screen(scene,cam,p,grid=(16,24));bg=backdrop(scene,cam,p)
+        ext={k:object_visibility(scene,cam,[actors[k].face],7,meshes(actors[k].root)) for k in required}
+        own={k:object_visibility(scene,cam,[actors[k].face],7) for k in readable}
         headq=head_bounds(scene,cam,actors,p)
-        rank=(not bg["pass"],sum(not headq[k]["safe"] for k in needed),sum(not x["safe"] or x["blocked"]!=0 for x in q),score+50*(not lm["pass"])-25*lm["coverage"])
+        bg=backdrop(scene,cam,p);lm=landmark_screen(scene,cam,p)
+        bb={k:project(scene,cam,f[k]) for k in (h,l)}
+        scale_ok=all(size(bb[k])>=(.24 if single else .18) for k in required)
+        ratio=min(size(bb[h]),size(bb[l]))/max(size(bb[h]),size(bb[l]))
+        ownmin=.80 if single else .72 if mode.startswith("ots") else .65
+        # Role-appropriate full-head, scale, external and own-occlusion
+        # requirements are prioritized ahead of landmark fit.
+        rank=(not bg["pass"],sum(not headq[k]["safe"] for k in required),not scale_ok or (not single and ratio<.67),sum(not x["safe"] or x["blocked"]!=0 for x in ext.values()),sum(x["visible_fraction"]<ownmin for x in own.values()),score+75*(not lm["pass"])-35*lm["coverage"]-8*sum(x["visible_fraction"] for x in own.values()))
         if best is None or rank<best[0]:best=(rank,pos,target,lens,off)
     rank,pos,target,lens,off=best
     probes=[Vector((x,y,z)) for x in (-1.2,0,1.2) for y in (-1.2,0,1.2) for z in (.25,.85)]
