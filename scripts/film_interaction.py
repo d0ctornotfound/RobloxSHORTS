@@ -751,7 +751,7 @@ def evaluated_standing_sole_vertices(actor):
     assert len(feet)==2 and all(feet)
     return feet
 
-def build_interaction_support(policy,actors=None):
+def build_interaction_support(policy,actors=None,sole_points=None):
     if not policy.get("support"):return
     import bpy
     from render_demo import cube,material
@@ -765,7 +765,9 @@ def build_interaction_support(policy,actors=None):
         err=max(abs(min(v.z for v in foot)-z) for foot in feet)
         assert err<=.055,("standing foot plane error",err,z)
         # Fit the physical platform to the full measured sole footprints.
-        pts=[v for foot in feet for v in foot]
+        pts=list(sole_points) if sole_points is not None else [v for foot in feet for v in foot]
+        if q.get("swept_sole_support"):
+            assert sole_points is not None and pts,"swept support requires complete unit pose envelope"
         # Locked leg trajectories can translate between sampled poses. Size
         # the fixed stone tread for the evaluated sole envelope plus margin;
         # all later samples still prove contact and zero actor/fixture overlap.
@@ -775,6 +777,8 @@ def build_interaction_support(policy,actors=None):
         hi=[max(v[k] for v in pts)+margin for k in range(2)]
         x,y=[(lo[k]+hi[k])/2 for k in range(2)]
         dims=(hi[0]-lo[0],hi[1]-lo[1],z)
+        if q.get("swept_sole_support"):
+            q["swept_sole_bounds"]={"min":lo,"max":hi,"margin":margin}
     cube("Piazza cobblestone interview step",(x,y,z/2),dims,mat,root,bevel=.015 if q.get("evaluated_sole_support") else .025)
     bpy.context.view_layer.update()
 
