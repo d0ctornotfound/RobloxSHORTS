@@ -739,3 +739,5 @@ Round 11 iteration 1: native still proof failed (4/11 safe+clear speaker, 6/11 s
 Round 11 iteration 2 gate failed: speaker 11/11, listener 3/11, well 459/479, both wides geometry pass. Iteration 3 retains the three dual-clear selections and tests four camera-relative depth/lateral offsets on the eight failed listener compositions. No motion settings changed; no pilot past a failed gate.
 
 Round 11 iteration 3 gate failed narrowly: speaker 10/11, listener 8/11, well 459/479, minimum face height 23.8923%. Fourth iteration reuses seven dual-clear scale-passing setups, uses measured native screen envelopes and a fixed static camera basis to adjust the three remaining listener placements and shot 26 scale. Four trials per affected composition, unchanged Round 10 action, listener, grade, timing and drift settings. Preserve all evidence. Numeric well/angle labels alone do not establish actual visual variety or landmark recognition; playback review required.
+
+Round 11 native behaviour pilot run 46236985572: True. Measured report: assets/saying_hi_review/round11_pilot/behaviour_qc.json. Supervisor playback required. No full render.
