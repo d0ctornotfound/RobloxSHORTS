@@ -1,0 +1,95 @@
+name: Saying Hi Round 13 camera smoke
+on:
+  push:
+    branches: ['production/saying-hi']
+    paths: ['.github/workflows/saying-hi-round13-smoke.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  smoke:
+    if: github.ref == 'refs/heads/production/saying-hi'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      R6_KNEE_BLEND: '1'
+      CONFIG: stories/saying_hi_round12_pilot.json
+      POLICY: stories/saying_hi_round13_camera.json
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate inputs and construct exactly one candidate frame
+        run: |
+          set -euo pipefail
+          python3 -m py_compile scripts/film_camera_motion.py scripts/film_behaviour.py scripts/render_film_unit.py
+          python3 - <<'PY'
+          import json, hashlib, os
+          from pathlib import Path
+          p=json.load(open(os.environ["POLICY"]))
+          assert p["pilot_only"] and not p["full_film_render_authorized"]
+          b=Path(p["baseline_matrix"]).read_bytes()
+          assert hashlib.sha256(b).hexdigest()==p["baseline_matrix_sha256"]
+          m=json.loads(b)
+          tasks=[json.loads(i["task"]) for i in m["include"]]
+          assert sum(t["end"]-t["start"] for t in tasks)==479
+          t=next(t for t in tasks if t["key"]==p["smoke_unit"])
+          t["end"]=t["start"]+1
+          q=t["stage"]["behaviour"]
+          q["camera_path"]=p["candidate"]
+          f=q["composition"]["locked_camera"]
+          f["position"][2]+=p["smoke_placement"]["position_z_delta"]
+          f["target"][2]+=p["smoke_placement"]["target_z_delta"]
+          f.pop("readable_feasibility_max_lens_ratio",None)
+          Path("/tmp/round13-task.json").write_text(json.dumps(t))
+          PY
+      - name: Install EEVEE and pinned scenery
+        run: |
+          set -euo pipefail
+          sudo apt-get update -o Acquire::Retries=3
+          sudo apt-get install -y --no-install-recommends blender ffmpeg python3-pil python3-numpy fonts-dejavu-core libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri libgbm1
+          /usr/bin/python3 scripts/r6_faces.py --output assets/r6_faces
+          /usr/bin/python3 scripts/library_character_assets.py
+          MAP_URL=$(python3 -c 'import json,os;print(json.load(open(os.environ["CONFIG"]))["map"]["url"])')
+          MAP_BLOB=$(python3 -c 'import json,os;print(json.load(open(os.environ["CONFIG"]))["map"]["git_blob"])')
+          curl --fail --location --retry 3 --max-time 180 "$MAP_URL" -o /tmp/film-map.gltf
+          test "$(git hash-object /tmp/film-map.gltf)" = "$MAP_BLOB"
+      - name: One-frame native smoke only
+        timeout-minutes: 12
+        run: |
+          set -euo pipefail
+          OUT=assets/saying_hi_review/round13_pilot/smoke
+          mkdir -p "$OUT"
+          timeout --kill-after=20s 11m blender -b --python-exit-code 1 --python scripts/render_film_unit.py -- --config "$CONFIG" --task "$(cat /tmp/round13-task.json)" --map /tmp/film-map.gltf --output "$OUT"
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, hashlib, os
+          from PIL import Image
+          o=Path("assets/saying_hi_review/round13_pilot/smoke")
+          m=json.loads((o/"manifest.json").read_text())
+          files=list(o.glob("frame_*.png"))
+          assert len(files)==len(m["rendered"])==len(m["rows"])==1
+          assert Image.open(files[0]).size==(540,960)
+          assert m["engine"]=="EEVEE" and m["denoising"] is False and m["render_sampling_hz"]==30
+          row=m["rows"][0]
+          report={"smoke_pass":True,"source_commit":os.environ["GITHUB_SHA"],"run_id":os.environ["GITHUB_RUN_ID"],"frame":row["frame"],"camera_face_dots":{k:v["face_facing_dot"] for k,v in row["direction"]["actors"].items()},"full_head":row["interaction"]["head_bounds"],"physical_clearance":row["interaction"]["physical_clearance"]["pass"],"focal_certificate_valid":False,"pilot_authorized":False,"decoded_motion_measured":False}
+          (o/"smoke_qc.json").write_text(json.dumps(report,indent=2)+"\n")
+          (o/"SHA256SUMS").write_text("".join(hashlib.sha256(f.read_bytes()).hexdigest()+"  "+str(f)+"\n" for f in sorted(o.iterdir()) if f.is_file() and f.name!="SHA256SUMS"))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: round13-one-frame-smoke
+          path: assets/saying_hi_review/round13_pilot/smoke/
+          if-no-files-found: warn
+      - name: Commit actual smoke evidence only
+        run: |
+          set -euo pipefail
+          OUT=assets/saying_hi_review/round13_pilot/smoke
+          test -f "$OUT/smoke_qc.json"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$OUT"
+          git commit -m "Publish Round 13 one-frame camera smoke $GITHUB_RUN_ID"
+          git fetch origin production/saying-hi
+          git rebase origin/production/saying-hi
+          git push origin HEAD:refs/heads/production/saying-hi
