@@ -120,7 +120,7 @@ def main():
         build_seated_foot_support(interaction,d.actors,d.static)
     if idle:d.film_idle_calibrated=True
     actor_points=resolve(conf["actor_points"]);frame=resolve(conf["camera_function"])
-    if interaction.get("static_roll_deg") or "rolls" in interaction.get("static_fit_options",{}):
+    if interaction.get("static_roll_deg") or interaction.get("round13_search") or "rolls" in interaction.get("static_fit_options",{}):
         from mathutils import Quaternion
         base_frame=frame
         # V12 may select roll during preflight; native chunks replay only
@@ -210,6 +210,8 @@ def main():
             print("R12_SWEPT_SOLE_SUPPORT",json.dumps(policy),flush=True)
         if search_interaction:
             fitter=fit_sequence_v7 if interaction.get("fit_version")==7 else fit_sequence_v6 if interaction.get("fit_version")==6 else fit_sequence
+            if interaction.get("round13_search"):
+                from film_camera_swept_fit import fit as fitter
             interaction["locked_camera"]=fitter(scene,cam,d.actors,behaviour,frame,sample_interaction_pose,unit_end-unit_start)
             print("SEQUENCE_CAMERA_FIT",json.dumps(interaction["locked_camera"]),flush=True)
     if interaction.get("locked_camera"):
