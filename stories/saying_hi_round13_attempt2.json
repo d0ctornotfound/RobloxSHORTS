@@ -1,0 +1,100 @@
+{
+  "attempt": 2,
+  "baseline_evidence_commit": "c4dc074d2f6b979ccf8c6c54fe95808f00a3508f",
+  "baseline_audit_commit": "4cccedabeaec7817c2a2b2360a34a4b0a8d5f363",
+  "baseline_matrix_sha256": "cbc59ea14e36722e001343ef6782e11e73fa8ca8f9623a3aee54dc55367a7914",
+  "baseline_mp4_sha256": "2ee5fbbd61eae359544a87b72e4a38ee17b09ae01044f17497c1ff3f148852b3",
+  "baseline_qc_sha256": "8c2d53fb6036973e62d5fdcba8c53b6108e6a98bfcce2cbb885e02d25943dda0",
+  "baseline_manifest_sha256": "b259cbeaf44736454c022702e1a3af3592cd1550700691c1f5879e7fd9330470",
+  "baseline_sheet_sha256": "ef341858361a0da7579f4ea0d5448ccaed5069c6242db9adcf412afa9d886ddd",
+  "targets": {
+    "sh23-1609": {
+      "truck": [
+        0.36,
+        0.42,
+        0.46
+      ],
+      "dolly": [
+        0
+      ]
+    },
+    "sh25-1677": {
+      "truck": [
+        0.3,
+        0.36,
+        0.42,
+        0.48
+      ],
+      "dolly": [
+        0,
+        0.015,
+        0.025
+      ]
+    },
+    "sh27-1807": {
+      "truck": [
+        0.36,
+        0.42,
+        0.48
+      ],
+      "dolly": [
+        0,
+        0.025,
+        0.04
+      ]
+    },
+    "sh30-2033": {
+      "truck": [
+        0.36,
+        0.42,
+        0.48
+      ],
+      "dolly": [
+        0.025,
+        0.04,
+        0.06
+      ]
+    }
+  },
+  "restraint": [
+    0.38,
+    0.42,
+    0.53,
+    0.57
+  ],
+  "restraint_basis": "Existing Round 10 actor restraint .40-.55. Camera alone ramps velocity to zero across .38-.42, holds .42-.53 and ramps back .53-.57. No actor edits. 15–30 quiet pairs objective, measured not assumed.",
+  "projected_active_band": [
+    0.2,
+    0.35
+  ],
+  "decoded_preferred": {
+    "mean_frame_difference": [
+      3.5,
+      4
+    ],
+    "median_shift_px": [
+      0.15,
+      0.3
+    ]
+  },
+  "finalists_per_composition": 2,
+  "final_acceptance": {
+    "mean_frame_difference": [
+      3,
+      6
+    ],
+    "median_shift_px": [
+      0.1,
+      0.5
+    ],
+    "near_still_fraction": [
+      0.02,
+      0.15
+    ],
+    "global_shift_gt_1px_max": 0.23
+  },
+  "geometry_scope": "Keep locked center position, aim, roll and direction. Test each authorized truck/dolly pair, allowing only freshly certified focal/optical shifts within safe interval; no stage/actor changes.",
+  "calibration_scope": "At most two ranked exact geometry and landmark-passing finalists per composition, measure their entire short compositions (27–76 frames) using native 24-frame chunks and same double encode. No extrapolation of sample medians; pool exact pair distributions with baseline unchanged compositions, then measure one assembled hybrid using original unchanged chunk clips. Hybrid is calibration projection, not a new native pilot.",
+  "pilot_only": true,
+  "full_film_render_authorized": false
+}
