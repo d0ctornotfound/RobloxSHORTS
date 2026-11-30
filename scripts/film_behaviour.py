@@ -313,6 +313,9 @@ def camera_calibrated(scene,cam,actors,spec,frame,state,index,n):
     travel=float(spec.get("drift_px_per_frame",.18))*max(1,n-1)*span/180
     sign=float(spec.get("drift_sign",1))
     target+=lat*travel*sign*(phase-.5);pos+=lat*travel*.15*sign*(phase-.5)
+    if spec.get("camera_path"):
+        from film_camera_motion import camera_path
+        pos,target,lens=camera_path(state["position"].copy(),state["target"].copy(),state["lens"],cam.data.sensor_width,index,n,spec["camera_path"])
     frame(scene,cam,pos,target,lens)
     projected=[world_to_camera_view(scene,cam,p) for p in state["probes"]]
     return {"angle":spec["angle"],"selected_azimuth_deg":state["selected_angle"],"matrix":[float(x) for row in cam.matrix_world for x in row],"lens":float(cam.data.lens),"mode":"drift","static_probe_pixels":[[float(v.x*180),float(v.y*320),float(v.z)] for v in projected]}
