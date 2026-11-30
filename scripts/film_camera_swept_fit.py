@@ -84,6 +84,7 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
     coarse=sorted(set(round((n-1)*x) for x in (0,.18,.36,.5,.65,.82,1)))
     policies=opts["motion_candidates"]
     repair=bool(opts.get("targeted_repair")); require_well=bool(opts.get("require_landmark"))
+    focal_region=opts.get("bounded_focal_region")
     evidence=Path(os.environ["R13_CAMERA_DIAGNOSTICS"]) if os.environ.get("R13_CAMERA_DIAGNOSTICS") else None
     def archive(phase,records):
         if evidence is None:return
@@ -132,7 +133,7 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
         elevation=abs(float(pos[2]-aim0[2]))/max(.1,np.linalg.norm(pos[:2]-aim0[:2]))
         # Soft priorities only, never substitutes for native gates.
         return abs(roll)*.023+max(0,elevation-.24)*1.35+max(0,lens-75)/100+max(0,.21-policy["truck_nominal_px_per_frame"])*2+(.15 if policy["log_scale_rate_per_second"]==0 and opts["prefer_push"] else 0)
-    for pos,aim,roll in candidates:
+    for pos,aim,roll in ([] if focal_region else candidates):
         ident=tuple(np.round(np.r_[pos,aim,roll],4))
         if ident in seen:continue
         seen.add(ident)
@@ -165,7 +166,7 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
             finalists.append(dict(position=pos.tolist(),target=aim.tolist(),lens=float(lens),azimuth_offset=float(seed["azimuth_offset"]),shift_x=float(sx),shift_y=float(sy),roll_deg=float(roll),path=policy,aesthetic=float(a),analytic_focal_ratio=float(m["focal_ratio"])))
         if len(finalists)>=48:break
     print("R13_OPTICAL_SEARCH",len(seen),len(ranked),len(finalists),"best_sample_ratio",best_reject,flush=True)
-    if not finalists:raise RuntimeError("no fresh swept optical candidate")
+    if not finalists and not focal_region:raise RuntimeError("no fresh swept optical candidate")
     def place(c,j):
         p["static_roll_deg"]=c["roll_deg"];spec["camera_path"]=c["path"]
         cam.data.shift_x=c["shift_x"];cam.data.shift_y=c["shift_y"]
@@ -205,11 +206,65 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
         if not single and focal<1.:bad.append((-1,"focal"))
         if mode=="wide" and well!=3:bad.append((-1,"wide_landmark"))
         return dict(bad=bad,well=well,well_coverage=coverage,min_own=minown,min_face=small,head_envelope=(hi-lo).tolist(),min_required_lens=min_lens,max_safe_lens=max_lens,focal_ratio=focal,details=details)
+    # Bounded landmark recovery explores the focal interval, not just its
+    # minimum face-height endpoint. The historical reference is a proposal.
+    # Its original optical shifts and lens are evaluated as a joint tuple.
+    if focal_region:
+        variants=[(0.,1.,0.)]+[(float(y),float(d),float(zoff)) for y in focal_region["yaw_deg"] for d in focal_region["distance_factors"] for zoff in focal_region["elevation_deltas"] if (y,d,zoff)!=(0.,1.,0.)]
+        region_paths=[dict(log_scale_rate_per_second=float(a),truck_nominal_px_per_frame=float(b),direction=int(s)*int(policies[0]["direction"])) for a,b,s in focal_region["motion"]]
+        prior_roll=float(seed.get("roll_deg",0.)); prior_shift=np.array([seed.get("shift_x",0.),seed.get("shift_y",0.)])*shift_gain
+        groups=[]; proposed=0; dedup=set()
+        for yaw,fac,dz in variants:
+            th=math.radians(yaw);rot=np.array(((math.cos(th),-math.sin(th)),(math.sin(th),math.cos(th))))
+            pos=seedpos.copy();pos[:2]=mid[:2]+fac*(rot@(seedpos[:2]-mid[:2]));pos[2]+=dz
+            aim=seedaim.copy();aim[:2]=mid[:2]+rot@(seedaim[:2]-mid[:2])
+            if not sector(pos):continue
+            group=[]
+            for policy in region_paths:
+                solved=solve(pos,aim,prior_roll,policy,range(n),seed["lens"])
+                if solved is None:continue
+                low,m=solved
+                hi=min(220.,low*.95/max(1e-8,float(max(m["hi"]-m["lo"]))))
+                if hi<low:continue
+                # Exact original focal length is attempted first, followed by
+                # the lower endpoint and interior samples of this interval.
+                lenses=list(dict.fromkeys([float(seed["lens"])]+[float(low+(hi-low)*v) for v in focal_region["lens_fractions"]]))
+                for lens in lenses:
+                    m=optical(pos,aim,prior_roll,lens,policy,range(n));proposed+=1
+                    if m is None or m["small"]<min_face or m["fd"]<dot_min or m["focal_ratio"]<1. or (not single and m["ratio"]<.67):continue
+                    lo=.02515-m["lo"];hi2=.97485-m["hi"]
+                    if np.any(lo>hi2):continue
+                    clip=np.clip(prior_shift,lo,hi2)
+                    shifts=[prior_shift,clip,np.array([clip[0],lo[1]]),np.array([clip[0],hi2[1]]),(lo+hi2)/2]
+                    for delta in shifts:
+                        if np.any(delta<lo-1e-9) or np.any(delta>hi2+1e-9):continue
+                        sx,sy=delta/shift_gain
+                        if abs(sx)>.45 or abs(sy)>.65:continue
+                        ident=tuple(np.round(np.r_[pos,aim,prior_roll,lens,sx,sy],6))+(policy["log_scale_rate_per_second"],policy["truck_nominal_px_per_frame"],policy["direction"])
+                        if ident in dedup:continue
+                        dedup.add(ident)
+                        group.append(dict(position=pos.tolist(),target=aim.tolist(),lens=lens,azimuth_offset=float(seed["azimuth_offset"]+yaw),shift_x=float(sx),shift_y=float(sy),roll_deg=prior_roll,path=policy,aesthetic=float(aesthetic(pos,aim,prior_roll,lens,policy)),analytic_focal_ratio=float(m["focal_ratio"])))
+            if group:groups.append(group)
+        # Reserve a substantial budget for the exact R12 position, then
+        # round-robin remaining physical families. Record every tested ray.
+        cap=int(focal_region["max_native_candidates"]);first=min(int(focal_region["reference_budget"]),len(groups[0])) if groups else 0
+        finalists=groups[0][:first] if groups else []
+        rest=[groups[0][first:]]+groups[1:] if groups else []
+        for depth in range(max((len(g) for g in rest),default=0)):
+            for g in rest:
+                if depth<len(g):finalists.append(g[depth])
+                if len(finalists)>=cap:break
+            if len(finalists)>=cap:break
+        print("R13_BOUNDED_FOCAL_REGION",len(variants),proposed,len(dedup),len(finalists),flush=True)
+        if not finalists:raise RuntimeError("bounded focal region has no optical candidates")
     # Search sample rays first, then exact native rays for best fresh candidates.
     samples=sorted(set(coarse+[n//2]));tested=[]
     for c in finalists:
         q=check(c,samples);tested.append((c,q))
-    if repair:
+    if focal_region:
+        archive("bounded_focal_region",tested)
+        print("R13_BOUNDED_FOCAL_RESULTS",len(tested),sum(not q["bad"] for _,q in tested),sum(q["well"]==3 for _,q in tested),sum(not q["bad"] and q["well"]==3 for _,q in tested),flush=True)
+    if repair and not focal_region:
         archive("original_shortlist_replay",tested)
         # The original aesthetic-first cap admits four optical shifts per
         # nearly identical viewpoint. Recover actual line of sight by reserving
