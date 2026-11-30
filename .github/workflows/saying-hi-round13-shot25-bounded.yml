@@ -1,0 +1,138 @@
+name: Round 13 Shot 25 bounded focal region ONLY
+on:
+  push:
+    branches: ['production/saying-hi']
+    paths: ['.github/workflows/saying-hi-round13-shot25-bounded.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  shot25:
+    if: github.ref == 'refs/heads/production/saying-hi'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      R6_KNEE_BLEND: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 12
+      - name: Verify pinned prior repair and bounded region
+        run: |
+          set -euo pipefail
+          python3 -m py_compile scripts/film_camera_swept_fit.py scripts/film_round13_pilot.py
+          git fetch --depth=1 origin 84d5819adfcadbecabdb363234498a0f2896d138
+          PYTHONPATH=scripts python3 - <<'PY'
+          import os,subprocess
+          from pathlib import Path
+          from film_round13_pilot import baseline,config
+          from film_timeline import read
+          p,a=baseline();c=config();b=p["bounded_focal_repair"]
+          f=Path("assets/saying_hi_review/round13_pilot/preflight/repair1/repair_report.json")
+          assert subprocess.check_output(["git","show",b["prior_repair_commit"]+":"+str(f)])==f.read_bytes()
+          q=read(f);assert q["aggregate_pass"] and not q["targeted_repair_pass"] and q["well_count"]==8
+          assert q["failed"]=={"sh25-1677":"no fresh native selection"}
+          assert len(q["selections"])==11 and all(q["gates"].values())
+          assert b["key"]=="sh25-1677"
+          with open(os.environ["GITHUB_ENV"],"a") as f:
+              f.write("MAP_URL="+c["map"]["url"]+"\nMAP_BLOB="+c["map"]["git_blob"]+"\n")
+          PY
+      - name: Install EEVEE and pinned scenery
+        run: |
+          set -euo pipefail
+          for f in /etc/apt/sources.list.d/*; do
+            if [ -f "$f" ] && grep -q "packages.microsoft.com" "$f"; then sudo mv "$f" "$f.disabled"; fi
+          done
+          sudo apt-get update -o Acquire::Retries=3
+          for attempt in 1 2 3 4; do
+            if sudo apt-get -o Acquire::Retries=5 install -y --no-install-recommends blender ffmpeg python3-pil python3-numpy fonts-dejavu-core libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri libgbm1; then break; fi
+            test "$attempt" -lt 4
+            sleep 10
+            sudo apt-get update -o Acquire::Retries=5
+          done
+          /usr/bin/python3 scripts/r6_faces.py --output assets/r6_faces
+          /usr/bin/python3 scripts/library_character_assets.py
+          curl --fail --location --retry 3 --max-time 180 "$MAP_URL" -o /tmp/film-map.gltf
+          test "$(git hash-object /tmp/film-map.gltf)" = "$MAP_BLOB"
+      - name: Bounded reference camera focal interval and optical shift search
+        id: search
+        timeout-minutes: 43
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/r13-shot25
+          set +e
+          PYTHONPATH=scripts python3 - <<'PY'
+          from pathlib import Path
+          from film_round13_pilot import preflight
+          preflight("sh25-1677",Path("/tmp/r13-shot25"),repair=True,bounded=True)
+          PY
+          rc=$?
+          set -e
+          echo "$rc" >/tmp/r13-shot25/search_exit_code
+      - name: Reassess all unchanged aggregate gates and record exact bounded result
+        if: always() && steps.search.outcome != 'skipped'
+        run: |
+          set -euo pipefail
+          PYTHONPATH=scripts python3 - <<'PY'
+          import collections,os,json,shutil
+          from pathlib import Path
+          from film_round13_pilot import baseline,config
+          from film_timeline import read,write,sha
+          from film_composition_preflight import motion_lock
+          from film_interaction_preflight_v19 import assess,gate
+          from PIL import Image
+          root=Path("assets/saying_hi_review/round13_pilot/preflight")
+          old=read(root/"repair1/repair_report.json")
+          d=root/"shot25_bounded";shutil.copytree("/tmp/r13-shot25",d,dirs_exist_ok=True)
+          p,a=baseline();c=config();qs=old["selections"]
+          selected=next(q for q in qs if q["key"]=="sh25-1677")
+          restored=False;measured=None
+          if (d/"selection.json").exists():
+              measured=read(d/"selection.json");m=read(d/"manifest.json");v=assess(m,m["task"])
+              assert all(measured[k]==v[k] for k in v)
+              assert len(measured["still_sha256"])==3 and all(sha(d/n)==h and Image.open(d/n).size==(540,960) for n,h in measured["still_sha256"].items())
+              restored=measured["pass"] and measured["landmark_recognition_proxy_pass"]
+              if restored:qs=[measured if q["key"]=="sh25-1677" else q for q in qs]
+          counts=collections.defaultdict(collections.Counter);blockers=collections.Counter()
+          details=d/"native_finalists.jsonl"
+          if details.exists():
+              for line in details.open():
+                  x=json.loads(line);m=x["measurements"];q=counts[x["phase"]]
+                  q["tested"]+=1;q["non_landmark_pass"]+=int(not m["bad"]);q["well_3"]+=int(m["well"]==3);q["joint_sample_pass"]+=int(not m["bad"] and m["well"]==3)
+                  for detail in m["details"]:
+                      for b in detail["external"]["blockers"]:blockers[(detail["actor"],b)]+=1
+          g=gate(qs,motion_lock(c,read("stories/saying_hi_round10_pilot.json")));g["all_individual_pass"]=len(qs)==11 and all(q["pass"] for q in qs)
+          report={"run_id":os.environ["GITHUB_RUN_ID"],"source_commit":os.environ["GITHUB_SHA"],"pinned_prior":p["bounded_focal_repair"]["prior_repair_commit"],"bounded_region":p["bounded_focal_repair"]["region"],"search_exit_code":int((d/"search_exit_code").read_text()) if (d/"search_exit_code").exists() else None,"individual_landmark_repair_pass":bool(restored),"counts":{k:dict(v) for k,v in counts.items()},"external_blockers":[{"actor":k,"object":b,"observations":v} for (k,b),v in blockers.most_common()],"measured_new_selection":measured,"preserved_shot25":selected,"aggregate_pass":all(g.values()),"gates":g,"well_count":sum(q["landmark_recognition_proxy_pass"] for q in qs),"locked_other_ten":[q["key"] for q in qs if q["key"]!="sh25-1677"],"pilot_launched":False}
+          write(d/"bounded_report.json",report)
+          (d/"SHA256SUMS").write_text("".join(sha(f)+"  "+str(f)+"\n" for f in sorted(d.rglob("*")) if f.is_file() and f.name!="SHA256SUMS"))
+          print("R13_SHOT25_BOUNDED",restored,dict(counts),g,flush=True)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r13-shot25-bounded
+          path: assets/saying_hi_review/round13_pilot/preflight/shot25_bounded/
+      - name: Publish bounded evidence without dispatching pilot
+        if: always()
+        run: |
+          set -euo pipefail
+          OUT=assets/saying_hi_review/round13_pilot/preflight/shot25_bounded
+          test -f "$OUT/bounded_report.json"
+          sha256sum -c "$OUT/SHA256SUMS" >/tmp/verified
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$OUT"
+          git commit -m "Publish bounded Shot 25 focal-region evidence $GITHUB_RUN_ID"
+          git fetch origin production/saying-hi
+          git rebase origin/production/saying-hi
+          git push origin HEAD:refs/heads/production/saying-hi
+      - name: Report bounded repair verdict
+        run: |
+          python3 - <<'PY'
+          import json
+          q=json.load(open("assets/saying_hi_review/round13_pilot/preflight/shot25_bounded/bounded_report.json"))
+          assert q["aggregate_pass"]
+          assert q["individual_landmark_repair_pass"],"Bounded landmark repair failed; original aggregate gates remain passing; no pilot dispatched"
+          PY
