@@ -1,6 +1,29 @@
 """Opt-in camera trajectories. No character or story identifiers."""
 import math
 
+def motion_seconds(index,n,policy):
+    """Shared chunk-stable integrated velocity law; quiet windows are authored, not inferred from output pixels."""
+    if n<=1:return 0.
+    u=index/(n-1);window=policy.get("restraint")
+    if window is None:return (index-(n-1)/2)/30
+    a,b,c,d=map(float,window)
+    if not 0<=a<b<c<d<=1:raise ValueError("invalid restraint window")
+    def integral(x):
+        if x<=a:return x
+        if x<b:
+            v=(x-a)/(b-a);return a+(b-a)*(v-v**3+.5*v**4)
+        base=a+.5*(b-a)
+        if x<=c:return base
+        if x<d:
+            v=(x-c)/(d-c);return base+(d-c)*(v**3-.5*v**4)
+        return base+.5*(d-c)+(x-d)
+    return (integral(u)-integral(.5))*(n-1)/30
+
+def active_interval(index,n,policy):
+    """Pair index is its ending frame; active excludes both smooth ramps and hold."""
+    w=policy.get("restraint")
+    return w is None or (index/(n-1)<=w[0] or (index-1)/(n-1)>=w[3])
+
 def camera_path(position,target,lens,sensor_width,index,n,policy):
     """Absolute trajectory centered on the fitted pose; stable across chunks.
     World-space dolly + truck, not artificial image jitter. The caller must
@@ -9,7 +32,7 @@ def camera_path(position,target,lens,sensor_width,index,n,policy):
     """
     from mathutils import Vector
     if n<1 or not 0<=index<n:raise ValueError("invalid camera sample")
-    seconds=(index-(n-1)/2)/30
+    seconds=motion_seconds(index,n,policy)
     axis=(position-target).normalized()
     lateral=Vector((-axis.y,axis.x,0)).normalized()
     distance=(position-target).length
