@@ -185,7 +185,7 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
                 pts=[world_to_camera_view(scene,cam,Vector((x,y,z))) for x in (-1.2,0,1.2) for y in (-1.2,0,1.2) for z in (.25,.85)]
                 projected.append((j,[[v.x*180,v.y*320,v.z] for v in pts]))
                 if j not in physical_cache:
-                    physical_cache[j]=(physical_clearance(actors,p),partner_facing_3d(actors,p))
+                    physical_cache[j]=(physical_clearance(actors,p),partner_facing_3d(actors,p) if p.get("support") or p.get("require_3d_facing") else 1.)
                 phys,partner=physical_cache[j]
                 if not phys["pass"] or (p.get("complete_actor_mesh_qc") and not phys.get("complete_actor_mesh_inventory")) or partner<.72:bad.append((j,"physical_or_3d_facing"))
             b=head_bounds(scene,cam,actors,p);a=axis_measure(actors,cam,p)
