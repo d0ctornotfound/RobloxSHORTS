@@ -10,7 +10,10 @@ CONFIG=Path("stories/saying_hi_round12_pilot.json")
 
 def main():
     a=read(ROOT/"native_authorization.json")
-    assert a["pilot_only"] is True and a["visual_review_pass"] is True and a["reviewed_stills"]==33
+    assert a["pilot_only"] is True and a["reviewed_stills"]==33
+    # The user explicitly authorized the review pilot upon 11/11 numeric
+    # passes. This is not final semantic visual approval.
+    assert a["visual_review_pass"] is True or (a.get("numeric_gate_review_pilot_authorized") is True and a.get("final_visual_approval") is False and a.get("full_film_render_authorized") is False)
     iteration=int(a["iteration"]);assert iteration>=7
     path=ROOT/"preflight"/f"iteration{iteration}"
     report=path/"composition_preflight.json";matrix=path/"matrix.json"
