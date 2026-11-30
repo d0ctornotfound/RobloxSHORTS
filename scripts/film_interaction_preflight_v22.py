@@ -944,7 +944,7 @@ def main():
         report=read(proof/"composition_preflight.json")
         audit=read(proof/"independent_archive_audit.json")
         assert report.get("pass") is False, "Iteration 21 passed; stop for visual approval"
-        assert audit.get("iteration")==21 and audit.get("run_id")==46302579113
+        assert audit.get("iteration")==21 and audit.get("run_id")==46306188908
         assert audit.get("all_archive_tree_exact_match") and audit.get("all_archive_files_verified",0)>0
         assert audit.get("numeric_gate_pass")==report.get("pass")
         # Exercise the actual candidate generator with committed predecessor
