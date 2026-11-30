@@ -1,0 +1,124 @@
+name: Round 13 targeted OTS and landmark repair ONLY
+on:
+  push:
+    branches: ['production/saying-hi']
+    paths: ['.github/workflows/saying-hi-round13-targeted-repair.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  plan:
+    if: github.ref == 'refs/heads/production/saying-hi'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      targets: ${{ steps.plan.outputs.targets }}
+      map_url: ${{ steps.plan.outputs.map_url }}
+      map_blob: ${{ steps.plan.outputs.map_blob }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        run: |
+          set -euo pipefail
+          python3 -m py_compile scripts/film_camera_swept_fit.py scripts/film_round13_pilot.py scripts/film_round13_targeted_repair.py
+          PYTHONPATH=scripts python3 - <<'PY'
+          import json,os
+          from film_round13_pilot import baseline,config
+          p,a=baseline();c=config()
+          keys=p["targeted_repair"]["targets"]
+          assert len(keys)==4 and not p["targeted_repair"]["native_pilot_authorized_by_this_workflow"]
+          with open(os.environ["GITHUB_OUTPUT"],"a") as f:
+              for k,v in (("targets",json.dumps({"include":[{"key":k} for k in keys]},separators=(",",":"))),("map_url",c["map"]["url"]),("map_blob",c["map"]["git_blob"])):
+                  f.write(k+"="+v+"\n")
+          PY
+  targeted:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.plan.outputs.targets) }}
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      R6_KNEE_BLEND: '1'
+      MAP_URL: ${{ needs.plan.outputs.map_url }}
+      MAP_BLOB: ${{ needs.plan.outputs.map_blob }}
+      KEY: ${{ matrix.key }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install EEVEE and pinned scenery
+        run: |
+          set -euo pipefail
+          for f in /etc/apt/sources.list.d/*; do
+            if [ -f "$f" ] && grep -q "packages.microsoft.com" "$f"; then sudo mv "$f" "$f.disabled"; fi
+          done
+          sudo apt-get update -o Acquire::Retries=3
+          for attempt in 1 2 3 4; do
+            if sudo apt-get -o Acquire::Retries=5 install -y --no-install-recommends blender ffmpeg python3-pil python3-numpy fonts-dejavu-core libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri libgbm1; then break; fi
+            test "$attempt" -lt 4
+            sleep 10
+            sudo apt-get update -o Acquire::Retries=5
+          done
+          /usr/bin/python3 scripts/r6_faces.py --output assets/r6_faces
+          /usr/bin/python3 scripts/library_character_assets.py
+          curl --fail --location --retry 3 --max-time 180 "$MAP_URL" -o /tmp/film-map.gltf
+          test "$(git hash-object /tmp/film-map.gltf)" = "$MAP_BLOB"
+      - name: Replay original finalists with named blockers and search corrected geometry
+        timeout-minutes: 43
+        run: |
+          set -euo pipefail
+          python3 scripts/film_round13_targeted_repair.py one --key "$KEY" --output /tmp/r13-target
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r13-target-${{ matrix.key }}
+          path: /tmp/r13-target/
+          if-no-files-found: warn
+  assess-publish:
+    needs: [plan, targeted]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 12
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: r13-target-*
+          path: /tmp/r13-targets
+      - name: Verify pinned previous report and merge only fresh passing targeted selections
+        run: |
+          set -euo pipefail
+          git fetch --depth=1 origin 5130362488cbb526be61dea4eebd1c03c516e742
+          mkdir -p /tmp/r13-targets
+          python3 scripts/film_round13_targeted_repair.py merge --inputs /tmp/r13-targets
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r13-targeted-repair-evidence
+          path: assets/saying_hi_review/round13_pilot/preflight/repair1/
+      - name: Publish exact diagnostic and repair evidence; no pilot dispatch
+        run: |
+          set -euo pipefail
+          OUT=assets/saying_hi_review/round13_pilot/preflight/repair1
+          test -f "$OUT/repair_report.json"
+          sha256sum -c "$OUT/SHA256SUMS" >/tmp/verified
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$OUT"
+          git commit -m "Publish Round 13 targeted preflight diagnostic and repair $GITHUB_RUN_ID"
+          git fetch origin production/saying-hi
+          git rebase origin/production/saying-hi
+          git push origin HEAD:refs/heads/production/saying-hi
+      - name: Report strict acceptance status
+        run: |
+          python3 - <<'PY'
+          import json
+          q=json.load(open("assets/saying_hi_review/round13_pilot/preflight/repair1/repair_report.json"))
+          print(q["gates"],q["failed"],flush=True)
+          assert q["targeted_repair_pass"],"Targeted repair incomplete; no pilot authorized"
+          PY
