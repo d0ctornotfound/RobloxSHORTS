@@ -859,6 +859,13 @@ def fit_sequence_v7(scene,cam,actors,spec,frame,sample_pose,n):
     # The static camera search is refined around the measured failed azimuth,
     # never by changing motion keys or widening the permitted axis sector.
     opts=p.get("static_fit_options",{})
+    # Search-only diagnostic option: the existing strict aggregate well
+    # gate and per-shot native rays are unchanged. A partial well bounding
+    # box must not reject otherwise valid open-two camera proposals.
+    partial_landmark_search=bool(opts.get("partial_landmark_search",False))
+    if partial_landmark_search:
+        assert mode=="open_two" and {h,l}=={"narrator","ivy"}
+    search_counts={"focal_interval":0,"well_projection_incomplete":0,"lens_reject":0,"shift_reject":0,"admitted":0}
     if opts.get("orthogonal_axis"):
         perp=np.asarray((axis[1],-axis[0],0.))
         if perp@radial<0:perp=-perp
@@ -910,15 +917,23 @@ def fit_sequence_v7(scene,cam,actors,spec,frame,sample_pose,n):
                                 if exact_finalists:
                                     best_readable_proof={"offset_deg":off,"distance":dist,"elevation":elev,"roll_deg":roll_deg,"position":list(map(float,pos)),"target":list(map(float,target)),"max_head_safe_lens":float(maxlens),"min_face_scale_lens":float(minlens),"limiting_axis":"horizontal" if ub[1]-ub[0]>=ub[3]-ub[2] else "vertical","union_width_at_min_face_lens":float((ub[1]-ub[0])*minlens),"union_height_at_min_face_lens":float((ub[3]-ub[2])*minlens),"min_camera_face_dot":float(min_dot),"per_actor_min_face_height_at_min_lens":{k:float(min(v)*minlens) for k,v in unit.items()}}
                         if maxlens/minlens<1.0:continue
+                        search_counts["focal_interval"]+=1
                         wv=view(wp,pos,right,up,forward);ov=view(op,pos,right,up,forward)
-                        if wv is None or ov is None:continue
+                        if wv is None or ov is None:
+                            search_counts["well_projection_incomplete"]+=1
+                            if not partial_landmark_search:continue
+                            # Conservative zero bounding-box credit for
+                            # an incomplete projection. Native landmark_screen
+                            # still measures real visible feature rays below.
                         for want in ((.244,.250,.265,.285) if single else (.1808,.182,.185,.191,.200)):
                             lens=want/denom
-                            if not 12<=lens<=220 or lens>maxlens*1.025:continue
+                            if not 12<=lens<=220 or lens>maxlens*1.025:
+                                search_counts["lens_reject"]+=1;continue
                             for cy in opts.get("head_center_y",(.42,.52,.62,.70)):
                                 ub=bounds(union,lens)
                                 sx=(ub[0]+ub[1])/2-.5;sy=((ub[2]+ub[3])/2-cy)/aspect
-                                if abs(sx)>.45 or abs(sy)>.65:continue
+                                if abs(sx)>.45 or abs(sy)>.65:
+                                    search_counts["shift_reject"]+=1;continue
                                 shift=np.asarray((sx,sx,sy*aspect,sy*aspect))
                                 hb={k:bounds(hv[k],lens)-shift for k in required}
                                 hs=sum(crop(b) for b in hb.values())
@@ -931,7 +946,7 @@ def fit_sequence_v7(scene,cam,actors,spec,frame,sample_pose,n):
                                     oh= bounds(hv[other],lens)-shift;other_pen=area(oh)/max(1e-8,(oh[1]-oh[0])*(oh[3]-oh[2]))
                                 if not single:
                                     a,z=hb[h],hb[l];other_pen=max(0,min(a[1],z[1])-max(a[0],z[0]))*max(0,min(a[3],z[3])-max(a[2],z[2]))
-                                w=bounds(wv,lens)-shift;o=bounds(ov,lens)-shift
+                                w=bounds(wv,lens)-shift if wv is not None else np.zeros(4);o=bounds(ov,lens)-shift if ov is not None else np.zeros(4)
                                 well_def=max(0,.20-area(w))+max(0,.05-area(o))
                                 # A central opening can be above or below the heads; prefer its
                                 # visible region rather than camera elevation for its own sake.
@@ -939,7 +954,7 @@ def fit_sequence_v7(scene,cam,actors,spec,frame,sample_pose,n):
                                 facing=max(0,(.42 if single or mode.startswith("ots") else .15)-min_dot)
                                 score=6000*hs+3000*fs+2500*ad+500*scale_def+850*other_pen+2800*facing+1200*well_def+15*abs(sx)+6*abs(sy)+(0.45*abs(roll_deg) if dynamic_roll else 0.)
                                 candidate=(score,tuple(pos),tuple(target),float(lens),off,elev,dist,float(sx),float(sy),cy,float(roll_deg))
-                                candidates.append(candidate)
+                                candidates.append(candidate);search_counts["admitted"]+=1
                                 # Reserve distinct high-slack optical families independently
                                 # of the landmark-weighted shortlist. A theoretical global
                                 # feasible ratio is not enough if that camera is never tested.
@@ -948,6 +963,9 @@ def fit_sequence_v7(scene,cam,actors,spec,frame,sample_pose,n):
                                     if family not in focal_seen:
                                         focal_seen.add(family)
                                         focal_frontier.append((maxlens/minlens,hs,fs,candidate))
+    if partial_landmark_search:
+        import json
+        print("R12_PROPOSAL_FILTER_COUNTS "+json.dumps(search_counts),flush=True)
     if not candidates or (not single and best_readable_feas<1.0):
         import json
         proof={"max_ratio":best_feas,"readable_ratio":best_readable_feas,"required_readable_ratio":1.0}
