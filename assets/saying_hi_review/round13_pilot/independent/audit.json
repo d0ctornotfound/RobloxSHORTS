@@ -1,0 +1,62 @@
+{
+  "evidence_commit": "c4dc074d2f6b979ccf8c6c54fe95808f00a3508f",
+  "run_id": "46532674979",
+  "sha256": "2ee5fbbd61eae359544a87b72e4a38ee17b09ae01044f17497c1ff3f148852b3",
+  "frames": 479,
+  "duration_s": 15.966666666666667,
+  "qc_sha256": "8c2d53fb6036973e62d5fdcba8c53b6108e6a98bfcce2cbb885e02d25943dda0",
+  "numerical_pass": false,
+  "decoded": true,
+  "visual_review_required": true,
+  "recomputed_decoded_motion": {
+    "resolution": [
+      180,
+      320
+    ],
+    "grayscale": "ffmpeg area scale, gray",
+    "cuts_excluded": true,
+    "within_shot_pairs": 468,
+    "mean_frame_difference": 2.201459112203019,
+    "near_still_threshold": 0.5,
+    "near_still_fraction": 0.0,
+    "global_phase_correlation_shift_median_px": 0.0826251418826509,
+    "global_shift_gt_1px_fraction": 0.004273504273504274,
+    "frame_difference_target_pass": false,
+    "camera_shift_target_pass": false,
+    "global_shift_gt_1px_target_pass": true,
+    "near_still_target_pass": false,
+    "expected_cut_indices": [
+      48,
+      68,
+      136,
+      198,
+      274,
+      325,
+      369,
+      397,
+      424,
+      451
+    ],
+    "largest_pixel_changes_indices": [
+      48,
+      68,
+      136,
+      198,
+      274,
+      325,
+      369,
+      397,
+      424,
+      451
+    ],
+    "cut_match_count": 10,
+    "limitation": "Global phase correlation is a camera-shift proxy contaminated by moving foreground; actor contrast uses evaluated world-space landmarks independent of camera."
+  },
+  "native_source_hash_count": 479,
+  "distinct_native_frame_names": 479,
+  "duplicate_source_pixel_hashes": 0,
+  "all_frame_physical_clearance": true,
+  "temporary_narration_audio_present": true,
+  "full_film_render_authorized": false,
+  "independent_native_release_pass": false
+}
