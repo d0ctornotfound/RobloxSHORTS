@@ -52,7 +52,7 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
     seedpos=np.array(seed["position"]); seedaim=np.array(seed["target"])
     def path(pos,aim,lens,j,policy):
         # Same physical law as film_camera_motion.camera_path.
-        t=(j-(n-1)/2)/30; d=pos-aim; dist=np.linalg.norm(d); lat=unit(np.cross(z,d))
+        t=motion_seconds(j,n,policy); d=pos-aim; dist=np.linalg.norm(d); lat=unit(np.cross(z,d))
         delta=lat*float(policy["direction"])*float(policy["truck_nominal_px_per_frame"])*30*t*dist*float(cam.data.sensor_width)/lens/180
         return aim+unit(d)*dist*math.exp(-float(policy["log_scale_rate_per_second"])*t)+delta,aim+delta
     def optical(pos,aim,roll,lens,policy,indices):
@@ -85,6 +85,8 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
     policies=opts["motion_candidates"]
     repair=bool(opts.get("targeted_repair")); require_well=bool(opts.get("require_landmark"))
     focal_region=opts.get("bounded_focal_region")
+    calibrated=opts.get("calibrated_motion")
+    from film_camera_motion import motion_seconds,active_interval
     evidence=Path(os.environ["R13_CAMERA_DIAGNOSTICS"]) if os.environ.get("R13_CAMERA_DIAGNOSTICS") else None
     def archive(phase,records):
         if evidence is None:return
@@ -133,7 +135,7 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
         elevation=abs(float(pos[2]-aim0[2]))/max(.1,np.linalg.norm(pos[:2]-aim0[:2]))
         # Soft priorities only, never substitutes for native gates.
         return abs(roll)*.023+max(0,elevation-.24)*1.35+max(0,lens-75)/100+max(0,.21-policy["truck_nominal_px_per_frame"])*2+(.15 if policy["log_scale_rate_per_second"]==0 and opts["prefer_push"] else 0)
-    for pos,aim,roll in ([] if focal_region else candidates):
+    for pos,aim,roll in ([] if focal_region or calibrated else candidates):
         ident=tuple(np.round(np.r_[pos,aim,roll],4))
         if ident in seen:continue
         seen.add(ident)
@@ -166,16 +168,26 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
             finalists.append(dict(position=pos.tolist(),target=aim.tolist(),lens=float(lens),azimuth_offset=float(seed["azimuth_offset"]),shift_x=float(sx),shift_y=float(sy),roll_deg=float(roll),path=policy,aesthetic=float(a),analytic_focal_ratio=float(m["focal_ratio"])))
         if len(finalists)>=48:break
     print("R13_OPTICAL_SEARCH",len(seen),len(ranked),len(finalists),"best_sample_ratio",best_reject,flush=True)
-    if not finalists and not focal_region:raise RuntimeError("no fresh swept optical candidate")
+    if not finalists and not focal_region and not calibrated:raise RuntimeError("no fresh swept optical candidate")
     def place(c,j):
         p["static_roll_deg"]=c["roll_deg"];spec["camera_path"]=c["path"]
         cam.data.shift_x=c["shift_x"];cam.data.shift_y=c["shift_y"]
         state=dict(position=Vector(c["position"]),target=Vector(c["target"]),lens=c["lens"],selected_angle=c["azimuth_offset"],probes=[])
         camera_calibrated(scene,cam,actors,spec,frame,state,j,n)
+    physical_cache={}
     def check(c,indices):
-        lo=np.full(2,np.inf);hi=np.full(2,-np.inf);small=1.;well=0;coverage=0.;minown=1.;bad=[];details=[]
+        lo=np.full(2,np.inf);hi=np.full(2,-np.inf);small=1.;well=0;coverage=0.;minown=1.;bad=[];details=[];projected=[]
         for j in indices:
             sample_pose(j);place(c,j)
+            if calibrated:
+                from bpy_extras.object_utils import world_to_camera_view
+                from film_interaction import physical_clearance,partner_facing_3d
+                pts=[world_to_camera_view(scene,cam,Vector((x,y,z))) for x in (-1.2,0,1.2) for y in (-1.2,0,1.2) for z in (.25,.85)]
+                projected.append((j,[[v.x*180,v.y*320,v.z] for v in pts]))
+                if j not in physical_cache:
+                    physical_cache[j]=(physical_clearance(actors,p),partner_facing_3d(actors,p))
+                phys,partner=physical_cache[j]
+                if not phys["pass"] or (p.get("complete_actor_mesh_qc") and not phys.get("complete_actor_mesh_inventory")) or partner<.72:bad.append((j,"physical_or_3d_facing"))
             b=head_bounds(scene,cam,actors,p);a=axis_measure(actors,cam,p)
             if not a["pass"] or not sector(np.asarray(cam.location)):bad.append((j,"axis"))
             if not all(b[k]["safe"] for k in required):bad.append((j,"head"))
@@ -203,9 +215,54 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
                 lm=landmark_screen(scene,cam,p);well+=int(lm["pass"]);coverage+=lm["coverage"]
         max_lens=c["lens"]*.95/max(1e-8,float(max(hi-lo)));min_lens=c["lens"]*min_face/max(1e-8,small)
         focal=max_lens/min_lens
-        if not single and focal<1.:bad.append((-1,"focal"))
+        if (not single or calibrated) and focal<1.:bad.append((-1,"focal"))
+        if calibrated and max(hi-lo)>.95:bad.append((-1,"head_envelope"))
+        if calibrated:
+            from film_motion_calibration import projected_summary
+            projection=projected_summary(projected,n,c["path"])
+        else:projection=None
         if mode=="wide" and well!=3:bad.append((-1,"wide_landmark"))
-        return dict(bad=bad,well=well,well_coverage=coverage,min_own=minown,min_face=small,head_envelope=(hi-lo).tolist(),min_required_lens=min_lens,max_safe_lens=max_lens,focal_ratio=focal,details=details)
+        return dict(bad=bad,well=well,well_coverage=coverage,min_own=minown,min_face=small,head_envelope=(hi-lo).tolist(),min_required_lens=min_lens,max_safe_lens=max_lens,focal_ratio=focal,details=details,**({"projected_motion":projection} if calibrated else {}))
+    if calibrated:
+        # Exactly one declared amplitude pair per job. Preserve central
+        # geometry and roll; sample the existing and fresh safe focal interval.
+        from film_motion_calibration import projected_rank
+        policy=policies[0];assert len(policies)==1 and policy.get("restraint")
+        prior_roll=float(seed.get("roll_deg",0.))
+        prior_shift=np.array([seed.get("shift_x",0.),seed.get("shift_y",0.)])*shift_gain
+        solved=solve(seedpos,seedaim,prior_roll,policy,range(n),seed["lens"])
+        candidates2=[];seen2=set()
+        if solved:
+            low,m=solved
+            hi=min(220.,low*.95/max(1e-8,float(max(m["hi"]-m["lo"]))))
+            if hi>=low:
+                lenses=[float(seed["lens"]),low,(low+hi)/2,low+.8*(hi-low)]
+                for lens in lenses:
+                    m=optical(seedpos,seedaim,prior_roll,lens,policy,range(n))
+                    if m is None or m["small"]<min_face or m["fd"]<dot_min or m["focal_ratio"]<1 or (not single and m["ratio"]<.67):continue
+                    lo=.02515-m["lo"];hi2=.97485-m["hi"]
+                    if np.any(lo>hi2):continue
+                    for delta in (np.clip(prior_shift,lo,hi2),(lo+hi2)/2):
+                        sx,sy=delta/shift_gain
+                        if abs(sx)>.45 or abs(sy)>.65:continue
+                        ident=tuple(round(float(x),6) for x in (lens,sx,sy))
+                        if ident in seen2:continue
+                        seen2.add(ident)
+                        candidates2.append(dict(position=seedpos.tolist(),target=seedaim.tolist(),lens=float(lens),azimuth_offset=float(seed["azimuth_offset"]),shift_x=float(sx),shift_y=float(sy),roll_deg=prior_roll,path=policy,analytic_focal_ratio=float(m["focal_ratio"])))
+        exacts=[]
+        for candidate in candidates2:
+            q=check(candidate,range(n));exacts.append((candidate,q))
+            archive("calibrated_all_frame_geometry",[(candidate,q)])
+        # Strict geometry and landmark screen acceptance precede motion ranking.
+        good2=[(c,q) for c,q in exacts if not q["bad"] and q["well"]==3 and q["projected_motion"]["active_median_px"] is not None]
+        print("CALIBRATED_MOTION_CANDIDATES",len(candidates2),len(good2),flush=True)
+        if not good2:raise RuntimeError("no fresh calibrated candidate passes exact geometry and landmark screen gates")
+        chosen,exact=min(good2,key=lambda cq:projected_rank(cq[1]["projected_motion"],calibrated["active_projected_band"]))
+        exact.pop("details",None)
+        place(chosen,0);sample_pose(0)
+        fit=dict(chosen);fit.pop("path")
+        fit.update(geometric_feasibility_max_lens_ratio=exact["focal_ratio"],readable_feasibility_max_lens_ratio=exact["focal_ratio"],sequence_samples=list(range(n)),sequence_fit_proof=exact,round13_candidate_count=len(candidates2),round13_focal_certificate="exact native calibrated swept bounds at fixed physical trajectory, re-centered focal interval")
+        return fit
     # Bounded landmark recovery explores the focal interval, not just its
     # minimum face-height endpoint. The historical reference is a proposal.
     # Its original optical shifts and lens are evaluated as a joint tuple.
