@@ -99,5 +99,66 @@
     ],
     "native_pilot_authorized_by_this_workflow": false,
     "note": "Two missing OTS selections plus two proven landmark regressions. Preserve all other Round 13 selections. Fresh all-frame validation; no inherited focal certificate or geometry fallback."
+  },
+  "bounded_focal_repair": {
+    "key": "sh25-1677",
+    "reference_round12_commit": "928dd17b756321135e9acf790415bb6a849d38b1",
+    "prior_repair_commit": "84d5819adfcadbecabdb363234498a0f2896d138",
+    "prior_repair_run": 46520811585,
+    "region": {
+      "yaw_deg": [
+        0,
+        -3,
+        3,
+        -8,
+        8
+      ],
+      "distance_factors": [
+        1,
+        1.2,
+        1.35
+      ],
+      "elevation_deltas": [
+        0,
+        0.35,
+        0.55
+      ],
+      "motion": [
+        [
+          0,
+          0.25,
+          1
+        ],
+        [
+          0,
+          0.12,
+          1
+        ],
+        [
+          0,
+          0.38,
+          1
+        ],
+        [
+          0.025,
+          0.25,
+          1
+        ],
+        [
+          0,
+          0.25,
+          -1
+        ]
+      ],
+      "lens_fractions": [
+        0,
+        0.3,
+        0.6,
+        0.9
+      ],
+      "max_native_candidates": 192,
+      "reference_budget": 48
+    },
+    "note": "One bounded untried joint focal/shift region around prior positive landmark reference, not an original composition requirement. Ten other selections locked. No automatic pilot."
   }
 }
