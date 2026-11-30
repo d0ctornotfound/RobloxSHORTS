@@ -175,6 +175,10 @@ def orbit_pair(seed,params,camera):
     p.update(marks=marks,root_yaws=yaws,interaction_axis=list(new_axis),camera_axis=[*new_camera,0.])
     if p.get("support") and p["support"].get("actor") in marks:
         p["support"]["position"]=marks[p["support"]["actor"]][:2]
+        # Invalidate any inherited support certificate after moving the actor;
+        # the fresh all-frame mesh preflight must recompute it from geometry.
+        for k in ("swept_sole_support","sole_margin","swept_sole_samples","swept_sole_bounds"):
+            p["support"].pop(k,None)
     p.pop("locked_camera",None)
     p.update(staging_version=23,fit_version=7,complete_actor_mesh_qc=True,sequence_fit=True,
              exact_finalist_fit=True,swept_optics_fit=True,optical_seed_camera=copy.deepcopy(camera))
