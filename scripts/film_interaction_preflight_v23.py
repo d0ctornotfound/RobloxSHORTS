@@ -119,7 +119,7 @@ def candidates(t):
     # new native renders and the exact unmodified v22 gate.
     rendered=[q for q in latest["trials"] if q.get("task") and q.get("physical_clearance_all_frames") and q.get("axis_pass") and q.get("camera_axis_pass") and q.get("camera_fit")]
     rendered.sort(key=lambda q:(not q["landmark_recognition_proxy_pass"],not q["full_head_safe"],-q.get("readable_focal_feasibility_ratio",0.)))
-    families=set()
+    families=set();rendered_stages=set()
     for q in rendered:
         p=q["task"]["stage"]["behaviour"]["composition"];sig=json.dumps([p["marks"],p["root_yaws"],q["camera_fit"]["position"]],sort_keys=True)
         if sig in families:continue
@@ -127,6 +127,27 @@ def candidates(t):
         u=optical_refit(q["task"],q["camera_fit"],q["mode"])
         u["stage"]["behaviour"]["composition"]["v23_rendered_seed"]={"source_iteration":22,"source_trial":q["trial"]}
         if propose(u):yield u
+        # A well-positive native candidate just outside full-head safety
+        # needs a new geometry search, not an unchanged focal recenter.
+        # In particular v22 sh24 trials 11/12 share one near-feasible stage.
+        stage_sig=json.dumps([p["marks"],p["root_yaws"],p.get("support")],sort_keys=True)
+        if (not q["full_head_safe"] and q["landmark_recognition_proxy_pass"]
+            and not q["mode"].endswith("single") and stage_sig not in rendered_stages
+            and len(rendered_stages)<2):
+            rendered_stages.add(stage_sig)
+            hd,ld=opening_angles(p);side=p.get("static_fit_options",{}).get("camera_side",1)
+            clamp=lambda x:max(-19.8,min(19.8,x))
+            for ds,dh,dl,ah,al in ((-.005,0.,0.,0.,0.),(-.012,0.,0.,0.,0.),
+                (-.02,0.,0.,side*.5,side*.5),(0.,0.,-.015,side*.5,0.),
+                (0.,0.,.015,0.,side*.5),(-.01,.02,0.,side*.5,side*.5),
+                (0.,0.,0.,side*1.,side*1.),(0.,0.,0.,-side*.5,-side*.5)):
+                v=base.refine_stage(t,q["task"],ds,dh,dl,(clamp(hd+ah),clamp(ld+al)),[0,-6,6,-12,12,-18,18])
+                if v is None:continue
+                pp=v["stage"]["behaviour"]["composition"]
+                if pp.get("support"):pp["support"].update(evaluated_sole_support=True,swept_sole_support=True,sole_margin=.10)
+                v=optical_refit(v,q["camera_fit"],q["mode"])
+                v["stage"]["behaviour"]["composition"]["v23_native_boundary"]={"source_iteration":22,"source_trial":q["trial"],"variant":[ds,dh,dl,ah,al]}
+                if propose(v):yield v
         if len(families)>=4:break
     frontier=[q for q in latest["trials"] if q.get("rejected_task") and (q.get("focal_precheck") or {}).get("best_readable_camera")]
     frontier.sort(key=lambda q:-q["focal_precheck"]["readable_ratio"])
