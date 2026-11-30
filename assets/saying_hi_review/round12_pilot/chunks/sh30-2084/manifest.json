@@ -1,0 +1,6802 @@
+{
+  "task": {
+    "key": "sh30-2084",
+    "shot": "sh30",
+    "start": 2084,
+    "end": 2088,
+    "unit_start": 2060,
+    "unit_end": 2088,
+    "sentence_ids": [
+      30
+    ],
+    "stage": {
+      "unit": "declared",
+      "setup_ids": [
+        14
+      ],
+      "segment_performance": true,
+      "declared_scene": {
+        "standing": {
+          "narrator": {
+            "position": [
+              1.6241828545029247,
+              -2.217058724549652,
+              0.32
+            ],
+            "yaw_deg": -70.8,
+            "expression": "happy"
+          }
+        },
+        "seated": [
+          "ivy"
+        ],
+        "visible_props": [
+          "Otis portable chart",
+          "narrator yellow pencil"
+        ],
+        "empty": false,
+        "seat_marks": {
+          "ivy": {
+            "xyz": [
+              0.5873553327463649,
+              -2.9929987459911604,
+              1.1500000000000001
+            ],
+            "yaw_deg": 134.79999999999998
+          }
+        }
+      },
+      "qc_actors": [
+        "narrator",
+        "ivy"
+      ],
+      "direction": {
+        "beat_type": "interview",
+        "principal": "narrator",
+        "listeners": [
+          "ivy"
+        ],
+        "camera_move": "drift",
+        "grade_fill": {
+          "energy": 500,
+          "distance": 3,
+          "size": 3.8,
+          "height": 0.65,
+          "color": [
+            1,
+            0.88,
+            0.75
+          ],
+          "exposure": 0
+        },
+        "landmarks": [
+          {
+            "id": "well",
+            "objects": [
+              "Round12 draw well"
+            ],
+            "min_visible_fraction": 0.25,
+            "min_width": 0.06,
+            "min_height": 0.04
+          }
+        ],
+        "motivation": "front_mcu / chart_point; square-side composition, R10 motion locked"
+      },
+      "behaviour": {
+        "principal": "narrator",
+        "angle_set": [
+          "front_mcu",
+          "side_profile",
+          "over_shoulder",
+          "geography_wide",
+          "reverse"
+        ],
+        "angle": "front_mcu",
+        "camera_axis": [
+          0.7844155915708845,
+          -0.6202355840327924,
+          0
+        ],
+        "camera_elevation": 0.13,
+        "distance": 3.8,
+        "target_offset": [
+          0.14885654016787017,
+          0.18825974197701226,
+          -0.08
+        ],
+        "cut_cue": "ivy_hi",
+        "cut_alignment": "provisional_plan_internal",
+        "actors": {
+          "narrator": {
+            "state": "PERFORMING",
+            "holds": [
+              {
+                "start": 0,
+                "pose": "stand_explain",
+                "expression": "happy",
+                "cue": "ivy_hi",
+                "arms": {
+                  "0": [
+                    0.22,
+                    -0.6,
+                    -0.68
+                  ],
+                  "1": [
+                    -0.2,
+                    -0.65,
+                    -0.7
+                  ]
+                }
+              }
+            ],
+            "action_cue": "ivy_hi \u2014 finish tally",
+            "action_tracks": {
+              "head": [
+                [
+                  0,
+                  [
+                    0.008,
+                    0,
+                    0.04000000000000001
+                  ]
+                ],
+                [
+                  0.48,
+                  [
+                    0.072,
+                    0.048,
+                    0.064
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    -0.016,
+                    -0.04000000000000001,
+                    -0.024
+                  ]
+                ]
+              ],
+              "torso": [
+                [
+                  0,
+                  [
+                    0.006,
+                    0,
+                    0.028000000000000004
+                  ]
+                ],
+                [
+                  0.48,
+                  [
+                    -0.014000000000000002,
+                    0.022000000000000002,
+                    0.036
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0.010000000000000002,
+                    -0.008,
+                    -0.016
+                  ]
+                ]
+              ],
+              "arm0": [
+                [
+                  0,
+                  [
+                    0.18,
+                    -0.5,
+                    -0.84
+                  ]
+                ],
+                [
+                  0.48,
+                  [
+                    -0.09999999999999998,
+                    -0.64,
+                    -0.5359999999999999
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    0.204,
+                    -0.48,
+                    -0.84
+                  ]
+                ]
+              ],
+              "arm1": [
+                [
+                  0,
+                  [
+                    -0.2,
+                    -0.62,
+                    -0.72
+                  ]
+                ],
+                [
+                  0.48,
+                  [
+                    -0.252,
+                    -0.664,
+                    -0.64
+                  ]
+                ],
+                [
+                  1,
+                  [
+                    -0.192,
+                    -0.628,
+                    -0.712
+                  ]
+                ]
+              ]
+            },
+            "composition_pose": "chart_point",
+            "composition_arm_base": {
+              "arm0": [
+                -0.24,
+                -0.8,
+                -0.32
+              ],
+              "arm1": [
+                -0.2,
+                -0.7,
+                -0.5
+              ]
+            }
+          },
+          "ivy": {
+            "state": "LISTENING",
+            "seat_supported": false,
+            "holds": [
+              {
+                "start": 0,
+                "pose": "stand_neutral",
+                "expression": "neutral",
+                "arms": {
+                  "0": [
+                    0.06,
+                    0,
+                    -1
+                  ],
+                  "1": [
+                    -0.06,
+                    0,
+                    -1
+                  ]
+                }
+              }
+            ],
+            "breath_rad": 0.0007
+          }
+        },
+        "model": "continuous_v2",
+        "camera_mode": "drift",
+        "drift_px_per_frame": 0.17,
+        "drift_sign": -1,
+        "calibration": "round10",
+        "angle_azimuth": 0,
+        "composition": {
+          "class": "front_mcu",
+          "ordinal": 10,
+          "landmark_object": "Round12 draw well",
+          "scenery_root": "Itlay original scenery",
+          "square_tags": "piazza|plaza|square|pav|cobble|building|facade|house|tree|street|roof|wall|arch|palazzo|shop|balcon|stone|ground|floor|window|door|planter|fountain|town",
+          "forbidden_tags": "canal|waterfront|pier|dock|harbou?r|boat|lagoon|marina|quay|river|gondola|ocean|sea water|water plane|seawall|bridge",
+          "camera_axis": [
+            0.5991691171666993,
+            -0.8006224884636194,
+            0.0
+          ],
+          "elevations": [
+            0.06,
+            0.14,
+            0.22
+          ],
+          "interaction_mode": "open_two",
+          "rim_azimuth_deg": 5,
+          "source_landmark": "Piazza fountain",
+          "landmark_profile": "draw_well_v2",
+          "sequence_fit": true,
+          "trial": 15,
+          "interaction_axis": [
+            -0.8006224884636194,
+            -0.5991691171666993
+          ],
+          "camera_offset_deg": -20,
+          "marks": {
+            "narrator": [
+              1.6241828545029247,
+              -2.217058724549652,
+              0.32
+            ],
+            "ivy": [
+              0.5873553327463649,
+              -2.9929987459911604,
+              1.1500000000000001
+            ]
+          },
+          "root_yaws": {
+            "narrator": -70.8,
+            "ivy": 134.79999999999998
+          },
+          "pair": [
+            "narrator",
+            "ivy"
+          ],
+          "rim_center": [
+            0,
+            0,
+            0
+          ],
+          "rim_radius": 1.3824,
+          "fit_version": 7,
+          "staging_version": 37,
+          "complete_actor_mesh_qc": true,
+          "support": {
+            "actor": "narrator",
+            "top_z": 0.32,
+            "position": [
+              1.6241828545029247,
+              -2.217058724549652
+            ],
+            "dimensions": [
+              0.98,
+              0.96,
+              0.32
+            ],
+            "evaluated_sole_support": true,
+            "swept_sole_support": true,
+            "sole_margin": 0.1,
+            "swept_sole_samples": 28,
+            "swept_sole_bounds": {
+              "min": [
+                1.1907688617706298,
+                -2.8189714908599854
+              ],
+              "max": [
+                1.9757140636444093,
+                -1.6127907276153564
+              ],
+              "margin": 0.1
+            }
+          },
+          "require_3d_facing": true,
+          "static_roll_deg": 0.0,
+          "static_fit_options": {
+            "orthogonal_axis": true,
+            "offsets": [
+              1.5,
+              3.5,
+              5.0,
+              6.5,
+              8.0,
+              9.5,
+              11.5
+            ],
+            "distances": [
+              2.38,
+              2.5,
+              2.62,
+              2.74
+            ],
+            "elevations": [
+              0.4,
+              0.44,
+              0.48,
+              0.52,
+              0.56
+            ],
+            "rolls": [
+              -15.0,
+              -12.0,
+              -9.0,
+              -6.0,
+              -3.0,
+              0.0,
+              3.0
+            ],
+            "camera_side": -1,
+            "head_center_y": [
+              0.25,
+              0.35,
+              0.45,
+              0.55,
+              0.65,
+              0.75
+            ],
+            "static_aim_offsets": [
+              [
+                0.0,
+                0.4
+              ],
+              [
+                0.0,
+                0.7
+              ],
+              [
+                0.0,
+                1.0
+              ],
+              [
+                0.0,
+                1.3
+              ],
+              [
+                0.0,
+                1.6
+              ],
+              [
+                -0.15,
+                1.0
+              ],
+              [
+                0.15,
+                1.0
+              ]
+            ],
+            "partial_landmark_search": true
+          },
+          "compact_seat": {
+            "ivy": {
+              "leg_swivel_deg": 35,
+              "knee_bend_deg": 90
+            }
+          },
+          "seat_staging": {
+            "actor": "ivy",
+            "static_leg_adapter": true,
+            "declared_ground_z": 1.1500000000000001
+          },
+          "v12_root_separation": 1.46,
+          "v12_mirrored": false,
+          "v13_refinement": {
+            "separation_delta": 0.0,
+            "speaker_level_delta": 0.0,
+            "listener_level_delta": 0.0,
+            "open_out": [
+              -17.61041319440707,
+              -7.989586805592915
+            ]
+          },
+          "exact_finalist_fit": true,
+          "v20_focal_frontier": {
+            "source_trial": 18,
+            "source_ratio": 0.9249214515699993,
+            "spacing_delta": 0.0,
+            "height_delta": [
+              0.0,
+              0.0
+            ],
+            "yaw_delta": [
+              0.0,
+              0.0
+            ]
+          },
+          "swept_optics_fit": true,
+          "v23_boundary": {
+            "source_trial": 18,
+            "source_ratio": 0.9249214515699993,
+            "variant": [
+              -0.01,
+              0.0,
+              0.03,
+              -4.0,
+              2.0
+            ]
+          },
+          "v27_aim": {
+            "source_iteration": 23,
+            "source_trial": 18,
+            "side": -1,
+            "kind": "local",
+            "aims": [
+              [
+                0.0,
+                -0.6
+              ],
+              [
+                0.0,
+                -0.3
+              ],
+              [
+                0.0,
+                0.3
+              ],
+              [
+                0.0,
+                0.6
+              ]
+            ]
+          },
+          "v28_joint": {
+            "source_iteration": 27,
+            "source_trial": 18,
+            "delta": [
+              0.0,
+              0.0,
+              0.0,
+              5.0,
+              -4.0
+            ],
+            "side": -1
+          },
+          "v29_stagger": {
+            "source_iteration": 28,
+            "source_trial": 40,
+            "delta": [
+              -0.025,
+              -0.03,
+              0.0,
+              0.0,
+              -0.025
+            ],
+            "side": -1
+          },
+          "v30_stagger": {
+            "source_iteration": 29,
+            "source_trial": 29,
+            "delta": [
+              0.0,
+              0.025,
+              0.0,
+              0.0,
+              0.0,
+              -0.025
+            ],
+            "side": -1
+          },
+          "v31_stagger": {
+            "source_iteration": 30,
+            "source_trial": 45,
+            "delta": [
+              -0.01,
+              0.03,
+              2.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "side": -1
+          },
+          "v32_stagger": {
+            "source_iteration": 31,
+            "source_trial": 71,
+            "delta": [
+              -0.006,
+              0.016,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "side": -1
+          },
+          "v33_stagger": {
+            "source_iteration": 32,
+            "source_trial": 32,
+            "delta": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "side": -1,
+            "family": "near"
+          },
+          "seat_foot_support": {
+            "actor": "ivy",
+            "top_z": 1.1500000000000001
+          },
+          "v35_stagger": {
+            "source_iteration": 33,
+            "source_trial": 0,
+            "delta": [
+              0.0,
+              0.0,
+              2.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "side": -1,
+            "family": "transition_mid"
+          },
+          "optical_seed_camera": {
+            "offset_deg": 6.5,
+            "distance": 2.5,
+            "elevation": 0.48,
+            "roll_deg": -6,
+            "position": [
+              -0.6091074321662568,
+              -0.7859084805067666,
+              4.5288755273818975
+            ],
+            "target": [
+              1.0623084716498852,
+              -2.612086921930313,
+              4.043875527381897
+            ],
+            "max_head_safe_lens": 44.419319054006905,
+            "min_face_scale_lens": 43.643843000792344,
+            "limiting_axis": "horizontal",
+            "union_width_at_min_face_lens": 0.9285021138123085,
+            "union_height_at_min_face_lens": 0.3296482617096358,
+            "min_camera_face_dot": 0.1445994311051679,
+            "per_actor_min_face_height_at_min_lens": {
+              "narrator": 0.18139228598900625,
+              "ivy": 0.18
+            },
+            "lens": 43.643843000792344
+          },
+          "v36_stagger": {
+            "source_iteration": 35,
+            "source_trial": 7,
+            "delta": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "side": -1,
+            "family": "measured"
+          },
+          "locked_camera": {
+            "position": [
+              -0.4809006164851961,
+              -0.8310841952636014,
+              4.376075527381897
+            ],
+            "target": [
+              1.0623084716498852,
+              -2.612086921930313,
+              4.193875527381897
+            ],
+            "lens": 36.56742494606759,
+            "azimuth_offset": 5.0,
+            "shift_x": -0.00873999988272206,
+            "shift_y": -0.25057977060564074,
+            "geometric_feasibility_max_lens_ratio": 1.0859772084813402,
+            "readable_feasibility_max_lens_ratio": 1.0843661558668891,
+            "roll_deg": 0.0,
+            "sequence_samples": [
+              0,
+              5,
+              10,
+              13,
+              17,
+              22,
+              27
+            ],
+            "sequence_fit_proof": {
+              "bad_head": 0,
+              "bad_face": 0,
+              "bad_axis": 0,
+              "min_own": 0.7333333333333334,
+              "max_external": 0,
+              "min_scale": 0.18038302659988403,
+              "min_ratio": 0.9425926628162912,
+              "bad_backdrop": 0,
+              "min_camera_face_dot": 0.17255318761272065,
+              "well_pass": 0,
+              "well_coverage": 0.0,
+              "well_feature_min": 0.0
+            }
+          }
+        }
+      },
+      "actions": {
+        "socket_tracks": [
+          {
+            "object": "Otis portable chart",
+            "actor": "narrator",
+            "socket": 1,
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ],
+            "offset": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "object": "narrator yellow pencil",
+            "actor": "narrator",
+            "socket": 0,
+            "rotation_deg": [
+              0,
+              0,
+              0
+            ],
+            "offset": [
+              0,
+              0,
+              0.07
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "preflight_only": false,
+  "engine": "EEVEE",
+  "denoising": false,
+  "spatial_samples": 32,
+  "render_sampling_hz": 30,
+  "rendered": [
+    {
+      "frame": 2084,
+      "render_seconds": 38.35669653000002,
+      "near_black_percent": 0.22337962962962962
+    },
+    {
+      "frame": 2085,
+      "render_seconds": 15.028278607999994,
+      "near_black_percent": 0.2347608024691358
+    },
+    {
+      "frame": 2086,
+      "render_seconds": 15.014754901999993,
+      "near_black_percent": 0.22993827160493827
+    },
+    {
+      "frame": 2087,
+      "render_seconds": 15.035430270000006,
+      "near_black_percent": 0.232445987654321,
+      "landmark_pixels": {
+        "pass": false,
+        "rim_opening_rgb_distance": 0.0,
+        "feature_rgb_means": {}
+      }
+    }
+  ],
+  "rows": [
+    {
+      "frame": 2084,
+      "shot": "sh30",
+      "unit_window": [
+        2060,
+        2088
+      ],
+      "actor_qc": {
+        "narrator": {
+          "bounds": [
+            -0.06733980774879456,
+            0.6574951410293579,
+            -0.3642663061618805,
+            0.35953038930892944,
+            1.4632407426834106
+          ],
+          "safe": false,
+          "vertical_coverage": 0.7237966954708099,
+          "face_all": {
+            "samples": 16,
+            "blocked": 3,
+            "bounds": [
+              0.2933541238307953,
+              0.42113226652145386,
+              0.11185567080974579,
+              0.29335257411003113,
+              2.2581028938293457
+            ],
+            "safe": true,
+            "visible_fraction": 0.8125,
+            "blockers": [
+              "narrator / head knitted beanie folded brim"
+            ]
+          },
+          "face_external": {
+            "samples": 16,
+            "blocked": 0,
+            "bounds": [
+              0.2933541238307953,
+              0.42113226652145386,
+              0.11185567080974579,
+              0.29335257411003113,
+              2.2581028938293457
+            ],
+            "safe": true,
+            "visible_fraction": 1.0,
+            "blockers": []
+          },
+          "own_ray_difference": 3
+        },
+        "ivy": {
+          "bounds": [
+            0.6210075616836548,
+            1.1349841356277466,
+            -0.37425047159194946,
+            0.3917791247367859,
+            1.6216660737991333
+          ],
+          "safe": false,
+          "vertical_coverage": 0.7660295963287354,
+          "face_all": {
+            "samples": 18,
+            "blocked": 4,
+            "bounds": [
+              0.6434856653213501,
+              0.6872841119766235,
+              0.19218803942203522,
+              0.3733726441860199,
+              2.184096097946167
+            ],
+            "safe": true,
+            "visible_fraction": 0.7777777777777778,
+            "blockers": [
+              "ivy / head ch4 hair cap",
+              "ivy / head ch4 hair locks 0",
+              "ivy / head ch4 hair locks 1",
+              "ivy / head ch4 hair locks 4"
+            ]
+          },
+          "face_external": {
+            "samples": 18,
+            "blocked": 0,
+            "bounds": [
+              0.6434856653213501,
+              0.6872841119766235,
+              0.19218803942203522,
+              0.3733726441860199,
+              2.184096097946167
+            ],
+            "safe": true,
+            "visible_fraction": 1.0,
+            "blockers": []
+          },
+          "own_ray_difference": 4
+        }
+      },
+      "geometry": {
+        "held_pose": true,
+        "static_seating": [
+          [
+            "ivy",
+            {
+              "hip_z": 1.6055307388305664,
+              "calibrated_seat_center": [
+                0.5518758893013,
+                -3.0282301902770996,
+                0.7295101881027222
+              ],
+              "seat_footprint": [
+                1.0760205805301666,
+                0.6180103349685668
+              ],
+              "declared_top": 1.6055307388305664,
+              "hip_minus_declared_top": 0.0,
+              "foot_plane_gaps": [
+                1.1500000953674316,
+                1.149999976158142
+              ],
+              "compact_seat": {
+                "body_yaw_deg": 134.79999999999998,
+                "leg_swivel_deg": 35.0,
+                "knee_bend_deg": 90.0,
+                "root_xy": [
+                  0.5873553156852722,
+                  -2.9929988384246826
+                ],
+                "length_metrics": {
+                  "max_segment_length_change": 1.4362004219226066e-07,
+                  "max_joint_gap": 8.687210837979008e-06
+                }
+              },
+              "sole_world": [
+                [
+                  0.4493351876735687,
+                  -2.8461556434631348,
+                  1.1500000953674316
+                ],
+                [
+                  0.018247514963150024,
+                  -2.7685909271240234,
+                  1.149999976158142
+                ]
+              ],
+              "sole_footprints_world": [
+                [
+                  [
+                    0.22807127237319946,
+                    -3.0674195289611816,
+                    1.1500000953674316
+                  ],
+                  [
+                    0.670599102973938,
+                    -2.624891757965088,
+                    1.1500000953674316
+                  ]
+                ],
+                [
+                  [
+                    -0.20301640033721924,
+                    -2.9898548126220703,
+                    1.149999976158142
+                  ],
+                  [
+                    0.2395114302635193,
+                    -2.5473270416259766,
+                    1.1500000953674316
+                  ]
+                ]
+              ]
+            }
+          ]
+        ],
+        "declared_walks": {},
+        "declared_socket_contacts": {
+          "Otis portable chart": {
+            "actor": "narrator",
+            "socket": 1,
+            "socket_anchor_error": 0.0
+          },
+          "narrator yellow pencil": {
+            "actor": "narrator",
+            "socket": 0,
+            "socket_anchor_error": 0.0
+          }
+        }
+      },
+      "direction": {
+        "beat_type": "interview",
+        "principal": "narrator",
+        "listeners": [
+          "ivy"
+        ],
+        "camera_move": "drift",
+        "grade": {
+          "preset": "warm_saturated_v1",
+          "look": "AgX - Medium High Contrast",
+          "exposure": -0.12,
+          "saturation": 1.18,
+          "directed_bounce": {
+            "energy": 500.0,
+            "color": [
+              1.0,
+              0.8799999952316284,
+              0.75
+            ],
+            "size": 3.799999952316284,
+            "exposure": 0.0,
+            "position": [
+              -0.6066452264785767,
+              -0.9184135794639587,
+              5.03999137878418
+            ]
+          }
+        },
+        "actors": {
+          "ivy": {
+            "pose": [
+              [
+                0.5870029926300049,
+                -2.99334716796875,
+                2.481550931930542
+              ],
+              [
+                0.5407074689865112,
+                -2.9467272758483887,
+                2.481550931930542
+              ],
+              [
+                0.5869766473770142,
+                -2.993373394012451,
+                2.5472524166107178
+              ],
+              [
+                0.6336228847503662,
+                -2.947051525115967,
+                2.481588125228882
+              ],
+              [
+                0.2783660292625427,
+                -2.6825480461120605,
+                2.481550931930542
+              ],
+              [
+                0.22193357348442078,
+                -2.7161777019500732,
+                2.4804842472076416
+              ],
+              [
+                0.2813865840435028,
+                -2.685537099838257,
+                2.415987014770508
+              ],
+              [
+                0.31187665462493896,
+                -2.7389111518859863,
+                2.4856643676757812
+              ],
+              [
+                0.43303611874580383,
+                -2.8375985622406006,
+                1.6055307388305664
+              ],
+              [
+                0.3864162564277649,
+                -2.883894205093384,
+                1.6054935455322266
+              ],
+              [
+                0.43306249380111694,
+                -2.8375723361968994,
+                1.5398292541503906
+              ],
+              [
+                0.4793316721916199,
+                -2.884218454360962,
+                1.6055307388305664
+              ],
+              [
+                0.895639955997467,
+                -3.3041465282440186,
+                2.481550931930542
+              ],
+              [
+                0.8616170287132263,
+                -3.3603429794311523,
+                2.4804842472076416
+              ],
+              [
+                0.8926718235015869,
+                -3.30110502243042,
+                2.415987014770508
+              ],
+              [
+                0.9517678022384644,
+                -3.33804988861084,
+                2.4774372577667236
+              ],
+              [
+                0.7416730523109436,
+                -3.14839768409729,
+                1.6055307388305664
+              ],
+              [
+                0.6950531601905823,
+                -3.1946933269500732,
+                1.6054935455322266
+              ],
+              [
+                0.7416993975639343,
+                -3.148371458053589,
+                1.5398292541503906
+              ],
+              [
+                0.787968635559082,
+                -3.1950175762176514,
+                1.6055307388305664
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6055307388305664
+              ],
+              [
+                0.5410590767860413,
+                -2.946378231048584,
+                1.6055307388305664
+              ],
+              [
+                0.5407347083091736,
+                -3.0392937660217285,
+                1.6055307388305664
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6712322235107422
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6055307388305664
+              ],
+              [
+                0.5410590767860413,
+                -2.946378231048584,
+                1.6055307388305664
+              ],
+              [
+                0.5873282551765442,
+                -2.9930243492126465,
+                1.6712322235107422
+              ],
+              [
+                0.6339744925498962,
+                -2.946702480316162,
+                1.6055679321289062
+              ],
+              [
+                0.9390828013420105,
+                -2.9727580547332764,
+                2.4663212299346924
+              ],
+              [
+                0.6100493669509888,
+                -2.6414194107055664,
+                2.4663212299346924
+              ],
+              [
+                0.6098613142967224,
+                -2.641606092453003,
+                2.9350907802581787
+              ],
+              [
+                0.9388948082923889,
+                -2.972944736480713,
+                2.9350907802581787
+              ]
+            ],
+            "face_facing_dot": 0.1758613457204774,
+            "face_height": 0.18118460476398468,
+            "face_safe": true
+          },
+          "narrator": {
+            "pose": [
+              [
+                1.5995732545852661,
+                -2.2376935482025146,
+                2.1198770999908447
+              ],
+              [
+                1.6190778017044067,
+                -2.3015336990356445,
+                2.1136581897735596
+              ],
+              [
+                1.5962883234024048,
+                -2.2451794147491455,
+                2.1864192485809326
+              ],
+              [
+                1.5355149507522583,
+                -2.2567479610443115,
+                2.1145710945129395
+              ],
+              [
+                1.7439075708389282,
+                -2.660656452178955,
+                2.114083766937256
+              ],
+              [
+                1.7811448574066162,
+                -2.6654248237609863,
+                2.0585379600524902
+              ],
+              [
+                1.688157558441162,
+                -2.6639978885650635,
+                2.076996326446533
+              ],
+              [
+                1.7437770366668701,
+                -2.593867301940918,
+                2.108262538909912
+              ],
+              [
+                1.696350336074829,
+                -2.4285409450531006,
+                1.2236591577529907
+              ],
+              [
+                1.759773850440979,
+                -2.406928777694702,
+                1.2259056568145752
+              ],
+              [
+                1.6999167203903198,
+                -2.4320576190948486,
+                1.156804084777832
+              ],
+              [
+                1.6749162673950195,
+                -2.365175247192383,
+                1.2191824913024902
+              ],
+              [
+                1.4552388191223145,
+                -1.8147307634353638,
+                2.1256704330444336
+              ],
+              [
+                1.4711803197860718,
+                -1.7705379724502563,
+                2.0778419971466064
+              ],
+              [
+                1.3928284645080566,
+                -1.8184185028076172,
+                2.10146164894104
+              ],
+              [
+                1.436650276184082,
+                -1.7644505500793457,
+                2.1659326553344727
+              ],
+              [
+                1.552016019821167,
+                -2.0055782794952393,
+                1.2294524908065796
+              ],
+              [
+                1.615439534187317,
+                -1.9839659929275513,
+                1.231698989868164
+              ],
+              [
+                1.5521293878555298,
+                -1.998976230621338,
+                1.1627360582351685
+              ],
+              [
+                1.5302876234054565,
+                -1.9424593448638916,
+                1.2356616258621216
+              ],
+              [
+                1.624183177947998,
+                -2.21705961227417,
+                1.2265558242797852
+              ],
+              [
+                1.6462311744689941,
+                -2.2803728580474854,
+                1.2265558242797852
+              ],
+              [
+                1.6874964237213135,
+                -2.195011615753174,
+                1.2265558242797852
+              ],
+              [
+                1.624183177947998,
+                -2.21705961227417,
+                1.2935981750488281
+              ],
+              [
+                1.624183177947998,
+                -2.21705961227417,
+                1.2265558242797852
+              ],
+              [
+                1.6458333730697632,
+                -2.280503988265991,
+                1.22568678855896
+              ],
+              [
+                1.6223374605178833,
+                -2.218607187271118,
+                1.2935549020767212
+              ],
+              [
+                1.5607596635818481,
+                -2.2386717796325684,
+                1.2243093252182007
+              ],
+              [
+                1.2733557224273682,
+                -2.085723876953125,
+                2.10505747795105
+              ],
+              [
+                1.4119794368743896,
+                -2.5394515991210938,
+                2.0608580112457275
+              ],
+              [
+                1.3885414600372314,
+                -2.5928614139556885,
+                2.5356249809265137
+              ],
+              [
+                1.24991774559021,
+                -2.1391336917877197,
+                2.579824447631836
+              ]
+            ],
+            "face_facing_dot": 0.3633771762251854,
+            "face_height": 0.18149690330028534,
+            "face_safe": true
+          }
+        },
+        "pure_establishing": false,
+        "landmarks": {
+          "well": {
+            "pass": true,
+            "width": 1,
+            "height": 1,
+            "ray": {
+              "samples": 1,
+              "blocked": 0,
+              "bounds": [
+                -616.4827880859375,
+                4424.2626953125,
+                -843.5061645507812,
+                4314.17431640625,
+                -1.450857400894165
+              ],
+              "safe": false,
+              "visible_fraction": 1.0,
+              "blockers": []
+            }
+          }
+        }
+      },
+      "composition": {
+        "angle_class": "front_mcu",
+        "pose_variant": "chart_point",
+        "placement_trial": 15,
+        "backdrop": {
+          "pass": true,
+          "square_hits": 15,
+          "forbidden_hits": 0,
+          "unknown_hits": 0,
+          "native_hits": 15,
+          "square_objects": [
+            "Town #b5b1a5-0 / Town / Itlay original scenery"
+          ],
+          "forbidden_objects": [],
+          "unknown_objects": [],
+          "rays": 25
+        },
+        "camera_fit": {
+          "position": [
+            -0.4809006164851961,
+            -0.8310841952636014,
+            4.376075527381897
+          ],
+          "target": [
+            1.0623084716498852,
+            -2.612086921930313,
+            4.193875527381897
+          ],
+          "lens": 36.56742494606759,
+          "azimuth_offset": 5.0,
+          "shift_x": -0.00873999988272206,
+          "shift_y": -0.25057977060564074,
+          "geometric_feasibility_max_lens_ratio": 1.0859772084813402,
+          "readable_feasibility_max_lens_ratio": 1.0843661558668891,
+          "roll_deg": 0.0,
+          "sequence_samples": [
+            0,
+            5,
+            10,
+            13,
+            17,
+            22,
+            27
+          ],
+          "sequence_fit_proof": {
+            "bad_head": 0,
+            "bad_face": 0,
+            "bad_axis": 0,
+            "min_own": 0.7333333333333334,
+            "max_external": 0,
+            "min_scale": 0.18038302659988403,
+            "min_ratio": 0.9425926628162912,
+            "bad_backdrop": 0,
+            "min_camera_face_dot": 0.17255318761272065,
+            "well_pass": 0,
+            "well_coverage": 0.0,
+            "well_feature_min": 0.0
+          }
+        }
+      },
+      "interaction": {
+        "actors": {
+          "narrator": {
+            "head_to_partner_dot": 0.9171149432659149,
+            "body_to_partner_dot": 0.95313560962677
+          },
+          "ivy": {
+            "head_to_partner_dot": 0.9965762197971344,
+            "body_to_partner_dot": 0.9902932941913605
+          }
+        },
+        "face_center_gap": 0.8205269306210242,
+        "camera_axis_dot": 0.08557763695716858,
+        "pass": true,
+        "head_bounds": {
+          "narrator": {
+            "bounds": [
+              0.09369049966335297,
+              0.44898930191993713,
+              0.11185567080974579,
+              0.38133323192596436,
+              2.1721086502075195
+            ],
+            "safe": true
+          },
+          "ivy": {
+            "bounds": [
+              0.6304560303688049,
+              0.9593465328216553,
+              0.19218803942203522,
+              0.40208885073661804,
+              2.0895941257476807
+            ],
+            "safe": true
+          }
+        },
+        "head_to_partner_3d_min": 0.7733864262700081,
+        "physical_clearance": {
+          "complete_actor_mesh_inventory": true,
+          "actor_mesh_counts": {
+            "narrator": 19,
+            "ivy": 39
+          },
+          "detached_actor_mesh_counts": {
+            "narrator": 0,
+            "ivy": 12
+          },
+          "inter_actor_triangle_pairs": 0,
+          "actor_well_triangle_pairs": 0,
+          "inter_actor_details": [],
+          "actor_well_details": [],
+          "pass": true,
+          "other_actor_seat_triangle_pairs": 0,
+          "seated_actor_other_step_triangle_pairs": 0,
+          "seat_fixture_details": [],
+          "seat_hip_to_top_error": 0.00010764598846435547,
+          "seat_support_pass": true,
+          "standing_support_pass": true,
+          "standing_sole_error": 0.007237762212753296,
+          "standing_sole_inside": true,
+          "standing_sole_outside_xy_max": 0.0,
+          "standing_support_margin": 0.1,
+          "standing_support_bounds": {
+            "min": [
+              1.190768837928772,
+              -2.818971633911133,
+              0.0
+            ],
+            "max": [
+              1.975714087486267,
+              -1.6127907037734985,
+              0.3199999928474426
+            ]
+          },
+          "standing_support_other_actor_pairs": 0,
+          "standing_support_well_pairs": 0,
+          "standing_support_fixture_pairs": 0,
+          "standing_support_details": []
+        }
+      },
+      "behaviour": {
+        "actors": {
+          "ivy": {
+            "state": "LISTENING",
+            "hold_start": 0,
+            "pose_name": "stand_neutral",
+            "expression": "neutral",
+            "cue": null,
+            "action_cue": null,
+            "base_pose": [
+              [
+                0.5873544812202454,
+                -2.9929981231689453,
+                2.481551170349121
+              ],
+              [
+                0.5410589575767517,
+                -2.946378231048584,
+                2.481551170349121
+              ],
+              [
+                0.5873544812202454,
+                -2.9929981231689453,
+                2.547252655029297
+              ],
+              [
+                0.6339743733406067,
+                -2.946702480316162,
+                2.481551170349121
+              ],
+              [
+                0.2787174880504608,
+                -2.682199001312256,
+                2.481551170349121
+              ],
+              [
+                0.22228461503982544,
+                -2.7158291339874268,
+                2.480520486831665
+              ],
+              [
+                0.28171172738075256,
+                -2.6852142810821533,
+                2.415987253189087
+              ],
+              [
+                0.3122297525405884,
+                -2.738560438156128,
+                2.485673666000366
+              ],
+              [
+                0.43303611874580383,
+                -2.8375985622406006,
+                1.6055307388305664
+              ],
+              [
+                0.3864162266254425,
+                -2.883894205093384,
+                1.6055307388305664
+              ],
+              [
+                0.43303611874580383,
+                -2.8375985622406006,
+                1.5398292541503906
+              ],
+              [
+                0.4793316721916199,
+                -2.884218454360962,
+                1.6055307388305664
+              ],
+              [
+                0.8959914445877075,
+                -3.303797483444214,
+                2.481551170349121
+              ],
+              [
+                0.8619681000709534,
+                -3.359994411468506,
+                2.480520486831665
+              ],
+              [
+                0.8929970264434814,
+                -3.3007819652557373,
+                2.415987253189087
+              ],
+              [
+                0.9521176815032959,
+                -3.337702512741089,
+                2.477428436279297
+              ],
+              [
+                0.7416730523109436,
+                -3.14839768409729,
+                1.6055307388305664
+              ],
+              [
+                0.6950531601905823,
+                -3.1946933269500732,
+                1.6055307388305664
+              ],
+              [
+                0.7416730523109436,
+                -3.14839768409729,
+                1.5398292541503906
+              ],
+              [
+                0.787968635559082,
+                -3.1950175762176514,
+                1.6055307388305664
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6055307388305664
+              ],
+              [
+                0.5410590767860413,
+                -2.946378231048584,
+                1.6055307388305664
+              ],
+              [
+                0.5407347083091736,
+                -3.0392937660217285,
+                1.6055307388305664
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6712322235107422
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6055307388305664
+              ],
+              [
+                0.5410590767860413,
+                -2.946378231048584,
+                1.6055307388305664
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6712323427200317
+              ],
+              [
+                0.6339744925498962,
+                -2.946702480316162,
+                1.6055307388305664
+              ],
+              [
+                0.9394281506538391,
+                -2.9724152088165283,
+                2.4661715030670166
+              ],
+              [
+                0.6103947162628174,
+                -2.6410765647888184,
+                2.4661715030670166
+              ],
+              [
+                0.6103947758674622,
+                -2.6410765647888184,
+                2.934941291809082
+              ],
+              [
+                0.9394282102584839,
+                -2.9724152088165283,
+                2.934941291809082
+              ]
+            ],
+            "breath_rad": -0.0005654630080749146,
+            "render_pose": [
+              [
+                0.5870029926300049,
+                -2.99334716796875,
+                2.481550931930542
+              ],
+              [
+                0.5407074689865112,
+                -2.9467272758483887,
+                2.481550931930542
+              ],
+              [
+                0.5869766473770142,
+                -2.993373394012451,
+                2.5472524166107178
+              ],
+              [
+                0.6336228847503662,
+                -2.947051525115967,
+                2.481588125228882
+              ],
+              [
+                0.2783660292625427,
+                -2.6825480461120605,
+                2.481550931930542
+              ],
+              [
+                0.22193357348442078,
+                -2.7161777019500732,
+                2.4804842472076416
+              ],
+              [
+                0.2813865840435028,
+                -2.685537099838257,
+                2.415987014770508
+              ],
+              [
+                0.31187665462493896,
+                -2.7389111518859863,
+                2.4856643676757812
+              ],
+              [
+                0.43303611874580383,
+                -2.8375985622406006,
+                1.6055307388305664
+              ],
+              [
+                0.3864162564277649,
+                -2.883894205093384,
+                1.6054935455322266
+              ],
+              [
+                0.43306249380111694,
+                -2.8375723361968994,
+                1.5398292541503906
+              ],
+              [
+                0.4793316721916199,
+                -2.884218454360962,
+                1.6055307388305664
+              ],
+              [
+                0.895639955997467,
+                -3.3041465282440186,
+                2.481550931930542
+              ],
+              [
+                0.8616170287132263,
+                -3.3603429794311523,
+                2.4804842472076416
+              ],
+              [
+                0.8926718235015869,
+                -3.30110502243042,
+                2.415987014770508
+              ],
+              [
+                0.9517678022384644,
+                -3.33804988861084,
+                2.4774372577667236
+              ],
+              [
+                0.7416730523109436,
+                -3.14839768409729,
+                1.6055307388305664
+              ],
+              [
+                0.6950531601905823,
+                -3.1946933269500732,
+                1.6054935455322266
+              ],
+              [
+                0.7416993975639343,
+                -3.148371458053589,
+                1.5398292541503906
+              ],
+              [
+                0.787968635559082,
+                -3.1950175762176514,
+                1.6055307388305664
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6055307388305664
+              ],
+              [
+                0.5410590767860413,
+                -2.946378231048584,
+                1.6055307388305664
+              ],
+              [
+                0.5407347083091736,
+                -3.0392937660217285,
+                1.6055307388305664
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6712322235107422
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6055307388305664
+              ],
+              [
+                0.5410590767860413,
+                -2.946378231048584,
+                1.6055307388305664
+              ],
+              [
+                0.5873282551765442,
+                -2.9930243492126465,
+                1.6712322235107422
+              ],
+              [
+                0.6339744925498962,
+                -2.946702480316162,
+                1.6055679321289062
+              ],
+              [
+                0.9390828013420105,
+                -2.9727580547332764,
+                2.4663212299346924
+              ],
+              [
+                0.6100493669509888,
+                -2.6414194107055664,
+                2.4663212299346924
+              ],
+              [
+                0.6098613142967224,
+                -2.641606092453003,
+                2.9350907802581787
+              ],
+              [
+                0.9388948082923889,
+                -2.972944736480713,
+                2.9350907802581787
+              ]
+            ]
+          },
+          "narrator": {
+            "state": "PERFORMING",
+            "hold_start": 0,
+            "pose_name": "stand_explain",
+            "expression": "happy",
+            "cue": "ivy_hi",
+            "action_cue": "ivy_hi \u2014 finish tally",
+            "base_pose": [
+              [
+                1.5995732545852661,
+                -2.2376935482025146,
+                2.1198770999908447
+              ],
+              [
+                1.6190778017044067,
+                -2.3015336990356445,
+                2.1136581897735596
+              ],
+              [
+                1.5962883234024048,
+                -2.2451794147491455,
+                2.1864192485809326
+              ],
+              [
+                1.5355149507522583,
+                -2.2567479610443115,
+                2.1145710945129395
+              ],
+              [
+                1.7439075708389282,
+                -2.660656452178955,
+                2.114083766937256
+              ],
+              [
+                1.7811448574066162,
+                -2.6654248237609863,
+                2.0585379600524902
+              ],
+              [
+                1.688157558441162,
+                -2.6639978885650635,
+                2.076996326446533
+              ],
+              [
+                1.7437770366668701,
+                -2.593867301940918,
+                2.108262538909912
+              ],
+              [
+                1.696350336074829,
+                -2.4285409450531006,
+                1.2236591577529907
+              ],
+              [
+                1.759773850440979,
+                -2.406928777694702,
+                1.2259056568145752
+              ],
+              [
+                1.6999167203903198,
+                -2.4320576190948486,
+                1.156804084777832
+              ],
+              [
+                1.6749162673950195,
+                -2.365175247192383,
+                1.2191824913024902
+              ],
+              [
+                1.4552388191223145,
+                -1.8147307634353638,
+                2.1256704330444336
+              ],
+              [
+                1.4711803197860718,
+                -1.7705379724502563,
+                2.0778419971466064
+              ],
+              [
+                1.3928284645080566,
+                -1.8184185028076172,
+                2.10146164894104
+              ],
+              [
+                1.436650276184082,
+                -1.7644505500793457,
+                2.1659326553344727
+              ],
+              [
+                1.552016019821167,
+                -2.0055782794952393,
+                1.2294524908065796
+              ],
+              [
+                1.615439534187317,
+                -1.9839659929275513,
+                1.231698989868164
+              ],
+              [
+                1.5521293878555298,
+                -1.998976230621338,
+                1.1627360582351685
+              ],
+              [
+                1.5302876234054565,
+                -1.9424593448638916,
+                1.2356616258621216
+              ],
+              [
+                1.624183177947998,
+                -2.21705961227417,
+                1.2265558242797852
+              ],
+              [
+                1.6462311744689941,
+                -2.2803728580474854,
+                1.2265558242797852
+              ],
+              [
+                1.6874964237213135,
+                -2.195011615753174,
+                1.2265558242797852
+              ],
+              [
+                1.624183177947998,
+                -2.21705961227417,
+                1.2935981750488281
+              ],
+              [
+                1.624183177947998,
+                -2.21705961227417,
+                1.2265558242797852
+              ],
+              [
+                1.6458333730697632,
+                -2.280503988265991,
+                1.22568678855896
+              ],
+              [
+                1.6223374605178833,
+                -2.218607187271118,
+                1.2935549020767212
+              ],
+              [
+                1.5607596635818481,
+                -2.2386717796325684,
+                1.2243093252182007
+              ],
+              [
+                1.2733557224273682,
+                -2.085723876953125,
+                2.10505747795105
+              ],
+              [
+                1.4119794368743896,
+                -2.5394515991210938,
+                2.0608580112457275
+              ],
+              [
+                1.3885414600372314,
+                -2.5928614139556885,
+                2.5356249809265137
+              ],
+              [
+                1.24991774559021,
+                -2.1391336917877197,
+                2.579824447631836
+              ]
+            ],
+            "breath_rad": 0.0,
+            "render_pose": [
+              [
+                1.5995732545852661,
+                -2.2376935482025146,
+                2.1198770999908447
+              ],
+              [
+                1.6190778017044067,
+                -2.3015336990356445,
+                2.1136581897735596
+              ],
+              [
+                1.5962883234024048,
+                -2.2451794147491455,
+                2.1864192485809326
+              ],
+              [
+                1.5355149507522583,
+                -2.2567479610443115,
+                2.1145710945129395
+              ],
+              [
+                1.7439075708389282,
+                -2.660656452178955,
+                2.114083766937256
+              ],
+              [
+                1.7811448574066162,
+                -2.6654248237609863,
+                2.0585379600524902
+              ],
+              [
+                1.688157558441162,
+                -2.6639978885650635,
+                2.076996326446533
+              ],
+              [
+                1.7437770366668701,
+                -2.593867301940918,
+                2.108262538909912
+              ],
+              [
+                1.696350336074829,
+                -2.4285409450531006,
+                1.2236591577529907
+              ],
+              [
+                1.759773850440979,
+                -2.406928777694702,
+                1.2259056568145752
+              ],
+              [
+                1.6999167203903198,
+                -2.4320576190948486,
+                1.156804084777832
+              ],
+              [
+                1.6749162673950195,
+                -2.365175247192383,
+                1.2191824913024902
+              ],
+              [
+                1.4552388191223145,
+                -1.8147307634353638,
+                2.1256704330444336
+              ],
+              [
+                1.4711803197860718,
+                -1.7705379724502563,
+                2.0778419971466064
+              ],
+              [
+                1.3928284645080566,
+                -1.8184185028076172,
+                2.10146164894104
+              ],
+              [
+                1.436650276184082,
+                -1.7644505500793457,
+                2.1659326553344727
+              ],
+              [
+                1.552016019821167,
+                -2.0055782794952393,
+                1.2294524908065796
+              ],
+              [
+                1.615439534187317,
+                -1.9839659929275513,
+                1.231698989868164
+              ],
+              [
+                1.5521293878555298,
+                -1.998976230621338,
+                1.1627360582351685
+              ],
+              [
+                1.5302876234054565,
+                -1.9424593448638916,
+                1.2356616258621216
+              ],
+              [
+                1.624183177947998,
+                -2.21705961227417,
+                1.2265558242797852
+              ],
+              [
+                1.6462311744689941,
+                -2.2803728580474854,
+                1.2265558242797852
+              ],
+              [
+                1.6874964237213135,
+                -2.195011615753174,
+                1.2265558242797852
+              ],
+              [
+                1.624183177947998,
+                -2.21705961227417,
+                1.2935981750488281
+              ],
+              [
+                1.624183177947998,
+                -2.21705961227417,
+                1.2265558242797852
+              ],
+              [
+                1.6458333730697632,
+                -2.280503988265991,
+                1.22568678855896
+              ],
+              [
+                1.6223374605178833,
+                -2.218607187271118,
+                1.2935549020767212
+              ],
+              [
+                1.5607596635818481,
+                -2.2386717796325684,
+                1.2243093252182007
+              ],
+              [
+                1.2733557224273682,
+                -2.085723876953125,
+                2.10505747795105
+              ],
+              [
+                1.4119794368743896,
+                -2.5394515991210938,
+                2.0608580112457275
+              ],
+              [
+                1.3885414600372314,
+                -2.5928614139556885,
+                2.5356249809265137
+              ],
+              [
+                1.24991774559021,
+                -2.1391336917877197,
+                2.579824447631836
+              ]
+            ]
+          }
+        },
+        "camera": {
+          "angle": "front_mcu",
+          "selected_azimuth_deg": 5.0,
+          "matrix": [
+            -0.7497900128364563,
+            0.05100341886281967,
+            -0.659707248210907,
+            -0.47805118560791016,
+            -0.6616758704185486,
+            -0.057795509696006775,
+            0.7475591897964478,
+            -0.8286151885986328,
+            -4.323814195572595e-08,
+            0.9970247149467468,
+            0.07708222419023514,
+            4.376075744628906,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "lens": 36.56742477416992,
+          "mode": "drift",
+          "static_probe_pixels": [
+            [
+              1296.732530593872,
+              -6117.63671875,
+              0.11940442025661469
+            ],
+            [
+              2058.6458015441895,
+              -8619.811401367188,
+              0.07315507531166077
+            ],
+            [
+              93.21061491966248,
+              1192.2160339355469,
+              -0.7776666283607483
+            ],
+            [
+              93.11870098114014,
+              1004.0546417236328,
+              -0.823915958404541
+            ],
+            [
+              179.0185797214508,
+              671.0426330566406,
+              -1.6747376918792725
+            ],
+            [
+              176.66859984397888,
+              594.9670028686523,
+              -1.72098708152771
+            ],
+            [
+              68.95541489124298,
+              -611.2837219238281,
+              0.9110531210899353
+            ],
+            [
+              67.74581909179688,
+              -528.4688949584961,
+              0.8648037910461426
+            ],
+            [
+              -11765.113220214844,
+              -53896.6796875,
+              0.013982042670249939
+            ],
+            [
+              5229.305076599121,
+              20258.76953125,
+              -0.03226729854941368
+            ],
+            [
+              443.69556427001953,
+              1076.063003540039,
+              -0.883089005947113
+            ],
+            [
+              426.17194175720215,
+              915.02685546875,
+              -0.9293383359909058
+            ],
+            [
+              -17.144230753183365,
+              -225.14270782470703,
+              1.7027018070220947
+            ],
+            [
+              -20.179693400859833,
+              -171.12531661987305,
+              1.6564524173736572
+            ],
+            [
+              -318.4012985229492,
+              -719.9634552001953,
+              0.8056307435035706
+            ],
+            [
+              -343.3703684806824,
+              -632.2708892822266,
+              0.7593814134597778
+            ],
+            [
+              5291.277923583984,
+              8494.047241210938,
+              -0.09144033491611481
+            ],
+            [
+              3544.720230102539,
+              4915.462646484375,
+              -0.13768967986106873
+            ]
+          ]
+        },
+        "cut_cue": "ivy_hi",
+        "principal": "narrator"
+      }
+    },
+    {
+      "frame": 2085,
+      "shot": "sh30",
+      "unit_window": [
+        2060,
+        2088
+      ],
+      "actor_qc": {
+        "narrator": {
+          "bounds": [
+            -0.06328476220369339,
+            0.6589404940605164,
+            -0.3644173741340637,
+            0.35987141728401184,
+            1.4771267175674438
+          ],
+          "safe": false,
+          "vertical_coverage": 0.7242887914180756,
+          "face_all": {
+            "samples": 16,
+            "blocked": 3,
+            "bounds": [
+              0.294453501701355,
+              0.4229646623134613,
+              0.11270172148942947,
+              0.29360532760620117,
+              2.262202501296997
+            ],
+            "safe": true,
+            "visible_fraction": 0.8125,
+            "blockers": [
+              "narrator / head knitted beanie folded brim"
+            ]
+          },
+          "face_external": {
+            "samples": 16,
+            "blocked": 0,
+            "bounds": [
+              0.294453501701355,
+              0.4229646623134613,
+              0.11270172148942947,
+              0.29360532760620117,
+              2.262202501296997
+            ],
+            "safe": true,
+            "visible_fraction": 1.0,
+            "blockers": []
+          },
+          "own_ray_difference": 3
+        },
+        "ivy": {
+          "bounds": [
+            0.6219670176506042,
+            1.1362789869308472,
+            -0.3747270107269287,
+            0.39170199632644653,
+            1.6212369203567505
+          ],
+          "safe": false,
+          "vertical_coverage": 0.7664290070533752,
+          "face_all": {
+            "samples": 18,
+            "blocked": 4,
+            "bounds": [
+              0.6444700956344604,
+              0.6883193254470825,
+              0.19211453199386597,
+              0.3733365833759308,
+              2.183762550354004
+            ],
+            "safe": true,
+            "visible_fraction": 0.7777777777777778,
+            "blockers": [
+              "ivy / head ch4 hair cap",
+              "ivy / head ch4 hair locks 0",
+              "ivy / head ch4 hair locks 1",
+              "ivy / head ch4 hair locks 4"
+            ]
+          },
+          "face_external": {
+            "samples": 18,
+            "blocked": 0,
+            "bounds": [
+              0.6444700956344604,
+              0.6883193254470825,
+              0.19211453199386597,
+              0.3733365833759308,
+              2.183762550354004
+            ],
+            "safe": true,
+            "visible_fraction": 1.0,
+            "blockers": []
+          },
+          "own_ray_difference": 4
+        }
+      },
+      "geometry": {
+        "held_pose": true,
+        "static_seating": [
+          [
+            "ivy",
+            {
+              "hip_z": 1.6055307388305664,
+              "calibrated_seat_center": [
+                0.5518758893013,
+                -3.0282301902770996,
+                0.7295101881027222
+              ],
+              "seat_footprint": [
+                1.0760205805301666,
+                0.6180103349685668
+              ],
+              "declared_top": 1.6055307388305664,
+              "hip_minus_declared_top": 0.0,
+              "foot_plane_gaps": [
+                1.1500000953674316,
+                1.149999976158142
+              ],
+              "compact_seat": {
+                "body_yaw_deg": 134.79999999999998,
+                "leg_swivel_deg": 35.0,
+                "knee_bend_deg": 90.0,
+                "root_xy": [
+                  0.5873553156852722,
+                  -2.9929988384246826
+                ],
+                "length_metrics": {
+                  "max_segment_length_change": 1.4362004219226066e-07,
+                  "max_joint_gap": 8.687210837979008e-06
+                }
+              },
+              "sole_world": [
+                [
+                  0.4493351876735687,
+                  -2.8461556434631348,
+                  1.1500000953674316
+                ],
+                [
+                  0.018247514963150024,
+                  -2.7685909271240234,
+                  1.149999976158142
+                ]
+              ],
+              "sole_footprints_world": [
+                [
+                  [
+                    0.22807127237319946,
+                    -3.0674195289611816,
+                    1.1500000953674316
+                  ],
+                  [
+                    0.670599102973938,
+                    -2.624891757965088,
+                    1.1500000953674316
+                  ]
+                ],
+                [
+                  [
+                    -0.20301640033721924,
+                    -2.9898548126220703,
+                    1.149999976158142
+                  ],
+                  [
+                    0.2395114302635193,
+                    -2.5473270416259766,
+                    1.1500000953674316
+                  ]
+                ]
+              ]
+            }
+          ]
+        ],
+        "declared_walks": {},
+        "declared_socket_contacts": {
+          "Otis portable chart": {
+            "actor": "narrator",
+            "socket": 1,
+            "socket_anchor_error": 0.0
+          },
+          "narrator yellow pencil": {
+            "actor": "narrator",
+            "socket": 0,
+            "socket_anchor_error": 0.0
+          }
+        }
+      },
+      "direction": {
+        "beat_type": "interview",
+        "principal": "narrator",
+        "listeners": [
+          "ivy"
+        ],
+        "camera_move": "drift",
+        "grade": {
+          "preset": "warm_saturated_v1",
+          "look": "AgX - Medium High Contrast",
+          "exposure": -0.12,
+          "saturation": 1.18,
+          "directed_bounce": {
+            "energy": 500.0,
+            "color": [
+              1.0,
+              0.8799999952316284,
+              0.75
+            ],
+            "size": 3.799999952316284,
+            "exposure": 0.0,
+            "position": [
+              -0.6062299609184265,
+              -0.918388307094574,
+              5.039731502532959
+            ]
+          }
+        },
+        "actors": {
+          "ivy": {
+            "pose": [
+              [
+                0.5869935154914856,
+                -2.993356704711914,
+                2.481550931930542
+              ],
+              [
+                0.5406979918479919,
+                -2.9467368125915527,
+                2.481550931930542
+              ],
+              [
+                0.5869664549827576,
+                -2.9933836460113525,
+                2.5472524166107178
+              ],
+              [
+                0.6336134076118469,
+                -2.947061061859131,
+                2.4815890789031982
+              ],
+              [
+                0.27835655212402344,
+                -2.6825573444366455,
+                2.481550931930542
+              ],
+              [
+                0.22192411124706268,
+                -2.716187000274658,
+                2.480483293533325
+              ],
+              [
+                0.2813778221607208,
+                -2.6855456829071045,
+                2.415987014770508
+              ],
+              [
+                0.3118671178817749,
+                -2.7389206886291504,
+                2.485664129257202
+              ],
+              [
+                0.43303611874580383,
+                -2.8375985622406006,
+                1.6055307388305664
+              ],
+              [
+                0.3864162564277649,
+                -2.883894205093384,
+                1.6054925918579102
+              ],
+              [
+                0.43306320905685425,
+                -2.837571620941162,
+                1.5398292541503906
+              ],
+              [
+                0.4793316721916199,
+                -2.884218454360962,
+                1.6055307388305664
+              ],
+              [
+                0.8956304788589478,
+                -3.3041558265686035,
+                2.481550931930542
+              ],
+              [
+                0.861607551574707,
+                -3.3603522777557373,
+                2.480483293533325
+              ],
+              [
+                0.8926630616188049,
+                -3.3011136054992676,
+                2.415987014770508
+              ],
+              [
+                0.9517583847045898,
+                -3.3380589485168457,
+                2.4774374961853027
+              ],
+              [
+                0.7416730523109436,
+                -3.14839768409729,
+                1.6055307388305664
+              ],
+              [
+                0.6950531601905823,
+                -3.1946933269500732,
+                1.6054925918579102
+              ],
+              [
+                0.7417001128196716,
+                -3.1483707427978516,
+                1.5398292541503906
+              ],
+              [
+                0.787968635559082,
+                -3.1950175762176514,
+                1.6055307388305664
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6055307388305664
+              ],
+              [
+                0.5410590767860413,
+                -2.946378231048584,
+                1.6055307388305664
+              ],
+              [
+                0.5407347083091736,
+                -3.0392937660217285,
+                1.6055307388305664
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6712322235107422
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6055307388305664
+              ],
+              [
+                0.5410590767860413,
+                -2.946378231048584,
+                1.6055307388305664
+              ],
+              [
+                0.5873275399208069,
+                -2.993025064468384,
+                1.6712322235107422
+              ],
+              [
+                0.6339744925498962,
+                -2.946702480316162,
+                1.6055688858032227
+              ],
+              [
+                0.9390735626220703,
+                -2.9727673530578613,
+                2.466325283050537
+              ],
+              [
+                0.6100400686264038,
+                -2.6414287090301514,
+                2.466325283050537
+              ],
+              [
+                0.6098470091819763,
+                -2.641620397567749,
+                2.9350948333740234
+              ],
+              [
+                0.938880443572998,
+                -2.972959041595459,
+                2.9350948333740234
+              ]
+            ],
+            "face_facing_dot": 0.17599740024888888,
+            "face_height": 0.18122205138206482,
+            "face_safe": true
+          },
+          "narrator": {
+            "pose": [
+              [
+                1.5993362665176392,
+                -2.239917278289795,
+                2.119816541671753
+              ],
+              [
+                1.6185047626495361,
+                -2.303816318511963,
+                2.113171339035034
+              ],
+              [
+                1.596358299255371,
+                -2.2477283477783203,
+                2.186335802078247
+              ],
+              [
+                1.5351616144180298,
+                -2.258641004562378,
+                2.1147449016571045
+              ],
+              [
+                1.7431001663208008,
+                -2.6630587577819824,
+                2.112987756729126
+              ],
+              [
+                1.7805711030960083,
+                -2.6678733825683594,
+                2.057603359222412
+              ],
+              [
+                1.687507152557373,
+                -2.666538953781128,
+                2.0756783485412598
+              ],
+              [
+                1.7429043054580688,
+                -2.596280097961426,
+                2.1070501804351807
+              ],
+              [
+                1.6960651874542236,
+                -2.4286303520202637,
+                1.2231414318084717
+              ],
+              [
+                1.7595173120498657,
+                -2.407109498977661,
+                1.2254570722579956
+              ],
+              [
+                1.6996424198150635,
+                -2.43198299407959,
+                1.1562786102294922
+              ],
+              [
+                1.674717903137207,
+                -2.365224599838257,
+                1.2188199758529663
+              ],
+              [
+                1.455572247505188,
+                -1.8167756795883179,
+                2.12664532661438
+              ],
+              [
+                1.4719775915145874,
+                -1.7730027437210083,
+                2.0785880088806152
+              ],
+              [
+                1.3935662508010864,
+                -1.8211183547973633,
+                2.1015231609344482
+              ],
+              [
+                1.4360569715499878,
+                -1.7661815881729126,
+                2.166066884994507
+              ],
+              [
+                1.5523011684417725,
+                -2.005488872528076,
+                1.2299702167510986
+              ],
+              [
+                1.6157532930374146,
+                -1.9839681386947632,
+                1.2322858572006226
+              ],
+              [
+                1.5524390935897827,
+                -1.998718500137329,
+                1.1632707118988037
+              ],
+              [
+                1.5306565761566162,
+                -1.9423564672470093,
+                1.2363337278366089
+              ],
+              [
+                1.624183177947998,
+                -2.21705961227417,
+                1.2265558242797852
+              ],
+              [
+                1.6462311744689941,
+                -2.2803728580474854,
+                1.2265558242797852
+              ],
+              [
+                1.6874964237213135,
+                -2.195011615753174,
+                1.2265558242797852
+              ],
+              [
+                1.624183177947998,
+                -2.21705961227417,
+                1.2935981750488281
+              ],
+              [
+                1.624183177947998,
+                -2.21705961227417,
+                1.2265558242797852
+              ],
+              [
+                1.6457477807998657,
+                -2.2805309295654297,
+                1.2255314588546753
+              ],
+              [
+                1.6223196983337402,
+                -2.21877384185791,
+                1.2935503721237183
+              ],
+              [
+                1.560731053352356,
+                -2.2385804653167725,
+                1.2242401838302612
+              ],
+              [
+                1.2737733125686646,
+                -2.086332321166992,
+                2.10745906829834
+              ],
+              [
+                1.4100080728530884,
+                -2.540478229522705,
+                2.060230016708374
+              ],
+              [
+                1.3887603282928467,
+                -2.5962085723876953,
+                2.5348334312438965
+              ],
+              [
+                1.2525255680084229,
+                -2.1420626640319824,
+                2.5820624828338623
+              ]
+            ],
+            "face_facing_dot": 0.36882970482110977,
+            "face_height": 0.1809036061167717,
+            "face_safe": true
+          }
+        },
+        "pure_establishing": false,
+        "landmarks": {
+          "well": {
+            "pass": true,
+            "width": 1,
+            "height": 1,
+            "ray": {
+              "samples": 15,
+              "blocked": 0,
+              "bounds": [
+                -2288.88037109375,
+                146.63037109375,
+                -3575.60205078125,
+                713.7472534179688,
+                -1.4501582384109497
+              ],
+              "safe": false,
+              "visible_fraction": 1.0,
+              "blockers": []
+            }
+          }
+        }
+      },
+      "composition": {
+        "angle_class": "front_mcu",
+        "pose_variant": "chart_point",
+        "placement_trial": 15,
+        "backdrop": {
+          "pass": true,
+          "square_hits": 15,
+          "forbidden_hits": 0,
+          "unknown_hits": 0,
+          "native_hits": 15,
+          "square_objects": [
+            "Town #b5b1a5-0 / Town / Itlay original scenery"
+          ],
+          "forbidden_objects": [],
+          "unknown_objects": [],
+          "rays": 25
+        },
+        "camera_fit": {
+          "position": [
+            -0.4809006164851961,
+            -0.8310841952636014,
+            4.376075527381897
+          ],
+          "target": [
+            1.0623084716498852,
+            -2.612086921930313,
+            4.193875527381897
+          ],
+          "lens": 36.56742494606759,
+          "azimuth_offset": 5.0,
+          "shift_x": -0.00873999988272206,
+          "shift_y": -0.25057977060564074,
+          "geometric_feasibility_max_lens_ratio": 1.0859772084813402,
+          "readable_feasibility_max_lens_ratio": 1.0843661558668891,
+          "roll_deg": 0.0,
+          "sequence_samples": [
+            0,
+            5,
+            10,
+            13,
+            17,
+            22,
+            27
+          ],
+          "sequence_fit_proof": {
+            "bad_head": 0,
+            "bad_face": 0,
+            "bad_axis": 0,
+            "min_own": 0.7333333333333334,
+            "max_external": 0,
+            "min_scale": 0.18038302659988403,
+            "min_ratio": 0.9425926628162912,
+            "bad_backdrop": 0,
+            "min_camera_face_dot": 0.17255318761272065,
+            "well_pass": 0,
+            "well_coverage": 0.0,
+            "well_feature_min": 0.0
+          }
+        }
+      },
+      "interaction": {
+        "actors": {
+          "narrator": {
+            "head_to_partner_dot": 0.9159665256738663,
+            "body_to_partner_dot": 0.95313560962677
+          },
+          "ivy": {
+            "head_to_partner_dot": 0.9963777959346771,
+            "body_to_partner_dot": 0.9902932941913605
+          }
+        },
+        "face_center_gap": 0.8192599310192985,
+        "camera_axis_dot": 0.08542779088020325,
+        "pass": true,
+        "head_bounds": {
+          "narrator": {
+            "bounds": [
+              0.09621774405241013,
+              0.450872004032135,
+              0.11270172148942947,
+              0.38147345185279846,
+              2.176342010498047
+            ],
+            "safe": true
+          },
+          "ivy": {
+            "bounds": [
+              0.6314472556114197,
+              0.9605340957641602,
+              0.19211453199386597,
+              0.4020083248615265,
+              2.0892701148986816
+            ],
+            "safe": true
+          }
+        },
+        "head_to_partner_3d_min": 0.7743563465774059,
+        "physical_clearance": {
+          "complete_actor_mesh_inventory": true,
+          "actor_mesh_counts": {
+            "narrator": 19,
+            "ivy": 39
+          },
+          "detached_actor_mesh_counts": {
+            "narrator": 0,
+            "ivy": 12
+          },
+          "inter_actor_triangle_pairs": 0,
+          "actor_well_triangle_pairs": 0,
+          "inter_actor_details": [],
+          "actor_well_details": [],
+          "pass": true,
+          "other_actor_seat_triangle_pairs": 0,
+          "seated_actor_other_step_triangle_pairs": 0,
+          "seat_fixture_details": [],
+          "seat_hip_to_top_error": 0.000110626220703125,
+          "seat_support_pass": true,
+          "standing_support_pass": true,
+          "standing_sole_error": 0.007610946893692017,
+          "standing_sole_inside": true,
+          "standing_sole_outside_xy_max": 0.0,
+          "standing_support_margin": 0.1,
+          "standing_support_bounds": {
+            "min": [
+              1.190768837928772,
+              -2.818971633911133,
+              0.0
+            ],
+            "max": [
+              1.975714087486267,
+              -1.6127907037734985,
+              0.3199999928474426
+            ]
+          },
+          "standing_support_other_actor_pairs": 0,
+          "standing_support_well_pairs": 0,
+          "standing_support_fixture_pairs": 0,
+          "standing_support_details": []
+        }
+      },
+      "behaviour": {
+        "actors": {
+          "ivy": {
+            "state": "LISTENING",
+            "hold_start": 0,
+            "pose_name": "stand_neutral",
+            "expression": "neutral",
+            "cue": null,
+            "action_cue": null,
+            "base_pose": [
+              [
+                0.5873544812202454,
+                -2.9929981231689453,
+                2.481551170349121
+              ],
+              [
+                0.5410589575767517,
+                -2.946378231048584,
+                2.481551170349121
+              ],
+              [
+                0.5873544812202454,
+                -2.9929981231689453,
+                2.547252655029297
+              ],
+              [
+                0.6339743733406067,
+                -2.946702480316162,
+                2.481551170349121
+              ],
+              [
+                0.2787174880504608,
+                -2.682199001312256,
+                2.481551170349121
+              ],
+              [
+                0.22228461503982544,
+                -2.7158291339874268,
+                2.480520486831665
+              ],
+              [
+                0.28171172738075256,
+                -2.6852142810821533,
+                2.415987253189087
+              ],
+              [
+                0.3122297525405884,
+                -2.738560438156128,
+                2.485673666000366
+              ],
+              [
+                0.43303611874580383,
+                -2.8375985622406006,
+                1.6055307388305664
+              ],
+              [
+                0.3864162266254425,
+                -2.883894205093384,
+                1.6055307388305664
+              ],
+              [
+                0.43303611874580383,
+                -2.8375985622406006,
+                1.5398292541503906
+              ],
+              [
+                0.4793316721916199,
+                -2.884218454360962,
+                1.6055307388305664
+              ],
+              [
+                0.8959914445877075,
+                -3.303797483444214,
+                2.481551170349121
+              ],
+              [
+                0.8619681000709534,
+                -3.359994411468506,
+                2.480520486831665
+              ],
+              [
+                0.8929970264434814,
+                -3.3007819652557373,
+                2.415987253189087
+              ],
+              [
+                0.9521176815032959,
+                -3.337702512741089,
+                2.477428436279297
+              ],
+              [
+                0.7416730523109436,
+                -3.14839768409729,
+                1.6055307388305664
+              ],
+              [
+                0.6950531601905823,
+                -3.1946933269500732,
+                1.6055307388305664
+              ],
+              [
+                0.7416730523109436,
+                -3.14839768409729,
+                1.5398292541503906
+              ],
+              [
+                0.787968635559082,
+                -3.1950175762176514,
+                1.6055307388305664
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6055307388305664
+              ],
+              [
+                0.5410590767860413,
+                -2.946378231048584,
+                1.6055307388305664
+              ],
+              [
+                0.5407347083091736,
+                -3.0392937660217285,
+                1.6055307388305664
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6712322235107422
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6055307388305664
+              ],
+              [
+                0.5410590767860413,
+                -2.946378231048584,
+                1.6055307388305664
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6712323427200317
+              ],
+              [
+                0.6339744925498962,
+                -2.946702480316162,
+                1.6055307388305664
+              ],
+              [
+                0.9394281506538391,
+                -2.9724152088165283,
+                2.4661715030670166
+              ],
+              [
+                0.6103947162628174,
+                -2.6410765647888184,
+                2.4661715030670166
+              ],
+              [
+                0.6103947758674622,
+                -2.6410765647888184,
+                2.934941291809082
+              ],
+              [
+                0.9394282102584839,
+                -2.9724152088165283,
+                2.934941291809082
+              ]
+            ],
+            "breath_rad": -0.0005806127863329958,
+            "render_pose": [
+              [
+                0.5869935154914856,
+                -2.993356704711914,
+                2.481550931930542
+              ],
+              [
+                0.5406979918479919,
+                -2.9467368125915527,
+                2.481550931930542
+              ],
+              [
+                0.5869664549827576,
+                -2.9933836460113525,
+                2.5472524166107178
+              ],
+              [
+                0.6336134076118469,
+                -2.947061061859131,
+                2.4815890789031982
+              ],
+              [
+                0.27835655212402344,
+                -2.6825573444366455,
+                2.481550931930542
+              ],
+              [
+                0.22192411124706268,
+                -2.716187000274658,
+                2.480483293533325
+              ],
+              [
+                0.2813778221607208,
+                -2.6855456829071045,
+                2.415987014770508
+              ],
+              [
+                0.3118671178817749,
+                -2.7389206886291504,
+                2.485664129257202
+              ],
+              [
+                0.43303611874580383,
+                -2.8375985622406006,
+                1.6055307388305664
+              ],
+              [
+                0.3864162564277649,
+                -2.883894205093384,
+                1.6054925918579102
+              ],
+              [
+                0.43306320905685425,
+                -2.837571620941162,
+                1.5398292541503906
+              ],
+              [
+                0.4793316721916199,
+                -2.884218454360962,
+                1.6055307388305664
+              ],
+              [
+                0.8956304788589478,
+                -3.3041558265686035,
+                2.481550931930542
+              ],
+              [
+                0.861607551574707,
+                -3.3603522777557373,
+                2.480483293533325
+              ],
+              [
+                0.8926630616188049,
+                -3.3011136054992676,
+                2.415987014770508
+              ],
+              [
+                0.9517583847045898,
+                -3.3380589485168457,
+                2.4774374961853027
+              ],
+              [
+                0.7416730523109436,
+                -3.14839768409729,
+                1.6055307388305664
+              ],
+              [
+                0.6950531601905823,
+                -3.1946933269500732,
+                1.6054925918579102
+              ],
+              [
+                0.7417001128196716,
+                -3.1483707427978516,
+                1.5398292541503906
+              ],
+              [
+                0.787968635559082,
+                -3.1950175762176514,
+                1.6055307388305664
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6055307388305664
+              ],
+              [
+                0.5410590767860413,
+                -2.946378231048584,
+                1.6055307388305664
+              ],
+              [
+                0.5407347083091736,
+                -3.0392937660217285,
+                1.6055307388305664
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6712322235107422
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6055307388305664
+              ],
+              [
+                0.5410590767860413,
+                -2.946378231048584,
+                1.6055307388305664
+              ],
+              [
+                0.5873275399208069,
+                -2.993025064468384,
+                1.6712322235107422
+              ],
+              [
+                0.6339744925498962,
+                -2.946702480316162,
+                1.6055688858032227
+              ],
+              [
+                0.9390735626220703,
+                -2.9727673530578613,
+                2.466325283050537
+              ],
+              [
+                0.6100400686264038,
+                -2.6414287090301514,
+                2.466325283050537
+              ],
+              [
+                0.6098470091819763,
+                -2.641620397567749,
+                2.9350948333740234
+              ],
+              [
+                0.938880443572998,
+                -2.972959041595459,
+                2.9350948333740234
+              ]
+            ]
+          },
+          "narrator": {
+            "state": "PERFORMING",
+            "hold_start": 0,
+            "pose_name": "stand_explain",
+            "expression": "happy",
+            "cue": "ivy_hi",
+            "action_cue": "ivy_hi \u2014 finish tally",
+            "base_pose": [
+              [
+                1.5993362665176392,
+                -2.239917278289795,
+                2.119816541671753
+              ],
+              [
+                1.6185047626495361,
+                -2.303816318511963,
+                2.113171339035034
+              ],
+              [
+                1.596358299255371,
+                -2.2477283477783203,
+                2.186335802078247
+              ],
+              [
+                1.5351616144180298,
+                -2.258641004562378,
+                2.1147449016571045
+              ],
+              [
+                1.7431001663208008,
+                -2.6630587577819824,
+                2.112987756729126
+              ],
+              [
+                1.7805711030960083,
+                -2.6678733825683594,
+                2.057603359222412
+              ],
+              [
+                1.687507152557373,
+                -2.666538953781128,
+                2.0756783485412598
+              ],
+              [
+                1.7429043054580688,
+                -2.596280097961426,
+                2.1070501804351807
+              ],
+              [
+                1.6960651874542236,
+                -2.4286303520202637,
+                1.2231414318084717
+              ],
+              [
+                1.7595173120498657,
+                -2.407109498977661,
+                1.2254570722579956
+              ],
+              [
+                1.6996424198150635,
+                -2.43198299407959,
+                1.1562786102294922
+              ],
+              [
+                1.674717903137207,
+                -2.365224599838257,
+                1.2188199758529663
+              ],
+              [
+                1.455572247505188,
+                -1.8167756795883179,
+                2.12664532661438
+              ],
+              [
+                1.4719775915145874,
+                -1.7730027437210083,
+                2.0785880088806152
+              ],
+              [
+                1.3935662508010864,
+                -1.8211183547973633,
+                2.1015231609344482
+              ],
+              [
+                1.4360569715499878,
+                -1.7661815881729126,
+                2.166066884994507
+              ],
+              [
+                1.5523011684417725,
+                -2.005488872528076,
+                1.2299702167510986
+              ],
+              [
+                1.6157532930374146,
+                -1.9839681386947632,
+                1.2322858572006226
+              ],
+              [
+                1.5524390935897827,
+                -1.998718500137329,
+                1.1632707118988037
+              ],
+              [
+                1.5306565761566162,
+                -1.9423564672470093,
+                1.2363337278366089
+              ],
+              [
+                1.624183177947998,
+                -2.21705961227417,
+                1.2265558242797852
+              ],
+              [
+                1.6462311744689941,
+                -2.2803728580474854,
+                1.2265558242797852
+              ],
+              [
+                1.6874964237213135,
+                -2.195011615753174,
+                1.2265558242797852
+              ],
+              [
+                1.624183177947998,
+                -2.21705961227417,
+                1.2935981750488281
+              ],
+              [
+                1.624183177947998,
+                -2.21705961227417,
+                1.2265558242797852
+              ],
+              [
+                1.6457477807998657,
+                -2.2805309295654297,
+                1.2255314588546753
+              ],
+              [
+                1.6223196983337402,
+                -2.21877384185791,
+                1.2935503721237183
+              ],
+              [
+                1.560731053352356,
+                -2.2385804653167725,
+                1.2242401838302612
+              ],
+              [
+                1.2737733125686646,
+                -2.086332321166992,
+                2.10745906829834
+              ],
+              [
+                1.4100080728530884,
+                -2.540478229522705,
+                2.060230016708374
+              ],
+              [
+                1.3887603282928467,
+                -2.5962085723876953,
+                2.5348334312438965
+              ],
+              [
+                1.2525255680084229,
+                -2.1420626640319824,
+                2.5820624828338623
+              ]
+            ],
+            "breath_rad": 0.0,
+            "render_pose": [
+              [
+                1.5993362665176392,
+                -2.239917278289795,
+                2.119816541671753
+              ],
+              [
+                1.6185047626495361,
+                -2.303816318511963,
+                2.113171339035034
+              ],
+              [
+                1.596358299255371,
+                -2.2477283477783203,
+                2.186335802078247
+              ],
+              [
+                1.5351616144180298,
+                -2.258641004562378,
+                2.1147449016571045
+              ],
+              [
+                1.7431001663208008,
+                -2.6630587577819824,
+                2.112987756729126
+              ],
+              [
+                1.7805711030960083,
+                -2.6678733825683594,
+                2.057603359222412
+              ],
+              [
+                1.687507152557373,
+                -2.666538953781128,
+                2.0756783485412598
+              ],
+              [
+                1.7429043054580688,
+                -2.596280097961426,
+                2.1070501804351807
+              ],
+              [
+                1.6960651874542236,
+                -2.4286303520202637,
+                1.2231414318084717
+              ],
+              [
+                1.7595173120498657,
+                -2.407109498977661,
+                1.2254570722579956
+              ],
+              [
+                1.6996424198150635,
+                -2.43198299407959,
+                1.1562786102294922
+              ],
+              [
+                1.674717903137207,
+                -2.365224599838257,
+                1.2188199758529663
+              ],
+              [
+                1.455572247505188,
+                -1.8167756795883179,
+                2.12664532661438
+              ],
+              [
+                1.4719775915145874,
+                -1.7730027437210083,
+                2.0785880088806152
+              ],
+              [
+                1.3935662508010864,
+                -1.8211183547973633,
+                2.1015231609344482
+              ],
+              [
+                1.4360569715499878,
+                -1.7661815881729126,
+                2.166066884994507
+              ],
+              [
+                1.5523011684417725,
+                -2.005488872528076,
+                1.2299702167510986
+              ],
+              [
+                1.6157532930374146,
+                -1.9839681386947632,
+                1.2322858572006226
+              ],
+              [
+                1.5524390935897827,
+                -1.998718500137329,
+                1.1632707118988037
+              ],
+              [
+                1.5306565761566162,
+                -1.9423564672470093,
+                1.2363337278366089
+              ],
+              [
+                1.624183177947998,
+                -2.21705961227417,
+                1.2265558242797852
+              ],
+              [
+                1.6462311744689941,
+                -2.2803728580474854,
+                1.2265558242797852
+              ],
+              [
+                1.6874964237213135,
+                -2.195011615753174,
+                1.2265558242797852
+              ],
+              [
+                1.624183177947998,
+                -2.21705961227417,
+                1.2935981750488281
+              ],
+              [
+                1.624183177947998,
+                -2.21705961227417,
+                1.2265558242797852
+              ],
+              [
+                1.6457477807998657,
+                -2.2805309295654297,
+                1.2255314588546753
+              ],
+              [
+                1.6223196983337402,
+                -2.21877384185791,
+                1.2935503721237183
+              ],
+              [
+                1.560731053352356,
+                -2.2385804653167725,
+                1.2242401838302612
+              ],
+              [
+                1.2737733125686646,
+                -2.086332321166992,
+                2.10745906829834
+              ],
+              [
+                1.4100080728530884,
+                -2.540478229522705,
+                2.060230016708374
+              ],
+              [
+                1.3887603282928467,
+                -2.5962085723876953,
+                2.5348334312438965
+              ],
+              [
+                1.2525255680084229,
+                -2.1420626640319824,
+                2.5820624828338623
+              ]
+            ]
+          }
+        },
+        "camera": {
+          "angle": "front_mcu",
+          "selected_azimuth_deg": 5.0,
+          "matrix": [
+            -0.7492203712463379,
+            0.05105281248688698,
+            -0.6603502631187439,
+            -0.47778069972991943,
+            -0.6623207926750183,
+            -0.057751089334487915,
+            0.7469912767410278,
+            -0.828380823135376,
+            5.848760764592953e-08,
+            0.9970247745513916,
+            0.07708163559436798,
+            4.376075744628906,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "lens": 36.56742477416992,
+          "mode": "drift",
+          "static_probe_pixels": [
+            [
+              1303.9332962036133,
+              -6153.9959716796875,
+              0.11872322112321854
+            ],
+            [
+              2077.5932693481445,
+              -8702.8466796875,
+              0.07247424125671387
+            ],
+            [
+              93.34890961647034,
+              1192.2163391113281,
+              -0.7776663303375244
+            ],
+            [
+              93.24922800064087,
+              1004.0553283691406,
+              -0.8239153027534485
+            ],
+            [
+              179.20296549797058,
+              671.2265777587891,
+              -1.674055814743042
+            ],
+            [
+              176.84709548950195,
+              595.1158905029297,
+              -1.7203048467636108
+            ],
+            [
+              69.13208663463593,
+              -611.2012481689453,
+              0.9111435413360596
+            ],
+            [
+              67.9320877790451,
+              -528.3906173706055,
+              0.8648945689201355
+            ],
+            [
+              -11143.565139770508,
+              -51065.2197265625,
+              0.014754004776477814
+            ],
+            [
+              5354.7380447387695,
+              20750.17822265625,
+              -0.031494978815317154
+            ],
+            [
+              444.4168424606323,
+              1077.4755096435547,
+              -0.8816355466842651
+            ],
+            [
+              426.82987689971924,
+              916.116943359375,
+              -0.9278845191001892
+            ],
+            [
+              -16.922554224729538,
+              -224.9179458618164,
+              1.703563928604126
+            ],
+            [
+              -19.950227737426758,
+              -170.92227935791016,
+              1.6573148965835571
+            ],
+            [
+              -317.44083166122437,
+              -718.1674194335938,
+              0.8071743249893188
+            ],
+            [
+              -342.300660610199,
+              -630.543212890625,
+              0.7609253525733948
+            ],
+            [
+              5420.95401763916,
+              8700.4296875,
+              -0.08921521157026291
+            ],
+            [
+              3601.4440155029297,
+              4992.6153564453125,
+              -0.13546419143676758
+            ]
+          ]
+        },
+        "cut_cue": "ivy_hi",
+        "principal": "narrator"
+      }
+    },
+    {
+      "frame": 2086,
+      "shot": "sh30",
+      "unit_window": [
+        2060,
+        2088
+      ],
+      "actor_qc": {
+        "narrator": {
+          "bounds": [
+            -0.06165001168847084,
+            0.6597157716751099,
+            -0.3643525540828705,
+            0.35999181866645813,
+            1.4812159538269043
+          ],
+          "safe": false,
+          "vertical_coverage": 0.7243443727493286,
+          "face_all": {
+            "samples": 15,
+            "blocked": 3,
+            "bounds": [
+              0.29514703154563904,
+              0.4238547384738922,
+              0.11298508197069168,
+              0.2936880886554718,
+              2.2635257244110107
+            ],
+            "safe": true,
+            "visible_fraction": 0.8,
+            "blockers": [
+              "narrator / head knitted beanie folded brim"
+            ]
+          },
+          "face_external": {
+            "samples": 15,
+            "blocked": 0,
+            "bounds": [
+              0.29514703154563904,
+              0.4238547384738922,
+              0.11298508197069168,
+              0.2936880886554718,
+              2.2635257244110107
+            ],
+            "safe": true,
+            "visible_fraction": 1.0,
+            "blockers": []
+          },
+          "own_ray_difference": 3
+        },
+        "ivy": {
+          "bounds": [
+            0.6226027607917786,
+            1.1371365785598755,
+            -0.3750428855419159,
+            0.39165082573890686,
+            1.6209524869918823
+          ],
+          "safe": false,
+          "vertical_coverage": 0.7666937112808228,
+          "face_all": {
+            "samples": 18,
+            "blocked": 4,
+            "bounds": [
+              0.6451228857040405,
+              0.6890068054199219,
+              0.19206616282463074,
+              0.3733130097389221,
+              2.1835408210754395
+            ],
+            "safe": true,
+            "visible_fraction": 0.7777777777777778,
+            "blockers": [
+              "ivy / head ch4 hair cap",
+              "ivy / head ch4 hair locks 0",
+              "ivy / head ch4 hair locks 1",
+              "ivy / head ch4 hair locks 4"
+            ]
+          },
+          "face_external": {
+            "samples": 18,
+            "blocked": 0,
+            "bounds": [
+              0.6451228857040405,
+              0.6890068054199219,
+              0.19206616282463074,
+              0.3733130097389221,
+              2.1835408210754395
+            ],
+            "safe": true,
+            "visible_fraction": 1.0,
+            "blockers": []
+          },
+          "own_ray_difference": 4
+        }
+      },
+      "geometry": {
+        "held_pose": true,
+        "static_seating": [
+          [
+            "ivy",
+            {
+              "hip_z": 1.6055307388305664,
+              "calibrated_seat_center": [
+                0.5518758893013,
+                -3.0282301902770996,
+                0.7295101881027222
+              ],
+              "seat_footprint": [
+                1.0760205805301666,
+                0.6180103349685668
+              ],
+              "declared_top": 1.6055307388305664,
+              "hip_minus_declared_top": 0.0,
+              "foot_plane_gaps": [
+                1.1500000953674316,
+                1.149999976158142
+              ],
+              "compact_seat": {
+                "body_yaw_deg": 134.79999999999998,
+                "leg_swivel_deg": 35.0,
+                "knee_bend_deg": 90.0,
+                "root_xy": [
+                  0.5873553156852722,
+                  -2.9929988384246826
+                ],
+                "length_metrics": {
+                  "max_segment_length_change": 1.4362004219226066e-07,
+                  "max_joint_gap": 8.687210837979008e-06
+                }
+              },
+              "sole_world": [
+                [
+                  0.4493351876735687,
+                  -2.8461556434631348,
+                  1.1500000953674316
+                ],
+                [
+                  0.018247514963150024,
+                  -2.7685909271240234,
+                  1.149999976158142
+                ]
+              ],
+              "sole_footprints_world": [
+                [
+                  [
+                    0.22807127237319946,
+                    -3.0674195289611816,
+                    1.1500000953674316
+                  ],
+                  [
+                    0.670599102973938,
+                    -2.624891757965088,
+                    1.1500000953674316
+                  ]
+                ],
+                [
+                  [
+                    -0.20301640033721924,
+                    -2.9898548126220703,
+                    1.149999976158142
+                  ],
+                  [
+                    0.2395114302635193,
+                    -2.5473270416259766,
+                    1.1500000953674316
+                  ]
+                ]
+              ]
+            }
+          ]
+        ],
+        "declared_walks": {},
+        "declared_socket_contacts": {
+          "Otis portable chart": {
+            "actor": "narrator",
+            "socket": 1,
+            "socket_anchor_error": 0.0
+          },
+          "narrator yellow pencil": {
+            "actor": "narrator",
+            "socket": 0,
+            "socket_anchor_error": 0.0
+          }
+        }
+      },
+      "direction": {
+        "beat_type": "interview",
+        "principal": "narrator",
+        "listeners": [
+          "ivy"
+        ],
+        "camera_move": "drift",
+        "grade": {
+          "preset": "warm_saturated_v1",
+          "look": "AgX - Medium High Contrast",
+          "exposure": -0.12,
+          "saturation": 1.18,
+          "directed_bounce": {
+            "energy": 500.0,
+            "color": [
+              1.0,
+              0.8799999952316284,
+              0.75
+            ],
+            "size": 3.799999952316284,
+            "exposure": 0.0,
+            "position": [
+              -0.6060145497322083,
+              -0.9182863235473633,
+              5.039656639099121
+            ]
+          }
+        },
+        "actors": {
+          "ivy": {
+            "pose": [
+              [
+                0.5869846343994141,
+                -2.993365526199341,
+                2.481550931930542
+              ],
+              [
+                0.5406891107559204,
+                -2.9467456340789795,
+                2.481550931930542
+              ],
+              [
+                0.5869568586349487,
+                -2.9933931827545166,
+                2.5472524166107178
+              ],
+              [
+                0.6336045265197754,
+                -2.9470698833465576,
+                2.4815900325775146
+              ],
+              [
+                0.2783476710319519,
+                -2.6825661659240723,
+                2.481550931930542
+              ],
+              [
+                0.22191523015499115,
+                -2.716195821762085,
+                2.480482339859009
+              ],
+              [
+                0.2813695967197418,
+                -2.685554027557373,
+                2.415987014770508
+              ],
+              [
+                0.311858206987381,
+                -2.738929510116577,
+                2.485663890838623
+              ],
+              [
+                0.43303611874580383,
+                -2.8375985622406006,
+                1.6055307388305664
+              ],
+              [
+                0.3864162564277649,
+                -2.883894205093384,
+                1.6054916381835938
+              ],
+              [
+                0.4330638647079468,
+                -2.837570905685425,
+                1.5398292541503906
+              ],
+              [
+                0.4793316721916199,
+                -2.884218454360962,
+                1.6055307388305664
+              ],
+              [
+                0.8956215977668762,
+                -3.3041646480560303,
+                2.481550931930542
+              ],
+              [
+                0.8615986704826355,
+                -3.360361099243164,
+                2.480482339859009
+              ],
+              [
+                0.8926548361778259,
+                -3.301121711730957,
+                2.415987014770508
+              ],
+              [
+                0.9517495632171631,
+                -3.3380677700042725,
+                2.477437734603882
+              ],
+              [
+                0.7416730523109436,
+                -3.14839768409729,
+                1.6055307388305664
+              ],
+              [
+                0.6950531601905823,
+                -3.1946933269500732,
+                1.6054916381835938
+              ],
+              [
+                0.7417007684707642,
+                -3.1483700275421143,
+                1.5398292541503906
+              ],
+              [
+                0.787968635559082,
+                -3.1950175762176514,
+                1.6055307388305664
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6055307388305664
+              ],
+              [
+                0.5410590767860413,
+                -2.946378231048584,
+                1.6055307388305664
+              ],
+              [
+                0.5407347083091736,
+                -3.0392937660217285,
+                1.6055307388305664
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6712322235107422
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6055307388305664
+              ],
+              [
+                0.5410590767860413,
+                -2.946378231048584,
+                1.6055307388305664
+              ],
+              [
+                0.5873268246650696,
+                -2.993025779724121,
+                1.6712322235107422
+              ],
+              [
+                0.6339744925498962,
+                -2.946702480316162,
+                1.605569839477539
+              ],
+              [
+                0.9390647411346436,
+                -2.972775936126709,
+                2.4663290977478027
+              ],
+              [
+                0.6100313067436218,
+                -2.641437292098999,
+                2.4663290977478027
+              ],
+              [
+                0.6098334193229675,
+                -2.6416337490081787,
+                2.935098648071289
+              ],
+              [
+                0.938866913318634,
+                -2.9729723930358887,
+                2.935098648071289
+              ]
+            ],
+            "face_facing_dot": 0.17609127608011477,
+            "face_height": 0.18124684691429138,
+            "face_safe": true
+          },
+          "narrator": {
+            "pose": [
+              [
+                1.599267840385437,
+                -2.2405574321746826,
+                2.119797945022583
+              ],
+              [
+                1.6183393001556396,
+                -2.3044726848602295,
+                2.113029956817627
+              ],
+              [
+                1.5963783264160156,
+                -2.248462677001953,
+                2.186309814453125
+              ],
+              [
+                1.5350602865219116,
+                -2.259186267852783,
+                2.1147944927215576
+              ],
+              [
+                1.7428672313690186,
+                -2.663750171661377,
+                2.1126708984375
+              ],
+              [
+                1.7804052829742432,
+                -2.6685779094696045,
+                2.057332992553711
+              ],
+              [
+                1.6873196363449097,
+                -2.6672704219818115,
+                2.0752975940704346
+              ],
+              [
+                1.7426528930664062,
+                -2.5969746112823486,
+                2.1066997051239014
+              ],
+              [
+                1.6959829330444336,
+                -2.4286558628082275,
+                1.222992181777954
+              ],
+              [
+                1.7594432830810547,
+                -2.4071614742279053,
+                1.225327730178833
+              ],
+              [
+                1.6995633840560913,
+                -2.4319612979888916,
+                1.1561270952224731
+              ],
+              [
+                1.674660563468933,
+                -2.365238666534424,
+                1.2187154293060303
+              ],
+              [
+                1.455668330192566,
+                -1.8173649311065674,
+                2.126925230026245
+              ],
+              [
+                1.4722082614898682,
+                -1.7737109661102295,
+                2.078805923461914
+              ],
+              [
+                1.3937809467315674,
+                -1.8218934535980225,
+                2.1015448570251465
+              ],
+              [
+                1.435892105102539,
+                -1.7666842937469482,
+                2.166105031967163
+              ],
+              [
+                1.5523834228515625,
+                -2.0054633617401123,
+                1.2301194667816162
+              ],
+              [
+                1.6158437728881836,
+                -1.9839690923690796,
+                1.2324550151824951
+              ],
+              [
+                1.5525283813476562,
+                -1.998644471168518,
+                1.1634249687194824
+              ],
+              [
+                1.530763030052185,
+                -1.9423271417617798,
+                1.2365275621414185
+              ],
+              [
+                1.624183177947998,
+                -2.21705961227417,
+                1.2265558242797852
+              ],
+              [
+                1.6462311744689941,
+                -2.2803728580474854,
+                1.2265558242797852
+              ],
+              [
+                1.6874964237213135,
+                -2.195011615753174,
+                1.2265558242797852
+              ],
+              [
+                1.624183177947998,
+                -2.21705961227417,
+                1.2935981750488281
+              ],
+              [
+                1.624183177947998,
+                -2.21705961227417,
+                1.2265558242797852
+              ],
+              [
+                1.6457231044769287,
+                -2.280538558959961,
+                1.2254867553710938
+              ],
+              [
+                1.6223145723342896,
+                -2.2188220024108887,
+                1.2935489416122437
+              ],
+              [
+                1.560722827911377,
+                -2.238554000854492,
+                1.2242202758789062
+              ],
+              [
+                1.273896336555481,
+                -2.0865116119384766,
+                2.1081531047821045
+              ],
+              [
+                1.409441590309143,
+                -2.5407721996307373,
+                2.0600509643554688
+              ],
+              [
+                1.3888254165649414,
+                -2.597174644470215,
+                2.5346028804779053
+              ],
+              [
+                1.2532801628112793,
+                -2.142914056777954,
+                2.582705020904541
+              ]
+            ],
+            "face_facing_dot": 0.3703633099794388,
+            "face_height": 0.18070300668478012,
+            "face_safe": true
+          }
+        },
+        "pure_establishing": false,
+        "landmarks": {
+          "well": {
+            "pass": true,
+            "width": 1,
+            "height": 1,
+            "ray": {
+              "samples": 12,
+              "blocked": 0,
+              "bounds": [
+                -1007.35986328125,
+                159.5613250732422,
+                -1573.8995361328125,
+                714.69775390625,
+                -1.449695348739624
+              ],
+              "safe": false,
+              "visible_fraction": 1.0,
+              "blockers": []
+            }
+          }
+        }
+      },
+      "composition": {
+        "angle_class": "front_mcu",
+        "pose_variant": "chart_point",
+        "placement_trial": 15,
+        "backdrop": {
+          "pass": true,
+          "square_hits": 15,
+          "forbidden_hits": 0,
+          "unknown_hits": 0,
+          "native_hits": 15,
+          "square_objects": [
+            "Town #b5b1a5-0 / Town / Itlay original scenery"
+          ],
+          "forbidden_objects": [],
+          "unknown_objects": [],
+          "rays": 25
+        },
+        "camera_fit": {
+          "position": [
+            -0.4809006164851961,
+            -0.8310841952636014,
+            4.376075527381897
+          ],
+          "target": [
+            1.0623084716498852,
+            -2.612086921930313,
+            4.193875527381897
+          ],
+          "lens": 36.56742494606759,
+          "azimuth_offset": 5.0,
+          "shift_x": -0.00873999988272206,
+          "shift_y": -0.25057977060564074,
+          "geometric_feasibility_max_lens_ratio": 1.0859772084813402,
+          "readable_feasibility_max_lens_ratio": 1.0843661558668891,
+          "roll_deg": 0.0,
+          "sequence_samples": [
+            0,
+            5,
+            10,
+            13,
+            17,
+            22,
+            27
+          ],
+          "sequence_fit_proof": {
+            "bad_head": 0,
+            "bad_face": 0,
+            "bad_axis": 0,
+            "min_own": 0.7333333333333334,
+            "max_external": 0,
+            "min_scale": 0.18038302659988403,
+            "min_ratio": 0.9425926628162912,
+            "bad_backdrop": 0,
+            "min_camera_face_dot": 0.17255318761272065,
+            "well_pass": 0,
+            "well_coverage": 0.0,
+            "well_feature_min": 0.0
+          }
+        }
+      },
+      "interaction": {
+        "actors": {
+          "narrator": {
+            "head_to_partner_dot": 0.9156400412321091,
+            "body_to_partner_dot": 0.95313560962677
+          },
+          "ivy": {
+            "head_to_partner_dot": 0.9963192045688629,
+            "body_to_partner_dot": 0.9902932941913605
+          }
+        },
+        "face_center_gap": 0.8189064054847458,
+        "camera_axis_dot": 0.08532875776290894,
+        "pass": true,
+        "head_bounds": {
+          "narrator": {
+            "bounds": [
+              0.09736320376396179,
+              0.4517766535282135,
+              0.11298508197069168,
+              0.3815339207649231,
+              2.1777026653289795
+            ],
+            "safe": true
+          },
+          "ivy": {
+            "bounds": [
+              0.6321048140525818,
+              0.9613229632377625,
+              0.19206616282463074,
+              0.40195488929748535,
+              2.089054822921753
+            ],
+            "safe": true
+          }
+        },
+        "head_to_partner_3d_min": 0.7746444642543793,
+        "physical_clearance": {
+          "complete_actor_mesh_inventory": true,
+          "actor_mesh_counts": {
+            "narrator": 19,
+            "ivy": 39
+          },
+          "detached_actor_mesh_counts": {
+            "narrator": 0,
+            "ivy": 12
+          },
+          "inter_actor_triangle_pairs": 0,
+          "actor_well_triangle_pairs": 0,
+          "inter_actor_details": [],
+          "actor_well_details": [],
+          "pass": true,
+          "other_actor_seat_triangle_pairs": 0,
+          "seated_actor_other_step_triangle_pairs": 0,
+          "seat_fixture_details": [],
+          "seat_hip_to_top_error": 0.00011336803436279297,
+          "seat_support_pass": true,
+          "standing_support_pass": true,
+          "standing_sole_error": 0.007717162370681763,
+          "standing_sole_inside": true,
+          "standing_sole_outside_xy_max": 0.0,
+          "standing_support_margin": 0.1,
+          "standing_support_bounds": {
+            "min": [
+              1.190768837928772,
+              -2.818971633911133,
+              0.0
+            ],
+            "max": [
+              1.975714087486267,
+              -1.6127907037734985,
+              0.3199999928474426
+            ]
+          },
+          "standing_support_other_actor_pairs": 0,
+          "standing_support_well_pairs": 0,
+          "standing_support_fixture_pairs": 0,
+          "standing_support_details": []
+        }
+      },
+      "behaviour": {
+        "actors": {
+          "ivy": {
+            "state": "LISTENING",
+            "hold_start": 0,
+            "pose_name": "stand_neutral",
+            "expression": "neutral",
+            "cue": null,
+            "action_cue": null,
+            "base_pose": [
+              [
+                0.5873544812202454,
+                -2.9929981231689453,
+                2.481551170349121
+              ],
+              [
+                0.5410589575767517,
+                -2.946378231048584,
+                2.481551170349121
+              ],
+              [
+                0.5873544812202454,
+                -2.9929981231689453,
+                2.547252655029297
+              ],
+              [
+                0.6339743733406067,
+                -2.946702480316162,
+                2.481551170349121
+              ],
+              [
+                0.2787174880504608,
+                -2.682199001312256,
+                2.481551170349121
+              ],
+              [
+                0.22228461503982544,
+                -2.7158291339874268,
+                2.480520486831665
+              ],
+              [
+                0.28171172738075256,
+                -2.6852142810821533,
+                2.415987253189087
+              ],
+              [
+                0.3122297525405884,
+                -2.738560438156128,
+                2.485673666000366
+              ],
+              [
+                0.43303611874580383,
+                -2.8375985622406006,
+                1.6055307388305664
+              ],
+              [
+                0.3864162266254425,
+                -2.883894205093384,
+                1.6055307388305664
+              ],
+              [
+                0.43303611874580383,
+                -2.8375985622406006,
+                1.5398292541503906
+              ],
+              [
+                0.4793316721916199,
+                -2.884218454360962,
+                1.6055307388305664
+              ],
+              [
+                0.8959914445877075,
+                -3.303797483444214,
+                2.481551170349121
+              ],
+              [
+                0.8619681000709534,
+                -3.359994411468506,
+                2.480520486831665
+              ],
+              [
+                0.8929970264434814,
+                -3.3007819652557373,
+                2.415987253189087
+              ],
+              [
+                0.9521176815032959,
+                -3.337702512741089,
+                2.477428436279297
+              ],
+              [
+                0.7416730523109436,
+                -3.14839768409729,
+                1.6055307388305664
+              ],
+              [
+                0.6950531601905823,
+                -3.1946933269500732,
+                1.6055307388305664
+              ],
+              [
+                0.7416730523109436,
+                -3.14839768409729,
+                1.5398292541503906
+              ],
+              [
+                0.787968635559082,
+                -3.1950175762176514,
+                1.6055307388305664
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6055307388305664
+              ],
+              [
+                0.5410590767860413,
+                -2.946378231048584,
+                1.6055307388305664
+              ],
+              [
+                0.5407347083091736,
+                -3.0392937660217285,
+                1.6055307388305664
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6712322235107422
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6055307388305664
+              ],
+              [
+                0.5410590767860413,
+                -2.946378231048584,
+                1.6055307388305664
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6712323427200317
+              ],
+              [
+                0.6339744925498962,
+                -2.946702480316162,
+                1.6055307388305664
+              ],
+              [
+                0.9394281506538391,
+                -2.9724152088165283,
+                2.4661715030670166
+              ],
+              [
+                0.6103947162628174,
+                -2.6410765647888184,
+                2.4661715030670166
+              ],
+              [
+                0.6103947758674622,
+                -2.6410765647888184,
+                2.934941291809082
+              ],
+              [
+                0.9394282102584839,
+                -2.9724152088165283,
+                2.934941291809082
+              ]
+            ],
+            "breath_rad": -0.0005949374820512559,
+            "render_pose": [
+              [
+                0.5869846343994141,
+                -2.993365526199341,
+                2.481550931930542
+              ],
+              [
+                0.5406891107559204,
+                -2.9467456340789795,
+                2.481550931930542
+              ],
+              [
+                0.5869568586349487,
+                -2.9933931827545166,
+                2.5472524166107178
+              ],
+              [
+                0.6336045265197754,
+                -2.9470698833465576,
+                2.4815900325775146
+              ],
+              [
+                0.2783476710319519,
+                -2.6825661659240723,
+                2.481550931930542
+              ],
+              [
+                0.22191523015499115,
+                -2.716195821762085,
+                2.480482339859009
+              ],
+              [
+                0.2813695967197418,
+                -2.685554027557373,
+                2.415987014770508
+              ],
+              [
+                0.311858206987381,
+                -2.738929510116577,
+                2.485663890838623
+              ],
+              [
+                0.43303611874580383,
+                -2.8375985622406006,
+                1.6055307388305664
+              ],
+              [
+                0.3864162564277649,
+                -2.883894205093384,
+                1.6054916381835938
+              ],
+              [
+                0.4330638647079468,
+                -2.837570905685425,
+                1.5398292541503906
+              ],
+              [
+                0.4793316721916199,
+                -2.884218454360962,
+                1.6055307388305664
+              ],
+              [
+                0.8956215977668762,
+                -3.3041646480560303,
+                2.481550931930542
+              ],
+              [
+                0.8615986704826355,
+                -3.360361099243164,
+                2.480482339859009
+              ],
+              [
+                0.8926548361778259,
+                -3.301121711730957,
+                2.415987014770508
+              ],
+              [
+                0.9517495632171631,
+                -3.3380677700042725,
+                2.477437734603882
+              ],
+              [
+                0.7416730523109436,
+                -3.14839768409729,
+                1.6055307388305664
+              ],
+              [
+                0.6950531601905823,
+                -3.1946933269500732,
+                1.6054916381835938
+              ],
+              [
+                0.7417007684707642,
+                -3.1483700275421143,
+                1.5398292541503906
+              ],
+              [
+                0.787968635559082,
+                -3.1950175762176514,
+                1.6055307388305664
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6055307388305664
+              ],
+              [
+                0.5410590767860413,
+                -2.946378231048584,
+                1.6055307388305664
+              ],
+              [
+                0.5407347083091736,
+                -3.0392937660217285,
+                1.6055307388305664
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6712322235107422
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6055307388305664
+              ],
+              [
+                0.5410590767860413,
+                -2.946378231048584,
+                1.6055307388305664
+              ],
+              [
+                0.5873268246650696,
+                -2.993025779724121,
+                1.6712322235107422
+              ],
+              [
+                0.6339744925498962,
+                -2.946702480316162,
+                1.605569839477539
+              ],
+              [
+                0.9390647411346436,
+                -2.972775936126709,
+                2.4663290977478027
+              ],
+              [
+                0.6100313067436218,
+                -2.641437292098999,
+                2.4663290977478027
+              ],
+              [
+                0.6098334193229675,
+                -2.6416337490081787,
+                2.935098648071289
+              ],
+              [
+                0.938866913318634,
+                -2.9729723930358887,
+                2.935098648071289
+              ]
+            ]
+          },
+          "narrator": {
+            "state": "PERFORMING",
+            "hold_start": 0,
+            "pose_name": "stand_explain",
+            "expression": "happy",
+            "cue": "ivy_hi",
+            "action_cue": "ivy_hi \u2014 finish tally",
+            "base_pose": [
+              [
+                1.599267840385437,
+                -2.2405574321746826,
+                2.119797945022583
+              ],
+              [
+                1.6183393001556396,
+                -2.3044726848602295,
+                2.113029956817627
+              ],
+              [
+                1.5963783264160156,
+                -2.248462677001953,
+                2.186309814453125
+              ],
+              [
+                1.5350602865219116,
+                -2.259186267852783,
+                2.1147944927215576
+              ],
+              [
+                1.7428672313690186,
+                -2.663750171661377,
+                2.1126708984375
+              ],
+              [
+                1.7804052829742432,
+                -2.6685779094696045,
+                2.057332992553711
+              ],
+              [
+                1.6873196363449097,
+                -2.6672704219818115,
+                2.0752975940704346
+              ],
+              [
+                1.7426528930664062,
+                -2.5969746112823486,
+                2.1066997051239014
+              ],
+              [
+                1.6959829330444336,
+                -2.4286558628082275,
+                1.222992181777954
+              ],
+              [
+                1.7594432830810547,
+                -2.4071614742279053,
+                1.225327730178833
+              ],
+              [
+                1.6995633840560913,
+                -2.4319612979888916,
+                1.1561270952224731
+              ],
+              [
+                1.674660563468933,
+                -2.365238666534424,
+                1.2187154293060303
+              ],
+              [
+                1.455668330192566,
+                -1.8173649311065674,
+                2.126925230026245
+              ],
+              [
+                1.4722082614898682,
+                -1.7737109661102295,
+                2.078805923461914
+              ],
+              [
+                1.3937809467315674,
+                -1.8218934535980225,
+                2.1015448570251465
+              ],
+              [
+                1.435892105102539,
+                -1.7666842937469482,
+                2.166105031967163
+              ],
+              [
+                1.5523834228515625,
+                -2.0054633617401123,
+                1.2301194667816162
+              ],
+              [
+                1.6158437728881836,
+                -1.9839690923690796,
+                1.2324550151824951
+              ],
+              [
+                1.5525283813476562,
+                -1.998644471168518,
+                1.1634249687194824
+              ],
+              [
+                1.530763030052185,
+                -1.9423271417617798,
+                1.2365275621414185
+              ],
+              [
+                1.624183177947998,
+                -2.21705961227417,
+                1.2265558242797852
+              ],
+              [
+                1.6462311744689941,
+                -2.2803728580474854,
+                1.2265558242797852
+              ],
+              [
+                1.6874964237213135,
+                -2.195011615753174,
+                1.2265558242797852
+              ],
+              [
+                1.624183177947998,
+                -2.21705961227417,
+                1.2935981750488281
+              ],
+              [
+                1.624183177947998,
+                -2.21705961227417,
+                1.2265558242797852
+              ],
+              [
+                1.6457231044769287,
+                -2.280538558959961,
+                1.2254867553710938
+              ],
+              [
+                1.6223145723342896,
+                -2.2188220024108887,
+                1.2935489416122437
+              ],
+              [
+                1.560722827911377,
+                -2.238554000854492,
+                1.2242202758789062
+              ],
+              [
+                1.273896336555481,
+                -2.0865116119384766,
+                2.1081531047821045
+              ],
+              [
+                1.409441590309143,
+                -2.5407721996307373,
+                2.0600509643554688
+              ],
+              [
+                1.3888254165649414,
+                -2.597174644470215,
+                2.5346028804779053
+              ],
+              [
+                1.2532801628112793,
+                -2.142914056777954,
+                2.582705020904541
+              ]
+            ],
+            "breath_rad": 0.0,
+            "render_pose": [
+              [
+                1.599267840385437,
+                -2.2405574321746826,
+                2.119797945022583
+              ],
+              [
+                1.6183393001556396,
+                -2.3044726848602295,
+                2.113029956817627
+              ],
+              [
+                1.5963783264160156,
+                -2.248462677001953,
+                2.186309814453125
+              ],
+              [
+                1.5350602865219116,
+                -2.259186267852783,
+                2.1147944927215576
+              ],
+              [
+                1.7428672313690186,
+                -2.663750171661377,
+                2.1126708984375
+              ],
+              [
+                1.7804052829742432,
+                -2.6685779094696045,
+                2.057332992553711
+              ],
+              [
+                1.6873196363449097,
+                -2.6672704219818115,
+                2.0752975940704346
+              ],
+              [
+                1.7426528930664062,
+                -2.5969746112823486,
+                2.1066997051239014
+              ],
+              [
+                1.6959829330444336,
+                -2.4286558628082275,
+                1.222992181777954
+              ],
+              [
+                1.7594432830810547,
+                -2.4071614742279053,
+                1.225327730178833
+              ],
+              [
+                1.6995633840560913,
+                -2.4319612979888916,
+                1.1561270952224731
+              ],
+              [
+                1.674660563468933,
+                -2.365238666534424,
+                1.2187154293060303
+              ],
+              [
+                1.455668330192566,
+                -1.8173649311065674,
+                2.126925230026245
+              ],
+              [
+                1.4722082614898682,
+                -1.7737109661102295,
+                2.078805923461914
+              ],
+              [
+                1.3937809467315674,
+                -1.8218934535980225,
+                2.1015448570251465
+              ],
+              [
+                1.435892105102539,
+                -1.7666842937469482,
+                2.166105031967163
+              ],
+              [
+                1.5523834228515625,
+                -2.0054633617401123,
+                1.2301194667816162
+              ],
+              [
+                1.6158437728881836,
+                -1.9839690923690796,
+                1.2324550151824951
+              ],
+              [
+                1.5525283813476562,
+                -1.998644471168518,
+                1.1634249687194824
+              ],
+              [
+                1.530763030052185,
+                -1.9423271417617798,
+                1.2365275621414185
+              ],
+              [
+                1.624183177947998,
+                -2.21705961227417,
+                1.2265558242797852
+              ],
+              [
+                1.6462311744689941,
+                -2.2803728580474854,
+                1.2265558242797852
+              ],
+              [
+                1.6874964237213135,
+                -2.195011615753174,
+                1.2265558242797852
+              ],
+              [
+                1.624183177947998,
+                -2.21705961227417,
+                1.2935981750488281
+              ],
+              [
+                1.624183177947998,
+                -2.21705961227417,
+                1.2265558242797852
+              ],
+              [
+                1.6457231044769287,
+                -2.280538558959961,
+                1.2254867553710938
+              ],
+              [
+                1.6223145723342896,
+                -2.2188220024108887,
+                1.2935489416122437
+              ],
+              [
+                1.560722827911377,
+                -2.238554000854492,
+                1.2242202758789062
+              ],
+              [
+                1.273896336555481,
+                -2.0865116119384766,
+                2.1081531047821045
+              ],
+              [
+                1.409441590309143,
+                -2.5407721996307373,
+                2.0600509643554688
+              ],
+              [
+                1.3888254165649414,
+                -2.597174644470215,
+                2.5346028804779053
+              ],
+              [
+                1.2532801628112793,
+                -2.142914056777954,
+                2.582705020904541
+              ]
+            ]
+          }
+        },
+        "camera": {
+          "angle": "front_mcu",
+          "selected_azimuth_deg": 5.0,
+          "matrix": [
+            -0.7488433122634888,
+            0.051085371524095535,
+            -0.6607753038406372,
+            -0.47760188579559326,
+            -0.6627470850944519,
+            -0.0577218160033226,
+            0.7466153502464294,
+            -0.8282259106636047,
+            -2.7779318401144337e-08,
+            0.9970248341560364,
+            0.07708127796649933,
+            4.376075744628906,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "lens": 36.56742477416992,
+          "mode": "drift",
+          "static_probe_pixels": [
+            [
+              1308.7428188323975,
+              -6178.27880859375,
+              0.11827258765697479
+            ],
+            [
+              2090.3257369995117,
+              -8758.641967773438,
+              0.07202382385730743
+            ],
+            [
+              93.44025492668152,
+              1192.2167205810547,
+              -0.7776658535003662
+            ],
+            [
+              93.33545565605164,
+              1004.0557098388672,
+              -0.823914647102356
+            ],
+            [
+              179.32493090629578,
+              671.3483428955078,
+              -1.6736043691635132
+            ],
+            [
+              176.9651985168457,
+              595.2145004272461,
+              -1.7198530435562134
+            ],
+            [
+              69.24903094768524,
+              -611.1471176147461,
+              0.9112030267715454
+            ],
+            [
+              68.0553674697876,
+              -528.3389282226562,
+              0.8649542331695557
+            ],
+            [
+              -10767.019729614258,
+              -49349.912109375,
+              0.015264555811882019
+            ],
+            [
+              5441.123199462891,
+              21088.623046875,
+              -0.030984211713075638
+            ],
+            [
+              444.89509105682373,
+              1078.4125518798828,
+              -0.880673885345459
+            ],
+            [
+              427.26606845855713,
+              916.8398284912109,
+              -0.9269226789474487
+            ],
+            [
+              -16.776005029678345,
+              -224.76953506469727,
+              1.70413339138031
+            ],
+            [
+              -19.798540771007538,
+              -170.78819274902344,
+              1.6578847169876099
+            ],
+            [
+              -316.80752992630005,
+              -716.9835662841797,
+              0.8081949949264526
+            ],
+            [
+              -341.5955185890198,
+              -629.4047164916992,
+              0.7619462013244629
+            ],
+            [
+              5510.334663391113,
+              8842.684326171875,
+              -0.08774347603321075
+            ],
+            [
+              3639.994697570801,
+              5045.051574707031,
+              -0.1339922398328781
+            ]
+          ]
+        },
+        "cut_cue": "ivy_hi",
+        "principal": "narrator"
+      }
+    },
+    {
+      "frame": 2087,
+      "shot": "sh30",
+      "unit_window": [
+        2060,
+        2088
+      ],
+      "actor_qc": {
+        "narrator": {
+          "bounds": [
+            -0.06128482148051262,
+            0.6599564552307129,
+            -0.3642937242984772,
+            0.36001360416412354,
+            1.481584072113037
+          ],
+          "safe": false,
+          "vertical_coverage": 0.7243073284626007,
+          "face_all": {
+            "samples": 15,
+            "blocked": 3,
+            "bounds": [
+              0.29538944363594055,
+              0.4241059422492981,
+              0.11302658915519714,
+              0.2936997413635254,
+              2.263697385787964
+            ],
+            "safe": true,
+            "visible_fraction": 0.8,
+            "blockers": [
+              "narrator / head knitted beanie folded brim"
+            ]
+          },
+          "face_external": {
+            "samples": 15,
+            "blocked": 0,
+            "bounds": [
+              0.29538944363594055,
+              0.4241059422492981,
+              0.11302658915519714,
+              0.2936997413635254,
+              2.263697385787964
+            ],
+            "safe": true,
+            "visible_fraction": 1.0,
+            "blockers": []
+          },
+          "own_ray_difference": 3
+        },
+        "ivy": {
+          "bounds": [
+            0.6228339076042175,
+            1.1374458074569702,
+            -0.3751567602157593,
+            0.39163219928741455,
+            1.6208500862121582
+          ],
+          "safe": false,
+          "vertical_coverage": 0.7667889595031738,
+          "face_all": {
+            "samples": 18,
+            "blocked": 4,
+            "bounds": [
+              0.6453610062599182,
+              0.6892600059509277,
+              0.19204920530319214,
+              0.37330499291419983,
+              2.1834614276885986
+            ],
+            "safe": true,
+            "visible_fraction": 0.7777777777777778,
+            "blockers": [
+              "ivy / head ch4 hair cap",
+              "ivy / head ch4 hair locks 0",
+              "ivy / head ch4 hair locks 1",
+              "ivy / head ch4 hair locks 4"
+            ]
+          },
+          "face_external": {
+            "samples": 18,
+            "blocked": 0,
+            "bounds": [
+              0.6453610062599182,
+              0.6892600059509277,
+              0.19204920530319214,
+              0.37330499291419983,
+              2.1834614276885986
+            ],
+            "safe": true,
+            "visible_fraction": 1.0,
+            "blockers": []
+          },
+          "own_ray_difference": 4
+        }
+      },
+      "geometry": {
+        "held_pose": true,
+        "static_seating": [
+          [
+            "ivy",
+            {
+              "hip_z": 1.6055307388305664,
+              "calibrated_seat_center": [
+                0.5518758893013,
+                -3.0282301902770996,
+                0.7295101881027222
+              ],
+              "seat_footprint": [
+                1.0760205805301666,
+                0.6180103349685668
+              ],
+              "declared_top": 1.6055307388305664,
+              "hip_minus_declared_top": 0.0,
+              "foot_plane_gaps": [
+                1.1500000953674316,
+                1.149999976158142
+              ],
+              "compact_seat": {
+                "body_yaw_deg": 134.79999999999998,
+                "leg_swivel_deg": 35.0,
+                "knee_bend_deg": 90.0,
+                "root_xy": [
+                  0.5873553156852722,
+                  -2.9929988384246826
+                ],
+                "length_metrics": {
+                  "max_segment_length_change": 1.4362004219226066e-07,
+                  "max_joint_gap": 8.687210837979008e-06
+                }
+              },
+              "sole_world": [
+                [
+                  0.4493351876735687,
+                  -2.8461556434631348,
+                  1.1500000953674316
+                ],
+                [
+                  0.018247514963150024,
+                  -2.7685909271240234,
+                  1.149999976158142
+                ]
+              ],
+              "sole_footprints_world": [
+                [
+                  [
+                    0.22807127237319946,
+                    -3.0674195289611816,
+                    1.1500000953674316
+                  ],
+                  [
+                    0.670599102973938,
+                    -2.624891757965088,
+                    1.1500000953674316
+                  ]
+                ],
+                [
+                  [
+                    -0.20301640033721924,
+                    -2.9898548126220703,
+                    1.149999976158142
+                  ],
+                  [
+                    0.2395114302635193,
+                    -2.5473270416259766,
+                    1.1500000953674316
+                  ]
+                ]
+              ]
+            }
+          ]
+        ],
+        "declared_walks": {},
+        "declared_socket_contacts": {
+          "Otis portable chart": {
+            "actor": "narrator",
+            "socket": 1,
+            "socket_anchor_error": 0.0
+          },
+          "narrator yellow pencil": {
+            "actor": "narrator",
+            "socket": 0,
+            "socket_anchor_error": 0.0
+          }
+        }
+      },
+      "direction": {
+        "beat_type": "interview",
+        "principal": "narrator",
+        "listeners": [
+          "ivy"
+        ],
+        "camera_move": "drift",
+        "grade": {
+          "preset": "warm_saturated_v1",
+          "look": "AgX - Medium High Contrast",
+          "exposure": -0.12,
+          "saturation": 1.18,
+          "directed_bounce": {
+            "energy": 500.0,
+            "color": [
+              1.0,
+              0.8799999952316284,
+              0.75
+            ],
+            "size": 3.799999952316284,
+            "exposure": 0.0,
+            "position": [
+              -0.6059504151344299,
+              -0.918229877948761,
+              5.039651393890381
+            ]
+          }
+        },
+        "actors": {
+          "ivy": {
+            "pose": [
+              [
+                0.5869762301445007,
+                -2.9933738708496094,
+                2.481550931930542
+              ],
+              [
+                0.5406807065010071,
+                -2.946753978729248,
+                2.481550931930542
+              ],
+              [
+                0.5869478583335876,
+                -2.9934020042419434,
+                2.5472524166107178
+              ],
+              [
+                0.6335961222648621,
+                -2.947078227996826,
+                2.481590986251831
+              ],
+              [
+                0.27833929657936096,
+                -2.682574510574341,
+                2.481550931930542
+              ],
+              [
+                0.2219068706035614,
+                -2.7162041664123535,
+                2.4804816246032715
+              ],
+              [
+                0.281361848115921,
+                -2.6855616569519043,
+                2.415987014770508
+              ],
+              [
+                0.31184977293014526,
+                -2.7389378547668457,
+                2.485663652420044
+              ],
+              [
+                0.43303611874580383,
+                -2.8375985622406006,
+                1.6055307388305664
+              ],
+              [
+                0.3864162564277649,
+                -2.883894205093384,
+                1.605490803718567
+              ],
+              [
+                0.4330644905567169,
+                -2.8375704288482666,
+                1.5398292541503906
+              ],
+              [
+                0.4793316721916199,
+                -2.884218454360962,
+                1.6055307388305664
+              ],
+              [
+                0.8956132531166077,
+                -3.304172992706299,
+                2.481550931930542
+              ],
+              [
+                0.8615903258323669,
+                -3.3603694438934326,
+                2.4804813861846924
+              ],
+              [
+                0.8926471471786499,
+                -3.3011295795440674,
+                2.415987014770508
+              ],
+              [
+                0.9517412185668945,
+                -3.338076114654541,
+                2.477437973022461
+              ],
+              [
+                0.7416730523109436,
+                -3.14839768409729,
+                1.6055307388305664
+              ],
+              [
+                0.6950531601905823,
+                -3.1946933269500732,
+                1.605490803718567
+              ],
+              [
+                0.7417014241218567,
+                -3.148369550704956,
+                1.5398292541503906
+              ],
+              [
+                0.787968635559082,
+                -3.1950175762176514,
+                1.6055307388305664
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6055307388305664
+              ],
+              [
+                0.5410590767860413,
+                -2.946378231048584,
+                1.6055307388305664
+              ],
+              [
+                0.5407347083091736,
+                -3.0392937660217285,
+                1.6055307388305664
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6712322235107422
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6055307388305664
+              ],
+              [
+                0.5410590767860413,
+                -2.946378231048584,
+                1.6055307388305664
+              ],
+              [
+                0.5873262286186218,
+                -2.9930262565612793,
+                1.6712322235107422
+              ],
+              [
+                0.6339744925498962,
+                -2.946702480316162,
+                1.605570673942566
+              ],
+              [
+                0.9390565752983093,
+                -2.9727840423583984,
+                2.46633243560791
+              ],
+              [
+                0.6100230813026428,
+                -2.6414453983306885,
+                2.46633243560791
+              ],
+              [
+                0.6098207235336304,
+                -2.641646385192871,
+                2.9351019859313965
+              ],
+              [
+                0.9388542175292969,
+                -2.972985029220581,
+                2.9351019859313965
+              ]
+            ],
+            "face_facing_dot": 0.17613337919465266,
+            "face_height": 0.1812557876110077,
+            "face_safe": true
+          },
+          "narrator": {
+            "pose": [
+              [
+                1.5992623567581177,
+                -2.240607976913452,
+                2.1197965145111084
+              ],
+              [
+                1.618326187133789,
+                -2.3045244216918945,
+                2.113018751144409
+              ],
+              [
+                1.5963798761367798,
+                -2.248520612716675,
+                2.186307907104492
+              ],
+              [
+                1.5350521802902222,
+                -2.2592294216156006,
+                2.1147983074188232
+              ],
+              [
+                1.7428488731384277,
+                -2.663804531097412,
+                2.1126458644866943
+              ],
+              [
+                1.7803922891616821,
+                -2.668633460998535,
+                2.057311773300171
+              ],
+              [
+                1.6873048543930054,
+                -2.667327880859375,
+                2.0752675533294678
+              ],
+              [
+                1.7426329851150513,
+                -2.597029209136963,
+                2.1066720485687256
+              ],
+              [
+                1.6959763765335083,
+                -2.4286580085754395,
+                1.2229804992675781
+              ],
+              [
+                1.7594374418258667,
+                -2.407165765762329,
+                1.2253175973892212
+              ],
+              [
+                1.6995570659637451,
+                -2.431959629058838,
+                1.1561152935028076
+              ],
+              [
+                1.6746560335159302,
+                -2.3652398586273193,
+                1.2187073230743408
+              ],
+              [
+                1.4556759595870972,
+                -1.8174113035202026,
+                2.1269471645355225
+              ],
+              [
+                1.4722265005111694,
+                -1.7737666368484497,
+                2.0788230895996094
+              ],
+              [
+                1.3937978744506836,
+                -1.821954369544983,
+                2.1015465259552
+              ],
+              [
+                1.4358793497085571,
+                -1.7667239904403687,
+                2.1661081314086914
+              ],
+              [
+                1.5523899793624878,
+                -2.0054612159729004,
+                1.2301311492919922
+              ],
+              [
+                1.6158510446548462,
+                -1.98396897315979,
+                1.2324682474136353
+              ],
+              [
+                1.5525355339050293,
+                -1.9986385107040405,
+                1.163437008857727
+              ],
+              [
+                1.5307714939117432,
+                -1.9423247575759888,
+                1.2365427017211914
+              ],
+              [
+                1.624183177947998,
+                -2.21705961227417,
+                1.2265558242797852
+              ],
+              [
+                1.6462311744689941,
+                -2.2803728580474854,
+                1.2265558242797852
+              ],
+              [
+                1.6874964237213135,
+                -2.195011615753174,
+                1.2265558242797852
+              ],
+              [
+                1.624183177947998,
+                -2.21705961227417,
+                1.2935981750488281
+              ],
+              [
+                1.624183177947998,
+                -2.21705961227417,
+                1.2265558242797852
+              ],
+              [
+                1.645721197128296,
+                -2.280539035797119,
+                1.2254831790924072
+              ],
+              [
+                1.6223140954971313,
+                -2.2188258171081543,
+                1.293548822402954
+              ],
+              [
+                1.5607221126556396,
+                -2.2385518550872803,
+                1.224218726158142
+              ],
+              [
+                1.2739061117172241,
+                -2.0865259170532227,
+                2.108208179473877
+              ],
+              [
+                1.4093971252441406,
+                -2.54079532623291,
+                2.060037136077881
+              ],
+              [
+                1.388830542564392,
+                -2.5972506999969482,
+                2.5345847606658936
+              ],
+              [
+                1.2533396482467651,
+                -2.1429812908172607,
+                2.5827558040618896
+              ]
+            ],
+            "face_facing_dot": 0.3704655021429062,
+            "face_height": 0.18067315220832825,
+            "face_safe": true
+          }
+        },
+        "pure_establishing": false,
+        "landmarks": {
+          "well": {
+            "pass": true,
+            "width": 1,
+            "height": 1,
+            "ray": {
+              "samples": 12,
+              "blocked": 0,
+              "bounds": [
+                -837.8630981445312,
+                164.80984497070312,
+                -1309.1494140625,
+                715.1344604492188,
+                -1.4495279788970947
+              ],
+              "safe": false,
+              "visible_fraction": 1.0,
+              "blockers": []
+            }
+          }
+        }
+      },
+      "composition": {
+        "angle_class": "front_mcu",
+        "pose_variant": "chart_point",
+        "placement_trial": 15,
+        "backdrop": {
+          "pass": true,
+          "square_hits": 15,
+          "forbidden_hits": 0,
+          "unknown_hits": 0,
+          "native_hits": 15,
+          "square_objects": [
+            "Town #b5b1a5-0 / Town / Itlay original scenery"
+          ],
+          "forbidden_objects": [],
+          "unknown_objects": [],
+          "rays": 25
+        },
+        "camera_fit": {
+          "position": [
+            -0.4809006164851961,
+            -0.8310841952636014,
+            4.376075527381897
+          ],
+          "target": [
+            1.0623084716498852,
+            -2.612086921930313,
+            4.193875527381897
+          ],
+          "lens": 36.56742494606759,
+          "azimuth_offset": 5.0,
+          "shift_x": -0.00873999988272206,
+          "shift_y": -0.25057977060564074,
+          "geometric_feasibility_max_lens_ratio": 1.0859772084813402,
+          "readable_feasibility_max_lens_ratio": 1.0843661558668891,
+          "roll_deg": 0.0,
+          "sequence_samples": [
+            0,
+            5,
+            10,
+            13,
+            17,
+            22,
+            27
+          ],
+          "sequence_fit_proof": {
+            "bad_head": 0,
+            "bad_face": 0,
+            "bad_axis": 0,
+            "min_own": 0.7333333333333334,
+            "max_external": 0,
+            "min_scale": 0.18038302659988403,
+            "min_ratio": 0.9425926628162912,
+            "bad_backdrop": 0,
+            "min_camera_face_dot": 0.17255318761272065,
+            "well_pass": 0,
+            "well_coverage": 0.0,
+            "well_feature_min": 0.0
+          }
+        }
+      },
+      "interaction": {
+        "actors": {
+          "narrator": {
+            "head_to_partner_dot": 0.9156138300895691,
+            "body_to_partner_dot": 0.95313560962677
+          },
+          "ivy": {
+            "head_to_partner_dot": 0.9963147044181824,
+            "body_to_partner_dot": 0.9902932941913605
+          }
+        },
+        "face_center_gap": 0.8188919210099256,
+        "camera_axis_dot": 0.08529302477836609,
+        "pass": true,
+        "head_bounds": {
+          "narrator": {
+            "bounds": [
+              0.09766162931919098,
+              0.45202919840812683,
+              0.11302658915519714,
+              0.3815501034259796,
+              2.1778762340545654
+            ],
+            "safe": true
+          },
+          "ivy": {
+            "bounds": [
+              0.6323458552360535,
+              0.9616129994392395,
+              0.19204920530319214,
+              0.4019351601600647,
+              2.088977575302124
+            ],
+            "safe": true
+          }
+        },
+        "head_to_partner_3d_min": 0.7746688462793827,
+        "landmark_screen": {
+          "pass": false,
+          "coverage": 0.0,
+          "width": 0,
+          "height": 0,
+          "central_fraction": 0.0,
+          "feature_counts": {
+            "rim": 0,
+            "opening": 0,
+            "shaft": 0,
+            "structure": 0
+          },
+          "sample_pixels": {
+            "rim": [],
+            "opening": [],
+            "shaft": [],
+            "structure": []
+          },
+          "grid": [
+            32,
+            48
+          ]
+        },
+        "physical_clearance": {
+          "complete_actor_mesh_inventory": true,
+          "actor_mesh_counts": {
+            "narrator": 19,
+            "ivy": 39
+          },
+          "detached_actor_mesh_counts": {
+            "narrator": 0,
+            "ivy": 12
+          },
+          "inter_actor_triangle_pairs": 0,
+          "actor_well_triangle_pairs": 0,
+          "inter_actor_details": [],
+          "actor_well_details": [],
+          "pass": true,
+          "other_actor_seat_triangle_pairs": 0,
+          "seated_actor_other_step_triangle_pairs": 0,
+          "seat_fixture_details": [],
+          "seat_hip_to_top_error": 0.00011587142944335938,
+          "seat_support_pass": true,
+          "standing_support_pass": true,
+          "standing_sole_error": 0.007725626230239868,
+          "standing_sole_inside": true,
+          "standing_sole_outside_xy_max": 0.0,
+          "standing_support_margin": 0.1,
+          "standing_support_bounds": {
+            "min": [
+              1.190768837928772,
+              -2.818971633911133,
+              0.0
+            ],
+            "max": [
+              1.975714087486267,
+              -1.6127907037734985,
+              0.3199999928474426
+            ]
+          },
+          "standing_support_other_actor_pairs": 0,
+          "standing_support_well_pairs": 0,
+          "standing_support_fixture_pairs": 0,
+          "standing_support_details": []
+        }
+      },
+      "behaviour": {
+        "actors": {
+          "ivy": {
+            "state": "LISTENING",
+            "hold_start": 0,
+            "pose_name": "stand_neutral",
+            "expression": "neutral",
+            "cue": null,
+            "action_cue": null,
+            "base_pose": [
+              [
+                0.5873544812202454,
+                -2.9929981231689453,
+                2.481551170349121
+              ],
+              [
+                0.5410589575767517,
+                -2.946378231048584,
+                2.481551170349121
+              ],
+              [
+                0.5873544812202454,
+                -2.9929981231689453,
+                2.547252655029297
+              ],
+              [
+                0.6339743733406067,
+                -2.946702480316162,
+                2.481551170349121
+              ],
+              [
+                0.2787174880504608,
+                -2.682199001312256,
+                2.481551170349121
+              ],
+              [
+                0.22228461503982544,
+                -2.7158291339874268,
+                2.480520486831665
+              ],
+              [
+                0.28171172738075256,
+                -2.6852142810821533,
+                2.415987253189087
+              ],
+              [
+                0.3122297525405884,
+                -2.738560438156128,
+                2.485673666000366
+              ],
+              [
+                0.43303611874580383,
+                -2.8375985622406006,
+                1.6055307388305664
+              ],
+              [
+                0.3864162266254425,
+                -2.883894205093384,
+                1.6055307388305664
+              ],
+              [
+                0.43303611874580383,
+                -2.8375985622406006,
+                1.5398292541503906
+              ],
+              [
+                0.4793316721916199,
+                -2.884218454360962,
+                1.6055307388305664
+              ],
+              [
+                0.8959914445877075,
+                -3.303797483444214,
+                2.481551170349121
+              ],
+              [
+                0.8619681000709534,
+                -3.359994411468506,
+                2.480520486831665
+              ],
+              [
+                0.8929970264434814,
+                -3.3007819652557373,
+                2.415987253189087
+              ],
+              [
+                0.9521176815032959,
+                -3.337702512741089,
+                2.477428436279297
+              ],
+              [
+                0.7416730523109436,
+                -3.14839768409729,
+                1.6055307388305664
+              ],
+              [
+                0.6950531601905823,
+                -3.1946933269500732,
+                1.6055307388305664
+              ],
+              [
+                0.7416730523109436,
+                -3.14839768409729,
+                1.5398292541503906
+              ],
+              [
+                0.787968635559082,
+                -3.1950175762176514,
+                1.6055307388305664
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6055307388305664
+              ],
+              [
+                0.5410590767860413,
+                -2.946378231048584,
+                1.6055307388305664
+              ],
+              [
+                0.5407347083091736,
+                -3.0392937660217285,
+                1.6055307388305664
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6712322235107422
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6055307388305664
+              ],
+              [
+                0.5410590767860413,
+                -2.946378231048584,
+                1.6055307388305664
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6712323427200317
+              ],
+              [
+                0.6339744925498962,
+                -2.946702480316162,
+                1.6055307388305664
+              ],
+              [
+                0.9394281506538391,
+                -2.9724152088165283,
+                2.4661715030670166
+              ],
+              [
+                0.6103947162628174,
+                -2.6410765647888184,
+                2.4661715030670166
+              ],
+              [
+                0.6103947758674622,
+                -2.6410765647888184,
+                2.934941291809082
+              ],
+              [
+                0.9394282102584839,
+                -2.9724152088165283,
+                2.934941291809082
+              ]
+            ],
+            "breath_rad": -0.0006084167390532384,
+            "render_pose": [
+              [
+                0.5869762301445007,
+                -2.9933738708496094,
+                2.481550931930542
+              ],
+              [
+                0.5406807065010071,
+                -2.946753978729248,
+                2.481550931930542
+              ],
+              [
+                0.5869478583335876,
+                -2.9934020042419434,
+                2.5472524166107178
+              ],
+              [
+                0.6335961222648621,
+                -2.947078227996826,
+                2.481590986251831
+              ],
+              [
+                0.27833929657936096,
+                -2.682574510574341,
+                2.481550931930542
+              ],
+              [
+                0.2219068706035614,
+                -2.7162041664123535,
+                2.4804816246032715
+              ],
+              [
+                0.281361848115921,
+                -2.6855616569519043,
+                2.415987014770508
+              ],
+              [
+                0.31184977293014526,
+                -2.7389378547668457,
+                2.485663652420044
+              ],
+              [
+                0.43303611874580383,
+                -2.8375985622406006,
+                1.6055307388305664
+              ],
+              [
+                0.3864162564277649,
+                -2.883894205093384,
+                1.605490803718567
+              ],
+              [
+                0.4330644905567169,
+                -2.8375704288482666,
+                1.5398292541503906
+              ],
+              [
+                0.4793316721916199,
+                -2.884218454360962,
+                1.6055307388305664
+              ],
+              [
+                0.8956132531166077,
+                -3.304172992706299,
+                2.481550931930542
+              ],
+              [
+                0.8615903258323669,
+                -3.3603694438934326,
+                2.4804813861846924
+              ],
+              [
+                0.8926471471786499,
+                -3.3011295795440674,
+                2.415987014770508
+              ],
+              [
+                0.9517412185668945,
+                -3.338076114654541,
+                2.477437973022461
+              ],
+              [
+                0.7416730523109436,
+                -3.14839768409729,
+                1.6055307388305664
+              ],
+              [
+                0.6950531601905823,
+                -3.1946933269500732,
+                1.605490803718567
+              ],
+              [
+                0.7417014241218567,
+                -3.148369550704956,
+                1.5398292541503906
+              ],
+              [
+                0.787968635559082,
+                -3.1950175762176514,
+                1.6055307388305664
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6055307388305664
+              ],
+              [
+                0.5410590767860413,
+                -2.946378231048584,
+                1.6055307388305664
+              ],
+              [
+                0.5407347083091736,
+                -3.0392937660217285,
+                1.6055307388305664
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6712322235107422
+              ],
+              [
+                0.5873546004295349,
+                -2.9929981231689453,
+                1.6055307388305664
+              ],
+              [
+                0.5410590767860413,
+                -2.946378231048584,
+                1.6055307388305664
+              ],
+              [
+                0.5873262286186218,
+                -2.9930262565612793,
+                1.6712322235107422
+              ],
+              [
+                0.6339744925498962,
+                -2.946702480316162,
+                1.605570673942566
+              ],
+              [
+                0.9390565752983093,
+                -2.9727840423583984,
+                2.46633243560791
+              ],
+              [
+                0.6100230813026428,
+                -2.6414453983306885,
+                2.46633243560791
+              ],
+              [
+                0.6098207235336304,
+                -2.641646385192871,
+                2.9351019859313965
+              ],
+              [
+                0.9388542175292969,
+                -2.972985029220581,
+                2.9351019859313965
+              ]
+            ]
+          },
+          "narrator": {
+            "state": "PERFORMING",
+            "hold_start": 0,
+            "pose_name": "stand_explain",
+            "expression": "happy",
+            "cue": "ivy_hi",
+            "action_cue": "ivy_hi \u2014 finish tally",
+            "base_pose": [
+              [
+                1.5992623567581177,
+                -2.240607976913452,
+                2.1197965145111084
+              ],
+              [
+                1.618326187133789,
+                -2.3045244216918945,
+                2.113018751144409
+              ],
+              [
+                1.5963798761367798,
+                -2.248520612716675,
+                2.186307907104492
+              ],
+              [
+                1.5350521802902222,
+                -2.2592294216156006,
+                2.1147983074188232
+              ],
+              [
+                1.7428488731384277,
+                -2.663804531097412,
+                2.1126458644866943
+              ],
+              [
+                1.7803922891616821,
+                -2.668633460998535,
+                2.057311773300171
+              ],
+              [
+                1.6873048543930054,
+                -2.667327880859375,
+                2.0752675533294678
+              ],
+              [
+                1.7426329851150513,
+                -2.597029209136963,
+                2.1066720485687256
+              ],
+              [
+                1.6959763765335083,
+                -2.4286580085754395,
+                1.2229804992675781
+              ],
+              [
+                1.7594374418258667,
+                -2.407165765762329,
+                1.2253175973892212
+              ],
+              [
+                1.6995570659637451,
+                -2.431959629058838,
+                1.1561152935028076
+              ],
+              [
+                1.6746560335159302,
+                -2.3652398586273193,
+                1.2187073230743408
+              ],
+              [
+                1.4556759595870972,
+                -1.8174113035202026,
+                2.1269471645355225
+              ],
+              [
+                1.4722265005111694,
+                -1.7737666368484497,
+                2.0788230895996094
+              ],
+              [
+                1.3937978744506836,
+                -1.821954369544983,
+                2.1015465259552
+              ],
+              [
+                1.4358793497085571,
+                -1.7667239904403687,
+                2.1661081314086914
+              ],
+              [
+                1.5523899793624878,
+                -2.0054612159729004,
+                1.2301311492919922
+              ],
+              [
+                1.6158510446548462,
+                -1.98396897315979,
+                1.2324682474136353
+              ],
+              [
+                1.5525355339050293,
+                -1.9986385107040405,
+                1.163437008857727
+              ],
+              [
+                1.5307714939117432,
+                -1.9423247575759888,
+                1.2365427017211914
+              ],
+              [
+                1.624183177947998,
+                -2.21705961227417,
+                1.2265558242797852
+              ],
+              [
+                1.6462311744689941,
+                -2.2803728580474854,
+                1.2265558242797852
+              ],
+              [
+                1.6874964237213135,
+                -2.195011615753174,
+                1.2265558242797852
+              ],
+              [
+                1.624183177947998,
+                -2.21705961227417,
+                1.2935981750488281
+              ],
+              [
+                1.624183177947998,
+                -2.21705961227417,
+                1.2265558242797852
+              ],
+              [
+                1.645721197128296,
+                -2.280539035797119,
+                1.2254831790924072
+              ],
+              [
+                1.6223140954971313,
+                -2.2188258171081543,
+                1.293548822402954
+              ],
+              [
+                1.5607221126556396,
+                -2.2385518550872803,
+                1.224218726158142
+              ],
+              [
+                1.2739061117172241,
+                -2.0865259170532227,
+                2.108208179473877
+              ],
+              [
+                1.4093971252441406,
+                -2.54079532623291,
+                2.060037136077881
+              ],
+              [
+                1.388830542564392,
+                -2.5972506999969482,
+                2.5345847606658936
+              ],
+              [
+                1.2533396482467651,
+                -2.1429812908172607,
+                2.5827558040618896
+              ]
+            ],
+            "breath_rad": 0.0,
+            "render_pose": [
+              [
+                1.5992623567581177,
+                -2.240607976913452,
+                2.1197965145111084
+              ],
+              [
+                1.618326187133789,
+                -2.3045244216918945,
+                2.113018751144409
+              ],
+              [
+                1.5963798761367798,
+                -2.248520612716675,
+                2.186307907104492
+              ],
+              [
+                1.5350521802902222,
+                -2.2592294216156006,
+                2.1147983074188232
+              ],
+              [
+                1.7428488731384277,
+                -2.663804531097412,
+                2.1126458644866943
+              ],
+              [
+                1.7803922891616821,
+                -2.668633460998535,
+                2.057311773300171
+              ],
+              [
+                1.6873048543930054,
+                -2.667327880859375,
+                2.0752675533294678
+              ],
+              [
+                1.7426329851150513,
+                -2.597029209136963,
+                2.1066720485687256
+              ],
+              [
+                1.6959763765335083,
+                -2.4286580085754395,
+                1.2229804992675781
+              ],
+              [
+                1.7594374418258667,
+                -2.407165765762329,
+                1.2253175973892212
+              ],
+              [
+                1.6995570659637451,
+                -2.431959629058838,
+                1.1561152935028076
+              ],
+              [
+                1.6746560335159302,
+                -2.3652398586273193,
+                1.2187073230743408
+              ],
+              [
+                1.4556759595870972,
+                -1.8174113035202026,
+                2.1269471645355225
+              ],
+              [
+                1.4722265005111694,
+                -1.7737666368484497,
+                2.0788230895996094
+              ],
+              [
+                1.3937978744506836,
+                -1.821954369544983,
+                2.1015465259552
+              ],
+              [
+                1.4358793497085571,
+                -1.7667239904403687,
+                2.1661081314086914
+              ],
+              [
+                1.5523899793624878,
+                -2.0054612159729004,
+                1.2301311492919922
+              ],
+              [
+                1.6158510446548462,
+                -1.98396897315979,
+                1.2324682474136353
+              ],
+              [
+                1.5525355339050293,
+                -1.9986385107040405,
+                1.163437008857727
+              ],
+              [
+                1.5307714939117432,
+                -1.9423247575759888,
+                1.2365427017211914
+              ],
+              [
+                1.624183177947998,
+                -2.21705961227417,
+                1.2265558242797852
+              ],
+              [
+                1.6462311744689941,
+                -2.2803728580474854,
+                1.2265558242797852
+              ],
+              [
+                1.6874964237213135,
+                -2.195011615753174,
+                1.2265558242797852
+              ],
+              [
+                1.624183177947998,
+                -2.21705961227417,
+                1.2935981750488281
+              ],
+              [
+                1.624183177947998,
+                -2.21705961227417,
+                1.2265558242797852
+              ],
+              [
+                1.645721197128296,
+                -2.280539035797119,
+                1.2254831790924072
+              ],
+              [
+                1.6223140954971313,
+                -2.2188258171081543,
+                1.293548822402954
+              ],
+              [
+                1.5607221126556396,
+                -2.2385518550872803,
+                1.224218726158142
+              ],
+              [
+                1.2739061117172241,
+                -2.0865259170532227,
+                2.108208179473877
+              ],
+              [
+                1.4093971252441406,
+                -2.54079532623291,
+                2.060037136077881
+              ],
+              [
+                1.388830542564392,
+                -2.5972506999969482,
+                2.5345847606658936
+              ],
+              [
+                1.2533396482467651,
+                -2.1429812908172607,
+                2.5827558040618896
+              ]
+            ]
+          }
+        },
+        "camera": {
+          "angle": "front_mcu",
+          "selected_azimuth_deg": 5.0,
+          "matrix": [
+            -0.7487072348594666,
+            0.05109734833240509,
+            -0.6609285473823547,
+            -0.4775373041629791,
+            -0.6629008054733276,
+            -0.05771121382713318,
+            0.7464796900749207,
+            -0.8281699419021606,
+            1.4595944719530962e-07,
+            0.9970248341560364,
+            0.07708127796649933,
+            4.376075744628906,
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ],
+          "lens": 36.56742477416992,
+          "mode": "drift",
+          "static_probe_pixels": [
+            [
+              1310.4808902740479,
+              -6187.05810546875,
+              0.11811050772666931
+            ],
+            [
+              2094.9453163146973,
+              -8778.8916015625,
+              0.07186174392700195
+            ],
+            [
+              93.47336411476135,
+              1192.217788696289,
+              -0.7776651382446289
+            ],
+            [
+              93.36668729782104,
+              1004.056396484375,
+              -0.8239139318466187
+            ],
+            [
+              179.36904788017273,
+              671.3925170898438,
+              -1.6734408140182495
+            ],
+            [
+              177.00788855552673,
+              595.250244140625,
+              -1.7196896076202393
+            ],
+            [
+              69.2911148071289,
+              -611.1272811889648,
+              0.9112248420715332
+            ],
+            [
+              68.09974730014801,
+              -528.3200836181641,
+              0.8649760484695435
+            ],
+            [
+              -10637.018508911133,
+              -48757.67578125,
+              0.01544913649559021
+            ],
+            [
+              5473.048439025879,
+              21213.68896484375,
+              -0.030799631029367447
+            ],
+            [
+              445.0681686401367,
+              1078.7515258789062,
+              -0.880326509475708
+            ],
+            [
+              427.4238681793213,
+              917.1014404296875,
+              -0.9265753030776978
+            ],
+            [
+              -16.723196357488632,
+              -224.71590042114258,
+              1.7043391466140747
+            ],
+            [
+              -19.74386528134346,
+              -170.73980331420898,
+              1.658090353012085
+            ],
+            [
+              -316.5793490409851,
+              -716.5567779541016,
+              0.8085634708404541
+            ],
+            [
+              -341.3415026664734,
+              -628.9943695068359,
+              0.7623146772384644
+            ],
+            [
+              5543.339653015137,
+              8895.211791992188,
+              -0.08721223473548889
+            ],
+            [
+              3654.1172790527344,
+              5064.26025390625,
+              -0.13346099853515625
+            ]
+          ]
+        },
+        "cut_cue": "ivy_hi",
+        "principal": "narrator"
+      }
+    }
+  ],
+  "extra": {
+    "declared_walks": {}
+  },
+  "missing_props": []
+}

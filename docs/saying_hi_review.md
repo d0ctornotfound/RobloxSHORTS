@@ -938,3 +938,7 @@ At latest check run 46295701194 is still in progress: 9/11 composition jobs comp
 
 ### Round 12 iteration 20 — exact completed-composition gate counts (9/11)
 From all nine completed native archives: five fresh selected local compositions (sh25, sh27, sh28, sh30A, sh30C); four null selections (sh23, sh24, sh29, sh30D); two active wides remain sh26 and sh30B. Current gate numerators out of 11: reciprocal facing 5/11, full-head framing 5/11, role framing 5/11, all-frame physical clearance 5/11, recognizable well 1/11 (only sh27), wide well 0/2 (both wides still active), failed fallback 0. Every selected local composition passes its local face/head/focal/axis/physical checks; selected paired minimum face height is .1800719, minimum 3D facing .7939684, minimum body-facing dot .9408807. No block gate passes because four compositions are null, well count is 1/11, and wide well count is 0/2. This is a live partial count, not the terminal iteration20 gate report.
+
+Round 11 native behaviour pilot run 46453477822: False. Measured report: assets/saying_hi_review/round12_pilot/behaviour_qc.json. Supervisor playback required. No full render.
+
+Round 12 native interaction pilot 46453477822: numerical pass False. Actual visual approval still required; see assets/saying_hi_review/round12_pilot/behaviour_qc.json.
