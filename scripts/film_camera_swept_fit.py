@@ -2,7 +2,8 @@
 All actors, geometry and performance are supplied by caller. No gate changes.
 Analytic projection proposes; native ray and full-frame replay decide.
 """
-import math
+import math,json,os
+from pathlib import Path
 import numpy as np
 
 def fit(scene,cam,actors,spec,frame,sample_pose,n):
@@ -82,6 +83,13 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
         return dict(lo=lo,hi=hi,small=small,ratio=ratio,fd=fd,others=others,focal_ratio=float(upper/lower))
     coarse=sorted(set(round((n-1)*x) for x in (0,.18,.36,.5,.65,.82,1)))
     policies=opts["motion_candidates"]
+    repair=bool(opts.get("targeted_repair")); require_well=bool(opts.get("require_landmark"))
+    evidence=Path(os.environ["R13_CAMERA_DIAGNOSTICS"]) if os.environ.get("R13_CAMERA_DIAGNOSTICS") else None
+    def archive(phase,records):
+        if evidence is None:return
+        evidence.parent.mkdir(parents=True,exist_ok=True)
+        with evidence.open("a") as f:
+            for candidate,record in records:f.write(json.dumps({"phase":phase,"camera":candidate,"measurements":record},sort_keys=True)+"\n")
     # Pose-independent camera positions, not actor mark changes. Near-eye
     # candidates compete against smaller changes around the last valid view.
     candidates=[]
@@ -135,6 +143,7 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
             if m["focal_ratio"]<1.0005 or m["small"]<min_face or m["fd"]<dot_min or (not single and m["ratio"]<.67):continue
             ranked.append((aesthetic(pos,aim,roll,lens,policy),pos,aim,roll,policy,lens,m))
     ranked.sort(key=lambda x:x[0])
+    # Preserve the exact initial shortlist for deterministic diagnostic replay.
     # Keep diverse physical families and test exact all-frame optical bounds.
     finalists=[];families=set()
     for a,pos,aim,roll,policy,lens,_ in ranked:
@@ -163,7 +172,7 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
         state=dict(position=Vector(c["position"]),target=Vector(c["target"]),lens=c["lens"],selected_angle=c["azimuth_offset"],probes=[])
         camera_calibrated(scene,cam,actors,spec,frame,state,j,n)
     def check(c,indices):
-        lo=np.full(2,np.inf);hi=np.full(2,-np.inf);small=1.;well=0;coverage=0.;minown=1.;bad=[]
+        lo=np.full(2,np.inf);hi=np.full(2,-np.inf);small=1.;well=0;coverage=0.;minown=1.;bad=[];details=[]
         for j in indices:
             sample_pose(j);place(c,j)
             b=head_bounds(scene,cam,actors,p);a=axis_measure(actors,cam,p)
@@ -181,10 +190,13 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
                 if v[4]>0 and .025<=v[0]<=v[1]<=.975 and .025<=v[2]<=v[3]<=.975 and heights[other]>=.08:bad.append((j,"single_other"))
             for k in required:
                 q=object_visibility(scene,cam,[actors[k].face],7,meshes(actors[k].root))
+                detail={"index":j,"actor":k,"camera_position":list(cam.location),"external":q,"face_height":heights[k],"camera_face_dot":float(face_facing(actors[k],cam))}
                 if not q["safe"] or q["blocked"]:bad.append((j,"face_external"))
-            for k in readable:
-                own=object_visibility(scene,cam,[actors[k].face],7)["visible_fraction"];minown=min(minown,own)
-                if own<own_min or face_facing(actors[k],cam)<dot_min:bad.append((j,"readability"))
+                if k in readable:
+                    v=object_visibility(scene,cam,[actors[k].face],7);own=v["visible_fraction"];minown=min(minown,own)
+                    detail.update(own=v,own_threshold=own_min,dot_threshold=dot_min)
+                    if own<own_min or detail["camera_face_dot"]<dot_min:bad.append((j,"readability"))
+                if repair:details.append(detail)
             if not backdrop(scene,cam,p)["pass"]:bad.append((j,"backdrop"))
             if j in (0,n//2,n-1):
                 lm=landmark_screen(scene,cam,p);well+=int(lm["pass"]);coverage+=lm["coverage"]
@@ -192,18 +204,97 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
         focal=max_lens/min_lens
         if not single and focal<1.:bad.append((-1,"focal"))
         if mode=="wide" and well!=3:bad.append((-1,"wide_landmark"))
-        return dict(bad=bad,well=well,well_coverage=coverage,min_own=minown,min_face=small,head_envelope=(hi-lo).tolist(),min_required_lens=min_lens,max_safe_lens=max_lens,focal_ratio=focal)
+        return dict(bad=bad,well=well,well_coverage=coverage,min_own=minown,min_face=small,head_envelope=(hi-lo).tolist(),min_required_lens=min_lens,max_safe_lens=max_lens,focal_ratio=focal,details=details)
     # Search sample rays first, then exact native rays for best fresh candidates.
     samples=sorted(set(coarse+[n//2]));tested=[]
     for c in finalists:
         q=check(c,samples);tested.append((c,q))
-    good=[(c,q) for c,q in tested if not q["bad"]]
+    if repair:
+        archive("original_shortlist_replay",tested)
+        # The original aesthetic-first cap admits four optical shifts per
+        # nearly identical viewpoint. Recover actual line of sight by reserving
+        # a seed-centred physical family before spending the ray budget.
+        # A previous valid geometry is only a proposal: motion and certificates
+        # are recalculated, and all native gates are re-executed.
+        extra=[]; seen_extra=set()
+        seed_roll=float(seed.get("roll_deg",0.)); seed_delta=seedpos-mid
+        variants=[(0.,1.,0.,0.),(-3.,1.,0.,0.),(3.,1.,0.,0.),(-6.,1.,0.,0.),(6.,1.,0.,0.),(0.,1.,.12,0.),(0.,1.,-.12,0.),(0.,1.,.28,0.),(0.,1.,-.28,0.),(0.,1.08,0.,0.),(0.,.93,0.,0.)]
+        variants += [(yaw,fac,dz,dr) for yaw in (-12.,-8.,8.,12.) for fac in (1.,1.12) for dz in (-.25,0.,.25) for dr in (0.,-seed_roll*.35)]
+        # Low-to-moderate motion in both directions; prefer greater motion
+        # only among feasible, landmark-aware solutions. Never inherit old path.
+        sign=float(policies[0]["direction"])
+        paths=[dict(log_scale_rate_per_second=rate,truck_nominal_px_per_frame=truck,direction=s*sign) for rate,truck,s in ((0.,.25,1),(0.,.38,1),(.025,.25,1),(0.,.16,1),(0.,.12,1),(0.,.25,-1),(.015,.16,-1))]
+        for yaw,fac,dz,dr in variants:
+            th=math.radians(yaw); rot=np.array(((math.cos(th),-math.sin(th)),(math.sin(th),math.cos(th))))
+            pos=seedpos.copy();pos[:2]=mid[:2]+fac*(rot@seed_delta[:2]);pos[2]+=dz
+            aim=seedaim.copy();aim[:2]=mid[:2]+rot@(seedaim[:2]-mid[:2]);roll=seed_roll+dr
+            if not sector(pos):continue
+            for policy in paths:
+                result=solve(pos,aim,roll,policy,range(n),seed["lens"])
+                if result is None:continue
+                lens,m=result
+                if m["focal_ratio"]<1.0001 or m["small"]<min_face or m["fd"]<dot_min or (not single and m["ratio"]<.67):continue
+                lo=.02515-m["lo"];hi=.97485-m["hi"]
+                if np.any(lo>hi):continue
+                pref=np.array((seed.get("shift_x",0),seed.get("shift_y",0)))*shift_gain
+                # Shift to the measured prior landmark framing first; then
+                # sample the actual feasible vertical/horizontal intervals.
+                centre_shift=(lo+hi)/2
+                shifts=[np.clip(pref,lo,hi),np.array((np.clip(pref[0],lo[0],hi[0]),lo[1])),np.array((np.clip(pref[0],lo[0],hi[0]),hi[1])),centre_shift]
+                for delta in shifts:
+                    sx,sy=delta/shift_gain
+                    if abs(sx)>.45 or abs(sy)>.65:continue
+                    if single and any(np.all(b0+delta>=.025) and np.all(b1+delta<=.975) and b1[1]-b0[1]>=.08 for b0,b1 in m["others"]):continue
+                    ident=tuple(np.round(np.r_[pos,aim,roll,lens,sx,sy],5))+(policy["log_scale_rate_per_second"],policy["truck_nominal_px_per_frame"],policy["direction"])
+                    if ident in seen_extra:continue
+                    seen_extra.add(ident)
+                    extra.append(dict(position=pos.tolist(),target=aim.tolist(),lens=float(lens),azimuth_offset=float(seed["azimuth_offset"]+yaw),shift_x=float(sx),shift_y=float(sy),roll_deg=float(roll),path=policy,aesthetic=float(aesthetic(pos,aim,roll,lens,policy)),analytic_focal_ratio=float(m["focal_ratio"])))
+                # Bound optical refinement without exhausting the entire ray
+                # budget at the same position/aim. Later variants get slots.
+        # Stratify by position and roll, then round-robin paths/shift choices.
+        buckets={}
+        for c in extra:
+            k=tuple(np.round(np.r_[c["position"],c["roll_deg"]],3));buckets.setdefault(k,[]).append(c)
+        diverse=[]
+        for depth in range(max((len(v) for v in buckets.values()),default=0)):
+            for group in buckets.values():
+                if depth<len(group):diverse.append(group[depth])
+            if len(diverse)>=144:break
+        extra=diverse[:144]
+        # Also retain a bounded broad-position sample from the original
+        # analytic pool, using only one shift per physical family.
+        broad=[]; families=set()
+        for a,pos,aim,roll,policy,lens,_ in ranked:
+            family=tuple(np.round(np.r_[pos,roll],1))
+            if family in families:continue
+            families.add(family)
+            result=solve(pos,aim,roll,policy,range(n),lens)
+            if result is None:continue
+            lens,m=result
+            if m["focal_ratio"]<1.0001 or m["small"]<min_face or m["fd"]<dot_min or (not single and m["ratio"]<.67):continue
+            lo=.02515-m["lo"];hi=.97485-m["hi"]
+            if np.any(lo>hi):continue
+            delta=(lo+hi)/2;sx,sy=delta/shift_gain
+            if abs(sx)>.45 or abs(sy)>.65:continue
+            if single and any(np.all(b0+delta>=.025) and np.all(b1+delta<=.975) and b1[1]-b0[1]>=.08 for b0,b1 in m["others"]):continue
+            broad.append(dict(position=pos.tolist(),target=aim.tolist(),lens=float(lens),azimuth_offset=float(seed["azimuth_offset"]),shift_x=float(sx),shift_y=float(sy),roll_deg=float(roll),path=policy,aesthetic=float(a),analytic_focal_ratio=float(m["focal_ratio"])))
+            if len(broad)>=48:break
+        repair_tested=[]
+        for c in extra+broad:
+            q=check(c,samples);repair_tested.append((c,q))
+        archive("targeted_candidate_rays",repair_tested)
+        tested+=repair_tested
+        print("R13_TARGETED_RAY_SEARCH",len(extra),len(broad),sum(not q["bad"] for _,q in repair_tested),flush=True)
+    good=[(c,q) for c,q in tested if not q["bad"] and (not require_well or q["well"]==3)]
     # Prioritize actual landmark eligibility without forcing all non-wide views.
     good.sort(key=lambda x:(x[1]["well"]!=3,x[0]["aesthetic"],-x[1]["well_coverage"]))
-    for c,q in good[:16]:
+    for c,q in good[:(32 if repair else 16)]:
         exact=check(c,range(n))
+        archive("all_frame_native_finalist",[(c,exact)])
         print("R13_NATIVE_FINALIST",c["lens"],c["roll_deg"],c["path"],"bad",len(exact["bad"]),"well",exact["well"],"focal",exact["focal_ratio"],flush=True)
-        if exact["bad"]:continue
+        if exact["bad"] or (require_well and exact["well"]!=3):continue
+        # Per-ray diagnostics are preserved separately, not repeated in every frame.
+        exact.pop("details",None)
         place(c,0);sample_pose(0)
         chosen=dict(c);chosen.pop("path");chosen.pop("aesthetic")
         chosen.update(geometric_feasibility_max_lens_ratio=exact["focal_ratio"],readable_feasibility_max_lens_ratio=exact["focal_ratio"],sequence_samples=list(range(n)),sequence_fit_proof=exact,round13_candidate_count=len(finalists),round13_focal_certificate="exact native swept bounds at fixed physical trajectory, re-centered focal interval")
