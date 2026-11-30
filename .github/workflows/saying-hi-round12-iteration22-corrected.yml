@@ -45,7 +45,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          RUN=46295701194
+          RUN=46306188908
           OUT=assets/saying_hi_review/round12_pilot/preflight/iteration21
           SOURCE=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["render_source_commit"])' "$OUT/composition_preflight.json")
           git fetch --depth=30 origin production/saying-hi
@@ -85,7 +85,7 @@ jobs:
           python3 scripts/test_film_idle_profiles.py
           python3 -m py_compile scripts/audit_interaction_preflight_archive.py scripts/film_interaction_compact_seat.py scripts/film_composition.py scripts/film_interaction.py scripts/film_interaction_preflight.py scripts/film_interaction_preflight_v22.py scripts/film_interaction_swept_optics.py
           python3 scripts/film_behaviour_round12.py --config "$CONFIG" matrix > matrix.json
-          python3 scripts/film_interaction_preflight_v21.py --config "$CONFIG" plan > preflight-matrix.json
+          python3 scripts/film_interaction_preflight_v22.py --config "$CONFIG" plan > preflight-matrix.json
           python3 - <<'PY'
           import json,os
           c=json.load(open(os.environ["CONFIG"]));m=json.load(open("matrix.json"))
@@ -139,7 +139,7 @@ jobs:
           test "$(git hash-object /tmp/film-map.gltf)" = "$MAP_BLOB"
       - name: Iterate composition and render native still evidence
         run: |
-          python3 scripts/film_interaction_preflight_v21.py --config "$CONFIG" preflight --task "$TASK" --map /tmp/film-map.gltf --out preflight
+          python3 scripts/film_interaction_preflight_v22.py --config "$CONFIG" preflight --task "$TASK" --map /tmp/film-map.gltf --out preflight
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -167,7 +167,7 @@ jobs:
           set -euo pipefail
           sudo apt-get update -o Acquire::Retries=3
           sudo apt-get install -y --no-install-recommends python3-pil
-          python3 scripts/film_interaction_preflight_v21.py --config stories/saying_hi_round12_pilot.json gate --inputs /tmp/compositions --out gate
+          python3 scripts/film_interaction_preflight_v22.py --config stories/saying_hi_round12_pilot.json gate --inputs /tmp/compositions --out gate
           python3 - <<'PY'
           import json,os
           q=json.load(open("gate/composition_preflight.json"))
