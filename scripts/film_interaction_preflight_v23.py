@@ -118,7 +118,8 @@ def candidates(t):
     # Prioritize complete measured fresh geometry. Every refit goes through
     # new native renders and the exact unmodified v22 gate.
     rendered=[q for q in latest["trials"] if q.get("task") and q.get("physical_clearance_all_frames") and q.get("axis_pass") and q.get("camera_axis_pass") and q.get("camera_fit")]
-    rendered.sort(key=lambda q:(not q["landmark_recognition_proxy_pass"],not q["full_head_safe"],-q.get("readable_focal_feasibility_ratio",0.)))
+    priority={"sh29-1934":{21:0},"sh24-1657":{11:0,12:1}}.get(t["key"],{})
+    rendered.sort(key=lambda q:(priority.get(q["trial"],100),not q["landmark_recognition_proxy_pass"],not q["full_head_safe"],-q.get("readable_focal_feasibility_ratio",0.)))
     families=set();rendered_stages=set()
     for q in rendered:
         p=q["task"]["stage"]["behaviour"]["composition"];sig=json.dumps([p["marks"],p["root_yaws"],q["camera_fit"]["position"]],sort_keys=True)
@@ -187,6 +188,12 @@ def main():
             q,_=load(t,22)
             if q.get("selected"):
                 assert cs[0]["stage"]["behaviour"]["composition"]["v23_preserved_seed"]["source_trial"]==q["selected"]["trial"]
+            if t["key"]=="sh29-1934" and not q.get("selected"):
+                assert any(u["stage"]["behaviour"]["composition"].get("v23_rendered_seed",{}).get("source_trial")==21 for u in cs),"measured v22 shot29 trial21 seed missing"
+                print("R12_V23_SH29_TRIAL21_SEED_VALIDATED",file=sys.stderr)
+            if t["key"]=="sh24-1657" and not q.get("selected"):
+                assert any(u["stage"]["behaviour"]["composition"].get("v23_rendered_seed",{}).get("source_trial") in (11,12) for u in cs),"measured v22 shot24 boundary missing"
+                print("R12_V23_SH24_NATIVE_BOUNDARY_VALIDATED",file=sys.stderr)
             if t["key"]=="sh30-2060" and not q.get("selected"):
                 assert any(u["stage"]["behaviour"]["composition"].get("v23_boundary",{}).get("source_trial")==18 for u in cs)
             print("R12_V23_GENERATOR_VALIDATED",t["key"],len(cs),file=sys.stderr)
