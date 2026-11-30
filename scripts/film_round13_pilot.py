@@ -44,7 +44,7 @@ def plan():
     with open(os.environ["GITHUB_OUTPUT"],"a") as f:
         for name,value in (("units",json.dumps({"include":[{"key":k} for k in keys]},separators=(",",":"))),("chunks",json.dumps({"include":[{"key":t["key"]} for t in a]},separators=(",",":"))),("map_url",c["map"]["url"]),("map_blob",c["map"]["git_blob"])):
             f.write(name+"="+value+"\n")
-def preflight(key,out):
+def preflight(key,out,repair=False):
     c=config();policy,a=baseline();t=copy.deepcopy(units(a)[key]);t["key"]=key;t["start"]=t["unit_start"];t["end"]=t["unit_end"]
     b=t["stage"]["behaviour"];p=b["composition"];seed=p.pop("locked_camera")
     p["round13_camera_seed"]=seed
@@ -52,7 +52,12 @@ def preflight(key,out):
     style=policy["shot_styles"][key]
     p["round13_search"].update(prefer_push=style=="push",motion_candidates=motion_candidates(style,b["drift_sign"]))
     p["sequence_fit"]=True
-    out.mkdir(parents=True,exist_ok=True);write(out/"input_task.json",t)
+    out.mkdir(parents=True,exist_ok=True)
+    if repair:
+        assert key in policy["targeted_repair"]["targets"]
+        p["round13_search"].update(targeted_repair=True,require_landmark=key in policy["targeted_repair"]["require_landmark"])
+        os.environ["R13_CAMERA_DIAGNOSTICS"]=str(out/"native_finalists.jsonl")
+    write(out/"input_task.json",t)
     with (out/"render.log").open("w") as log:
         subprocess.run(["timeout","--kill-after=20s","42m","blender","-b","--python-exit-code","1","--python","scripts/render_film_unit.py","--","--config",str(CONFIG),"--task",json.dumps(t),"--map","/tmp/film-map.gltf","--output",str(out),"--preflight"],stdout=log,stderr=subprocess.STDOUT,check=True)
     m=read(out/"manifest.json");assert m["preflight_only"] and m["engine"]=="EEVEE" and not m["denoising"] and m["render_sampling_hz"]==30
@@ -64,6 +69,8 @@ def preflight(key,out):
     q["still_sha256"]={f.name:sha(f) for f in sorted(out.glob("frame_*.png"))}
     assert len(q["still_sha256"])==3
     write(out/"selection.json",q)
+    if repair:
+        assert q["pass"] and q["landmark_recognition_proxy_pass"], "targeted candidate fails unchanged native acceptance or landmark restoration"
 def selected_task(base,m):
     # Whitelist camera-only fields. All other data comes byte-for-byte
     # from the pinned iteration-36 task, not the search renderer.
