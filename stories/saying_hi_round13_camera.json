@@ -3,7 +3,6 @@
   "baseline_matrix_sha256": "bd3d146bfff1ee780da27ecd9fad74513f394d44485d066770526dcf02586c41",
   "pilot_only": true,
   "full_film_render_authorized": false,
-  "required_camera_face_dot": 0.72,
   "decoded_targets": {
     "frame_difference": [
       3,
@@ -25,5 +24,62 @@
     "position_z_delta": -0.12,
     "target_z_delta": -0.04
   },
-  "note": "Opt-in smoke candidate only; placement and trajectory are not certified by Round 12 evidence. Preserve exact actor marks, tracks, cut timing, grade and scenery. All eleven compositions require new validation before pilot authorization."
+  "note": "Pilot authorized ONLY after corrected native preflight passes every unchanged Round 12 gate. No character, timing, scenery or full film changes. Camera rates are proposals, not measured results.",
+  "gate_clarification": {
+    "head_to_partner_min": 0.72,
+    "body_to_partner_min": 0.94,
+    "paired_profile_wide_face_to_camera_min": 0.12,
+    "focused_ots_single_face_to_camera_min": 0.35,
+    "source": "User clarification A; exact Round 12 assess/gate implementation is authoritative"
+  },
+  "search": {
+    "seed_yaw_offsets": [
+      0,
+      -5,
+      5,
+      -12,
+      12
+    ],
+    "seed_distance_factors": [
+      0.65,
+      0.85,
+      1,
+      1.15
+    ],
+    "seed_height_factors": [
+      0.35,
+      0.65,
+      1,
+      1.1
+    ],
+    "distances": [
+      2.2,
+      3.1,
+      4.5,
+      6,
+      8
+    ],
+    "elevations": [
+      -0.1,
+      0.05,
+      0.18,
+      0.35,
+      0.55,
+      0.75
+    ],
+    "motion_candidates": []
+  },
+  "shot_styles": {
+    "sh23-1609": "push",
+    "sh24-1657": "truck",
+    "sh25-1677": "push",
+    "sh26-1745": "truck",
+    "sh27-1807": "push",
+    "sh28-1883": "push",
+    "sh29-1934": "truck",
+    "sh30-1978": "push",
+    "sh30-2006": "truck",
+    "sh30-2033": "push",
+    "sh30-2060": "truck"
+  }
 }
