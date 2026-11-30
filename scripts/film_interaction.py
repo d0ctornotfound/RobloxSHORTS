@@ -872,10 +872,12 @@ def fit_sequence_v7(scene,cam,actors,spec,frame,sample_pose,n):
         v=radial*math.cos(math.radians(off))+axis*math.sin(math.radians(off));lat=np.asarray((-v[1],v[0],0.))
         for dist in opts.get("distances",(2.2,3.0,4.0,5.5,7.4,9.5)):
             for elev in opts.get("elevations",(-.12,-.04,.04,.12,.20,.30,.42,.54,.66)):
-                for drop in (0.,):
-                    side=0.
-                    target=target0+lat*side-np.asarray((0,0,drop))
-                    pos=mid+v*dist+np.asarray((0,0,target[2]+elev*dist))
+                # Optional static off-axis optical aiming. Camera position is
+                # held fixed for each orbit/elevation; aim and lens shift are
+                # separately fitted. Default zero offset is identical to v7.
+                for lateral_aim,vertical_aim in opts.get("static_aim_offsets",((0.,0.),)):
+                    target=target0+lat*float(lateral_aim)+np.asarray((0.,0.,float(vertical_aim)))
+                    pos=mid+v*dist+np.asarray((0,0,target0[2]+elev*dist))
                     cp=pos-mid;cp[2]=0;ad=axis_deficit(float(cp@axis/np.linalg.norm(cp)))
                     if ad>.025:continue
                     forward=target-pos;forward/=np.linalg.norm(forward)
