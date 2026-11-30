@@ -11,7 +11,7 @@ jobs:
   plan:
     if: github.ref == 'refs/heads/production/saying-hi'
     runs-on: ubuntu-24.04
-    timeout-minutes: 12
+    timeout-minutes: 25
     outputs:
       matrix: ${{ steps.matrix.outputs.matrix }}
       render_source: ${{ steps.matrix.outputs.render_source }}
@@ -20,8 +20,44 @@ jobs:
       map_blob: ${{ steps.matrix.outputs.map_blob }}
     steps:
       - uses: actions/checkout@v4
+      - name: Independently audit iteration 36 terminal evidence before rendering
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          RUN=46437805445
+          EVIDENCE=6212e030eeb51a68a952db4fd935b9d54b6d1128
+          OUT=assets/saying_hi_review/round12_pilot/preflight/iteration36
+          git fetch --depth=30 origin production/saying-hi
+          git reset --hard FETCH_HEAD
+          SOURCE=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["render_source_commit"])' "$OUT/composition_preflight.json")
+          for attempt in $(seq 1 5); do
+            DIR="/tmp/iteration36-attempt-$attempt"
+            if gh run download "$RUN" --repo "$GITHUB_REPOSITORY" --pattern 'composition-*' --dir "$DIR" && gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/artifacts?per_page=100" > /tmp/iteration36-artifacts.json; then
+              mv "$DIR" /tmp/iteration36
+              break
+            fi
+            test "$attempt" -lt 5
+            sleep 15
+          done
+          python3 scripts/audit_interaction_preflight_archive.py --download-dir /tmp/iteration36 --evidence-commit "$EVIDENCE" --source-commit "$SOURCE" --run "$RUN" --iteration 36 --artifacts /tmp/iteration36-artifacts.json --output "$OUT/independent_archive_audit.json"
+          python3 - <<'PY'
+          import json
+          a=json.load(open("assets/saying_hi_review/round12_pilot/preflight/iteration36/independent_archive_audit.json"))
+          assert a["numeric_gate_pass"] and a["all_archive_tree_exact_match"] and a["verified_stills"]==33
+          assert a["all_archive_files_verified"]==286 and a["all_archive_bytes_verified"]==219289811
+          assert a["all_archive_inventory_sha256"]=="11885fc93007c2cca41962e3744381d0906255afb22c6e5596f2ad83f52ba8f0"
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$OUT/independent_archive_audit.json"
+          if ! git diff --cached --quiet; then
+            git commit -m "Round 12: independently verify iteration 36 terminal archives against publication $EVIDENCE"
+            git pull --rebase origin production/saying-hi
+            git push origin HEAD:refs/heads/production/saying-hi
+          fi
       - id: matrix
-        name: Verify exact visual authorization and passing all-frame preflight
+        name: Verify explicit pilot authorization and passing all-frame preflight
         run: |
           set -euo pipefail
           python3 -m py_compile scripts/film_round12_native_plan.py scripts/film_round12_native_verify.py
