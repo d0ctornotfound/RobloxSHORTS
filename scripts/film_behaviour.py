@@ -318,4 +318,4 @@ def camera_calibrated(scene,cam,actors,spec,frame,state,index,n):
         pos,target,lens=camera_path(state["position"].copy(),state["target"].copy(),state["lens"],cam.data.sensor_width,index,n,spec["camera_path"])
     frame(scene,cam,pos,target,lens)
     projected=[world_to_camera_view(scene,cam,p) for p in state["probes"]]
-    return {"angle":spec["angle"],"selected_azimuth_deg":state["selected_angle"],"matrix":[float(x) for row in cam.matrix_world for x in row],"lens":float(cam.data.lens),"mode":"drift","static_probe_pixels":[[float(v.x*180),float(v.y*320),float(v.z)] for v in projected]}
+    return {"angle":spec["angle"],"selected_azimuth_deg":state["selected_angle"],"matrix":[float(x) for row in cam.matrix_world for x in row],"lens":float(cam.data.lens),"mode":"truck_dolly" if spec.get("camera_path") else "drift","static_probe_pixels":[[float(v.x*180),float(v.y*320),float(v.z)] for v in projected]}
