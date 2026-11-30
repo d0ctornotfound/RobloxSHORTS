@@ -44,7 +44,7 @@ def plan():
     with open(os.environ["GITHUB_OUTPUT"],"a") as f:
         for name,value in (("units",json.dumps({"include":[{"key":k} for k in keys]},separators=(",",":"))),("chunks",json.dumps({"include":[{"key":t["key"]} for t in a]},separators=(",",":"))),("map_url",c["map"]["url"]),("map_blob",c["map"]["git_blob"])):
             f.write(name+"="+value+"\n")
-def preflight(key,out,repair=False):
+def preflight(key,out,repair=False,bounded=False):
     c=config();policy,a=baseline();t=copy.deepcopy(units(a)[key]);t["key"]=key;t["start"]=t["unit_start"];t["end"]=t["unit_end"]
     b=t["stage"]["behaviour"];p=b["composition"];seed=p.pop("locked_camera")
     p["round13_camera_seed"]=seed
@@ -57,6 +57,9 @@ def preflight(key,out,repair=False):
         assert key in policy["targeted_repair"]["targets"]
         p["round13_search"].update(targeted_repair=True,require_landmark=key in policy["targeted_repair"]["require_landmark"])
         os.environ["R13_CAMERA_DIAGNOSTICS"]=str(out/"native_finalists.jsonl")
+    if bounded:
+        assert repair and key==policy["bounded_focal_repair"]["key"]
+        p["round13_search"]["bounded_focal_region"]=policy["bounded_focal_repair"]["region"]
     write(out/"input_task.json",t)
     with (out/"render.log").open("w") as log:
         subprocess.run(["timeout","--kill-after=20s","42m","blender","-b","--python-exit-code","1","--python","scripts/render_film_unit.py","--","--config",str(CONFIG),"--task",json.dumps(t),"--map","/tmp/film-map.gltf","--output",str(out),"--preflight"],stdout=log,stderr=subprocess.STDOUT,check=True)
