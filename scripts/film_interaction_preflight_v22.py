@@ -182,8 +182,15 @@ def orbit_pair(seed,params,camera):
                          "separation_delta":sep_delta,"yaw_delta":[yaw_h,yaw_l],"well_world_center":list(wc[:3])}
     joint_camera(u)
     mode=p["interaction_mode"];limit=19.5 if mode in ("profile","wide") else 32 if mode=="open_two" else 76
-    off=float(camera.get("offset_deg",0.));dist=float(camera.get("distance",4.))
-    elev=float(camera.get("elevation",.20));roll=float(camera.get("roll_deg",0.))
+    off=float(camera.get("offset_deg",camera.get("azimuth_offset",0.)))
+    pos=camera.get("position");target=camera.get("target")
+    if pos and target:
+        vec=[float(pos[j])-float(target[j]) for j in range(3)]
+        dist=float(camera.get("distance",math.sqrt(sum(v*v for v in vec))))
+        elev=float(camera.get("elevation",math.atan2(vec[2],math.hypot(vec[0],vec[1]))))
+    else:
+        dist=float(camera.get("distance",4.));elev=float(camera.get("elevation",.20))
+    roll=float(camera.get("roll_deg",0.))
     opts=p["static_fit_options"]
     opts.update(
         offsets=sorted({round(max(-limit,min(limit,off+d)),3) for d in (-4,-2,-1,0,1,2,4)}),
