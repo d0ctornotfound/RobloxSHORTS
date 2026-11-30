@@ -81,5 +81,23 @@
     "sh30-2006": "truck",
     "sh30-2033": "push",
     "sh30-2060": "truck"
+  },
+  "targeted_repair": {
+    "source_run": 46516475426,
+    "source_evidence_commit": "5130362488cbb526be61dea4eebd1c03c516e742",
+    "targets": [
+      "sh25-1677",
+      "sh27-1807",
+      "sh30-1978",
+      "sh30-2033"
+    ],
+    "require_landmark": [
+      "sh25-1677",
+      "sh27-1807",
+      "sh30-1978",
+      "sh30-2033"
+    ],
+    "native_pilot_authorized_by_this_workflow": false,
+    "note": "Two missing OTS selections plus two proven landmark regressions. Preserve all other Round 13 selections. Fresh all-frame validation; no inherited focal certificate or geometry fallback."
   }
 }
