@@ -874,7 +874,7 @@ def v21_candidates(t,old,older,roots):
     # not merely a predicted centrality or a boolean pass bit. All proposals
     # still receive fresh native Blender renders and the unchanged gates.
     seen=set()
-    for slack,feature_score,well,q,source_iteration in sorted(optical,key=lambda x:(x[4]==20 and x[3].get("key")=="sh29-1934" and x[3].get("trial")==3,x[4]==20 and x[3].get("key")=="sh25-1677" and x[3].get("trial") in (1,2),x[1],x[2],x[0]),reverse=True):
+    for slack,feature_score,well,q,source_iteration in sorted(optical,key=lambda x:(x[4]==20 and x[3].get("key")=="sh29-1934" and x[3].get("trial")==3,x[4]==21 and x[3].get("key")=="sh29-1934" and x[3].get("trial")==10,x[4]==20 and x[3].get("key")=="sh25-1677" and x[3].get("trial") in (1,2),x[1],x[2],x[0]),reverse=True):
         u=copy.deepcopy(q["task"]);p=u["stage"]["behaviour"]["composition"]
         sig=json.dumps([p["marks"],p["root_yaws"],p.get("seat_staging"),p.get("support",{}),q["camera_fit"]["position"]],sort_keys=True)
         if sig in seen:continue
@@ -889,6 +889,11 @@ def v21_candidates(t,old,older,roots):
         p["v21_well_seed_feature_score"]=feature_score
         if q.get("key")=="sh29-1934" and q.get("trial")==3 and source_iteration==20:
             p["v21_sh29_trial3_seed_priority"]=True
+        if q.get("key")=="sh29-1934" and q.get("trial")==10 and source_iteration==21:
+            p["v22_sh29_trial10_seed_priority"]=True
+            # Measured corrected-21 seed: focal 1.017786, 14/44 unsafe head frames,
+            # one external face-ray hit. A fresh fit must pass both checks.
+            opts.update(offsets=[6,8,9,10,11,12,14],distances=[8.,9.,10.,11.,12.],elevations=[.52,.60,.64,.68,.72,.76],rolls=[-12,-9,-7,-6,-5,-3,0])
         yield u
         if source_iteration==20 and ((t["key"]=="sh29-1934" and q.get("trial")==3) or (t["key"]=="sh25-1677" and q.get("trial") in (1,2))):
             # Move the pair around the fixed well and shift its centre relative
@@ -968,6 +973,8 @@ def main():
                     assert candidates[0]["stage"]["behaviour"]["composition"].get("v22_preserved_seed")=={"source_iteration":21,"source_trial":expected[t["key"]]}, "iteration 21 seed not first: "+t["key"]
                 if t["key"]=="sh29-1934":
                     assert any(x["stage"]["behaviour"]["composition"].get("v21_sh29_trial3_seed_priority") and x["stage"]["behaviour"]["composition"].get("v21_well_seed_source_iteration")==20 for x in candidates), "shot 29 iteration 20 trial 3 optical seed was not emitted"
+                    assert any(x["stage"]["behaviour"]["composition"].get("v22_sh29_trial10_seed_priority") for x in candidates), "corrected iteration 21 shot 29 trial 10 optical seed was not emitted"
+                    print("R12_V22_SH29_TRIAL10_SEED_VALIDATED",file=sys.stderr)
                     print("R12_V21_SH29_TRIAL3_SEED_VALIDATED",file=sys.stderr)
                 if t["key"]=="sh25-1677":
                     assert any(x["stage"]["behaviour"]["composition"].get("v21_well_seed_source_iteration")==20 and x["stage"]["behaviour"]["composition"].get("v21_well_seed_source_trial") in (1,2) for x in candidates), "shot 25 iteration 20 strongest measured well-feature seed was not emitted"
