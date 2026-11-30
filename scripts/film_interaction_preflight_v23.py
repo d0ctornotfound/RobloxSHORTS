@@ -30,7 +30,7 @@ def locked_check(u,t):
         assert b.get(k)==original.get(k),k
     for k in ("class","interaction_mode"):
         assert b["composition"][k]==original["composition"][k],k
-    assert b["composition"].get("rim_center")==original["composition"].get("rim_center"),"fixed well moved"
+    assert tuple(b["composition"].get("rim_center",[0.,0.,0.]))==tuple(original["composition"].get("rim_center",[0.,0.,0.])),"fixed well moved"
 
 def optical_refit(seed,c,mode,wide_grid=False):
     u=copy.deepcopy(seed);p=u["stage"]["behaviour"]["composition"]
@@ -150,7 +150,7 @@ def candidates(t):
 def main():
     # The aggregate gate implementation, including report and native matrix
     # generation, is literally the same imported code used by iteration 22.
-    if len(sys.argv)>1 and "gate" in sys.argv[1:] and sys.argv[1]=="gate":
+    if "gate" in sys.argv[1:]:
         return base.main()
     p=argparse.ArgumentParser();p.add_argument("mode",choices=["plan","preflight"])
     p.add_argument("--config",required=True);p.add_argument("--task");p.add_argument("--map");p.add_argument("--out",default="preflight")
