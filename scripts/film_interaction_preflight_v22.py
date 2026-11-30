@@ -181,6 +181,7 @@ def orbit_pair(seed,params,camera):
     p["v22_pair_orbit"]={"angle_deg":angle,"radial_delta":radial_delta,"axis_shift":axis_shift,
                          "separation_delta":sep_delta,"yaw_delta":[yaw_h,yaw_l],"well_world_center":list(wc[:3])}
     joint_camera(u)
+    p["staging_version"]=23
     mode=p["interaction_mode"];limit=19.5 if mode in ("profile","wide") else 32 if mode=="open_two" else 76
     off=float(camera.get("offset_deg",camera.get("azimuth_offset",0.)))
     pos=camera.get("position");target=camera.get("target")
