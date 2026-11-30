@@ -35,8 +35,12 @@ def locked_check(u,t):
 def optical_refit(seed,c,mode,wide_grid=False):
     u=copy.deepcopy(seed);p=u["stage"]["behaviour"]["composition"]
     p.pop("locked_camera",None)
+    seed_camera=copy.deepcopy(c)
+    if "lens" not in seed_camera:
+        # The focal proof has a minimum-lens bound, not an actual rendered lens.
+        seed_camera["lens"]=max(12.,min(220.,float(c.get("min_face_scale_lens",100.))))
     p.update(staging_version=24,exact_finalist_fit=True,swept_optics_fit=True,fit_version=7,
-             complete_actor_mesh_qc=True,sequence_fit=True,optical_seed_camera=copy.deepcopy(c))
+             complete_actor_mesh_qc=True,sequence_fit=True,optical_seed_camera=seed_camera)
     opts=p.setdefault("static_fit_options",{})
     off=float(c.get("offset_deg",c.get("azimuth_offset",0.)))
     pos=c.get("position");target=c.get("target")
@@ -124,7 +128,7 @@ def candidates(t):
         u["stage"]["behaviour"]["composition"]["v23_rendered_seed"]={"source_iteration":22,"source_trial":q["trial"]}
         if propose(u):yield u
         if len(families)>=4:break
-    frontier=[q for q in latest["trials"] if q.get("rejected_task") and q.get("focal_precheck",{}).get("best_readable_camera")]
+    frontier=[q for q in latest["trials"] if q.get("rejected_task") and (q.get("focal_precheck") or {}).get("best_readable_camera")]
     frontier.sort(key=lambda q:-q["focal_precheck"]["readable_ratio"])
     families=set()
     for q in frontier:
