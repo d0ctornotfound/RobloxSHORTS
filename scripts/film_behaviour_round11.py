@@ -80,7 +80,7 @@ def metrics(rows,stage,start,end):
     out["pass"]=all(a["pass"] for a in out["actors"].values()) and out["contrast_pass"] and out["speaker_mcu_pass"] and out["speaker_face_safe_all"] and out["speaker_external_ray_blocks_max"]==0 and out["listener_face_safe_all"] and out["listener_external_ray_blocks_max"]==0 and out["well_visible_frames"]==n and out["camera_matrix_max_delta"]>1e-6
     return out
 
-def pixel_metrics(film,segments,start,n):
+def pixel_metrics(film,segments,start,n,return_pair_samples=False):
     import numpy as np
     raw=subprocess.check_output(["ffmpeg","-v","error","-i",str(film),"-an","-vf","scale=180:320:flags=area,format=gray","-f","rawvideo","-"])
     f=np.frombuffer(raw,dtype=np.uint8).reshape((-1,320,180)).astype(np.float32)
@@ -101,6 +101,7 @@ def pixel_metrics(film,segments,start,n):
         a,b=q["start"]-start,q["end"]-start
         d=np.abs(f[a+1:b]-f[a:b-1]).mean(axis=(1,2));sh=[shift(x,y) for x,y in zip(f[a:b-1],f[a+1:b])]
         q["decoded_motion"]={"mean_frame_difference":float(d.mean()),"near_still_fraction_lt_0_5":float((d<.5).mean()),"global_shift_median_px":float(np.median(sh)),"global_shift_gt_1px_fraction":float(np.mean(np.array(sh)>1)),"within_shot_pairs":len(d)}
+        if return_pair_samples:q["decoded_pair_samples"]={"diff":d.tolist(),"shift":sh}
         all_diff.extend(d.tolist());all_shift.extend(sh)
     d=np.array(all_diff);sh=np.array(all_shift)
     cuts=[q["start"]-start for q in segments[1:]]
