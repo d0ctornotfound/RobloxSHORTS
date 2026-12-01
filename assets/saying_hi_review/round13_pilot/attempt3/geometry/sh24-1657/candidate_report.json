@@ -1,0 +1,300 @@
+{
+  "key": "sh24-1657",
+  "pass": true,
+  "exit_code": 0,
+  "failures": [],
+  "head_envelope": [
+    0.9476662948727608,
+    0.4360368549823761
+  ],
+  "focal_ratio": 1.0091461499116647,
+  "landmarks": {
+    "1657": {
+      "screen": true,
+      "pixels": true
+    },
+    "1667": {
+      "screen": true,
+      "pixels": true
+    },
+    "1676": {
+      "screen": true,
+      "pixels": true
+    }
+  },
+  "projected_motion": {
+    "active_median_px": 0.10835969785024577,
+    "all_median_px": 0.10833930363059695,
+    "restraint_median_px": 0.029794532285168873,
+    "active_pairs": 15,
+    "restraint_pairs": 4,
+    "all_pairs": 19,
+    "resolution": [
+      180,
+      320
+    ]
+  },
+  "endpoint_matrix_max_delta": [
+    0.0,
+    0.0
+  ],
+  "endpoint_lens_delta": [
+    0.0,
+    0.0
+  ],
+  "selection": {
+    "key": "sh24-1657",
+    "mode": "profile",
+    "class": "side_profile",
+    "trial": 0,
+    "frames": 20,
+    "faces": {
+      "narrator": {
+        "min_height": 0.1812000870704651,
+        "safe": true,
+        "external_max": 0,
+        "pass": true
+      },
+      "ava": {
+        "min_height": 0.18123126029968262,
+        "safe": true,
+        "external_max": 0,
+        "pass": true
+      }
+    },
+    "face_ratio_min": 0.9887351322068465,
+    "framing_pass": true,
+    "full_head_safe": true,
+    "own_face_visible_min": {
+      "narrator": 0.6875,
+      "ava": 0.75
+    },
+    "own_face_visible_threshold": 0.65,
+    "self_clear": true,
+    "camera_face_min": {
+      "narrator": 0.1429755676072091,
+      "ava": 0.13002315346966498
+    },
+    "camera_face_threshold": 0.12,
+    "camera_face_clear": true,
+    "physical_clearance_pass": true,
+    "physical_clearance_all_frames": true,
+    "head_to_partner_3d_min": 0.7258036737621296,
+    "face_center_gap_min": 0.8435122852660332,
+    "legacy_narrator_24_percent": false,
+    "axis_pass": true,
+    "min_head_to_partner": 0.9739147424697876,
+    "min_body_to_partner": 0.9848077297210693,
+    "camera_axis_dot_range": [
+      0.04191675782203674,
+      0.04532182216644287
+    ],
+    "camera_axis_pass": true,
+    "landmark_samples": [
+      {
+        "frame": 1657,
+        "screen": {
+          "pass": true,
+          "coverage": 0.19921875,
+          "width": 0.625,
+          "height": 0.5625,
+          "central_fraction": 0.7973856209150327,
+          "feature_counts": {
+            "rim": 132,
+            "opening": 60,
+            "shaft": 33,
+            "structure": 81
+          },
+          "grid": [
+            32,
+            48
+          ]
+        },
+        "pixels": {
+          "pass": true,
+          "rim_opening_rgb_distance": 157.2390450663843,
+          "feature_rgb_means": {
+            "rim": [
+              216.25,
+              206.8939393939394,
+              192.5530303030303
+            ],
+            "opening": [
+              121.31666666666666,
+              119.6,
+              102.6
+            ],
+            "shaft": [
+              182.42424242424244,
+              172.93939393939394,
+              159.0909090909091
+            ],
+            "structure": [
+              202.4320987654321,
+              140.19753086419752,
+              66.92592592592592
+            ]
+          }
+        }
+      },
+      {
+        "frame": 1667,
+        "screen": {
+          "pass": true,
+          "coverage": 0.193359375,
+          "width": 0.625,
+          "height": 0.5208333333333334,
+          "central_fraction": 0.8013468013468014,
+          "feature_counts": {
+            "rim": 133,
+            "opening": 54,
+            "shaft": 27,
+            "structure": 83
+          },
+          "grid": [
+            32,
+            48
+          ]
+        },
+        "pixels": {
+          "pass": true,
+          "rim_opening_rgb_distance": 155.61376640659546,
+          "feature_rgb_means": {
+            "rim": [
+              216.02255639097746,
+              206.88721804511277,
+              192.77443609022558
+            ],
+            "opening": [
+              123.72222222222223,
+              120.11111111111111,
+              102.4074074074074
+            ],
+            "shaft": [
+              183.5185185185185,
+              173.40740740740742,
+              158.33333333333334
+            ],
+            "structure": [
+              201.90361445783134,
+              139.66265060240963,
+              66.4578313253012
+            ]
+          }
+        }
+      },
+      {
+        "frame": 1676,
+        "screen": {
+          "pass": true,
+          "coverage": 0.189453125,
+          "width": 0.625,
+          "height": 0.5416666666666667,
+          "central_fraction": 0.8075601374570447,
+          "feature_counts": {
+            "rim": 131,
+            "opening": 53,
+            "shaft": 26,
+            "structure": 81
+          },
+          "grid": [
+            32,
+            48
+          ]
+        },
+        "pixels": {
+          "pass": true,
+          "rim_opening_rgb_distance": 154.81194628718427,
+          "feature_rgb_means": {
+            "rim": [
+              216.61832061068702,
+              207.44274809160305,
+              193.40458015267177
+            ],
+            "opening": [
+              126.9622641509434,
+              121.09433962264151,
+              101.35849056603773
+            ],
+            "shaft": [
+              183.76923076923077,
+              174.6153846153846,
+              160.5
+            ],
+            "structure": [
+              202.4814814814815,
+              140.01234567901236,
+              66.81481481481481
+            ]
+          }
+        }
+      }
+    ],
+    "landmark_recognition_proxy_pass": true,
+    "backdrop_pass": true,
+    "max_near_black": 0.00308641975308642,
+    "readable_focal_feasibility_ratio": 1.0091461499116647,
+    "readable_focal_pass": true,
+    "pass": true
+  },
+  "fresh_fit": {
+    "position": [
+      -4.600154722365213,
+      -8.686324628581291,
+      8.943764934539795
+    ],
+    "target": [
+      -0.3364773318171501,
+      -2.498567670583725,
+      2.433764934539795
+    ],
+    "lens": 177.35460705853905,
+    "azimuth_offset": 2.5,
+    "shift_x": -0.0018580529709019476,
+    "shift_y": 0.014372022774161287,
+    "roll_deg": 13.0,
+    "analytic_focal_ratio": 1.009145926270163,
+    "geometric_feasibility_max_lens_ratio": 1.0091461499116647,
+    "readable_feasibility_max_lens_ratio": 1.0091461499116647,
+    "sequence_samples": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "sequence_fit_proof": {
+      "bad": [],
+      "head_envelope": [
+        0.9476662948727608,
+        0.4360368549823761
+      ],
+      "min_face": 0.1812000870704651,
+      "min_required_lens": 176.1799885787168,
+      "max_safe_lens": 177.79135716569314,
+      "focal_ratio": 1.0091461499116647
+    },
+    "round13_candidate_count": 20,
+    "round13_focal_certificate": "exact native retimed swept bounds, fixed original spatial and optical path"
+  },
+  "still_sha256": {
+    "frame_01657.png": "d8a9ac48900f7414cd914b1f829b60443faf2d30f54257e42b7a3d7d97e15b9d",
+    "frame_01667.png": "ed99832a347e5f9b8f472f3fb99b5f145cad853bb03dd9a4d3f44a3538ccf655",
+    "frame_01676.png": "4300b7ea4f129ff218cb6acc4e1941f00f8bd2d2a3e339c5b4d5aa57410153f8"
+  }
+}
