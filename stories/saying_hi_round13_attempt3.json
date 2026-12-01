@@ -1,0 +1,45 @@
+{
+  "attempt": 3,
+  "final_attempt": true,
+  "attempt1_evidence_commit": "c4dc074d2f6b979ccf8c6c54fe95808f00a3508f",
+  "attempt1_audit_commit": "4cccedabeaec7817c2a2b2360a34a4b0a8d5f363",
+  "attempt2_terminal_commit": "70f4d901691c67a4b2ecb78736514148469a9564",
+  "attempt2_manifest_sha256": "175fdc4792fe073f899752ae05331caadfe89ef25f013a05a38fc14658b98009",
+  "restraint": [
+    0.38,
+    0.42,
+    0.53,
+    0.57
+  ],
+  "retime_preserve_sweep": true,
+  "scope": "All eleven Attempt 1 cameras, exactly one normalized monotone re-timing. No amplitude, placement, aim, optical shift, lens, roll, endpoints or actor changes. Fresh certificate metadata only.",
+  "calibration": "Complete short compositions using original 26 chunk boundaries, CRF17 chunk encode then CRF18 composition encode and CRF18 direct aggregate projection. No native final pilot without all measured gates.",
+  "required_landmarks": [
+    "sh23-1609",
+    "sh24-1657",
+    "sh25-1677",
+    "sh26-1745",
+    "sh27-1807",
+    "sh29-1934",
+    "sh30-1978",
+    "sh30-2006",
+    "sh30-2033"
+  ],
+  "bands": {
+    "mean_diff": [
+      3,
+      6
+    ],
+    "median_shift": [
+      0.1,
+      0.5
+    ],
+    "near_still": [
+      0.02,
+      0.15
+    ],
+    "large_shift_max": 0.23
+  },
+  "pilot_only": true,
+  "full_film_render_authorized": false
+}
