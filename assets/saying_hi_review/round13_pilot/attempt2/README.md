@@ -1,0 +1,5 @@
+# Round 13 — Attempt 2
+
+Attempt 1 is immutable: evidence commit c4dc074d2f6b979ccf8c6c54fe95808f00a3508f; independent audit commit 4cccedabeaec7817c2a2b2360a34a4b0a8d5f363. Do not overwrite the original pilot, contact sheet, behaviour QC, checksum manifest, or audit. The separate attempt2 directory contains bounded geometry, native calibration, and (only after passing both gates) a new 479-frame pilot.
+
+Only compositions sh23-1609, sh25-1677, sh27-1807, sh30-2033 may change. Original seven other camera selections, all actor tracks, scenery, timing, grade, original Round 12 gates, and 9/11 well recognition remain fixed. Geometry uses the locked central placement/roll/direction and fresh safe lens/optical shift. All 33 declared amplitude combinations are tested; at most two ranked eligible finalists per composition receive full-composition short native calibration (27–76 frames each). The calibration report distinguishes actual short clips, same-codec hybrid projection (reusing original unchanged chunks), and final native pilot. No full-film production or automatic second attempt.
