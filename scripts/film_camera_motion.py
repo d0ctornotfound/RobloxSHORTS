@@ -17,6 +17,11 @@ def motion_seconds(index,n,policy):
         if x<d:
             v=(x-c)/(d-c);return base+(d-c)*(v**3-.5*v**4)
         return base+.5*(d-c)+(x-d)
+    if policy.get("retime_preserve_sweep"):
+        # Normalize cumulative travel to the original continuous sweep.
+        # Both endpoints, all geometric parameters and direction are fixed.
+        # Intermediate pose timing changes; a new swept certificate is mandatory.
+        return (integral(u)/integral(1.)-.5)*(n-1)/30
     return (integral(u)-integral(.5))*(n-1)/30
 
 def active_interval(index,n,policy):
