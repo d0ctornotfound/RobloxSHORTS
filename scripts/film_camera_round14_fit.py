@@ -150,6 +150,17 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
                     span=np.linalg.norm(pos-aim)
                     for dz in (-.10,.10):
                         aim2=aim.copy();aim2[2]+=dz*span;add(pos,aim2,roll)
+    if opts.get("round14_native_frontier"):
+        # Re-explore measured native near-passes in world position and aim.
+        for source in opts.get("native_frontier_seeds",[]):
+            pp=np.array(source[0]);aa=np.array(source[1]);rr=float(source[2])
+            for dz in (-.25,-.10,0.,.10,.25):
+                for dx in (-.12,0.,.12):
+                    for dy in (-.12,0.,.12):
+                        pos=pp+np.array((dx,dy,dz))
+                        for shiftz in (-.18,0.,.18):
+                            for roll in (rr,0.,-3.,3.):
+                                add(pos.copy(),aa+np.array((0.,0.,shiftz)),roll)
     seen=set();ranked=[];best_reject=0.;reject_counts={k:0 for k in ("ratio","face_height","camera_facing","paired_ratio")}
     def solve(pos,aim,roll,policy,indices,initial):
         lens=float(initial)
@@ -192,10 +203,16 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
             k=tuple(np.round(np.r_[pos,aim],0))+(policy["focal_share"],policy["truck_nominal_px_per_frame"])
             if k in families0:continue
             families0.add(k);starts.append(v)
-            if len(starts)>=16:break
+            if len(starts)>=(24 if opts.get("round14_native_frontier") else 16):break
         evaluated=0
         for start in starts:
             best=start
+            refine_indices=range(n) if opts.get("round14_exact_frontier") else coarse
+            if opts.get("round14_exact_frontier"):
+                _,pp,aa,rr,pol,ll,_=start
+                initial=solve(pp,aa,rr,pol,refine_indices,ll)
+                if initial is None:continue
+                ll,mm=initial;best=(deficit(mm),pp,aa,rr,pol,ll,mm)
             for factor in (1.,.4,.15):
                 for _ in range(2):
                     score,pos,aim,roll,policy,lens,m=best
@@ -207,7 +224,7 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
                     for dp,da,dr in deltas:
                         pp=pos+dp;aa=aim+da;rr=float(np.clip(roll+dr,-3,3))
                         if not sector(pp) or np.linalg.norm(pp-aa)<.3:continue
-                        q=solve(pp,aa,rr,policy,coarse,lens);evaluated+=1
+                        q=solve(pp,aa,rr,policy,refine_indices,lens);evaluated+=1
                         if q is None:continue
                         ll,mm=q;dd=deficit(mm);best_reject=max(best_reject,mm["focal_ratio"])
                         candidate=(dd,pp,aa,rr,policy,ll,mm);choices.append(candidate)
@@ -225,6 +242,28 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
     # Preserve the exact initial shortlist for deterministic diagnostic replay.
     # Keep diverse physical families and test exact all-frame optical bounds.
     finalists=[];families=set()
+    landmark_rank=bool(opts.get("round14_landmark_projection"))
+    well_features={}
+    if landmark_rank:
+        for label in ("rim","opening","shaft"):
+            pts=[tuple(o.matrix_world@Vector(v)) for o in meshes(bpy.data.objects[p["landmark_object"]]) if label in o.name.lower() for v in o.bound_box]
+            if not pts:raise RuntimeError("missing landmark projection feature "+label)
+            well_features[label]=np.array(pts,float)
+    def well_projection(pos,aim,roll,lens,policy,delta):
+        if not landmark_rank:return 0.
+        score=0.
+        th=math.radians(roll);cs=math.cos(th);sn=math.sin(th)
+        for j in (0,n//2,n-1):
+            origin,target,actual_lens=path(pos,aim,lens,j,policy);f=unit(target-origin);r=unit(np.cross(f,z));u=np.cross(r,f);right=cs*r+sn*u;up=-sn*r+cs*u
+            boxes=[]
+            for pts in well_features.values():
+                q=pts-origin;depth=q@f
+                if np.min(depth)<=.01:score+=4.;continue
+                xy=np.column_stack(((q@right)/depth,(q@up)/depth))*gain*actual_lens+centre+delta
+                lo=xy.min(axis=0);hi=xy.max(axis=0);clo=np.maximum(lo,[.12,.10]);chi=np.minimum(hi,[.88,.90]);area=np.prod(np.maximum(0,chi-clo));whole=np.prod(np.maximum(1e-8,hi-lo));score+=max(0.,.7-area/whole)+max(0.,.006-area)*20.;boxes.append((lo,hi))
+            if boxes:
+                lo=np.maximum(np.min([x[0] for x in boxes],axis=0),0);hi=np.minimum(np.max([x[1] for x in boxes],axis=0),1);extent=np.maximum(0,hi-lo);score+=max(0,.26-extent[0])*4+max(0,.12-extent[1])*4
+        return float(score)
     for a,pos,aim,roll,policy,lens,_ in ranked:
         family=tuple(np.round(np.r_[pos,aim,roll],1))+(policy["log_scale_rate_per_second"],policy["truck_nominal_px_per_frame"],policy.get("focal_share",0.))
         if family in families:continue
@@ -236,13 +275,19 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
         lo=.02515-m["lo"];hi=.97485-m["hi"]
         if np.any(lo>hi):continue
         pref=np.array((seed.get("shift_x",0),seed.get("shift_y",0)))*shift_gain
-        choices=[np.clip(pref,lo,hi),(lo+hi)/2] if opts.get("round14_targeted_retry") else [np.clip(pref,lo,hi),(lo+hi)/2,np.array(((lo[0]+hi[0])/2,hi[1])),np.array(((lo[0]+hi[0])/2,lo[1]))]
+        if landmark_rank:
+            choices=[np.array((x,y)) for x in np.linspace(lo[0],hi[0],3) for y in np.linspace(lo[1],hi[1],3)]+[np.clip(pref,lo,hi)]
+            choices=sorted(choices,key=lambda d:well_projection(pos,aim,roll,lens,policy,d))[:2]
+        else:choices=[np.clip(pref,lo,hi),(lo+hi)/2] if opts.get("round14_targeted_retry") else [np.clip(pref,lo,hi),(lo+hi)/2,np.array(((lo[0]+hi[0])/2,hi[1])),np.array(((lo[0]+hi[0])/2,lo[1]))]
         for delta in choices:
             sx,sy=delta/shift_gain
             if abs(sx)>.45 or abs(sy)>.65:continue
             if single and any(np.all(b0+delta>=.025) and np.all(b1+delta<=.975) and b1[1]-b0[1]>=.08 for b0,b1 in m["others"]):continue
-            finalists.append(dict(position=pos.tolist(),target=aim.tolist(),lens=float(lens),azimuth_offset=float(seed["azimuth_offset"]),shift_x=float(sx),shift_y=float(sy),roll_deg=float(roll),path=policy,aesthetic=float(a),analytic_focal_ratio=float(m["focal_ratio"])))
-        if len(finalists)>=(192 if opts.get("round14_targeted_retry") else 144):break
+            finalists.append(dict(position=pos.tolist(),target=aim.tolist(),lens=float(lens),azimuth_offset=float(seed["azimuth_offset"]),shift_x=float(sx),shift_y=float(sy),roll_deg=float(roll),path=policy,aesthetic=float(a),analytic_focal_ratio=float(m["focal_ratio"]),well_projection_deficit=well_projection(pos,aim,roll,lens,policy,delta)))
+        if len(finalists)>=(768 if landmark_rank else 256 if opts.get("round14_native_frontier") else 192 if opts.get("round14_targeted_retry") else 144):break
+    if landmark_rank:
+        finalists.sort(key=lambda c:(c["well_projection_deficit"],c["aesthetic"]))
+        finalists=finalists[:192]
     print("R13_OPTICAL_SEARCH",len(seen),len(ranked),len(finalists),"best_sample_ratio",best_reject,flush=True)
     archive("round14_retry_optical_summary",[(dict(candidate_count=len(seen),ranked_count=len(ranked),finalist_count=len(finalists)),dict(best_focal_ratio=best_reject,rejection_counts=reject_counts))])
     if not finalists and not focal_region and not calibrated:raise RuntimeError("no fresh swept optical candidate")
