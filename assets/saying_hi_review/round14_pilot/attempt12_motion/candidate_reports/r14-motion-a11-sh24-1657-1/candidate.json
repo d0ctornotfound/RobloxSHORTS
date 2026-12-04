@@ -1,0 +1,1430 @@
+{
+  "key": "sh24-1657",
+  "variant": 1,
+  "policy": {
+    "truck_nominal_px_per_frame": 0.4,
+    "log_scale_rate_per_second": 0,
+    "direction": 1,
+    "focal_share": 0
+  },
+  "tasks": [
+    {
+      "key": "sh24-1657",
+      "shot": "sh24",
+      "start": 1657,
+      "end": 1677,
+      "unit_start": 1657,
+      "unit_end": 1677,
+      "sentence_ids": [
+        24
+      ],
+      "stage": {
+        "unit": "declared",
+        "setup_ids": [
+          14
+        ],
+        "segment_performance": true,
+        "declared_scene": {
+          "standing": {
+            "narrator": {
+              "position": [
+                0.1389119022456053,
+                -2.8122014679071983,
+                0.0
+              ],
+              "yaw_deg": -112.00000000000001,
+              "expression": "worried"
+            }
+          },
+          "seated": [
+            "ava"
+          ],
+          "visible_props": [
+            "Otis portable chart",
+            "narrator yellow pencil"
+          ],
+          "empty": false,
+          "seat_marks": {
+            "ava": {
+              "xyz": [
+                -0.8431277931035362,
+                -2.198554959925147,
+                1.0199999999999998
+              ],
+              "yaw_deg": 48.00000000000001
+            }
+          }
+        },
+        "qc_actors": [
+          "narrator",
+          "ava"
+        ],
+        "direction": {
+          "beat_type": "interview",
+          "principal": "narrator",
+          "listeners": [
+            "ava"
+          ],
+          "camera_move": "drift",
+          "grade_fill": {
+            "energy": 500,
+            "distance": 3,
+            "size": 3.8,
+            "height": 0.65,
+            "color": [
+              1,
+              0.88,
+              0.75
+            ],
+            "exposure": 0
+          },
+          "landmarks": [
+            {
+              "id": "well",
+              "objects": [
+                "Round12 draw well"
+              ],
+              "min_visible_fraction": 0.25,
+              "min_width": 0.06,
+              "min_height": 0.04
+            }
+          ],
+          "motivation": "side_profile / turned_question; square-side composition, R10 motion locked"
+        },
+        "behaviour": {
+          "principal": "narrator",
+          "angle_set": [
+            "front_mcu",
+            "side_profile",
+            "over_shoulder",
+            "geography_wide",
+            "reverse"
+          ],
+          "angle": "side_profile",
+          "camera_axis": [
+            -0.4226100616440413,
+            0.9063116107593566,
+            0
+          ],
+          "camera_elevation": 0.13,
+          "distance": 3.8,
+          "target_offset": [
+            -0.21751478658224557,
+            -0.1014264147945699,
+            -0.08
+          ],
+          "cut_cue": "Why him?",
+          "cut_alignment": "sentence_onset",
+          "actors": {
+            "narrator": {
+              "state": "PERFORMING",
+              "holds": [
+                {
+                  "start": 0,
+                  "pose": "stand_question",
+                  "expression": "worried",
+                  "cue": "Why him?",
+                  "arms": {
+                    "0": [
+                      0.28,
+                      -0.82,
+                      -0.42
+                    ],
+                    "1": [
+                      -0.2,
+                      -0.65,
+                      -0.7
+                    ]
+                  }
+                }
+              ],
+              "action_cue": "Why him? \u2014 question with open pencil hand",
+              "action_tracks": {
+                "head": [
+                  [
+                    0,
+                    [
+                      0.008,
+                      0,
+                      -0.04000000000000001
+                    ]
+                  ],
+                  [
+                    0.48,
+                    [
+                      0.072,
+                      -0.048,
+                      -0.064
+                    ]
+                  ],
+                  [
+                    1,
+                    [
+                      -0.016,
+                      0.04000000000000001,
+                      0.024
+                    ]
+                  ]
+                ],
+                "torso": [
+                  [
+                    0,
+                    [
+                      0.006,
+                      0,
+                      -0.028000000000000004
+                    ]
+                  ],
+                  [
+                    0.48,
+                    [
+                      -0.014000000000000002,
+                      -0.022000000000000002,
+                      -0.036
+                    ]
+                  ],
+                  [
+                    1,
+                    [
+                      0.010000000000000002,
+                      0.008,
+                      0.016
+                    ]
+                  ]
+                ],
+                "arm0": [
+                  [
+                    0,
+                    [
+                      0.2,
+                      -0.48,
+                      -0.84
+                    ]
+                  ],
+                  [
+                    0.48,
+                    [
+                      0.372,
+                      -0.576,
+                      -0.56
+                    ]
+                  ],
+                  [
+                    1,
+                    [
+                      0.26,
+                      -0.536,
+                      -0.776
+                    ]
+                  ]
+                ],
+                "arm1": [
+                  [
+                    0,
+                    [
+                      -0.2,
+                      -0.62,
+                      -0.72
+                    ]
+                  ],
+                  [
+                    0.48,
+                    [
+                      -0.252,
+                      -0.664,
+                      -0.64
+                    ]
+                  ],
+                  [
+                    1,
+                    [
+                      -0.192,
+                      -0.628,
+                      -0.712
+                    ]
+                  ]
+                ]
+              },
+              "composition_pose": "turned_question",
+              "composition_arm_base": {
+                "arm0": [
+                  0.35,
+                  -0.55,
+                  -0.7
+                ],
+                "arm1": [
+                  -0.14,
+                  -0.18,
+                  -0.95
+                ]
+              }
+            },
+            "ava": {
+              "state": "LISTENING",
+              "seat_supported": false,
+              "holds": [
+                {
+                  "start": 0,
+                  "pose": "stand_neutral",
+                  "expression": "neutral",
+                  "arms": {
+                    "0": [
+                      0.06,
+                      0,
+                      -1
+                    ],
+                    "1": [
+                      -0.06,
+                      0,
+                      -1
+                    ]
+                  }
+                }
+              ],
+              "breath_rad": 0.0007
+            }
+          },
+          "model": "continuous_v2",
+          "camera_mode": "drift",
+          "drift_px_per_frame": 0.17,
+          "drift_sign": 1,
+          "calibration": "round10",
+          "angle_azimuth": -28,
+          "composition": {
+            "class": "side_profile",
+            "ordinal": 1,
+            "landmark_object": "Round12 draw well",
+            "scenery_root": "Itlay original scenery",
+            "square_tags": "piazza|plaza|square|pav|cobble|building|facade|house|tree|street|roof|wall|arch|palazzo|shop|balcon|stone|ground|floor|window|door|planter|fountain|town",
+            "forbidden_tags": "canal|waterfront|pier|dock|harbou?r|boat|lagoon|marina|quay|river|gondola|ocean|sea water|water plane|seawall|bridge",
+            "camera_axis": [
+              -0.529919264233205,
+              -0.848048096156426,
+              0.0
+            ],
+            "elevations": [
+              0.06,
+              0.14,
+              0.22
+            ],
+            "interaction_mode": "profile",
+            "rim_azimuth_deg": -8,
+            "source_landmark": "Piazza fountain",
+            "landmark_profile": "draw_well_v2",
+            "sequence_fit": true,
+            "trial": 0,
+            "interaction_axis": [
+              -0.8480480961564262,
+              0.5299192642332051
+            ],
+            "camera_offset_deg": 0,
+            "marks": {
+              "narrator": [
+                0.1389119022456053,
+                -2.8122014679071983,
+                0.0
+              ],
+              "ava": [
+                -0.8431277931035362,
+                -2.198554959925147,
+                1.0199999999999998
+              ]
+            },
+            "root_yaws": {
+              "narrator": -112.00000000000001,
+              "ava": 48.00000000000001
+            },
+            "pair": [
+              "narrator",
+              "ava"
+            ],
+            "rim_center": [
+              0,
+              0,
+              0
+            ],
+            "rim_radius": 1.3824,
+            "fit_version": 7,
+            "static_roll_deg": 0.0,
+            "support": null,
+            "staging_version": 24,
+            "complete_actor_mesh_qc": true,
+            "require_3d_facing": true,
+            "static_fit_options": {
+              "orthogonal_axis": true,
+              "offsets": [
+                -2.5,
+                -0.5,
+                1.5,
+                2.5,
+                3.5,
+                4.5,
+                5.5,
+                7.5,
+                9.5
+              ],
+              "distances": [
+                2.0146,
+                3.0146,
+                4.0146,
+                4.5146,
+                5.0146,
+                5.5146,
+                6.0,
+                7.5,
+                9.0
+              ],
+              "elevations": [
+                0.6895,
+                0.7595,
+                0.7995,
+                0.8
+              ],
+              "rolls": [
+                9.0,
+                13.0,
+                16.0,
+                18.0,
+                20.0,
+                23.0,
+                27.0
+              ],
+              "camera_side": 1,
+              "head_center_y": [
+                0.38,
+                0.48,
+                0.58,
+                0.68,
+                0.78
+              ]
+            },
+            "compact_seat": {
+              "ava": {
+                "leg_swivel_deg": -45,
+                "knee_bend_deg": 90
+              }
+            },
+            "seat_staging": {
+              "actor": "ava",
+              "static_leg_adapter": true,
+              "declared_ground_z": 1.0199999999999998
+            },
+            "v12_root_separation": 1.34,
+            "v12_mirrored": true,
+            "v13_refinement": {
+              "separation_delta": -0.012,
+              "speaker_level_delta": 0.0,
+              "listener_level_delta": 0.0,
+              "open_out": [
+                9.999999999999991,
+                9.999999999999996
+              ]
+            },
+            "exact_finalist_fit": true,
+            "swept_optics_fit": true,
+            "v21_measured_focal_boundary": {
+              "source_trial": 83,
+              "source_ratio": 0.9947277981493745,
+              "source_camera": {
+                "offset_deg": 4,
+                "distance": 6.0,
+                "elevation": 0.68,
+                "roll_deg": 18,
+                "position": [
+                  -3.8788194591838043,
+                  -7.359480180165857,
+                  7.023765023946762
+                ],
+                "target": [
+                  -0.33647729456424713,
+                  -2.498567670583725,
+                  2.433765023946762
+                ],
+                "max_head_safe_lens": 137.16683654296082,
+                "min_face_scale_lens": 137.8938407051162,
+                "limiting_axis": "horizontal",
+                "union_width_at_min_face_lens": 0.9500086372956603,
+                "union_height_at_min_face_lens": 0.48027513422343354,
+                "min_camera_face_dot": 0.12657225825206347,
+                "per_actor_min_face_height_at_min_lens": {
+                  "narrator": 0.18168642383065203,
+                  "ava": 0.18
+                }
+              }
+            },
+            "seat_foot_support": {
+              "actor": "ava",
+              "top_z": 1.0199999999999998
+            },
+            "optical_seed_camera": {
+              "position": [
+                -3.255622723983665,
+                -6.5759558056977685,
+                6.643765023946762
+              ],
+              "target": [
+                -0.33647729456424713,
+                -2.498567670583725,
+                2.433765023946762
+              ],
+              "lens": 118.97504873367139,
+              "azimuth_offset": 3.5,
+              "shift_x": -0.00012889049535369512,
+              "shift_y": 0.0621758688604892,
+              "geometric_feasibility_max_lens_ratio": 1.0083618613743566,
+              "readable_feasibility_max_lens_ratio": 1.002935863183251,
+              "roll_deg": 18.0,
+              "sequence_samples": [
+                0,
+                3,
+                7,
+                9,
+                12,
+                16,
+                19
+              ],
+              "sequence_fit_proof": {
+                "bad_head": 9,
+                "bad_face": 0,
+                "bad_axis": 0,
+                "min_own": 0.6666666666666667,
+                "max_external": 0,
+                "min_scale": 0.1806352734565735,
+                "min_ratio": 0.9864850348754393,
+                "bad_backdrop": 0,
+                "min_camera_face_dot": 0.13674028593231924,
+                "well_pass": 3,
+                "well_coverage": 0.49479166666666663,
+                "well_feature_min": 1.1395856052344604
+              }
+            },
+            "v23_native_boundary": {
+              "source_iteration": 22,
+              "source_trial": 1,
+              "variant": [
+                -0.012,
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            "locked_camera": {
+              "position": [
+                -3.651624,
+                -7.431445,
+                7.098323880106487
+              ],
+              "target": [
+                -0.8303495826368363,
+                -2.220110875960211,
+                5.361137626841535
+              ],
+              "lens": 112.38484700141173,
+              "azimuth_offset": 2.5,
+              "shift_x": 0.27515200802307727,
+              "shift_y": -1.25,
+              "roll_deg": 0.0,
+              "analytic_focal_ratio": 1.028026691201471,
+              "well_projection_deficit": 1.5965722851144042,
+              "geometric_feasibility_max_lens_ratio": 1.0280275915817767,
+              "readable_feasibility_max_lens_ratio": 1.0280275915817767,
+              "sequence_samples": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
+              ],
+              "sequence_fit_proof": {
+                "bad": [],
+                "well": 3,
+                "well_coverage": 0.39062499999999994,
+                "min_own": 0.7,
+                "min_face": 0.1803501844406128,
+                "head_envelope": [
+                  0.9258975181728601,
+                  0.3780004680156708
+                ],
+                "min_required_lens": 112.16663028651004,
+                "max_safe_lens": 115.31039078928448,
+                "focal_ratio": 1.0280275915817767,
+                "landmarks": [
+                  {
+                    "pass": true,
+                    "coverage": 0.140625,
+                    "width": 0.5625,
+                    "height": 0.5208333333333334,
+                    "central_fraction": 0.7268518518518519,
+                    "feature_counts": {
+                      "rim": 102,
+                      "opening": 30,
+                      "shaft": 35,
+                      "structure": 49
+                    },
+                    "grid": [
+                      32,
+                      48
+                    ]
+                  },
+                  {
+                    "pass": true,
+                    "coverage": 0.12760416666666666,
+                    "width": 0.53125,
+                    "height": 0.5,
+                    "central_fraction": 0.7551020408163265,
+                    "feature_counts": {
+                      "rim": 99,
+                      "opening": 27,
+                      "shaft": 24,
+                      "structure": 46
+                    },
+                    "grid": [
+                      32,
+                      48
+                    ]
+                  },
+                  {
+                    "pass": true,
+                    "coverage": 0.12239583333333333,
+                    "width": 0.53125,
+                    "height": 0.5208333333333334,
+                    "central_fraction": 0.7925531914893617,
+                    "feature_counts": {
+                      "rim": 96,
+                      "opening": 22,
+                      "shaft": 24,
+                      "structure": 46
+                    },
+                    "grid": [
+                      32,
+                      48
+                    ]
+                  }
+                ]
+              },
+              "round13_candidate_count": 256,
+              "round13_focal_certificate": "exact native Round 14 swept bounds, level roll, continuous dolly/truck"
+            },
+            "v23_preserved_seed": {
+              "source_iteration": 23,
+              "source_trial": 12
+            },
+            "v24_preserved_seed": {
+              "source_iteration": 23,
+              "source_trial": 12
+            },
+            "v25_preserved_seed": {
+              "source_iteration": 24,
+              "source_trial": 0
+            },
+            "v26_preserved_seed": {
+              "source_iteration": 25,
+              "source_trial": 0
+            },
+            "v27_preserved_seed": {
+              "source_iteration": 26,
+              "source_trial": 0
+            },
+            "v28_preserved_seed": {
+              "source_iteration": 27,
+              "source_trial": 0
+            },
+            "v29_preserved_seed": {
+              "source_iteration": 28,
+              "source_trial": 0
+            },
+            "v30_preserved_seed": {
+              "source_iteration": 29,
+              "source_trial": 0
+            },
+            "v31_preserved_seed": {
+              "source_iteration": 30,
+              "source_trial": 0
+            },
+            "v32_preserved_seed": {
+              "source_iteration": 31,
+              "source_trial": 0
+            },
+            "v33_preserved_seed": {
+              "source_iteration": 32,
+              "source_trial": 0
+            },
+            "v34_preserved_seed": {
+              "source_iteration": 33,
+              "source_trial": 0
+            },
+            "v35_preserved_seed": {
+              "source_iteration": 34,
+              "source_trial": 0
+            },
+            "v36_preserved_seed": {
+              "source_iteration": 35,
+              "source_trial": 0
+            }
+          },
+          "camera_path": {
+            "truck_nominal_px_per_frame": 0.4,
+            "log_scale_rate_per_second": 0,
+            "direction": 1,
+            "focal_share": 0
+          }
+        },
+        "actions": {
+          "socket_tracks": [
+            {
+              "object": "Otis portable chart",
+              "actor": "narrator",
+              "socket": 1,
+              "rotation_deg": [
+                0,
+                0,
+                0
+              ],
+              "offset": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "object": "narrator yellow pencil",
+              "actor": "narrator",
+              "socket": 0,
+              "rotation_deg": [
+                0,
+                0,
+                0
+              ],
+              "offset": [
+                0,
+                0,
+                0.07
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "native": {
+    "key": "sh24-1657",
+    "mode": "profile",
+    "class": "side_profile",
+    "trial": 0,
+    "frames": 20,
+    "faces": {
+      "narrator": {
+        "min_height": 0.1803501844406128,
+        "safe": true,
+        "external_max": 0,
+        "pass": true
+      },
+      "ava": {
+        "min_height": 0.1804051399230957,
+        "safe": true,
+        "external_max": 0,
+        "pass": true
+      }
+    },
+    "face_ratio_min": 0.9709146177062197,
+    "framing_pass": true,
+    "full_head_safe": true,
+    "own_face_visible_min": {
+      "narrator": 0.7,
+      "ava": 0.7647058823529411
+    },
+    "own_face_visible_threshold": 0.65,
+    "self_clear": true,
+    "camera_face_min": {
+      "narrator": 0.14740469143725932,
+      "ava": 0.14961569418665022
+    },
+    "camera_face_threshold": 0.12,
+    "camera_face_clear": true,
+    "physical_clearance_pass": true,
+    "physical_clearance_all_frames": true,
+    "head_to_partner_3d_min": 0.7258036737621296,
+    "face_center_gap_min": 0.8435122852660332,
+    "physical_clearance_samples": [
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "ava": 39
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "ava": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.00012624263763427734,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "ava": 39
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "ava": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.00012803077697753906,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "ava": 39
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "ava": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.00012969970703125,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "ava": 39
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "ava": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.00013113021850585938,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "ava": 39
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "ava": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.00013244152069091797,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "ava": 39
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "ava": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.000133514404296875,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "ava": 39
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "ava": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.00013434886932373047,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "ava": 39
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "ava": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.00013506412506103516,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "ava": 39
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "ava": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.00013554096221923828,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "ava": 39
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "ava": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.00013589859008789062,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "ava": 39
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "ava": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.0001360177993774414,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "ava": 39
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "ava": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.0001360177993774414,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "ava": 39
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "ava": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.00013566017150878906,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "ava": 39
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "ava": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.00013530254364013672,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "ava": 39
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "ava": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.00013458728790283203,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "ava": 39
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "ava": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.00013375282287597656,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "ava": 39
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "ava": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.00013267993927001953,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "ava": 39
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "ava": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.00013148784637451172,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "ava": 39
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "ava": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.00013005733489990234,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "ava": 39
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "ava": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.0001285076141357422,
+        "seat_support_pass": true
+      }
+    ],
+    "legacy_narrator_24_percent": false,
+    "axis_pass": true,
+    "min_head_to_partner": 0.9739147424697876,
+    "min_body_to_partner": 0.9848077297210693,
+    "camera_axis_dot_range": [
+      0.024648934602737427,
+      0.03866639733314514
+    ],
+    "camera_axis_pass": true,
+    "landmark_samples": [
+      {
+        "frame": 1657,
+        "screen": {
+          "pass": true,
+          "coverage": 0.140625,
+          "width": 0.5625,
+          "height": 0.5208333333333334,
+          "central_fraction": 0.7268518518518519,
+          "feature_counts": {
+            "rim": 102,
+            "opening": 30,
+            "shaft": 35,
+            "structure": 49
+          },
+          "grid": [
+            32,
+            48
+          ]
+        },
+        "pixels": {
+          "pass": true,
+          "rim_opening_rgb_distance": 147.99920295513633,
+          "feature_rgb_means": {
+            "rim": [
+              214.6078431372549,
+              205.48039215686273,
+              191.2058823529412
+            ],
+            "opening": [
+              125.06666666666666,
+              123.76666666666667,
+              106.3
+            ],
+            "shaft": [
+              180.9142857142857,
+              171.17142857142858,
+              156.0857142857143
+            ],
+            "structure": [
+              204.3673469387755,
+              141.59183673469389,
+              68.6938775510204
+            ]
+          }
+        }
+      },
+      {
+        "frame": 1667,
+        "screen": {
+          "pass": true,
+          "coverage": 0.12760416666666666,
+          "width": 0.53125,
+          "height": 0.5,
+          "central_fraction": 0.7551020408163265,
+          "feature_counts": {
+            "rim": 99,
+            "opening": 27,
+            "shaft": 24,
+            "structure": 46
+          },
+          "grid": [
+            32,
+            48
+          ]
+        },
+        "pixels": {
+          "pass": true,
+          "rim_opening_rgb_distance": 153.19688114563246,
+          "feature_rgb_means": {
+            "rim": [
+              216.22222222222223,
+              206.82828282828282,
+              192.37373737373738
+            ],
+            "opening": [
+              127.07407407407408,
+              121.14814814814815,
+              101.92592592592592
+            ],
+            "shaft": [
+              181.25,
+              171.95833333333334,
+              157.29166666666666
+            ],
+            "structure": [
+              203.19565217391303,
+              142.2826086956522,
+              70.80434782608695
+            ]
+          }
+        }
+      },
+      {
+        "frame": 1676,
+        "screen": {
+          "pass": true,
+          "coverage": 0.12239583333333333,
+          "width": 0.53125,
+          "height": 0.5208333333333334,
+          "central_fraction": 0.7925531914893617,
+          "feature_counts": {
+            "rim": 96,
+            "opening": 22,
+            "shaft": 24,
+            "structure": 46
+          },
+          "grid": [
+            32,
+            48
+          ]
+        },
+        "pixels": {
+          "pass": true,
+          "rim_opening_rgb_distance": 147.98150189699007,
+          "feature_rgb_means": {
+            "rim": [
+              214.88541666666666,
+              206.05208333333334,
+              192.17708333333334
+            ],
+            "opening": [
+              129.04545454545453,
+              123.0909090909091,
+              104.72727272727273
+            ],
+            "shaft": [
+              178.66666666666666,
+              169.04166666666666,
+              153.95833333333334
+            ],
+            "structure": [
+              207.6304347826087,
+              146.2826086956522,
+              75.8695652173913
+            ]
+          }
+        }
+      }
+    ],
+    "landmark_recognition_proxy_pass": true,
+    "backdrop_pass": true,
+    "max_near_black": 0.0027006172839506176,
+    "readable_focal_feasibility_ratio": 1.0280275915817767,
+    "readable_focal_pass": true,
+    "pass": true
+  },
+  "metrics": {
+    "resolution": [
+      180,
+      320
+    ],
+    "grayscale": "ffmpeg area scale, gray",
+    "cuts_excluded": true,
+    "within_shot_pairs": 19,
+    "mean_frame_difference": 3.625297872643722,
+    "near_still_threshold": 0.5,
+    "near_still_fraction": 0.0,
+    "global_phase_correlation_shift_median_px": 0.17924008598983598,
+    "global_shift_gt_1px_fraction": 0.0,
+    "frame_difference_target_pass": true,
+    "camera_shift_target_pass": true,
+    "global_shift_gt_1px_target_pass": true,
+    "near_still_target_pass": false,
+    "expected_cut_indices": [],
+    "largest_pixel_changes_indices": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "cut_match_count": 0,
+    "limitation": "Global phase correlation is a camera-shift proxy contaminated by moving foreground; actor contrast uses evaluated world-space landmarks independent of camera."
+  },
+  "pairs": {
+    "diff": [
+      2.853090286254883,
+      3.2023959159851074,
+      4.124739646911621,
+      4.958784580230713,
+      5.073750019073486,
+      4.200607776641846,
+      3.015486001968384,
+      2.754166603088379,
+      2.790034770965576,
+      2.7875866889953613,
+      2.7554514408111572,
+      2.9871180057525635,
+      3.684774398803711,
+      4.62211799621582,
+      4.985347270965576,
+      4.573558807373047,
+      3.7494618892669678,
+      3.0302083492279053,
+      2.7319791316986084
+    ],
+    "shift": [
+      0.16363973144659608,
+      0.13459848968627794,
+      0.12638996489817023,
+      0.12569401798637736,
+      0.12647747728845468,
+      0.1599565258995784,
+      0.14450371242103238,
+      0.170801477741183,
+      0.17177666021943652,
+      0.18296912488990233,
+      0.18296375330040943,
+      0.2666997317108702,
+      0.40854128019110103,
+      0.24412675503798487,
+      0.22431794618446615,
+      0.2872849767101668,
+      0.4760250928678026,
+      0.288872981120153,
+      0.17924008598983598
+    ]
+  },
+  "middle": 0.18296643909515586,
+  "pass_middle": true
+}
