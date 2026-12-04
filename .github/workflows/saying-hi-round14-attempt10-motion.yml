@@ -1,0 +1,146 @@
+name: Round 14 Attempt 10 measured short-shot motion repair
+on:
+  push:
+    branches: ['production/saying-hi']
+    paths: ['.github/workflows/saying-hi-round14-attempt10-motion.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      jobs: ${{ steps.plan.outputs.jobs }}
+      map_url: ${{ steps.plan.outputs.map_url }}
+      map_blob: ${{ steps.plan.outputs.map_blob }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        run: |
+          set -euo pipefail
+          python3 -m py_compile scripts/film_round14_motion_repair.py scripts/film_camera_round14_fit.py
+          sudo apt-get update -o Acquire::Retries=2
+          sudo apt-get install -y --no-install-recommends python3-numpy
+          python3 scripts/film_round14_motion_repair.py plan
+  calibrate:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      R6_KNEE_BLEND: '1'
+      MAP_URL: ${{ needs.plan.outputs.map_url }}
+      MAP_BLOB: ${{ needs.plan.outputs.map_blob }}
+      KEY: ${{ matrix.key }}
+      VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install EEVEE and pinned scenery
+        timeout-minutes: 30
+        run: |
+          set -euo pipefail
+          if [ -f /etc/apt/apt-mirrors.txt ]; then sudo sed -i 's|azure.archive.ubuntu.com|archive.ubuntu.com|g' /etc/apt/apt-mirrors.txt; fi
+          sudo sed -i 's|azure.archive.ubuntu.com|archive.ubuntu.com|g' /etc/apt/sources.list.d/ubuntu.sources
+          for f in /etc/apt/sources.list.d/*; do
+            if [ -f "$f" ] && grep -q "packages.microsoft.com" "$f"; then sudo mv "$f" "$f.disabled"; fi
+          done
+          sudo apt-get update -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30
+          for attempt in 1 2 3 4; do
+            if sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30 install -y --no-install-recommends blender ffmpeg python3-pil python3-numpy fonts-dejavu-core libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri libgbm1; then break; fi
+            test "$attempt" -lt 4
+            sleep 10
+            sudo apt-get update -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30
+          done
+          /usr/bin/python3 scripts/r6_faces.py --output assets/r6_faces
+          /usr/bin/python3 scripts/library_character_assets.py
+          curl --fail --location --retry 2 --connect-timeout 20 --max-time 120 --retry-max-time 240 "$MAP_URL" -o /tmp/film-map.gltf
+          test "$(git hash-object /tmp/film-map.gltf)" = "$MAP_BLOB"
+      - name: Exact swept preflight and native decoded unit calibration
+        timeout-minutes: 55
+        run: python3 scripts/film_round14_motion_repair.py candidate "$KEY" "$VARIANT" /tmp/r14-motion
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r14-motion-${{ matrix.key }}-${{ matrix.variant }}
+          path: /tmp/r14-motion
+          if-no-files-found: warn
+  select:
+    needs: [plan, calibrate]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      assembled: ${{ steps.select.outputs.assembled }}
+      evidence: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: r14-motion-*
+          path: /tmp/r14-motion-inputs
+      - id: select
+        run: |
+          set -euo pipefail
+          sudo apt-get update -o Acquire::Retries=2
+          sudo apt-get install -y --no-install-recommends ffmpeg python3-pil python3-numpy
+          python3 scripts/film_round14_motion_repair.py select /tmp/r14-motion-inputs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r14-motion-selection-evidence
+          path: assets/saying_hi_review/round14_pilot/attempt10_motion/
+          if-no-files-found: warn
+      - id: commit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/saying_hi_review/round14_pilot/attempt10_motion
+          git commit -m "Round 14 measured motion correction evidence $GITHUB_RUN_ID"
+          git fetch origin production/saying-hi
+          git rebase origin/production/saying-hi
+          git push origin HEAD:refs/heads/production/saying-hi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  verify:
+    needs: [select]
+    if: always() && needs.select.result == 'success' && needs.select.outputs.assembled == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      EVIDENCE: ${{ needs.select.outputs.evidence }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.select.outputs.evidence }}
+      - name: Independent audit of actual candidate
+        run: |
+          set -euo pipefail
+          sudo apt-get update -o Acquire::Retries=2
+          sudo apt-get install -y --no-install-recommends ffmpeg python3-numpy
+          python3 scripts/film_round14_motion_repair.py config
+          python3 scripts/film_round12_native_verify.py --config /tmp/round14-config.json --evidence "$EVIDENCE"
+          python3 scripts/film_round14_motion_repair.py manifest
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/saying_hi_review/round14_pilot/attempt10_motion
+          git commit -m "Independently audit measured Round 14 motion correction"
+          git fetch origin production/saying-hi
+          git rebase origin/production/saying-hi
+          git push origin HEAD:refs/heads/production/saying-hi
+      - name: Require actual numerical pass, preserve previous canonical pilot
+        run: |
+          python3 -c 'import json; q=json.load(open("assets/saying_hi_review/round14_pilot/attempt10_motion/behaviour_qc.json")); assert q["numerical_pass"], q["calibration_gates"]'
+  disposition:
+    needs: [select, verify]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - run: |
+          test "${{ needs.select.outputs.assembled }}" = true
+          test "${{ needs.verify.result }}" = success

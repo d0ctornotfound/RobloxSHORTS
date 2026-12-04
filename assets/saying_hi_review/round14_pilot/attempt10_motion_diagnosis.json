@@ -1,0 +1,17 @@
+{
+  "source_run": 47305662711,
+  "source_commit": "2e9251018770c355a14f3044e7b31d5564f18c88",
+  "frame_diff": 3.2477038148631396,
+  "median_drift": 0.1320989584725955,
+  "near_still_pairs": 8,
+  "required_minimum_pairs": 10,
+  "within_shot_pairs": 468,
+  "failed_middle_shots": [
+    "sh24-1657",
+    "sh30-1978",
+    "sh30-2006",
+    "sh30-2033",
+    "sh30-2060"
+  ],
+  "decision": "Bounded 22 candidate linear camera-only paths on five short units; exact native swept check, rendered per-unit decoded QC, pooled candidate selection before final actual decoded acceptance. Keep six passing units and canonical failed pilot immutable. No numerical threshold changes. No full film."
+}

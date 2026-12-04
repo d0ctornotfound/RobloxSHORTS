@@ -366,6 +366,31 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
         else:projection=None
         if mode=="wide" and well!=3:bad.append((-1,"wide_landmark"))
         return dict(bad=bad,well=well,well_coverage=coverage,min_own=minown,min_face=small,head_envelope=(hi-lo).tolist(),min_required_lens=min_lens,max_safe_lens=max_lens,focal_ratio=focal,details=details,landmarks=landmarks,**({"projected_motion":projection} if calibrated else {}))
+    if direct_replay and opts.get("round14_motion_replay"):
+        # Keep the accepted physical viewpoint and roll. Fresh exact swept
+        # certificate for each candidate linear path; bounded lens/shift repair.
+        source=direct_replay[0];pol=policies[0]
+        pos=np.array(source["position"]);aim=np.array(source["target"]);roll=source["roll_deg"]
+        old=np.array([source["shift_x"],source["shift_y"]])*shift_gain
+        count=0
+        for lf in (1.,.995,1.005,.985,1.015,.97,1.03):
+            lens=source["lens"]*lf;m=optical(pos,aim,roll,lens,pol,range(n))
+            if m is None or m["focal_ratio"]<1.0001 or m["small"]<min_face or m["fd"]<dot_min or (not single and m["ratio"]<.67):continue
+            lo,hi=shift_bounds(m)
+            if np.any(lo>hi):continue
+            for delta in (np.clip(old,lo,hi),np.clip(old+np.array([.01,0]),lo,hi),np.clip(old-np.array([.01,0]),lo,hi),np.clip(old+np.array([0,.01]),lo,hi),np.clip(old-np.array([0,.01]),lo,hi),(lo+hi)/2):
+                if single and any(np.all(b0+delta>=.025) and np.all(b1+delta<=.975) and b1[1]-b0[1]>=.08 for b0,b1 in m["others"]):continue
+                sx,sy=delta/shift_gain
+                c=dict(position=pos.tolist(),target=aim.tolist(),roll_deg=roll,lens=float(lens),shift_x=float(sx),shift_y=float(sy),path=pol,azimuth_offset=source["azimuth_offset"],analytic_focal_ratio=float(m["focal_ratio"]))
+                q=check(c,[0,n//2,n-1]);count+=1;archive("r14a10_motion_replay",[(c,q)])
+                if q["bad"] or (require_well and q["well"]!=3):continue
+                exact=check(c,range(n));archive("all_frame_native_finalist",[(c,exact)])
+                if exact["bad"] or (require_well and exact["well"]!=3):continue
+                exact.pop("details",None);place(c,0);sample_pose(0)
+                chosen=dict(c);chosen.pop("path")
+                chosen.update(geometric_feasibility_max_lens_ratio=exact["focal_ratio"],readable_feasibility_max_lens_ratio=exact["focal_ratio"],sequence_samples=list(range(n)),sequence_fit_proof=exact,round13_candidate_count=count,round13_focal_certificate="exact native Round 14 measured motion candidate")
+                return chosen
+        raise RuntimeError("no bounded exact native certificate for this linear path")
     if direct_replay and opts.get("round14_coordinate_repair"):
         # A9: jointly optimize physical viewpoint, aim, focal length and shift
         # using archived native near-passes. No alteration to acceptance.
