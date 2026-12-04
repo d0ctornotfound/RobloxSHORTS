@@ -1,0 +1,192 @@
+name: Round 14 Attempt 9 assemble all preserved native chunks and audit
+on:
+  push:
+    branches: ['production/saying-hi']
+    paths: ['.github/workflows/saying-hi-round14-attempt9-assemble.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/production/saying-hi'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      evidence_commit: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: b25bc7c99ae7bcddd2f986c7bed44de7e784ff3f
+      - uses: actions/download-artifact@v4
+        with:
+          name: r14-corrected-smoke
+          run-id: 47290064369
+          github-token: ${{ github.token }}
+          path: assets/saying_hi_review/round14_pilot/attempt9/corrected_smoke
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: r14-native-*
+          run-id: 47290064369
+          github-token: ${{ github.token }}
+          path: /tmp/r14-downloads
+      - uses: actions/download-artifact@v4
+        with:
+          name: r14-native-sh30-1978
+          run-id: 47296482575
+          github-token: ${{ github.token }}
+          path: /tmp/r14-recovered
+      - name: Assemble all 479 frames and measure actual decoded video
+        run: |
+          set -euo pipefail
+          sudo apt-get update -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30
+          sudo apt-get install -y --no-install-recommends ffmpeg python3-pil python3-numpy
+          mkdir -p /tmp/film-chunks
+          for d in /tmp/r14-downloads/r14-native-*; do
+            mv "$d" "/tmp/film-chunks/${d##*/r14-native-}"
+          done
+          test "$(find /tmp/film-chunks -mindepth 1 -maxdepth 1 -type d | wc -l)" = 25
+          test ! -e /tmp/film-chunks/sh30-1978
+          mv /tmp/r14-recovered /tmp/film-chunks/sh30-1978
+          PYTHONPATH=scripts python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from film_timeline import read,sha,check_video,write
+          root=Path("assets/saying_hi_review/round14_pilot/attempt9")
+          matrix=root/"preflight/matrix.json"
+          assert sha(matrix)=="4f8a282e627a8d5905f7aacc44d9652941de2cc8df752557232ad5ac57b63451"
+          report=root/"preflight/composition_preflight.json"
+          assert sha(report)=="0822ed5a885900d5601403819f7db5b7e0880e7182e6b05388945b180800eeb6"
+          q=read(report)
+          assert q["pass"] and all(q["gates"].values()) and not q["failed"]
+          smoke=read(root/"corrected_smoke/smoke_qc.json")
+          assert smoke["pass"] and smoke["frame"]==1677 and smoke["matrix_sha256"]==sha(matrix)
+          chunks=Path("/tmp/film-chunks")
+          ts=[json.loads(e["task"]) for e in read(matrix)["include"]]
+          assert set(d.name for d in chunks.iterdir() if d.is_dir())=={t["key"] for t in ts}
+          frames=[];hashes=[];sample_count=0;ledger=[]
+          for t in ts:
+              d=chunks/t["key"]
+              m=read(d/"manifest.json")
+              assert m["engine"]=="EEVEE" and m["denoising"] is False and m["render_sampling_hz"]==30
+              assert m["task"]["stage"]["behaviour"]["camera_path"]==t["stage"]["behaviour"]["camera_path"]
+              assert m["task"]["stage"]["behaviour"]["composition"]["locked_camera"]==t["stage"]["behaviour"]["composition"]["locked_camera"]
+              expected=[f"frame_{i:05d}.png" for i in range(t["start"],t["end"])]
+              source=read(d/"source_hashes.json")
+              assert sorted(source)==expected,(t["key"],"source hash names")
+              assert all(isinstance(v,str) and len(v)==64 and all(c in "0123456789abcdef" for c in v) for v in source.values())
+              assert [r["frame"] for r in m["rows"]]==list(range(t["start"],t["end"]))
+              assert [r["frame"] for r in m["rendered"]]==list(range(t["start"],t["end"]))
+              assert m["task"]["start"]==t["start"] and m["task"]["end"]==t["end"]
+              assert m["task"]["stage"]["behaviour"]["actors"]==t["stage"]["behaviour"]["actors"]
+              assert m["task"]["stage"].get("actions")==t["stage"].get("actions")
+              sample_names={"sample_"+expected[i] for i in (0,len(expected)//2,len(expected)-1)}
+              assert {p.name for p in d.glob("sample_frame_*.png")}==sample_names
+              for name in sorted(sample_names):
+                  assert sha(d/name)==source[name.removeprefix("sample_")],(t["key"],name)
+                  sample_count+=1
+              v=check_video(d/"clip.mp4",len(expected))
+              assert v["codec_name"]=="h264"
+              frames.extend(expected);hashes.extend(source.values())
+              ledger.append({"key":t["key"],"source_run":47296482575 if t["key"]=="sh30-1978" else 47290064369,"frames":len(expected),"clip_sha256":sha(d/"clip.mp4"),"manifest_sha256":sha(d/"manifest.json"),"source_hashes_sha256":sha(d/"source_hashes.json"),"retained_original_samples_verified":len(sample_names)})
+          assert len(frames)==len(set(frames))==479 and frames==[f"frame_{i:05d}.png" for i in range(1609,2088)]
+          write(root/"recovered_chunk_integrity.json",{"matrix_sha256":sha(matrix),"chunks":ledger,"frame_names":len(frames),"distinct_source_hashes":len(set(hashes)),"retained_original_samples_verified":sample_count,"raw_frame_retention":"Only sampled original PNGs retained by original native chunk producer; all source hashes preserved; every encoded chunk independently frame-counted."})
+          print("ROUND14_RECOVERED_CHUNKS_VERIFIED",len(ts),len(frames),"source hashes",len(set(hashes)),"sample hashes",sample_count,flush=True)
+          PY
+          python3 scripts/film_round14_attempt9.py assemble --inputs /tmp/film-chunks --matrix assets/saying_hi_review/round14_pilot/attempt9/preflight/matrix.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          q=json.loads(Path("assets/saying_hi_review/round14_pilot/attempt9/behaviour_qc.json").read_text())
+          print("ROUND14_DECODED_MOTION",json.dumps(q["decoded_motion"]))
+          print("ROUND14_PER_SHOT",json.dumps(q["round14_per_shot"]))
+          print("ROUND14_NUMERICAL_GATES",json.dumps(q["calibration_gates"]))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r14-pilot-and-qc
+          path: |
+            assets/saying_hi_review/round14_pilot/attempt9/interview.mp4
+            assets/saying_hi_review/round14_pilot/attempt9/frame_sheet.png
+            assets/saying_hi_review/round14_pilot/attempt9/behaviour_qc.json
+            assets/saying_hi_review/round14_pilot/attempt9/SHA256SUMS
+      - id: commit
+        name: Commit actual rendered pilot and measured QC, including failed QC
+        run: |
+          set -euo pipefail
+          OUT=assets/saying_hi_review/round14_pilot/attempt9
+          for f in interview.mp4 frame_sheet.png behaviour_qc.json SHA256SUMS; do test -s "$OUT/$f"; done
+          sha256sum -c "$OUT/SHA256SUMS" >/tmp/verified
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$OUT"
+          git commit -m "Publish Round 14 native camera pilot $GITHUB_RUN_ID"
+          git fetch origin production/saying-hi
+          git rebase origin/production/saying-hi
+          git push origin HEAD:refs/heads/production/saying-hi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  verify:
+    needs: publish
+    if: needs.publish.outputs.evidence_commit != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      EVIDENCE: ${{ needs.publish.outputs.evidence_commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.publish.outputs.evidence_commit }}
+      - name: Independently recompute exact committed hashes and decoded motion
+        run: |
+          set -euo pipefail
+          sudo apt-get update -o Acquire::Retries=2 -o Acquire::http::Timeout=30 -o Acquire::https::Timeout=30
+          sudo apt-get install -y --no-install-recommends ffmpeg python3-numpy
+          python3 scripts/film_round14_attempt9.py config
+          python3 scripts/film_round12_native_verify.py --config /tmp/round14-config.json --evidence "$EVIDENCE"
+      - name: Publish independent audit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 scripts/film_round14_attempt9.py manifest
+          git add assets/saying_hi_review/round14_pilot/attempt9/independent/ assets/saying_hi_review/round14_pilot/attempt9/SHA256SUMS
+          git commit -m "Independently audit Round 14 camera pilot $GITHUB_RUN_ID"
+          git fetch origin production/saying-hi
+          git rebase origin/production/saying-hi
+          git push origin HEAD:refs/heads/production/saying-hi
+
+      - name: Promote reviewed candidate evidence without replacing failed preflight
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 60); do
+            status=$(gh api repos/${GITHUB_REPOSITORY}/actions/runs/47251457955 --jq .status)
+            if [ "$status" = completed ]; then break; fi
+            sleep 10
+          done
+          test "$status" = completed
+          git fetch origin production/saying-hi
+          git rebase origin/production/saying-hi
+          python3 - <<'PY'
+          import json,shutil,hashlib
+          from pathlib import Path
+          root=Path("assets/saying_hi_review/round14_pilot"); src=root/"attempt9"
+          for name in ("interview.mp4","frame_sheet.png","behaviour_qc.json"):
+              assert not (root/name).exists(),name
+              shutil.copy2(src/name,root/name)
+          (root/"independent").mkdir(exist_ok=True)
+          assert not (root/"independent/audit.json").exists()
+          shutil.copy2(src/"independent/audit.json",root/"independent/audit.json")
+          if (root/"SHA256SUMS").exists():
+              assert not (root/"attempt1_SHA256SUMS").exists()
+              shutil.copy2(root/"SHA256SUMS",root/"attempt1_SHA256SUMS")
+          (root/"SHA256SUMS").write_text("".join(hashlib.sha256(p.read_bytes()).hexdigest()+"  "+str(p)+"\n" for p in sorted(root.rglob("*")) if p.is_file() and p!=root/"SHA256SUMS"))
+          PY
+          sha256sum -c assets/saying_hi_review/round14_pilot/SHA256SUMS >/tmp/canonical-verified
+          git add assets/saying_hi_review/round14_pilot
+          git commit -m "Publish Round 14 Attempt 9 pilot at canonical path $GITHUB_RUN_ID"
+          git push origin HEAD:refs/heads/production/saying-hi
+      - name: Final numerical acceptance (evidence already committed)
+        run: |
+          python3 -c 'import json; q=json.load(open("assets/saying_hi_review/round14_pilot/attempt9/behaviour_qc.json")); assert q["numerical_pass"], q["calibration_gates"]'

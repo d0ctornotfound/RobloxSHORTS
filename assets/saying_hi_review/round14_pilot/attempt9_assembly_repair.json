@@ -1,0 +1,9 @@
+{
+  "source_render_run": 47290064369,
+  "recovery_run": 47296482575,
+  "recovery_artifact": 15824090956,
+  "recovery_artifact_digest": "sha256:79a8e17e58126dc5e93fd0e027de88622d05de97fa29c56c930bf0b2a7ee563d",
+  "failure": "Assembly guard expected deleted raw frame PNGs instead of source hash entries; original chunk producer retains encoded clip and sample PNGs. Confirmed by downloading first and recovered chunks.",
+  "correction": "No new rendering. Verify exact source frame hash keys, native manifest row and render ranges, every retained original sample hash, decoded video frame count and dimensions, accepted camera and actor lock, and preserve 26 chunk integrity ledger before standard assembly.",
+  "source_matrix_commit": "b25bc7c99ae7bcddd2f986c7bed44de7e784ff3f"
+}
