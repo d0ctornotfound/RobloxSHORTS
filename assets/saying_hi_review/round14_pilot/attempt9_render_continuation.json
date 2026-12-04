@@ -1,0 +1,17 @@
+{
+  "accepted_run": 47286513301,
+  "accepted_commit": "b25bc7c99ae7bcddd2f986c7bed44de7e784ff3f",
+  "report_sha256": "0822ed5a885900d5601403819f7db5b7e0880e7182e6b05388945b180800eeb6",
+  "matrix_sha256": "4f8a282e627a8d5905f7aacc44d9652941de2cc8df752557232ad5ac57b63451",
+  "accepted_gates": 13,
+  "individual_passes": 11,
+  "landmark_passes": 6,
+  "wide_landmark_passes": 2,
+  "selected_upgrade": "sh30-2033 broad",
+  "failed_optional_searches": [
+    "sh27-1807 broad",
+    "sh30-1978 broad"
+  ],
+  "observed": "gate success and pass:true, downstream jobs skipped, workflow conclusion failure; likely implicit GitHub Actions success() dependency propagation from failed optional searches",
+  "decision": "Resume from exact committed, verified matrix. No camera search, no gate changes, no full film."
+}
