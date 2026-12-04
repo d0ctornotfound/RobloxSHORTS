@@ -1,0 +1,223 @@
+{
+  "source_run": 47316076461,
+  "source_evidence_commit": "53739d98801f9c3cd9381602c0b06ea264328629",
+  "terminal": "failure",
+  "jobs": {
+    "total": 20,
+    "success": 19,
+    "failed_upload": 1
+  },
+  "individual_middle_pass": 11,
+  "combined_combinations": 192,
+  "closest_projection": {
+    "mean_frame_difference": 3.5980076698156505,
+    "median_drift": 0.15125461218869102,
+    "near_still_fraction": 0
+  },
+  "last_30c_variant": {
+    "middle": 0.059684404954336155,
+    "near_pairs": 10
+  },
+  "decision": "Only 30C targeted, 20 continuous linear camera candidates on three previously certified viewpoints. Rates and lens/dolly mix varied, no holds, no scene changes or relaxed gates. Preserve 15 passing A10/A11 candidate archives by exact IDs/digests and committed report hashes; retain canonical A9 pilot. Stop selection if no joint candidate passes. Full film unauthorized.",
+  "specs": [
+    {
+      "seed_a11_variant": 6,
+      "truck": 0.18,
+      "rate": 0,
+      "mix": 0
+    },
+    {
+      "seed_a11_variant": 6,
+      "truck": 0.2,
+      "rate": 0,
+      "mix": 0
+    },
+    {
+      "seed_a11_variant": 6,
+      "truck": 0.22,
+      "rate": 0,
+      "mix": 0
+    },
+    {
+      "seed_a11_variant": 6,
+      "truck": 0.24,
+      "rate": 0,
+      "mix": 0
+    },
+    {
+      "seed_a11_variant": 7,
+      "truck": 0.18,
+      "rate": 0,
+      "mix": 0
+    },
+    {
+      "seed_a11_variant": 7,
+      "truck": 0.2,
+      "rate": 0,
+      "mix": 0
+    },
+    {
+      "seed_a11_variant": 7,
+      "truck": 0.22,
+      "rate": 0,
+      "mix": 0
+    },
+    {
+      "seed_a11_variant": 7,
+      "truck": 0.24,
+      "rate": 0,
+      "mix": 0
+    },
+    {
+      "seed_a11_variant": 6,
+      "truck": 0.12,
+      "rate": 0.06,
+      "mix": 0
+    },
+    {
+      "seed_a11_variant": 6,
+      "truck": 0.12,
+      "rate": 0.06,
+      "mix": 1
+    },
+    {
+      "seed_a11_variant": 6,
+      "truck": 0.15,
+      "rate": 0.04,
+      "mix": 0
+    },
+    {
+      "seed_a11_variant": 6,
+      "truck": 0.15,
+      "rate": 0.04,
+      "mix": 1
+    },
+    {
+      "seed_a11_variant": 7,
+      "truck": 0.12,
+      "rate": 0.06,
+      "mix": 0
+    },
+    {
+      "seed_a11_variant": 7,
+      "truck": 0.12,
+      "rate": 0.06,
+      "mix": 1
+    },
+    {
+      "seed_a11_variant": 7,
+      "truck": 0.15,
+      "rate": 0.04,
+      "mix": 0
+    },
+    {
+      "seed_a11_variant": 7,
+      "truck": 0.15,
+      "rate": 0.04,
+      "mix": 1
+    },
+    {
+      "seed_a11_variant": 6,
+      "truck": 0.18,
+      "rate": 0.03,
+      "mix": 0
+    },
+    {
+      "seed_a11_variant": 7,
+      "truck": 0.18,
+      "rate": 0.03,
+      "mix": 1
+    },
+    {
+      "seed_a11_variant": 3,
+      "truck": 0.18,
+      "rate": 0,
+      "mix": 0
+    },
+    {
+      "seed_a11_variant": 3,
+      "truck": 0.2,
+      "rate": 0,
+      "mix": 0
+    }
+  ],
+  "reused_a11": [
+    {
+      "name": "r14-motion-a11-sh30-2060-3",
+      "id": 15836320446,
+      "digest": "c864d5d1a83147be8eb3bb39e4091afd73ecb4aca858e645cb95e0e3aad8353b",
+      "key": "sh30-2060",
+      "v": 3
+    },
+    {
+      "name": "r14-motion-a11-sh30-2060-2",
+      "id": 15835565479,
+      "digest": "55ef0fc9adf904c58260f3aa937711651f7d90ceb7e37ea648a6782527ca7408",
+      "key": "sh30-2060",
+      "v": 2
+    },
+    {
+      "name": "r14-motion-a11-sh30-2060-1",
+      "id": 15834941515,
+      "digest": "1ca17ee1e0752a79860c56507da577914923d6eb81392a1438c74e8b8969e78a",
+      "key": "sh30-2060",
+      "v": 1
+    },
+    {
+      "name": "r14-motion-a11-sh30-2006-2",
+      "id": 15833526117,
+      "digest": "58ae7681ac8a24e81953837d9b8a056d04c8708f4c929d5438da514428d99d0c",
+      "key": "sh30-2006",
+      "v": 2
+    },
+    {
+      "name": "r14-motion-a11-sh24-1657-1",
+      "id": 15833520799,
+      "digest": "23c616a5879f56720c70dbeac01fe700ac751743bdd72dd2db3a28e485b5e699",
+      "key": "sh24-1657",
+      "v": 1
+    },
+    {
+      "name": "r14-motion-a11-sh30-2006-3",
+      "id": 15833501462,
+      "digest": "fdd397e58c300292dfbaa298a8b43046639452714e625c06a7585db5a51d0923",
+      "key": "sh30-2006",
+      "v": 3
+    },
+    {
+      "name": "r14-motion-a11-sh24-1657-3",
+      "id": 15832810954,
+      "digest": "dc568b56ded2579dc0a00f6e9104e9d7a5a6f1b5114dc2f2a85e5d3a11f87aa3",
+      "key": "sh24-1657",
+      "v": 3
+    },
+    {
+      "name": "r14-motion-a11-sh30-2006-1",
+      "id": 15832584640,
+      "digest": "cdbb88b59c4ce606b5a702c8f543b2a8ea5d987abe171e290213f0756c375d09",
+      "key": "sh30-2006",
+      "v": 1
+    },
+    {
+      "name": "r14-motion-a11-sh30-2006-0",
+      "id": 15832547623,
+      "digest": "e1c84243ee7f6648c5771f523f94302e942d5bca9eed7746aec7cf389b9960de",
+      "key": "sh30-2006",
+      "v": 0
+    },
+    {
+      "name": "r14-motion-a11-sh24-1657-2",
+      "id": 15831554674,
+      "digest": "66c0a6b3d88b9662f8065f7832788c8da8c120fe5ee47025d404e0afaaef0910",
+      "key": "sh24-1657",
+      "v": 2
+    },
+    {
+      "name": "r14-motion-a11-sh24-1657-0",
+      "id": 15831074833,
+      "digest": "9a0e254622b628bf0e8d6bf27e56c731493abe59981a09120d5133d5f5c51e5e",
+      "key": "sh24-1657",
+      "v": 0
+    }
+  ]
+}
