@@ -54,19 +54,20 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
         # Same physical law as film_camera_motion.camera_path.
         t=motion_seconds(j,n,policy); d=pos-aim; dist=np.linalg.norm(d); lat=unit(np.cross(z,d))
         delta=lat*float(policy["direction"])*float(policy["truck_nominal_px_per_frame"])*30*t*dist*float(cam.data.sensor_width)/lens/180
-        return aim+unit(d)*dist*math.exp(-float(policy["log_scale_rate_per_second"])*t)+delta,aim+delta
+        rate=float(policy["log_scale_rate_per_second"]); mix=float(policy.get("focal_share",0.))
+        return aim+unit(d)*dist*math.exp(-rate*(1-mix)*t)+delta,aim+delta,lens*math.exp(rate*mix*t)
     def optical(pos,aim,roll,lens,policy,indices):
         lo=np.full(2,np.inf);hi=np.full(2,-np.inf);small=1e9;ratio=1.;fd=1.;others=[]
         th=math.radians(roll);cs=math.cos(th);sn=math.sin(th)
         for j in indices:
-            heads,faces,normals=poses[j];origin,target=path(pos,aim,lens,j,policy)
+            heads,faces,normals=poses[j];origin,target,actual_lens=path(pos,aim,lens,j,policy)
             if not sector(origin):return None
             f=unit(target-origin);r=unit(np.cross(f,z));u=np.cross(r,f)
             right=cs*r+sn*u;up=-sn*r+cs*u
             def proj(v):
                 q=v-origin;d=q@f
                 if np.min(d)<=.01:return None
-                return np.column_stack(((q@right)/d,(q@up)/d))*gain*lens+centre
+                return np.column_stack(((q@right)/d,(q@up)/d))*gain*actual_lens+centre
             scales=[]
             for k in required:
                 b=proj(heads[k]);a=proj(faces[k])
@@ -98,7 +99,7 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
     candidates=[]
     def add(pos,aim,roll):
         # Round 14 exclusively: level roll and camera at actual face height.
-        if abs(roll)>3 or abs(float(pos[2]-aim0[2]))>math.tan(math.radians(12))*max(.1,np.linalg.norm(pos[:2]-aim0[:2])):return
+        if abs(roll)>3:return
         if np.linalg.norm(pos-aim)<.3 or not sector(pos):return
         candidates.append((np.asarray(pos),np.asarray(aim),float(roll)))
     radial=seedpos-mid;radial[2]=0;radial=unit(radial)
@@ -108,26 +109,28 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
             pos=seedpos.copy();pos[:2]=mid[:2]+fac*(rot@(seedpos[:2]-mid[:2]))
             for zfac in opts["seed_height_factors"]:
                 pos[2]=aim0[2]+zfac*(seedpos[2]-aim0[2])
-                for roll in (0.,):
+                for roll in (0.,-3.,3.):
                     add(pos.copy(),aim0.copy(),roll)
                     if yaw==0 and fac==1 and zfac==1:add(pos.copy(),seedaim.copy(),roll)
     perp=np.array((axis[1],-axis[0],0.))
     if perp@radial<0:perp=-perp
-    offsets=(-18,-10,0,10,18) if mode in ("profile","wide") else (-28,-14,0,14,28) if mode=="open_two" else tuple((1 if mode in ("ots_listener","speaker_single") else -1)*a for a in (28,40,52,65,76))
-    for angle in offsets:
-        a=math.radians(angle);v=perp*math.cos(a)+axis*math.sin(a)
-        for dist in opts["distances"]:
-            for elev in opts["elevations"]:
-                pos=mid+v*dist;pos[2]=aim0[2]+elev*dist
-                for roll in (0.,):
-                    add(pos,aim0,roll)
+    offsets=(-20,-15,-8,0,8,15,20) if mode in ("profile","wide") else (-33,-25,-15,0,15,25,33) if mode=="open_two" else tuple((1 if mode in ("ots_listener","speaker_single") else -1)*a for a in (23,30,40,50,60,70,80,87))
+    for side in (1,-1):
+        for angle in offsets:
+            a=math.radians(angle);v=side*perp*math.cos(a)+axis*math.sin(a)
+            for dist in opts["distances"]:
+                for elev in opts["elevations"]:
+                    pos=mid+v*dist;pos[2]=aim0[2]+elev*dist
+                    for roll in (0.,-3.,3.):
+                        add(pos,aim0,roll)
+    for roll in (0.,-3.,3.):add(seedpos,seedaim,roll)
     seen=set();ranked=[];best_reject=0.
     def solve(pos,aim,roll,policy,indices,initial):
         lens=float(initial)
         for _ in range(5):
             q=optical(pos,aim,roll,lens,policy,indices)
             if q is None:return None
-            updated=max(12.,min(220.,lens*(min_face+.0012)/q["small"]))
+            updated=max(12.,min(300.,lens*(min_face+.00035)/q["small"]))
             if abs(updated-lens)<.02:break
             lens=updated
         q=optical(pos,aim,roll,lens,policy,indices)
@@ -136,7 +139,7 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
     def aesthetic(pos,aim,roll,lens,policy):
         elevation=abs(float(pos[2]-aim0[2]))/max(.1,np.linalg.norm(pos[:2]-aim0[:2]))
         # Soft priorities only, never substitutes for native gates.
-        return abs(roll)*.1+elevation*2.5+.12*np.linalg.norm(pos-seedpos)/max(.1,np.linalg.norm(seedpos-seedaim))+max(0,lens-75)/150+abs(policy["truck_nominal_px_per_frame"]-.45)*.5
+        return abs(roll)*.04+elevation*1.6+.12*np.linalg.norm(pos-seedpos)/max(.1,np.linalg.norm(seedpos-seedaim))+max(0,lens-110)/300+abs(policy["truck_nominal_px_per_frame"]-.40)*.6
     for pos,aim,roll in ([] if focal_region or calibrated else candidates):
         ident=tuple(np.round(np.r_[pos,aim,roll],4))
         if ident in seen:continue
@@ -148,11 +151,17 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
             if m["focal_ratio"]<1.0005 or m["small"]<min_face or m["fd"]<dot_min or (not single and m["ratio"]<.67):continue
             ranked.append((aesthetic(pos,aim,roll,lens,policy),pos,aim,roll,policy,lens,m))
     ranked.sort(key=lambda x:x[0])
+    buckets={}
+    for item in ranked:
+        _,pos,aim,roll,policy,lens,_=item;v=pos-mid
+        key=(round(math.degrees(math.atan2(v[1],v[0]))/15),round(math.degrees(math.atan2(pos[2]-aim0[2],max(.01,np.linalg.norm(pos[:2]-aim0[:2]))))/10),round(np.linalg.norm(v[:2])/3),policy.get("focal_share",0.))
+        buckets.setdefault(key,[]).append(item)
+    ranked=[g[i] for i in range(max(map(len,buckets.values()),default=0)) for g in buckets.values() if i<len(g)]
     # Preserve the exact initial shortlist for deterministic diagnostic replay.
     # Keep diverse physical families and test exact all-frame optical bounds.
     finalists=[];families=set()
     for a,pos,aim,roll,policy,lens,_ in ranked:
-        family=tuple(np.round(np.r_[pos,roll],1))+(policy["log_scale_rate_per_second"],policy["truck_nominal_px_per_frame"])
+        family=tuple(np.round(np.r_[pos,roll],1))+(policy["log_scale_rate_per_second"],policy["truck_nominal_px_per_frame"],policy.get("focal_share",0.))
         if family in families:continue
         families.add(family)
         result=solve(pos,aim,roll,policy,range(n),lens)
@@ -168,8 +177,9 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
             if abs(sx)>.45 or abs(sy)>.65:continue
             if single and any(np.all(b0+delta>=.025) and np.all(b1+delta<=.975) and b1[1]-b0[1]>=.08 for b0,b1 in m["others"]):continue
             finalists.append(dict(position=pos.tolist(),target=aim.tolist(),lens=float(lens),azimuth_offset=float(seed["azimuth_offset"]),shift_x=float(sx),shift_y=float(sy),roll_deg=float(roll),path=policy,aesthetic=float(a),analytic_focal_ratio=float(m["focal_ratio"])))
-        if len(finalists)>=72:break
+        if len(finalists)>=144:break
     print("R13_OPTICAL_SEARCH",len(seen),len(ranked),len(finalists),"best_sample_ratio",best_reject,flush=True)
+    archive("round14_retry_optical_summary",[(dict(candidate_count=len(seen),ranked_count=len(ranked),finalist_count=len(finalists)),dict(best_focal_ratio=best_reject))])
     if not finalists and not focal_region and not calibrated:raise RuntimeError("no fresh swept optical candidate")
     def place(c,j):
         p["static_roll_deg"]=c["roll_deg"];spec["camera_path"]=c["path"]
@@ -319,7 +329,7 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
     # Search sample rays first, then exact native rays for best fresh candidates.
     samples=sorted(set(coarse+[n//2]));tested=[]
     for c in finalists:
-        q=check(c,samples);tested.append((c,q))
+        q=check(c,samples);tested.append((c,q));archive("round14_retry_sampled_native",[(c,q)])
     if focal_region:
         archive("bounded_focal_region",tested)
         print("R13_BOUNDED_FOCAL_RESULTS",len(tested),sum(not q["bad"] for _,q in tested),sum(q["well"]==3 for _,q in tested),sum(not q["bad"] and q["well"]==3 for _,q in tested),flush=True)

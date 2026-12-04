@@ -1,0 +1,22 @@
+{
+  "original_run": 47251457955,
+  "observed_failures": {
+    "sh23-1609": 0.7001521863367582,
+    "sh24-1657": 0.801312308095493,
+    "sh26-1745": 0.7867674182988277,
+    "sh27-1807": 0.9848295420013699,
+    "sh28-1883": {
+      "best_ratio": 1.3271114442828629,
+      "native_finalists": 72,
+      "rejected": 72,
+      "reasons": [
+        "readability",
+        "face_external"
+      ]
+    },
+    "sh29-1934": 0.7723509485623096,
+    "sh30-2006": 0.8760262577244985,
+    "sh30-2060": 0.7869963379991182
+  },
+  "change": "Broaden camera-only search, preserve hard roll and original composition thresholds, add native focal alternative; eye-level preference, not mandatory 12-degree cutoff. Keep direction and full scale target; lower nominal truck candidates not a decoded pass."
+}

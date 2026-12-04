@@ -49,4 +49,6 @@ def camera_path(position,target,lens,sensor_width,index,n,policy):
     # Horizontal image span at the reference focus plane; a proxy only.
     offset=lateral*(sign*truck*30*seconds*distance*sensor_width/lens/180)
     # Truck camera and aim together; dolly changes perspective, not lens.
-    return target+axis*(distance*math.exp(-rate*seconds))+offset,target+offset,lens
+    mix=float(policy.get("focal_share",0.))
+    if not 0<=mix<=1:raise ValueError("invalid focal share")
+    return target+axis*(distance*math.exp(-rate*(1-mix)*seconds))+offset,target+offset,lens*math.exp(rate*mix*seconds)
