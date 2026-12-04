@@ -211,7 +211,10 @@ def main():
         if search_interaction:
             fitter=fit_sequence_v7 if interaction.get("fit_version")==7 else fit_sequence_v6 if interaction.get("fit_version")==6 else fit_sequence
             if interaction.get("round13_search"):
-                from film_camera_swept_fit import fit as fitter
+                if interaction["round13_search"].get("round14_camera_only"):
+                    from film_camera_round14_fit import fit as fitter
+                else:
+                    from film_camera_swept_fit import fit as fitter
             interaction["locked_camera"]=fitter(scene,cam,d.actors,behaviour,frame,sample_interaction_pose,unit_end-unit_start)
             print("SEQUENCE_CAMERA_FIT",json.dumps(interaction["locked_camera"]),flush=True)
     if interaction.get("locked_camera"):
