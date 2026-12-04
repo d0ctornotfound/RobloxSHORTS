@@ -178,8 +178,13 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
         # Soft priorities only, never substitutes for native gates.
         return abs(roll)*.04+elevation*1.6+.12*np.linalg.norm(pos-seedpos)/max(.1,np.linalg.norm(seedpos-seedaim))+max(0,lens-110)/300+abs(policy["truck_nominal_px_per_frame"]-.40)*.6+(0.04 if opts.get("round14_targeted_retry") and n>=36 and policy["log_scale_rate_per_second"]<math.log(1.13)*30/(n-1)-1e-9 else 0.)
     frontier=[]
+    def shift_bounds(m):
+        lim=np.abs(shift_gain)*np.array([.45,.65]);lo=np.maximum(.02515-m["lo"],-lim);hi=np.minimum(.97485-m["hi"],lim)
+        return lo,hi
     def deficit(m):
-        return (max(0.,1.0005-m["focal_ratio"])*3+max(0.,dot_min-m["fd"])*3+max(0.,min_face-m["small"])*8+(0 if single else max(0.,.67-m["ratio"])*3))
+        lo,hi=shift_bounds(m)
+        shift_def=float(np.maximum(0,lo-hi).sum()) if opts.get("round14_shift_aware") else 0.
+        return (max(0.,1.0005-m["focal_ratio"])*3+max(0.,dot_min-m["fd"])*3+max(0.,min_face-m["small"])*8+(0 if single else max(0.,.67-m["ratio"])*3)+shift_def*4)
     for pos,aim,roll in ([] if focal_region or calibrated else candidates):
         ident=tuple(np.round(np.r_[pos,aim,roll],4))
         if ident in seen:continue
@@ -264,32 +269,44 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
             if boxes:
                 lo=np.maximum(np.min([x[0] for x in boxes],axis=0),0);hi=np.minimum(np.max([x[1] for x in boxes],axis=0),1);extent=np.maximum(0,hi-lo);score+=max(0,.26-extent[0])*4+max(0,.12-extent[1])*4
         return float(score)
+    exact_reject={"solve":0,"optics":0,"shift":0,"single_other":0}
     for a,pos,aim,roll,policy,lens,_ in ranked:
         family=tuple(np.round(np.r_[pos,aim,roll],1))+(policy["log_scale_rate_per_second"],policy["truck_nominal_px_per_frame"],policy.get("focal_share",0.))
         if family in families:continue
         families.add(family)
         result=solve(pos,aim,roll,policy,range(n),lens)
-        if result is None:continue
+        if result is None:exact_reject["solve"]+=1;continue
         lens,m=result
-        if m["focal_ratio"]<1.0001 or m["small"]<min_face or m["fd"]<dot_min or (not single and m["ratio"]<.67):continue
-        lo=.02515-m["lo"];hi=.97485-m["hi"]
-        if np.any(lo>hi):continue
+        if m["focal_ratio"]<1.0001 or m["small"]<min_face or m["fd"]<dot_min or (not single and m["ratio"]<.67):exact_reject["optics"]+=1;continue
+        lo,hi=shift_bounds(m) if opts.get("round14_shift_aware") else (.02515-m["lo"],.97485-m["hi"])
+        if np.any(lo>hi):exact_reject["shift"]+=1;continue
         pref=np.array((seed.get("shift_x",0),seed.get("shift_y",0)))*shift_gain
         if landmark_rank:
             choices=[np.array((x,y)) for x in np.linspace(lo[0],hi[0],3) for y in np.linspace(lo[1],hi[1],3)]+[np.clip(pref,lo,hi)]
-            choices=sorted(choices,key=lambda d:well_projection(pos,aim,roll,lens,policy,d))[:2]
+            if opts.get("round14_shift_aware"):
+                choices=[d for d in choices if not single or not any(np.all(b0+d>=.025) and np.all(b1+d<=.975) and b1[1]-b0[1]>=.08 for b0,b1 in m["others"])]
+                choices=sorted(choices,key=lambda d:well_projection(pos,aim,roll,lens,policy,d))[:4]
+            else:choices=sorted(choices,key=lambda d:well_projection(pos,aim,roll,lens,policy,d))[:2]
         else:choices=[np.clip(pref,lo,hi),(lo+hi)/2] if opts.get("round14_targeted_retry") else [np.clip(pref,lo,hi),(lo+hi)/2,np.array(((lo[0]+hi[0])/2,hi[1])),np.array(((lo[0]+hi[0])/2,lo[1]))]
         for delta in choices:
             sx,sy=delta/shift_gain
             if abs(sx)>.45 or abs(sy)>.65:continue
             if single and any(np.all(b0+delta>=.025) and np.all(b1+delta<=.975) and b1[1]-b0[1]>=.08 for b0,b1 in m["others"]):continue
             finalists.append(dict(position=pos.tolist(),target=aim.tolist(),lens=float(lens),azimuth_offset=float(seed["azimuth_offset"]),shift_x=float(sx),shift_y=float(sy),roll_deg=float(roll),path=policy,aesthetic=float(a),analytic_focal_ratio=float(m["focal_ratio"]),well_projection_deficit=well_projection(pos,aim,roll,lens,policy,delta)))
-        if len(finalists)>=(768 if landmark_rank else 256 if opts.get("round14_native_frontier") else 192 if opts.get("round14_targeted_retry") else 144):break
+        if len(finalists)>=(1024 if landmark_rank and opts.get("round14_shift_aware") else 768 if landmark_rank else 256 if opts.get("round14_native_frontier") else 192 if opts.get("round14_targeted_retry") else 144):break
     if landmark_rank:
         finalists.sort(key=lambda c:(c["well_projection_deficit"],c["aesthetic"]))
-        finalists=finalists[:192]
+        if opts.get("round14_shift_aware"):
+            # Preserve physical viewpoint diversity instead of filling the
+            # ray budget with shifts from the same geometry.
+            bb={}
+            for c in finalists:
+                k=tuple(np.round(c["position"],1));bb.setdefault(k,[]).append(c)
+            finalists=[g[i] for i in range(max(map(len,bb.values()),default=0)) for g in bb.values() if i<len(g)][:256]
+        else:finalists=finalists[:192]
+    print("R14_PROGRESS exact rejection counts",exact_reject,flush=True)
     print("R13_OPTICAL_SEARCH",len(seen),len(ranked),len(finalists),"best_sample_ratio",best_reject,flush=True)
-    archive("round14_retry_optical_summary",[(dict(candidate_count=len(seen),ranked_count=len(ranked),finalist_count=len(finalists)),dict(best_focal_ratio=best_reject,rejection_counts=reject_counts))])
+    archive("round14_retry_optical_summary",[(dict(candidate_count=len(seen),ranked_count=len(ranked),finalist_count=len(finalists)),dict(best_focal_ratio=best_reject,rejection_counts=reject_counts,exact_rejection_counts=exact_reject))])
     if not finalists and not focal_region and not calibrated:raise RuntimeError("no fresh swept optical candidate")
     def place(c,j):
         p["static_roll_deg"]=c["roll_deg"];spec["camera_path"]=c["path"]
