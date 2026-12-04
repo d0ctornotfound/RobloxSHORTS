@@ -166,18 +166,55 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
         elevation=abs(float(pos[2]-aim0[2]))/max(.1,np.linalg.norm(pos[:2]-aim0[:2]))
         # Soft priorities only, never substitutes for native gates.
         return abs(roll)*.04+elevation*1.6+.12*np.linalg.norm(pos-seedpos)/max(.1,np.linalg.norm(seedpos-seedaim))+max(0,lens-110)/300+abs(policy["truck_nominal_px_per_frame"]-.40)*.6+(0.04 if opts.get("round14_targeted_retry") and n>=36 and policy["log_scale_rate_per_second"]<math.log(1.13)*30/(n-1)-1e-9 else 0.)
+    frontier=[]
+    def deficit(m):
+        return (max(0.,1.0005-m["focal_ratio"])*3+max(0.,dot_min-m["fd"])*3+max(0.,min_face-m["small"])*8+(0 if single else max(0.,.67-m["ratio"])*3))
     for pos,aim,roll in ([] if focal_region or calibrated else candidates):
         ident=tuple(np.round(np.r_[pos,aim,roll],4))
         if ident in seen:continue
         seen.add(ident)
+        if opts.get("round14_frontier_repair") and len(seen)%256==0:print("R14_PROGRESS optical viewpoints",len(seen),"feasible",len(ranked),flush=True)
         for policy in policies:
             q=solve(pos,aim,roll,policy,coarse,seed["lens"])
             if q is None:continue
             lens,m=q;best_reject=max(best_reject,m["focal_ratio"])
             flags={"ratio":m["focal_ratio"]<1.0005,"face_height":m["small"]<min_face,"camera_facing":m["fd"]<dot_min,"paired_ratio":not single and m["ratio"]<.67}
             for k,v in flags.items():reject_counts[k]+=int(v)
+            if opts.get("round14_frontier_repair"):frontier.append((deficit(m),pos,aim,roll,policy,lens,m))
             if any(flags.values()):continue
             ranked.append((aesthetic(pos,aim,roll,lens,policy),pos,aim,roll,policy,lens,m))
+    if opts.get("round14_frontier_repair"):
+        # Joint deficit, not best marginal focal ratio. Refine a fixed number
+        # of diverse near-feasible cameras in independent position and aim axes.
+        frontier.sort(key=lambda x:x[0]);starts=[];families0=set()
+        for v in frontier:
+            _,pos,aim,roll,policy,_,_=v
+            k=tuple(np.round(np.r_[pos,aim],0))+(policy["focal_share"],policy["truck_nominal_px_per_frame"])
+            if k in families0:continue
+            families0.add(k);starts.append(v)
+            if len(starts)>=16:break
+        evaluated=0
+        for start in starts:
+            best=start
+            for factor in (1.,.4,.15):
+                for _ in range(2):
+                    score,pos,aim,roll,policy,lens,m=best
+                    span=max(.5,np.linalg.norm(pos-aim));lat=unit(np.cross(z,pos-aim))
+                    deltas=[(d*span*.10*factor,np.zeros(3),0.) for d in np.vstack((np.eye(3),-np.eye(3)))]
+                    deltas += [(np.zeros(3),d*span*.12*factor,0.) for d in (lat,-lat,z,-z)]
+                    deltas += [(np.zeros(3),np.zeros(3),r*factor) for r in (-3.,3.)]
+                    choices=[best]
+                    for dp,da,dr in deltas:
+                        pp=pos+dp;aa=aim+da;rr=float(np.clip(roll+dr,-3,3))
+                        if not sector(pp) or np.linalg.norm(pp-aa)<.3:continue
+                        q=solve(pp,aa,rr,policy,coarse,lens);evaluated+=1
+                        if q is None:continue
+                        ll,mm=q;dd=deficit(mm);best_reject=max(best_reject,mm["focal_ratio"])
+                        candidate=(dd,pp,aa,rr,policy,ll,mm);choices.append(candidate)
+                        if dd==0:ranked.append((aesthetic(pp,aa,rr,ll,policy),pp,aa,rr,policy,ll,mm))
+                    best=min(choices,key=lambda x:x[0])
+            archive("r14a4_joint_frontier",[(dict(position=best[1].tolist(),target=best[2].tolist(),roll_deg=best[3],path=best[4]),dict(joint_deficit=best[0],focal_ratio=best[6]["focal_ratio"],face_dot=best[6]["fd"],face_height=best[6]["small"],paired_ratio=best[6]["ratio"]))])
+        print("R14_PROGRESS joint refinement",evaluated,"starts",len(starts),"feasible",len(ranked),flush=True)
     ranked.sort(key=lambda x:x[0])
     buckets={}
     for item in ranked:
@@ -356,7 +393,8 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
         if not finalists:raise RuntimeError("bounded focal region has no optical candidates")
     # Search sample rays first, then exact native rays for best fresh candidates.
     samples=sorted(set(coarse+[n//2]));tested=[]
-    for c in finalists:
+    for native_i,c in enumerate(finalists):
+        if opts.get("round14_frontier_repair") and native_i%16==0:print("R14_PROGRESS native candidates",native_i,"of",len(finalists),flush=True)
         if opts.get("round14_targeted_retry"):
             early=check(c,[0,n//2,n-1]);archive("r14a3_endpoint_midpoint",[(c,early)])
             if early["bad"]:tested.append((c,early));continue

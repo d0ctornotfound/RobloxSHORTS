@@ -1,0 +1,318 @@
+name: Round 14 Attempt 4 bounded optical frontier and landmark repair
+on:
+  push:
+    branches: ['production/saying-hi']
+    paths: ['.github/workflows/saying-hi-round14-attempt4.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  plan:
+    if: github.ref == 'refs/heads/production/saying-hi'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    outputs:
+      units: ${{ steps.plan.outputs.units }}
+      chunks: ${{ steps.plan.outputs.chunks }}
+      map_url: ${{ steps.plan.outputs.map_url }}
+      map_blob: ${{ steps.plan.outputs.map_blob }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: plan
+        run: |
+          set -euo pipefail
+          python3 -m py_compile scripts/film_camera_motion.py scripts/film_camera_round14_fit.py scripts/render_film_unit.py scripts/film_round14_attempt4.py
+          test ! -e assets/saying_hi_review/round14_pilot/attempt4
+          python3 scripts/film_round14_attempt4.py plan
+  preflight:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 11
+      matrix: ${{ fromJSON(needs.plan.outputs.units) }}
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      R6_KNEE_BLEND: '1'
+      MAP_URL: ${{ needs.plan.outputs.map_url }}
+      MAP_BLOB: ${{ needs.plan.outputs.map_blob }}
+      KEY: ${{ matrix.key }}
+      VARIANT: ${{ matrix.variant }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install EEVEE and pinned scenery
+        run: |
+          set -euo pipefail
+          for f in /etc/apt/sources.list.d/*; do
+            if [ -f "$f" ] && grep -q "packages.microsoft.com" "$f"; then sudo mv "$f" "$f.disabled"; fi
+          done
+          sudo apt-get update -o Acquire::Retries=3
+          for attempt in 1 2 3 4; do
+            if sudo apt-get -o Acquire::Retries=5 install -y --no-install-recommends blender ffmpeg python3-pil python3-numpy fonts-dejavu-core libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri libgbm1; then break; fi
+            test "$attempt" -lt 4
+            sleep 10
+            sudo apt-get update -o Acquire::Retries=5
+          done
+          /usr/bin/python3 scripts/r6_faces.py --output assets/r6_faces
+          /usr/bin/python3 scripts/library_character_assets.py
+          curl --fail --location --retry 3 --max-time 180 "$MAP_URL" -o /tmp/film-map.gltf
+          test "$(git hash-object /tmp/film-map.gltf)" = "$MAP_BLOB"
+      - name: Search fresh swept camera; render actual entry smoke, midpoint and exit
+        timeout-minutes: 43
+        run: |
+          set -euo pipefail
+          python3 scripts/film_round14_attempt4.py preflight --key "$KEY" --variant "$VARIANT" --output /tmp/r14-selection
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r14-preflight-${{ matrix.key }}-${{ matrix.variant }}
+          path: /tmp/r14-selection/
+          if-no-files-found: warn
+  gate:
+    needs: [plan, preflight]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      pass: ${{ steps.gate.outputs.pass }}
+      evidence_commit: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: r14-preflight-*
+          path: /tmp/r14-preflights
+      - id: gate
+        name: Reassess all eleven native manifests using unchanged Round 12 gates
+        run: |
+          set -euo pipefail
+          sudo apt-get update -o Acquire::Retries=3
+          sudo apt-get install -y --no-install-recommends python3-pil
+          mkdir -p /tmp/r14-preflights
+          python3 scripts/film_round14_attempt4.py gate --inputs /tmp/r14-preflights
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r14-selected
+          path: assets/saying_hi_review/round14_pilot/attempt4/preflight/
+      - id: commit
+        name: Publish preflight evidence even when a gate fails
+        run: |
+          set -euo pipefail
+          OUT=assets/saying_hi_review/round14_pilot/attempt4/preflight
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/saying_hi_review/round14_pilot/attempt4
+          git commit -m "Round 14 fresh camera preflight evidence $GITHUB_RUN_ID"
+          git fetch origin production/saying-hi
+          git rebase origin/production/saying-hi
+          git push origin HEAD:refs/heads/production/saying-hi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  corrected-smoke:
+    needs: [plan, gate]
+    if: needs.gate.outputs.pass == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      R6_KNEE_BLEND: '1'
+      MAP_URL: ${{ needs.plan.outputs.map_url }}
+      MAP_BLOB: ${{ needs.plan.outputs.map_blob }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: r14-selected
+          path: /tmp/r14-selected
+      - name: Install EEVEE and pinned scenery
+        run: |
+          set -euo pipefail
+          for f in /etc/apt/sources.list.d/*; do
+            if [ -f "$f" ] && grep -q "packages.microsoft.com" "$f"; then sudo mv "$f" "$f.disabled"; fi
+          done
+          sudo apt-get update -o Acquire::Retries=3
+          for attempt in 1 2 3 4; do
+            if sudo apt-get -o Acquire::Retries=5 install -y --no-install-recommends blender ffmpeg python3-pil python3-numpy fonts-dejavu-core libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri libgbm1; then break; fi
+            test "$attempt" -lt 4
+            sleep 10
+            sudo apt-get update -o Acquire::Retries=5
+          done
+          /usr/bin/python3 scripts/r6_faces.py --output assets/r6_faces
+          /usr/bin/python3 scripts/library_character_assets.py
+          curl --fail --location --retry 3 --max-time 180 "$MAP_URL" -o /tmp/film-map.gltf
+          test "$(git hash-object /tmp/film-map.gltf)" = "$MAP_BLOB"
+      - name: Corrected shot 25 one-frame native smoke and gate
+        timeout-minutes: 12
+        run: |
+          set -euo pipefail
+          python3 scripts/film_round14_attempt4.py smoke --matrix /tmp/r14-selected/matrix.json --output /tmp/r14-smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r14-corrected-smoke
+          path: /tmp/r14-smoke/
+          if-no-files-found: warn
+  native:
+    needs: [plan, gate, corrected-smoke]
+    if: needs.gate.outputs.pass == 'true' && needs.corrected-smoke.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: ${{ fromJSON(needs.plan.outputs.chunks) }}
+    env:
+      LIBGL_ALWAYS_SOFTWARE: '1'
+      R6_KNEE_BLEND: '1'
+      MAP_URL: ${{ needs.plan.outputs.map_url }}
+      MAP_BLOB: ${{ needs.plan.outputs.map_blob }}
+      KEY: ${{ matrix.key }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: r14-selected
+          path: /tmp/r14-selected
+      - name: Install EEVEE and pinned scenery
+        run: |
+          set -euo pipefail
+          for f in /etc/apt/sources.list.d/*; do
+            if [ -f "$f" ] && grep -q "packages.microsoft.com" "$f"; then sudo mv "$f" "$f.disabled"; fi
+          done
+          sudo apt-get update -o Acquire::Retries=3
+          for attempt in 1 2 3 4; do
+            if sudo apt-get -o Acquire::Retries=5 install -y --no-install-recommends blender ffmpeg python3-pil python3-numpy fonts-dejavu-core libegl1 libegl-mesa0 libgl1 libgl1-mesa-dri libgbm1; then break; fi
+            test "$attempt" -lt 4
+            sleep 10
+            sudo apt-get update -o Acquire::Retries=5
+          done
+          /usr/bin/python3 scripts/r6_faces.py --output assets/r6_faces
+          /usr/bin/python3 scripts/library_character_assets.py
+          curl --fail --location --retry 3 --max-time 180 "$MAP_URL" -o /tmp/film-map.gltf
+          test "$(git hash-object /tmp/film-map.gltf)" = "$MAP_BLOB"
+      - name: Native 30 Hz camera-only pilot chunk
+        timeout-minutes: 43
+        run: |
+          set -euo pipefail
+          python3 scripts/film_round14_attempt4.py native --key "$KEY" --matrix /tmp/r14-selected/matrix.json --output /tmp/r14-native
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r14-native-${{ matrix.key }}
+          path: /tmp/r14-native/
+          if-no-files-found: warn
+  publish:
+    needs: [plan, gate, corrected-smoke, native]
+    if: needs.native.result == 'success' && needs.corrected-smoke.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    outputs:
+      evidence_commit: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.gate.outputs.evidence_commit }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: r14-corrected-smoke
+          path: assets/saying_hi_review/round14_pilot/attempt4/corrected_smoke
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: r14-native-*
+          path: /tmp/r14-downloads
+      - name: Assemble all 479 frames and measure actual decoded video
+        run: |
+          set -euo pipefail
+          sudo apt-get update -o Acquire::Retries=3
+          sudo apt-get install -y --no-install-recommends ffmpeg python3-pil python3-numpy
+          mkdir -p /tmp/film-chunks
+          for d in /tmp/r14-downloads/r14-native-*; do
+            mv "$d" "/tmp/film-chunks/${d##*/r14-native-}"
+          done
+          python3 scripts/film_round14_attempt4.py assemble --inputs /tmp/film-chunks --matrix assets/saying_hi_review/round14_pilot/attempt4/preflight/matrix.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r14-pilot-and-qc
+          path: |
+            assets/saying_hi_review/round14_pilot/attempt4/interview.mp4
+            assets/saying_hi_review/round14_pilot/attempt4/frame_sheet.png
+            assets/saying_hi_review/round14_pilot/attempt4/behaviour_qc.json
+            assets/saying_hi_review/round14_pilot/attempt4/SHA256SUMS
+      - id: commit
+        name: Commit actual rendered pilot and measured QC, including failed QC
+        run: |
+          set -euo pipefail
+          OUT=assets/saying_hi_review/round14_pilot/attempt4
+          for f in interview.mp4 frame_sheet.png behaviour_qc.json SHA256SUMS; do test -s "$OUT/$f"; done
+          sha256sum -c "$OUT/SHA256SUMS" >/tmp/verified
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$OUT"
+          git commit -m "Publish Round 14 native camera pilot $GITHUB_RUN_ID"
+          git fetch origin production/saying-hi
+          git rebase origin/production/saying-hi
+          git push origin HEAD:refs/heads/production/saying-hi
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+  verify:
+    needs: publish
+    if: needs.publish.outputs.evidence_commit != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      EVIDENCE: ${{ needs.publish.outputs.evidence_commit }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.publish.outputs.evidence_commit }}
+      - name: Independently recompute exact committed hashes and decoded motion
+        run: |
+          set -euo pipefail
+          sudo apt-get update -o Acquire::Retries=3
+          sudo apt-get install -y --no-install-recommends ffmpeg python3-numpy
+          python3 scripts/film_round14_attempt4.py config
+          python3 scripts/film_round12_native_verify.py --config /tmp/round14-config.json --evidence "$EVIDENCE"
+      - name: Publish independent audit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          python3 scripts/film_round14_attempt4.py manifest
+          git add assets/saying_hi_review/round14_pilot/attempt4/independent/ assets/saying_hi_review/round14_pilot/attempt4/SHA256SUMS
+          git commit -m "Independently audit Round 14 camera pilot $GITHUB_RUN_ID"
+          git fetch origin production/saying-hi
+          git rebase origin/production/saying-hi
+          git push origin HEAD:refs/heads/production/saying-hi
+
+      - name: Promote reviewed candidate evidence without replacing failed preflight
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 60); do
+            status=$(gh api repos/${GITHUB_REPOSITORY}/actions/runs/47251457955 --jq .status)
+            if [ "$status" = completed ]; then break; fi
+            sleep 10
+          done
+          test "$status" = completed
+          git fetch origin production/saying-hi
+          git rebase origin/production/saying-hi
+          python3 - <<'PY'
+          import json,shutil,hashlib
+          from pathlib import Path
+          root=Path("assets/saying_hi_review/round14_pilot"); src=root/"attempt4"
+          for name in ("interview.mp4","frame_sheet.png","behaviour_qc.json"):
+              assert not (root/name).exists(),name
+              shutil.copy2(src/name,root/name)
+          if (root/"SHA256SUMS").exists():
+              assert not (root/"attempt1_SHA256SUMS").exists()
+              shutil.copy2(root/"SHA256SUMS",root/"attempt1_SHA256SUMS")
+          (root/"SHA256SUMS").write_text("".join(hashlib.sha256(p.read_bytes()).hexdigest()+"  "+str(p)+"\n" for p in sorted(root.rglob("*")) if p.is_file() and p!=root/"SHA256SUMS"))
+          PY
+          git add assets/saying_hi_review/round14_pilot
+          git commit -m "Publish Round 14 Attempt 4 pilot at canonical path $GITHUB_RUN_ID"
+          git push origin HEAD:refs/heads/production/saying-hi
+      - name: Final numerical acceptance (evidence already committed)
+        run: |
+          python3 -c 'import json; q=json.load(open("assets/saying_hi_review/round14_pilot/attempt4/behaviour_qc.json")); assert q["numerical_pass"], q["calibration_gates"]'
