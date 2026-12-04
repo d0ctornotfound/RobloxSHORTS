@@ -1,0 +1,2285 @@
+{
+  "key": "sh30-2006",
+  "variant": 3,
+  "policy": {
+    "truck_nominal_px_per_frame": 0.5,
+    "log_scale_rate_per_second": 0,
+    "direction": 1,
+    "focal_share": 0
+  },
+  "tasks": [
+    {
+      "key": "sh30-2006",
+      "shot": "sh30",
+      "start": 2006,
+      "end": 2030,
+      "unit_start": 2006,
+      "unit_end": 2033,
+      "sentence_ids": [
+        30
+      ],
+      "stage": {
+        "unit": "declared",
+        "setup_ids": [
+          14
+        ],
+        "segment_performance": true,
+        "declared_scene": {
+          "standing": {
+            "narrator": {
+              "position": [
+                0.34696636129208236,
+                -2.7221075593339426,
+                0.0
+              ],
+              "yaw_deg": -253.8,
+              "expression": "neutral"
+            }
+          },
+          "seated": [
+            "gia"
+          ],
+          "visible_props": [
+            "Otis portable chart",
+            "narrator yellow pencil"
+          ],
+          "empty": false,
+          "seat_marks": {
+            "gia": {
+              "xyz": [
+                1.2166596302451511,
+                -2.090238413119535,
+                0.67
+              ],
+              "yaw_deg": -34.2
+            }
+          }
+        },
+        "qc_actors": [
+          "narrator",
+          "gia"
+        ],
+        "direction": {
+          "beat_type": "interview",
+          "principal": "narrator",
+          "listeners": [
+            "gia"
+          ],
+          "camera_move": "drift",
+          "grade_fill": {
+            "energy": 500,
+            "distance": 3,
+            "size": 3.8,
+            "height": 0.65,
+            "color": [
+              1,
+              0.88,
+              0.75
+            ],
+            "exposure": 0
+          },
+          "landmarks": [
+            {
+              "id": "well",
+              "objects": [
+                "Round12 draw well"
+              ],
+              "min_visible_fraction": 0.25,
+              "min_width": 0.06,
+              "min_height": 0.04
+            }
+          ],
+          "motivation": "geography_wide / chart_lowered; square-side composition, R10 motion locked"
+        },
+        "behaviour": {
+          "principal": "narrator",
+          "angle_set": [
+            "front_mcu",
+            "side_profile",
+            "over_shoulder",
+            "geography_wide",
+            "reverse"
+          ],
+          "angle": "geography_wide",
+          "camera_axis": [
+            0,
+            -1,
+            0
+          ],
+          "camera_elevation": 0.13,
+          "distance": 3.8,
+          "target_offset": [
+            0.24,
+            0,
+            -0.08
+          ],
+          "cut_cue": "gia_seat",
+          "cut_alignment": "provisional_plan_internal",
+          "actors": {
+            "narrator": {
+              "state": "PERFORMING",
+              "holds": [
+                {
+                  "start": 0,
+                  "pose": "stand_reflect",
+                  "expression": "neutral",
+                  "cue": "gia_seat",
+                  "arms": {
+                    "0": [
+                      0.22,
+                      -0.6,
+                      -0.68
+                    ],
+                    "1": [
+                      -0.2,
+                      -0.65,
+                      -0.7
+                    ]
+                  }
+                }
+              ],
+              "action_cue": "gia_seat \u2014 indicate seat",
+              "action_tracks": {
+                "head": [
+                  [
+                    0,
+                    [
+                      0.008,
+                      0,
+                      0.04000000000000001
+                    ]
+                  ],
+                  [
+                    0.48,
+                    [
+                      0.072,
+                      0.048,
+                      0.064
+                    ]
+                  ],
+                  [
+                    1,
+                    [
+                      -0.016,
+                      -0.04000000000000001,
+                      -0.024
+                    ]
+                  ]
+                ],
+                "torso": [
+                  [
+                    0,
+                    [
+                      0.006,
+                      0,
+                      0.028000000000000004
+                    ]
+                  ],
+                  [
+                    0.48,
+                    [
+                      -0.014000000000000002,
+                      0.022000000000000002,
+                      0.036
+                    ]
+                  ],
+                  [
+                    1,
+                    [
+                      0.010000000000000002,
+                      -0.008,
+                      -0.016
+                    ]
+                  ]
+                ],
+                "arm0": [
+                  [
+                    0,
+                    [
+                      0.18,
+                      -0.5,
+                      -0.84
+                    ]
+                  ],
+                  [
+                    0.48,
+                    [
+                      -0.09999999999999998,
+                      -0.64,
+                      -0.5359999999999999
+                    ]
+                  ],
+                  [
+                    1,
+                    [
+                      0.204,
+                      -0.48,
+                      -0.84
+                    ]
+                  ]
+                ],
+                "arm1": [
+                  [
+                    0,
+                    [
+                      -0.2,
+                      -0.62,
+                      -0.72
+                    ]
+                  ],
+                  [
+                    0.48,
+                    [
+                      -0.252,
+                      -0.664,
+                      -0.64
+                    ]
+                  ],
+                  [
+                    1,
+                    [
+                      -0.192,
+                      -0.628,
+                      -0.712
+                    ]
+                  ]
+                ]
+              },
+              "composition_pose": "chart_lowered",
+              "composition_arm_base": {
+                "arm0": [
+                  0.12,
+                  -0.18,
+                  -0.97
+                ],
+                "arm1": [
+                  -0.15,
+                  -0.15,
+                  -0.97
+                ]
+              }
+            },
+            "gia": {
+              "state": "LISTENING",
+              "seat_supported": true,
+              "holds": [
+                {
+                  "start": 0,
+                  "pose": "seated_attentive",
+                  "expression": "neutral",
+                  "arms": {
+                    "0": [
+                      0.06,
+                      0,
+                      -1
+                    ],
+                    "1": [
+                      -0.06,
+                      0,
+                      -1
+                    ]
+                  }
+                }
+              ],
+              "breath_rad": 0
+            }
+          },
+          "model": "continuous_v2",
+          "camera_mode": "drift",
+          "drift_px_per_frame": 0.17,
+          "drift_sign": -1,
+          "calibration": "round10",
+          "angle_azimuth": 32,
+          "composition": {
+            "class": "geography_wide",
+            "ordinal": 8,
+            "landmark_object": "Round12 draw well",
+            "scenery_root": "Itlay original scenery",
+            "square_tags": "piazza|plaza|square|pav|cobble|building|facade|house|tree|street|roof|wall|arch|palazzo|shop|balcon|stone|ground|floor|window|door|planter|fountain|town",
+            "forbidden_tags": "canal|waterfront|pier|dock|harbou?r|boat|lagoon|marina|quay|river|gondola|ocean|sea water|water plane|seawall|bridge",
+            "camera_axis": [
+              0.5877852522924731,
+              -0.8090169943749476,
+              0.0
+            ],
+            "elevations": [
+              0.24,
+              0.34,
+              0.44
+            ],
+            "interaction_mode": "wide",
+            "rim_azimuth_deg": 18,
+            "source_landmark": "Piazza fountain",
+            "landmark_profile": "draw_well_v2",
+            "sequence_fit": true,
+            "trial": 0,
+            "interaction_axis": [
+              0.8090169943749476,
+              0.5877852522924731
+            ],
+            "camera_offset_deg": 0,
+            "marks": {
+              "narrator": [
+                0.34696636129208236,
+                -2.7221075593339426,
+                0.0
+              ],
+              "gia": [
+                1.2166596302451511,
+                -2.090238413119535,
+                0.67
+              ]
+            },
+            "root_yaws": {
+              "narrator": -253.8,
+              "gia": -34.2
+            },
+            "pair": [
+              "narrator",
+              "gia"
+            ],
+            "rim_center": [
+              0,
+              0,
+              0
+            ],
+            "rim_radius": 1.3824,
+            "fit_version": 7,
+            "static_roll_deg": -3.0,
+            "support": null,
+            "staging_version": 22,
+            "complete_actor_mesh_qc": true,
+            "require_3d_facing": true,
+            "static_fit_options": {
+              "orthogonal_axis": true,
+              "offsets": [
+                -19.5,
+                -16,
+                -12,
+                -8,
+                -4,
+                0,
+                4,
+                8,
+                12,
+                16,
+                19.5
+              ],
+              "distances": [
+                2.5,
+                4.0,
+                6.0,
+                8.0,
+                10.0,
+                12.0
+              ],
+              "elevations": [
+                -0.08,
+                0.04,
+                0.16,
+                0.28,
+                0.4,
+                0.52,
+                0.64,
+                0.76
+              ],
+              "rolls": [
+                0,
+                -6,
+                6,
+                -12,
+                12,
+                -18,
+                18
+              ],
+              "camera_side": 1,
+              "head_center_y": [
+                0.36,
+                0.48,
+                0.6,
+                0.7,
+                0.78
+              ]
+            },
+            "compact_seat": {
+              "gia": {
+                "leg_swivel_deg": 35,
+                "knee_bend_deg": 90
+              }
+            },
+            "seat_staging": {
+              "actor": "gia",
+              "static_leg_adapter": true,
+              "declared_ground_z": 0.67
+            },
+            "v12_root_separation": 1.34,
+            "v12_mirrored": true,
+            "v13_refinement": {
+              "separation_delta": -0.14,
+              "speaker_level_delta": 0,
+              "listener_level_delta": 0,
+              "open_out": [
+                19.8,
+                19.8
+              ]
+            },
+            "seat_foot_support": {
+              "actor": "gia",
+              "top_z": 0.67
+            },
+            "v20_relative_orbit": {
+              "source_trial": 61,
+              "degrees": -150.0,
+              "radial_delta": 0.0,
+              "lateral_delta": 0.0,
+              "fixed_world_landmark": true
+            },
+            "exact_finalist_fit": true,
+            "v20_lower_outward_camera": true,
+            "swept_optics_fit": true,
+            "optical_seed_camera": {
+              "position": [
+                7.841688837803863,
+                -8.762913746635894,
+                6.732445403337478
+              ],
+              "target": [
+                0.8350384067744017,
+                -2.400183379650116,
+                2.2174454033374786
+              ],
+              "lens": 197.82511817104805,
+              "azimuth_offset": 12,
+              "shift_x": -0.03469255634131879,
+              "shift_y": 0.10257549198572066,
+              "geometric_feasibility_max_lens_ratio": 1.0468046453538966,
+              "readable_feasibility_max_lens_ratio": 1.0229053603207168,
+              "roll_deg": -12.0,
+              "sequence_samples": [
+                0,
+                5,
+                9,
+                12,
+                16,
+                21,
+                26
+              ],
+              "sequence_fit_proof": {
+                "bad_head": 6,
+                "bad_face": 0,
+                "bad_axis": 0,
+                "min_own": 0.736842105263158,
+                "max_external": 0,
+                "min_scale": 0.1807432770729065,
+                "min_ratio": 0.9488584553447,
+                "bad_backdrop": 0,
+                "min_camera_face_dot": 0.1467188003711044,
+                "well_pass": 3,
+                "well_coverage": 0.34375
+              }
+            },
+            "swept_optics_source": {
+              "trial": 19,
+              "previous_envelope_feasibility": 1.0003212442993148
+            },
+            "v21_well_seed_source_trial": 19,
+            "v21_well_seed_source_iteration": 20,
+            "v21_well_seed_feature_score": 1.0160427807486632,
+            "locked_camera": {
+              "position": [
+                4.308524509523456,
+                -7.260274952476424,
+                5.916287046027672
+              ],
+              "target": [
+                1.1007514102523368,
+                -2.3094311989926926,
+                4.056424264081886
+              ],
+              "lens": 120.15610350140429,
+              "azimuth_offset": 4.0,
+              "shift_x": -0.09868578032238319,
+              "shift_y": -0.7900014888992763,
+              "roll_deg": -3.0,
+              "analytic_focal_ratio": 1.0057630744175705,
+              "well_projection_deficit": 0.8024225342400052,
+              "geometric_feasibility_max_lens_ratio": 1.0057638892990581,
+              "readable_feasibility_max_lens_ratio": 1.0057638892990581,
+              "sequence_samples": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26
+              ],
+              "sequence_fit_proof": {
+                "bad": [],
+                "well": 3,
+                "well_coverage": 0.49934895833333337,
+                "min_own": 0.7,
+                "min_face": 0.18034976720809937,
+                "head_envelope": [
+                  0.94639110006392,
+                  0.3434724807739258
+                ],
+                "min_required_lens": 119.92307483988519,
+                "max_safe_lens": 120.61429816766494,
+                "focal_ratio": 1.0057638892990581,
+                "landmarks": [
+                  {
+                    "pass": true,
+                    "coverage": 0.158203125,
+                    "width": 0.6875,
+                    "height": 0.5416666666666666,
+                    "central_fraction": 0.7901234567901234,
+                    "feature_counts": {
+                      "rim": 111,
+                      "opening": 43,
+                      "shaft": 21,
+                      "structure": 68
+                    },
+                    "grid": [
+                      32,
+                      48
+                    ]
+                  },
+                  {
+                    "pass": true,
+                    "coverage": 0.16927083333333334,
+                    "width": 0.71875,
+                    "height": 0.5416666666666666,
+                    "central_fraction": 0.7653846153846153,
+                    "feature_counts": {
+                      "rim": 128,
+                      "opening": 43,
+                      "shaft": 24,
+                      "structure": 65
+                    },
+                    "grid": [
+                      32,
+                      48
+                    ]
+                  },
+                  {
+                    "pass": true,
+                    "coverage": 0.171875,
+                    "width": 0.75,
+                    "height": 0.5416666666666666,
+                    "central_fraction": 0.7462121212121212,
+                    "feature_counts": {
+                      "rim": 128,
+                      "opening": 47,
+                      "shaft": 24,
+                      "structure": 65
+                    },
+                    "grid": [
+                      32,
+                      48
+                    ]
+                  }
+                ]
+              },
+              "round13_candidate_count": 256,
+              "round13_focal_certificate": "exact native Round 14 swept bounds, level roll, continuous dolly/truck"
+            },
+            "v22_preserved_seed": {
+              "source_iteration": 21,
+              "source_trial": 11
+            },
+            "v23_preserved_seed": {
+              "source_iteration": 23,
+              "source_trial": 0
+            },
+            "v24_preserved_seed": {
+              "source_iteration": 23,
+              "source_trial": 0
+            },
+            "v25_preserved_seed": {
+              "source_iteration": 24,
+              "source_trial": 0
+            },
+            "v26_preserved_seed": {
+              "source_iteration": 25,
+              "source_trial": 0
+            },
+            "v27_preserved_seed": {
+              "source_iteration": 26,
+              "source_trial": 0
+            },
+            "v28_preserved_seed": {
+              "source_iteration": 27,
+              "source_trial": 0
+            },
+            "v29_preserved_seed": {
+              "source_iteration": 28,
+              "source_trial": 0
+            },
+            "v30_preserved_seed": {
+              "source_iteration": 29,
+              "source_trial": 0
+            },
+            "v31_preserved_seed": {
+              "source_iteration": 30,
+              "source_trial": 0
+            },
+            "v32_preserved_seed": {
+              "source_iteration": 31,
+              "source_trial": 0
+            },
+            "v33_preserved_seed": {
+              "source_iteration": 32,
+              "source_trial": 0
+            },
+            "v34_preserved_seed": {
+              "source_iteration": 33,
+              "source_trial": 0
+            },
+            "v35_preserved_seed": {
+              "source_iteration": 34,
+              "source_trial": 0
+            },
+            "v36_preserved_seed": {
+              "source_iteration": 35,
+              "source_trial": 0
+            }
+          },
+          "camera_path": {
+            "truck_nominal_px_per_frame": 0.5,
+            "log_scale_rate_per_second": 0,
+            "direction": 1,
+            "focal_share": 0
+          }
+        },
+        "actions": {
+          "socket_tracks": [
+            {
+              "object": "Otis portable chart",
+              "actor": "narrator",
+              "socket": 1,
+              "rotation_deg": [
+                0,
+                0,
+                0
+              ],
+              "offset": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "object": "narrator yellow pencil",
+              "actor": "narrator",
+              "socket": 0,
+              "rotation_deg": [
+                0,
+                0,
+                0
+              ],
+              "offset": [
+                0,
+                0,
+                0.07
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "key": "sh30-2030",
+      "shot": "sh30",
+      "start": 2030,
+      "end": 2033,
+      "unit_start": 2006,
+      "unit_end": 2033,
+      "sentence_ids": [
+        30
+      ],
+      "stage": {
+        "unit": "declared",
+        "setup_ids": [
+          14
+        ],
+        "segment_performance": true,
+        "declared_scene": {
+          "standing": {
+            "narrator": {
+              "position": [
+                0.34696636129208236,
+                -2.7221075593339426,
+                0.0
+              ],
+              "yaw_deg": -253.8,
+              "expression": "neutral"
+            }
+          },
+          "seated": [
+            "gia"
+          ],
+          "visible_props": [
+            "Otis portable chart",
+            "narrator yellow pencil"
+          ],
+          "empty": false,
+          "seat_marks": {
+            "gia": {
+              "xyz": [
+                1.2166596302451511,
+                -2.090238413119535,
+                0.67
+              ],
+              "yaw_deg": -34.2
+            }
+          }
+        },
+        "qc_actors": [
+          "narrator",
+          "gia"
+        ],
+        "direction": {
+          "beat_type": "interview",
+          "principal": "narrator",
+          "listeners": [
+            "gia"
+          ],
+          "camera_move": "drift",
+          "grade_fill": {
+            "energy": 500,
+            "distance": 3,
+            "size": 3.8,
+            "height": 0.65,
+            "color": [
+              1,
+              0.88,
+              0.75
+            ],
+            "exposure": 0
+          },
+          "landmarks": [
+            {
+              "id": "well",
+              "objects": [
+                "Round12 draw well"
+              ],
+              "min_visible_fraction": 0.25,
+              "min_width": 0.06,
+              "min_height": 0.04
+            }
+          ],
+          "motivation": "geography_wide / chart_lowered; square-side composition, R10 motion locked"
+        },
+        "behaviour": {
+          "principal": "narrator",
+          "angle_set": [
+            "front_mcu",
+            "side_profile",
+            "over_shoulder",
+            "geography_wide",
+            "reverse"
+          ],
+          "angle": "geography_wide",
+          "camera_axis": [
+            0,
+            -1,
+            0
+          ],
+          "camera_elevation": 0.13,
+          "distance": 3.8,
+          "target_offset": [
+            0.24,
+            0,
+            -0.08
+          ],
+          "cut_cue": "gia_seat",
+          "cut_alignment": "provisional_plan_internal",
+          "actors": {
+            "narrator": {
+              "state": "PERFORMING",
+              "holds": [
+                {
+                  "start": 0,
+                  "pose": "stand_reflect",
+                  "expression": "neutral",
+                  "cue": "gia_seat",
+                  "arms": {
+                    "0": [
+                      0.22,
+                      -0.6,
+                      -0.68
+                    ],
+                    "1": [
+                      -0.2,
+                      -0.65,
+                      -0.7
+                    ]
+                  }
+                }
+              ],
+              "action_cue": "gia_seat \u2014 indicate seat",
+              "action_tracks": {
+                "head": [
+                  [
+                    0,
+                    [
+                      0.008,
+                      0,
+                      0.04000000000000001
+                    ]
+                  ],
+                  [
+                    0.48,
+                    [
+                      0.072,
+                      0.048,
+                      0.064
+                    ]
+                  ],
+                  [
+                    1,
+                    [
+                      -0.016,
+                      -0.04000000000000001,
+                      -0.024
+                    ]
+                  ]
+                ],
+                "torso": [
+                  [
+                    0,
+                    [
+                      0.006,
+                      0,
+                      0.028000000000000004
+                    ]
+                  ],
+                  [
+                    0.48,
+                    [
+                      -0.014000000000000002,
+                      0.022000000000000002,
+                      0.036
+                    ]
+                  ],
+                  [
+                    1,
+                    [
+                      0.010000000000000002,
+                      -0.008,
+                      -0.016
+                    ]
+                  ]
+                ],
+                "arm0": [
+                  [
+                    0,
+                    [
+                      0.18,
+                      -0.5,
+                      -0.84
+                    ]
+                  ],
+                  [
+                    0.48,
+                    [
+                      -0.09999999999999998,
+                      -0.64,
+                      -0.5359999999999999
+                    ]
+                  ],
+                  [
+                    1,
+                    [
+                      0.204,
+                      -0.48,
+                      -0.84
+                    ]
+                  ]
+                ],
+                "arm1": [
+                  [
+                    0,
+                    [
+                      -0.2,
+                      -0.62,
+                      -0.72
+                    ]
+                  ],
+                  [
+                    0.48,
+                    [
+                      -0.252,
+                      -0.664,
+                      -0.64
+                    ]
+                  ],
+                  [
+                    1,
+                    [
+                      -0.192,
+                      -0.628,
+                      -0.712
+                    ]
+                  ]
+                ]
+              },
+              "composition_pose": "chart_lowered",
+              "composition_arm_base": {
+                "arm0": [
+                  0.12,
+                  -0.18,
+                  -0.97
+                ],
+                "arm1": [
+                  -0.15,
+                  -0.15,
+                  -0.97
+                ]
+              }
+            },
+            "gia": {
+              "state": "LISTENING",
+              "seat_supported": true,
+              "holds": [
+                {
+                  "start": 0,
+                  "pose": "seated_attentive",
+                  "expression": "neutral",
+                  "arms": {
+                    "0": [
+                      0.06,
+                      0,
+                      -1
+                    ],
+                    "1": [
+                      -0.06,
+                      0,
+                      -1
+                    ]
+                  }
+                }
+              ],
+              "breath_rad": 0
+            }
+          },
+          "model": "continuous_v2",
+          "camera_mode": "drift",
+          "drift_px_per_frame": 0.17,
+          "drift_sign": -1,
+          "calibration": "round10",
+          "angle_azimuth": 32,
+          "composition": {
+            "class": "geography_wide",
+            "ordinal": 8,
+            "landmark_object": "Round12 draw well",
+            "scenery_root": "Itlay original scenery",
+            "square_tags": "piazza|plaza|square|pav|cobble|building|facade|house|tree|street|roof|wall|arch|palazzo|shop|balcon|stone|ground|floor|window|door|planter|fountain|town",
+            "forbidden_tags": "canal|waterfront|pier|dock|harbou?r|boat|lagoon|marina|quay|river|gondola|ocean|sea water|water plane|seawall|bridge",
+            "camera_axis": [
+              0.5877852522924731,
+              -0.8090169943749476,
+              0.0
+            ],
+            "elevations": [
+              0.24,
+              0.34,
+              0.44
+            ],
+            "interaction_mode": "wide",
+            "rim_azimuth_deg": 18,
+            "source_landmark": "Piazza fountain",
+            "landmark_profile": "draw_well_v2",
+            "sequence_fit": true,
+            "trial": 0,
+            "interaction_axis": [
+              0.8090169943749476,
+              0.5877852522924731
+            ],
+            "camera_offset_deg": 0,
+            "marks": {
+              "narrator": [
+                0.34696636129208236,
+                -2.7221075593339426,
+                0.0
+              ],
+              "gia": [
+                1.2166596302451511,
+                -2.090238413119535,
+                0.67
+              ]
+            },
+            "root_yaws": {
+              "narrator": -253.8,
+              "gia": -34.2
+            },
+            "pair": [
+              "narrator",
+              "gia"
+            ],
+            "rim_center": [
+              0,
+              0,
+              0
+            ],
+            "rim_radius": 1.3824,
+            "fit_version": 7,
+            "static_roll_deg": -3.0,
+            "support": null,
+            "staging_version": 22,
+            "complete_actor_mesh_qc": true,
+            "require_3d_facing": true,
+            "static_fit_options": {
+              "orthogonal_axis": true,
+              "offsets": [
+                -19.5,
+                -16,
+                -12,
+                -8,
+                -4,
+                0,
+                4,
+                8,
+                12,
+                16,
+                19.5
+              ],
+              "distances": [
+                2.5,
+                4.0,
+                6.0,
+                8.0,
+                10.0,
+                12.0
+              ],
+              "elevations": [
+                -0.08,
+                0.04,
+                0.16,
+                0.28,
+                0.4,
+                0.52,
+                0.64,
+                0.76
+              ],
+              "rolls": [
+                0,
+                -6,
+                6,
+                -12,
+                12,
+                -18,
+                18
+              ],
+              "camera_side": 1,
+              "head_center_y": [
+                0.36,
+                0.48,
+                0.6,
+                0.7,
+                0.78
+              ]
+            },
+            "compact_seat": {
+              "gia": {
+                "leg_swivel_deg": 35,
+                "knee_bend_deg": 90
+              }
+            },
+            "seat_staging": {
+              "actor": "gia",
+              "static_leg_adapter": true,
+              "declared_ground_z": 0.67
+            },
+            "v12_root_separation": 1.34,
+            "v12_mirrored": true,
+            "v13_refinement": {
+              "separation_delta": -0.14,
+              "speaker_level_delta": 0,
+              "listener_level_delta": 0,
+              "open_out": [
+                19.8,
+                19.8
+              ]
+            },
+            "seat_foot_support": {
+              "actor": "gia",
+              "top_z": 0.67
+            },
+            "v20_relative_orbit": {
+              "source_trial": 61,
+              "degrees": -150.0,
+              "radial_delta": 0.0,
+              "lateral_delta": 0.0,
+              "fixed_world_landmark": true
+            },
+            "exact_finalist_fit": true,
+            "v20_lower_outward_camera": true,
+            "swept_optics_fit": true,
+            "optical_seed_camera": {
+              "position": [
+                7.841688837803863,
+                -8.762913746635894,
+                6.732445403337478
+              ],
+              "target": [
+                0.8350384067744017,
+                -2.400183379650116,
+                2.2174454033374786
+              ],
+              "lens": 197.82511817104805,
+              "azimuth_offset": 12,
+              "shift_x": -0.03469255634131879,
+              "shift_y": 0.10257549198572066,
+              "geometric_feasibility_max_lens_ratio": 1.0468046453538966,
+              "readable_feasibility_max_lens_ratio": 1.0229053603207168,
+              "roll_deg": -12.0,
+              "sequence_samples": [
+                0,
+                5,
+                9,
+                12,
+                16,
+                21,
+                26
+              ],
+              "sequence_fit_proof": {
+                "bad_head": 6,
+                "bad_face": 0,
+                "bad_axis": 0,
+                "min_own": 0.736842105263158,
+                "max_external": 0,
+                "min_scale": 0.1807432770729065,
+                "min_ratio": 0.9488584553447,
+                "bad_backdrop": 0,
+                "min_camera_face_dot": 0.1467188003711044,
+                "well_pass": 3,
+                "well_coverage": 0.34375
+              }
+            },
+            "swept_optics_source": {
+              "trial": 19,
+              "previous_envelope_feasibility": 1.0003212442993148
+            },
+            "v21_well_seed_source_trial": 19,
+            "v21_well_seed_source_iteration": 20,
+            "v21_well_seed_feature_score": 1.0160427807486632,
+            "locked_camera": {
+              "position": [
+                4.308524509523456,
+                -7.260274952476424,
+                5.916287046027672
+              ],
+              "target": [
+                1.1007514102523368,
+                -2.3094311989926926,
+                4.056424264081886
+              ],
+              "lens": 120.15610350140429,
+              "azimuth_offset": 4.0,
+              "shift_x": -0.09868578032238319,
+              "shift_y": -0.7900014888992763,
+              "roll_deg": -3.0,
+              "analytic_focal_ratio": 1.0057630744175705,
+              "well_projection_deficit": 0.8024225342400052,
+              "geometric_feasibility_max_lens_ratio": 1.0057638892990581,
+              "readable_feasibility_max_lens_ratio": 1.0057638892990581,
+              "sequence_samples": [
+                0,
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26
+              ],
+              "sequence_fit_proof": {
+                "bad": [],
+                "well": 3,
+                "well_coverage": 0.49934895833333337,
+                "min_own": 0.7,
+                "min_face": 0.18034976720809937,
+                "head_envelope": [
+                  0.94639110006392,
+                  0.3434724807739258
+                ],
+                "min_required_lens": 119.92307483988519,
+                "max_safe_lens": 120.61429816766494,
+                "focal_ratio": 1.0057638892990581,
+                "landmarks": [
+                  {
+                    "pass": true,
+                    "coverage": 0.158203125,
+                    "width": 0.6875,
+                    "height": 0.5416666666666666,
+                    "central_fraction": 0.7901234567901234,
+                    "feature_counts": {
+                      "rim": 111,
+                      "opening": 43,
+                      "shaft": 21,
+                      "structure": 68
+                    },
+                    "grid": [
+                      32,
+                      48
+                    ]
+                  },
+                  {
+                    "pass": true,
+                    "coverage": 0.16927083333333334,
+                    "width": 0.71875,
+                    "height": 0.5416666666666666,
+                    "central_fraction": 0.7653846153846153,
+                    "feature_counts": {
+                      "rim": 128,
+                      "opening": 43,
+                      "shaft": 24,
+                      "structure": 65
+                    },
+                    "grid": [
+                      32,
+                      48
+                    ]
+                  },
+                  {
+                    "pass": true,
+                    "coverage": 0.171875,
+                    "width": 0.75,
+                    "height": 0.5416666666666666,
+                    "central_fraction": 0.7462121212121212,
+                    "feature_counts": {
+                      "rim": 128,
+                      "opening": 47,
+                      "shaft": 24,
+                      "structure": 65
+                    },
+                    "grid": [
+                      32,
+                      48
+                    ]
+                  }
+                ]
+              },
+              "round13_candidate_count": 256,
+              "round13_focal_certificate": "exact native Round 14 swept bounds, level roll, continuous dolly/truck"
+            },
+            "v22_preserved_seed": {
+              "source_iteration": 21,
+              "source_trial": 11
+            },
+            "v23_preserved_seed": {
+              "source_iteration": 23,
+              "source_trial": 0
+            },
+            "v24_preserved_seed": {
+              "source_iteration": 23,
+              "source_trial": 0
+            },
+            "v25_preserved_seed": {
+              "source_iteration": 24,
+              "source_trial": 0
+            },
+            "v26_preserved_seed": {
+              "source_iteration": 25,
+              "source_trial": 0
+            },
+            "v27_preserved_seed": {
+              "source_iteration": 26,
+              "source_trial": 0
+            },
+            "v28_preserved_seed": {
+              "source_iteration": 27,
+              "source_trial": 0
+            },
+            "v29_preserved_seed": {
+              "source_iteration": 28,
+              "source_trial": 0
+            },
+            "v30_preserved_seed": {
+              "source_iteration": 29,
+              "source_trial": 0
+            },
+            "v31_preserved_seed": {
+              "source_iteration": 30,
+              "source_trial": 0
+            },
+            "v32_preserved_seed": {
+              "source_iteration": 31,
+              "source_trial": 0
+            },
+            "v33_preserved_seed": {
+              "source_iteration": 32,
+              "source_trial": 0
+            },
+            "v34_preserved_seed": {
+              "source_iteration": 33,
+              "source_trial": 0
+            },
+            "v35_preserved_seed": {
+              "source_iteration": 34,
+              "source_trial": 0
+            },
+            "v36_preserved_seed": {
+              "source_iteration": 35,
+              "source_trial": 0
+            }
+          },
+          "camera_path": {
+            "truck_nominal_px_per_frame": 0.5,
+            "log_scale_rate_per_second": 0,
+            "direction": 1,
+            "focal_share": 0
+          }
+        },
+        "actions": {
+          "socket_tracks": [
+            {
+              "object": "Otis portable chart",
+              "actor": "narrator",
+              "socket": 1,
+              "rotation_deg": [
+                0,
+                0,
+                0
+              ],
+              "offset": [
+                0,
+                0,
+                0
+              ]
+            },
+            {
+              "object": "narrator yellow pencil",
+              "actor": "narrator",
+              "socket": 0,
+              "rotation_deg": [
+                0,
+                0,
+                0
+              ],
+              "offset": [
+                0,
+                0,
+                0.07
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "native": {
+    "key": "sh30-2006",
+    "mode": "wide",
+    "class": "geography_wide",
+    "trial": 0,
+    "frames": 27,
+    "faces": {
+      "narrator": {
+        "min_height": 0.18157726526260376,
+        "safe": true,
+        "external_max": 0,
+        "pass": true
+      },
+      "gia": {
+        "min_height": 0.18034976720809937,
+        "safe": true,
+        "external_max": 0,
+        "pass": true
+      }
+    },
+    "face_ratio_min": 0.9525954784890398,
+    "framing_pass": true,
+    "full_head_safe": true,
+    "own_face_visible_min": {
+      "narrator": 0.7,
+      "gia": 0.8421052631578947
+    },
+    "own_face_visible_threshold": 0.65,
+    "self_clear": true,
+    "camera_face_min": {
+      "narrator": 0.1359521746635437,
+      "gia": 0.3171174967080219
+    },
+    "camera_face_threshold": 0.12,
+    "camera_face_clear": true,
+    "physical_clearance_pass": true,
+    "physical_clearance_all_frames": true,
+    "head_to_partner_3d_min": 0.7278666496276855,
+    "face_center_gap_min": 0.5767182103714942,
+    "physical_clearance_samples": [
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "gia": 30
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "gia": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.0,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "gia": 30
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "gia": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.0,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "gia": 30
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "gia": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.0,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "gia": 30
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "gia": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.0,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "gia": 30
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "gia": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.0,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "gia": 30
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "gia": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.0,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "gia": 30
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "gia": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.0,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "gia": 30
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "gia": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.0,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "gia": 30
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "gia": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.0,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "gia": 30
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "gia": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.0,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "gia": 30
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "gia": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.0,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "gia": 30
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "gia": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.0,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "gia": 30
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "gia": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.0,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "gia": 30
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "gia": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.0,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "gia": 30
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "gia": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.0,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "gia": 30
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "gia": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.0,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "gia": 30
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "gia": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.0,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "gia": 30
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "gia": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.0,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "gia": 30
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "gia": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.0,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "gia": 30
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "gia": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.0,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "gia": 30
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "gia": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.0,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "gia": 30
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "gia": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.0,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "gia": 30
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "gia": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.0,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "gia": 30
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "gia": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.0,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "gia": 30
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "gia": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.0,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "gia": 30
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "gia": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.0,
+        "seat_support_pass": true
+      },
+      {
+        "complete_actor_mesh_inventory": true,
+        "actor_mesh_counts": {
+          "narrator": 19,
+          "gia": 30
+        },
+        "detached_actor_mesh_counts": {
+          "narrator": 0,
+          "gia": 12
+        },
+        "inter_actor_triangle_pairs": 0,
+        "actor_well_triangle_pairs": 0,
+        "inter_actor_details": [],
+        "actor_well_details": [],
+        "pass": true,
+        "other_actor_seat_triangle_pairs": 0,
+        "seated_actor_other_step_triangle_pairs": 0,
+        "seat_fixture_details": [],
+        "seat_hip_to_top_error": 0.0,
+        "seat_support_pass": true
+      }
+    ],
+    "legacy_narrator_24_percent": false,
+    "axis_pass": true,
+    "min_head_to_partner": 0.9091255515813828,
+    "min_body_to_partner": 0.9408807158470154,
+    "camera_axis_dot_range": [
+      -0.011143684387207031,
+      0.01113039255142212
+    ],
+    "camera_axis_pass": true,
+    "landmark_samples": [
+      {
+        "frame": 2006,
+        "screen": {
+          "pass": true,
+          "coverage": 0.158203125,
+          "width": 0.6875,
+          "height": 0.5416666666666666,
+          "central_fraction": 0.7901234567901234,
+          "feature_counts": {
+            "rim": 111,
+            "opening": 43,
+            "shaft": 21,
+            "structure": 68
+          },
+          "grid": [
+            32,
+            48
+          ]
+        },
+        "pixels": {
+          "pass": true,
+          "rim_opening_rgb_distance": 148.22681211404085,
+          "feature_rgb_means": {
+            "rim": [
+              214.6036036036036,
+              204.83783783783784,
+              189.981981981982
+            ],
+            "opening": [
+              133.8139534883721,
+              119.88372093023256,
+              99.27906976744185
+            ],
+            "shaft": [
+              168.33333333333334,
+              157.04761904761904,
+              140.57142857142858
+            ],
+            "structure": [
+              203.22058823529412,
+              141.5,
+              69.6029411764706
+            ]
+          }
+        }
+      },
+      {
+        "frame": 2019,
+        "screen": {
+          "pass": true,
+          "coverage": 0.16927083333333334,
+          "width": 0.71875,
+          "height": 0.5416666666666666,
+          "central_fraction": 0.7653846153846153,
+          "feature_counts": {
+            "rim": 128,
+            "opening": 43,
+            "shaft": 24,
+            "structure": 65
+          },
+          "grid": [
+            32,
+            48
+          ]
+        },
+        "pixels": {
+          "pass": true,
+          "rim_opening_rgb_distance": 144.41794891751408,
+          "feature_rgb_means": {
+            "rim": [
+              214.7265625,
+              205.4296875,
+              191.015625
+            ],
+            "opening": [
+              137.1860465116279,
+              122.76744186046511,
+              101.51162790697674
+            ],
+            "shaft": [
+              167.79166666666666,
+              157.45833333333334,
+              141.83333333333334
+            ],
+            "structure": [
+              206.56923076923076,
+              143.1076923076923,
+              69.73846153846154
+            ]
+          }
+        }
+      },
+      {
+        "frame": 2032,
+        "screen": {
+          "pass": true,
+          "coverage": 0.171875,
+          "width": 0.75,
+          "height": 0.5416666666666666,
+          "central_fraction": 0.7462121212121212,
+          "feature_counts": {
+            "rim": 128,
+            "opening": 47,
+            "shaft": 24,
+            "structure": 65
+          },
+          "grid": [
+            32,
+            48
+          ]
+        },
+        "pixels": {
+          "pass": true,
+          "rim_opening_rgb_distance": 140.34693427061578,
+          "feature_rgb_means": {
+            "rim": [
+              213.7734375,
+              204.609375,
+              190.34375
+            ],
+            "opening": [
+              138.7659574468085,
+              124.27659574468085,
+              103.06382978723404
+            ],
+            "shaft": [
+              165.5,
+              156.29166666666666,
+              141.45833333333334
+            ],
+            "structure": [
+              207.93846153846152,
+              143.86153846153846,
+              70.12307692307692
+            ]
+          }
+        }
+      }
+    ],
+    "landmark_recognition_proxy_pass": true,
+    "backdrop_pass": true,
+    "max_near_black": 0.23939043209876545,
+    "readable_focal_feasibility_ratio": 1.0057638892990581,
+    "readable_focal_pass": true,
+    "pass": true
+  },
+  "metrics": {
+    "resolution": [
+      180,
+      320
+    ],
+    "grayscale": "ffmpeg area scale, gray",
+    "cuts_excluded": true,
+    "within_shot_pairs": 26,
+    "mean_frame_difference": 3.9056543753697324,
+    "near_still_threshold": 0.5,
+    "near_still_fraction": 0.0,
+    "global_phase_correlation_shift_median_px": 0.29221504222061745,
+    "global_shift_gt_1px_fraction": 0.0,
+    "frame_difference_target_pass": true,
+    "camera_shift_target_pass": true,
+    "global_shift_gt_1px_target_pass": true,
+    "near_still_target_pass": false,
+    "expected_cut_indices": [],
+    "largest_pixel_changes_indices": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+    ],
+    "cut_match_count": 0,
+    "limitation": "Global phase correlation is a camera-shift proxy contaminated by moving foreground; actor contrast uses evaluated world-space landmarks independent of camera."
+  },
+  "pairs": {
+    "diff": [
+      3.2927258014678955,
+      3.2912673950195312,
+      3.7476389408111572,
+      4.674218654632568,
+      5.353784561157227,
+      5.246562480926514,
+      4.593124866485596,
+      3.8654167652130127,
+      3.3406424522399902,
+      3.1707639694213867,
+      3.1362500190734863,
+      3.1636805534362793,
+      3.167742967605591,
+      3.106441020965576,
+      3.091249942779541,
+      3.0721702575683594,
+      3.237499952316284,
+      3.7181944847106934,
+      4.451163291931152,
+      5.294253349304199,
+      5.600902557373047,
+      5.207586765289307,
+      4.403645992279053,
+      3.8060762882232666,
+      3.266371488571167,
+      3.2476389408111572
+    ],
+    "shift": [
+      0.27901624206632697,
+      0.33578118260774864,
+      0.3314861743609369,
+      0.44934598156775724,
+      0.4924409003431475,
+      0.4944063451402116,
+      0.47646232168944785,
+      0.3850041839558168,
+      0.31278348415491086,
+      0.3063207478515655,
+      0.2875749585794171,
+      0.2968551258618178,
+      0.3037302016596113,
+      0.2842702689532278,
+      0.3100562974414149,
+      0.2589003788326245,
+      0.21051528185740664,
+      0.16854318682566238,
+      0.1317868259416434,
+      0.13479532328869515,
+      0.12488927647984378,
+      0.14305387784723006,
+      0.16540407908136015,
+      0.23792442633729335,
+      0.2551845403412777,
+      0.322614239686791
+    ]
+  },
+  "middle": 0.2875749585794171,
+  "pass_middle": true
+}
