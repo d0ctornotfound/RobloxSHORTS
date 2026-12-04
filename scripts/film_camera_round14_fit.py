@@ -178,8 +178,10 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
         # Soft priorities only, never substitutes for native gates.
         return abs(roll)*.04+elevation*1.6+.12*np.linalg.norm(pos-seedpos)/max(.1,np.linalg.norm(seedpos-seedaim))+max(0,lens-110)/300+abs(policy["truck_nominal_px_per_frame"]-.40)*.6+(0.04 if opts.get("round14_targeted_retry") and n>=36 and policy["log_scale_rate_per_second"]<math.log(1.13)*30/(n-1)-1e-9 else 0.)
     frontier=[]
+    shift_caps=np.array(opts.get("round14_shift_caps",[.45,.65]),float)
+    assert np.all(shift_caps>0) and np.all(shift_caps<=1.5)
     def shift_bounds(m):
-        lim=np.abs(shift_gain)*np.array([.45,.65]);lo=np.maximum(.02515-m["lo"],-lim);hi=np.minimum(.97485-m["hi"],lim)
+        lim=np.abs(shift_gain)*shift_caps;lo=np.maximum(.02515-m["lo"],-lim);hi=np.minimum(.97485-m["hi"],lim)
         return lo,hi
     def deficit(m):
         lo,hi=shift_bounds(m)
@@ -290,7 +292,7 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
         else:choices=[np.clip(pref,lo,hi),(lo+hi)/2] if opts.get("round14_targeted_retry") else [np.clip(pref,lo,hi),(lo+hi)/2,np.array(((lo[0]+hi[0])/2,hi[1])),np.array(((lo[0]+hi[0])/2,lo[1]))]
         for delta in choices:
             sx,sy=delta/shift_gain
-            if abs(sx)>.45 or abs(sy)>.65:continue
+            if abs(sx)>shift_caps[0]+1e-10 or abs(sy)>shift_caps[1]+1e-10:continue
             if single and any(np.all(b0+delta>=.025) and np.all(b1+delta<=.975) and b1[1]-b0[1]>=.08 for b0,b1 in m["others"]):continue
             finalists.append(dict(position=pos.tolist(),target=aim.tolist(),lens=float(lens),azimuth_offset=float(seed["azimuth_offset"]),shift_x=float(sx),shift_y=float(sy),roll_deg=float(roll),path=policy,aesthetic=float(a),analytic_focal_ratio=float(m["focal_ratio"]),well_projection_deficit=well_projection(pos,aim,roll,lens,policy,delta)))
         if len(finalists)>=(1024 if landmark_rank and opts.get("round14_shift_aware") else 768 if landmark_rank else 256 if opts.get("round14_native_frontier") else 192 if opts.get("round14_targeted_retry") else 144):break
@@ -315,7 +317,7 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
         camera_calibrated(scene,cam,actors,spec,frame,state,j,n)
     physical_cache={}
     def check(c,indices):
-        lo=np.full(2,np.inf);hi=np.full(2,-np.inf);small=1.;well=0;coverage=0.;minown=1.;bad=[];details=[];projected=[]
+        lo=np.full(2,np.inf);hi=np.full(2,-np.inf);small=1.;well=0;coverage=0.;minown=1.;bad=[];details=[];projected=[];landmarks=[]
         for j in indices:
             sample_pose(j);place(c,j)
             if calibrated:
@@ -352,6 +354,7 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
             if not backdrop(scene,cam,p)["pass"]:bad.append((j,"backdrop"))
             if j in (0,n//2,n-1):
                 lm=landmark_screen(scene,cam,p);well+=int(lm["pass"]);coverage+=lm["coverage"]
+                if opts.get("round14_native_landmark_refine"):landmarks.append({k:v for k,v in lm.items() if k!="sample_pixels"})
         max_lens=c["lens"]*.95/max(1e-8,float(max(hi-lo)));min_lens=c["lens"]*min_face/max(1e-8,small)
         focal=max_lens/min_lens
         if (not single or calibrated) and focal<1.:bad.append((-1,"focal"))
@@ -361,7 +364,7 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
             projection=projected_summary(projected,n,c["path"])
         else:projection=None
         if mode=="wide" and well!=3:bad.append((-1,"wide_landmark"))
-        return dict(bad=bad,well=well,well_coverage=coverage,min_own=minown,min_face=small,head_envelope=(hi-lo).tolist(),min_required_lens=min_lens,max_safe_lens=max_lens,focal_ratio=focal,details=details,**({"projected_motion":projection} if calibrated else {}))
+        return dict(bad=bad,well=well,well_coverage=coverage,min_own=minown,min_face=small,head_envelope=(hi-lo).tolist(),min_required_lens=min_lens,max_safe_lens=max_lens,focal_ratio=focal,details=details,landmarks=landmarks,**({"projected_motion":projection} if calibrated else {}))
     if calibrated:
         # Exactly one declared amplitude pair per job. Preserve central
         # geometry and roll; sample the existing and fresh safe focal interval.
@@ -461,6 +464,50 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
             early=check(c,[0,n//2,n-1]);archive("r14a3_endpoint_midpoint",[(c,early)])
             if early["bad"]:tested.append((c,early));continue
         q=check(c,samples);tested.append((c,q));archive("round14_retry_sampled_native",[(c,q)])
+    if opts.get("round14_native_landmark_refine") and require_well and not any(not q["bad"] and q["well"]==3 for _,q in tested):
+        # Optimize exact ray-feature deficits, not apparent well coverage alone.
+        def native_score(q):
+            d=0.
+            for lm in q["landmarks"]:
+                counts=lm["feature_counts"]
+                d+=sum(max(0.,1-v/t) for v,t in ((lm["coverage"],.055 if mode=="wide" else .033),(lm["width"],.26),(lm["height"],.12),(lm["central_fraction"],.70),(counts["rim"],5),(counts["opening"],4),(counts["shaft"],8)))
+            return len(q["bad"])*.7+d+(3-q["well"])*.5
+        chosen_starts=[];used=set()
+        for c,q in sorted(tested,key=lambda x:native_score(x[1])):
+            k=tuple(np.round(c["position"],1))
+            if k in used:continue
+            used.add(k);chosen_starts.append((c,q))
+            if len(chosen_starts)>=6:break
+        refinements=0
+        for c,q in chosen_starts:
+            best=(c,q)
+            for factor in (1.,.35):
+                c,q=best;pos=np.array(c["position"]);aim=np.array(c["target"]);roll=c["roll_deg"];policy=c["path"];span=np.linalg.norm(pos-aim)
+                proposals=[(pos+dp,aim,roll) for dp in np.vstack((np.eye(3),-np.eye(3)))*span*.055*factor]
+                proposals += [(pos,aim+da,roll) for da in np.vstack((np.eye(3),-np.eye(3)))*span*.045*factor]
+                proposals += [(pos,aim,float(np.clip(roll+dr,-3,3))) for dr in (-2*factor,2*factor)]
+                for pp,aa,rr in proposals:
+                    if not sector(pp):continue
+                    result=solve(pp,aa,rr,policy,range(n),c["lens"])
+                    if result is None:continue
+                    lens,m=result
+                    if m["focal_ratio"]<1.0001 or m["small"]<min_face or m["fd"]<dot_min or (not single and m["ratio"]<.67):continue
+                    lo,hi=shift_bounds(m)
+                    if np.any(lo>hi):continue
+                    old=np.array([c["shift_x"],c["shift_y"]])*shift_gain
+                    ds=[np.clip(old,lo,hi),(lo+hi)/2,np.array(((lo[0]+hi[0])/2,lo[1])),np.array(((lo[0]+hi[0])/2,hi[1]))]
+                    for delta in ds:
+                        if single and any(np.all(b0+delta>=.025) and np.all(b1+delta<=.975) and b1[1]-b0[1]>=.08 for b0,b1 in m["others"]):continue
+                        sx,sy=delta/shift_gain
+                        cand=dict(c,position=pp.tolist(),target=aa.tolist(),roll_deg=rr,lens=float(lens),shift_x=float(sx),shift_y=float(sy),aesthetic=float(aesthetic(pp,aa,rr,lens,policy)),analytic_focal_ratio=float(m["focal_ratio"]))
+                        r=check(cand,[0,n//2,n-1]);refinements+=1;archive("r14a7_native_landmark_refine",[(cand,r)])
+                        if native_score(r)<native_score(best[1]):best=(cand,r)
+                        if not r["bad"] and r["well"]==3:
+                            v=check(cand,samples);tested.append((cand,v));archive("r14a7_native_landmark_sampled",[(cand,v)])
+                    if refinements>=360:break
+                if refinements>=360:break
+            if refinements>=360:break
+        print("R14_PROGRESS native landmark refinements",refinements,flush=True)
     if focal_region:
         archive("bounded_focal_region",tested)
         print("R13_BOUNDED_FOCAL_RESULTS",len(tested),sum(not q["bad"] for _,q in tested),sum(q["well"]==3 for _,q in tested),sum(not q["bad"] and q["well"]==3 for _,q in tested),flush=True)
