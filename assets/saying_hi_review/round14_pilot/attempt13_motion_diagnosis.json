@@ -1,0 +1,288 @@
+{
+  "source_run": 47327255822,
+  "source_evidence_commit": "f67bd5f05fe2ebdeb6542b0b55536f3310a63dba",
+  "terminal": "failure",
+  "jobs": {
+    "total": 20,
+    "success": 13,
+    "failure": 7
+  },
+  "individual_middle_pass": 11,
+  "closest_projection": {
+    "mean_frame_difference": 3.5762088655406594,
+    "median_drift": 0.14356263409072406,
+    "near_still_fraction": 0
+  },
+  "last_variant": {
+    "middle": 0.11610777309169533,
+    "near_pairs": 0,
+    "well": true
+  },
+  "decision": "User explicitly authorized non-constant-speed motion with a hold after repeated linear-path failure. Only Shot 30C receives 24 new bounded smooth monotone velocity-pulse proposals on three previously certified viewpoints. Outer holds or 8% residual velocity; continuous smooth ramps and central constant peak; no endpoint normalization, reverse motion, pixel warps, frame duplication or scene changes. Reuse 15 A10/A11 artifacts via exact IDs/digests and report hashes. No numerical threshold changes. Full film unauthorized.",
+  "specs": [
+    {
+      "seed_a11_variant": 0,
+      "peak": 0.3,
+      "window": [
+        0.3,
+        0.38,
+        0.58,
+        0.66
+      ],
+      "floor": 0
+    },
+    {
+      "seed_a11_variant": 0,
+      "peak": 0.4,
+      "window": [
+        0.3,
+        0.38,
+        0.58,
+        0.66
+      ],
+      "floor": 0
+    },
+    {
+      "seed_a11_variant": 0,
+      "peak": 0.5,
+      "window": [
+        0.3,
+        0.38,
+        0.58,
+        0.66
+      ],
+      "floor": 0
+    },
+    {
+      "seed_a11_variant": 0,
+      "peak": 0.4,
+      "window": [
+        0.34,
+        0.39,
+        0.56,
+        0.61
+      ],
+      "floor": 0
+    },
+    {
+      "seed_a11_variant": 0,
+      "peak": 0.5,
+      "window": [
+        0.34,
+        0.39,
+        0.56,
+        0.61
+      ],
+      "floor": 0
+    },
+    {
+      "seed_a11_variant": 0,
+      "peak": 0.5,
+      "window": [
+        0.37,
+        0.41,
+        0.57,
+        0.61
+      ],
+      "floor": 0
+    },
+    {
+      "seed_a11_variant": 0,
+      "peak": 0.4,
+      "window": [
+        0.3,
+        0.39,
+        0.57,
+        0.66
+      ],
+      "floor": 0.08
+    },
+    {
+      "seed_a11_variant": 0,
+      "peak": 0.5,
+      "window": [
+        0.34,
+        0.4,
+        0.56,
+        0.62
+      ],
+      "floor": 0.08
+    },
+    {
+      "seed_a11_variant": 6,
+      "peak": 0.3,
+      "window": [
+        0.3,
+        0.38,
+        0.58,
+        0.66
+      ],
+      "floor": 0
+    },
+    {
+      "seed_a11_variant": 6,
+      "peak": 0.4,
+      "window": [
+        0.3,
+        0.38,
+        0.58,
+        0.66
+      ],
+      "floor": 0
+    },
+    {
+      "seed_a11_variant": 6,
+      "peak": 0.5,
+      "window": [
+        0.3,
+        0.38,
+        0.58,
+        0.66
+      ],
+      "floor": 0
+    },
+    {
+      "seed_a11_variant": 6,
+      "peak": 0.4,
+      "window": [
+        0.34,
+        0.39,
+        0.56,
+        0.61
+      ],
+      "floor": 0
+    },
+    {
+      "seed_a11_variant": 6,
+      "peak": 0.5,
+      "window": [
+        0.34,
+        0.39,
+        0.56,
+        0.61
+      ],
+      "floor": 0
+    },
+    {
+      "seed_a11_variant": 6,
+      "peak": 0.5,
+      "window": [
+        0.37,
+        0.41,
+        0.57,
+        0.61
+      ],
+      "floor": 0
+    },
+    {
+      "seed_a11_variant": 6,
+      "peak": 0.4,
+      "window": [
+        0.3,
+        0.39,
+        0.57,
+        0.66
+      ],
+      "floor": 0.08
+    },
+    {
+      "seed_a11_variant": 6,
+      "peak": 0.5,
+      "window": [
+        0.34,
+        0.4,
+        0.56,
+        0.62
+      ],
+      "floor": 0.08
+    },
+    {
+      "seed_a11_variant": 7,
+      "peak": 0.3,
+      "window": [
+        0.3,
+        0.38,
+        0.58,
+        0.66
+      ],
+      "floor": 0
+    },
+    {
+      "seed_a11_variant": 7,
+      "peak": 0.4,
+      "window": [
+        0.3,
+        0.38,
+        0.58,
+        0.66
+      ],
+      "floor": 0
+    },
+    {
+      "seed_a11_variant": 7,
+      "peak": 0.5,
+      "window": [
+        0.3,
+        0.38,
+        0.58,
+        0.66
+      ],
+      "floor": 0
+    },
+    {
+      "seed_a11_variant": 7,
+      "peak": 0.4,
+      "window": [
+        0.34,
+        0.39,
+        0.56,
+        0.61
+      ],
+      "floor": 0
+    },
+    {
+      "seed_a11_variant": 7,
+      "peak": 0.5,
+      "window": [
+        0.34,
+        0.39,
+        0.56,
+        0.61
+      ],
+      "floor": 0
+    },
+    {
+      "seed_a11_variant": 7,
+      "peak": 0.5,
+      "window": [
+        0.37,
+        0.41,
+        0.57,
+        0.61
+      ],
+      "floor": 0
+    },
+    {
+      "seed_a11_variant": 7,
+      "peak": 0.4,
+      "window": [
+        0.3,
+        0.39,
+        0.57,
+        0.66
+      ],
+      "floor": 0.08
+    },
+    {
+      "seed_a11_variant": 7,
+      "peak": 0.5,
+      "window": [
+        0.34,
+        0.4,
+        0.56,
+        0.62
+      ],
+      "floor": 0.08
+    }
+  ]
+}

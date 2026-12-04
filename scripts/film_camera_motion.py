@@ -4,7 +4,28 @@ import math
 def motion_seconds(index,n,policy):
     """Shared chunk-stable integrated velocity law; quiet windows are authored, not inferred from output pixels."""
     if n<=1:return 0.
-    u=index/(n-1);window=policy.get("restraint")
+    u=index/(n-1)
+    pulse=policy.get("velocity_pulse")
+    if pulse is not None:
+        if policy.get("restraint") is not None:raise ValueError("ambiguous camera velocity laws")
+        a,b,c,d=map(float,pulse);floor=float(policy.get("velocity_floor",0.))
+        if not 0<=a<b<c<d<=1 or not 0<=floor<=1:raise ValueError("invalid bounded velocity pulse")
+        # Integral of smoothstep up, constant peak, smoothstep down.
+        # Speed is continuous, nonnegative, and never above nominal peak;
+        # no endpoint normalization or artificial pixel motion.
+        def integral(x):
+            if x<=a:return 0.
+            if x<b:
+                v=(x-a)/(b-a);return (b-a)*(v**3-.5*v**4)
+            first=.5*(b-a)
+            if x<=c:return first+x-b
+            base=first+c-b
+            if x<d:
+                v=(x-c)/(d-c);return base+(d-c)*(v-v**3+.5*v**4)
+            return base+.5*(d-c)
+        def travel(x):return floor*x+(1-floor)*integral(x)
+        return (travel(u)-travel(.5))*(n-1)/30
+    window=policy.get("restraint")
     if window is None:return (index-(n-1)/2)/30
     a,b,c,d=map(float,window)
     if not 0<=a<b<c<d<=1:raise ValueError("invalid restraint window")
@@ -26,6 +47,8 @@ def motion_seconds(index,n,policy):
 
 def active_interval(index,n,policy):
     """Pair index is its ending frame; active excludes both smooth ramps and hold."""
+    p=policy.get("velocity_pulse")
+    if p is not None:return index/(n-1)<=p[2] and (index-1)/(n-1)>=p[1]
     w=policy.get("restraint")
     return w is None or (index/(n-1)<=w[0] or (index-1)/(n-1)>=w[3])
 
