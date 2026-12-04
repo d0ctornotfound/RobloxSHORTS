@@ -187,7 +187,8 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
         lo,hi=shift_bounds(m)
         shift_def=float(np.maximum(0,lo-hi).sum()) if opts.get("round14_shift_aware") else 0.
         return (max(0.,1.0005-m["focal_ratio"])*3+max(0.,dot_min-m["fd"])*3+max(0.,min_face-m["small"])*8+(0 if single else max(0.,.67-m["ratio"])*3)+shift_def*4)
-    for pos,aim,roll in ([] if focal_region or calibrated else candidates):
+    direct_replay=opts.get("round14_direct_landmark_replay",[])
+    for pos,aim,roll in ([] if focal_region or calibrated or direct_replay else candidates):
         ident=tuple(np.round(np.r_[pos,aim,roll],4))
         if ident in seen:continue
         seen.add(ident)
@@ -309,7 +310,7 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
     print("R14_PROGRESS exact rejection counts",exact_reject,flush=True)
     print("R13_OPTICAL_SEARCH",len(seen),len(ranked),len(finalists),"best_sample_ratio",best_reject,flush=True)
     archive("round14_retry_optical_summary",[(dict(candidate_count=len(seen),ranked_count=len(ranked),finalist_count=len(finalists)),dict(best_focal_ratio=best_reject,rejection_counts=reject_counts,exact_rejection_counts=exact_reject))])
-    if not finalists and not focal_region and not calibrated:raise RuntimeError("no fresh swept optical candidate")
+    if not finalists and not focal_region and not calibrated and not direct_replay:raise RuntimeError("no fresh swept optical candidate")
     def place(c,j):
         p["static_roll_deg"]=c["roll_deg"];spec["camera_path"]=c["path"]
         cam.data.shift_x=c["shift_x"];cam.data.shift_y=c["shift_y"]
@@ -365,6 +366,40 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
         else:projection=None
         if mode=="wide" and well!=3:bad.append((-1,"wide_landmark"))
         return dict(bad=bad,well=well,well_coverage=coverage,min_own=minown,min_face=small,head_envelope=(hi-lo).tolist(),min_required_lens=min_lens,max_safe_lens=max_lens,focal_ratio=focal,details=details,landmarks=landmarks,**({"projected_motion":projection} if calibrated else {}))
+    if direct_replay:
+        count=0;seen_replay=set();budget=480
+        for source in direct_replay:
+            pos=np.array(source["position"]);aim=np.array(source["target"]);roll=float(source["roll_deg"]);policy=source["path"]
+            assert abs(roll)<=3 and policy in policies
+            for lf in (1.,1.005,1.015,1.03,.995,.985,1.05):
+                lens=source["lens"]*lf;m=optical(pos,aim,roll,lens,policy,range(n))
+                if m is None or m["focal_ratio"]<1.0001 or m["small"]<min_face or m["fd"]<dot_min or (not single and m["ratio"]<.67):continue
+                lo,hi=shift_bounds(m)
+                if np.any(lo>hi):continue
+                old=np.array([source["shift_x"],source["shift_y"]])*shift_gain
+                ds=[np.clip(old+np.array([dx,dy]),lo,hi) for dx in (0.,-.01,.01,-.025,.025,-.05,.05,-.09,.09) for dy in (0.,-.01,.01,-.025,.025,-.05,.05,-.09,.09)]
+                ds += [np.array([x,y]) for x in np.linspace(lo[0],hi[0],7) for y in np.linspace(lo[1],hi[1],7)]
+                ds.sort(key=lambda d:float(np.linalg.norm(d-np.clip(old,lo,hi))))
+                for delta in ds:
+                    if count>=budget:break
+                    if single and any(np.all(b0+delta>=.025) and np.all(b1+delta<=.975) and b1[1]-b0[1]>=.08 for b0,b1 in m["others"]):continue
+                    sx,sy=delta/shift_gain;ident=tuple(np.round(np.r_[pos,aim,roll,lens,sx,sy],6))+(policy["focal_share"],policy["truck_nominal_px_per_frame"])
+                    if ident in seen_replay:continue
+                    seen_replay.add(ident);cand=dict(source,lens=float(lens),shift_x=float(sx),shift_y=float(sy),analytic_focal_ratio=float(m["focal_ratio"]))
+                    q=check(cand,[0,n//2,n-1]);count+=1;archive("r14a8_direct_shift_ray",[(cand,q)])
+                    if count%24==0:print("R14_PROGRESS direct native shift trials",count,"of",budget,flush=True)
+                    if q["bad"] or q["well"]!=3:continue
+                    exact=check(cand,range(n));archive("all_frame_native_finalist",[(cand,exact)])
+                    if exact["bad"] or exact["well"]!=3:continue
+                    exact.pop("details",None);place(cand,0);sample_pose(0)
+                    chosen=dict(cand);chosen.pop("path");chosen.pop("aesthetic",None)
+                    chosen.update(geometric_feasibility_max_lens_ratio=exact["focal_ratio"],readable_feasibility_max_lens_ratio=exact["focal_ratio"],sequence_samples=list(range(n)),sequence_fit_proof=exact,round13_candidate_count=count,round13_focal_certificate="exact native Round 14 landmark shift replay, continuous camera path")
+                    print("R14_PROGRESS direct landmark accepted",count,flush=True)
+                    return chosen
+                if count>=budget:break
+            if count>=budget:break
+        print("R14_PROGRESS direct landmark trials exhausted",count,flush=True)
+        raise RuntimeError("no direct shift replay passes full native landmark gates")
     if calibrated:
         # Exactly one declared amplitude pair per job. Preserve central
         # geometry and roll; sample the existing and fresh safe focal interval.

@@ -1,0 +1,28 @@
+{
+  "source_run": 47274097359,
+  "stalled_job": 144845057504,
+  "observed": "install in_progress; direct log download BlobNotFound 404; retry 403 already running; no confirmed root cause",
+  "source_shot29_artifact": 15813922825,
+  "shot29_selection_sha": "4cffabb79cbf7f1bd0a856ed2879d7ac6babc2a0309f0ea025f0969a1c658122",
+  "prior_individual_passes": 11,
+  "prior_well_passes": 5,
+  "near_passes": {
+    "sh27": {
+      "artifact": 15814290392,
+      "central_fraction": [
+        0.687,
+        0.676,
+        0.689
+      ]
+    },
+    "sh30C": {
+      "artifact": 15814072048,
+      "central_fraction": [
+        0.688,
+        0.695,
+        0.691
+      ]
+    }
+  },
+  "decision": "direct lens-shift replay of measured near passes; retry 30A on fresh runner; keep all fallback cameras, select at most one upgrade; installation step deadline 12m"
+}
