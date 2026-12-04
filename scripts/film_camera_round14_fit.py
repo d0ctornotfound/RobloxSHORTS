@@ -124,7 +124,33 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
                     for roll in (0.,-3.,3.):
                         add(pos,aim0,roll)
     for roll in (0.,-3.,3.):add(seedpos,seedaim,roll)
-    seen=set();ranked=[];best_reject=0.
+    if opts.get("round14_targeted_retry"):
+        # Decouple camera aim from physical viewpoint: the previous search
+        # always pointed at face center, missing feasible perspective offsets.
+        variant=opts["round14_targeted_retry"]
+        base_candidates=list(candidates);candidates.clear()
+        if variant=="local":
+            for yaw in (0,-3,3,-8,8,-15,15,-25,25):
+                th=math.radians(yaw);rot=np.array(((math.cos(th),-math.sin(th)),(math.sin(th),math.cos(th))))
+                for fac in (.65,.85,1.,1.2,1.5):
+                    pos=seedpos.copy();pos[:2]=mid[:2]+fac*(rot@(seedpos[:2]-mid[:2]))
+                    for dz in (-.8,-.35,0.,.35,.8):
+                        pos[2]=seedpos[2]+dz
+                        aim=seedaim.copy();aim[:2]=mid[:2]+rot@(seedaim[:2]-mid[:2])
+                        for roll in (0.,-3.,3.):
+                            add(pos.copy(),aim.copy(),roll)
+                        for az in (-.45,.45):
+                            aim2=aim.copy();aim2[2]+=az;add(pos.copy(),aim2,0.)
+        else:
+            # One central aim plus two independently offset aims, not four
+            # nearly identical optical shifts at each physical viewpoint.
+            for pos,aim,roll in base_candidates:
+                add(pos,aim,roll)
+                if roll==0:
+                    span=np.linalg.norm(pos-aim)
+                    for dz in (-.10,.10):
+                        aim2=aim.copy();aim2[2]+=dz*span;add(pos,aim2,roll)
+    seen=set();ranked=[];best_reject=0.;reject_counts={k:0 for k in ("ratio","face_height","camera_facing","paired_ratio")}
     def solve(pos,aim,roll,policy,indices,initial):
         lens=float(initial)
         for _ in range(5):
@@ -139,7 +165,7 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
     def aesthetic(pos,aim,roll,lens,policy):
         elevation=abs(float(pos[2]-aim0[2]))/max(.1,np.linalg.norm(pos[:2]-aim0[:2]))
         # Soft priorities only, never substitutes for native gates.
-        return abs(roll)*.04+elevation*1.6+.12*np.linalg.norm(pos-seedpos)/max(.1,np.linalg.norm(seedpos-seedaim))+max(0,lens-110)/300+abs(policy["truck_nominal_px_per_frame"]-.40)*.6
+        return abs(roll)*.04+elevation*1.6+.12*np.linalg.norm(pos-seedpos)/max(.1,np.linalg.norm(seedpos-seedaim))+max(0,lens-110)/300+abs(policy["truck_nominal_px_per_frame"]-.40)*.6+(0.04 if opts.get("round14_targeted_retry") and n>=36 and policy["log_scale_rate_per_second"]<math.log(1.13)*30/(n-1)-1e-9 else 0.)
     for pos,aim,roll in ([] if focal_region or calibrated else candidates):
         ident=tuple(np.round(np.r_[pos,aim,roll],4))
         if ident in seen:continue
@@ -148,7 +174,9 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
             q=solve(pos,aim,roll,policy,coarse,seed["lens"])
             if q is None:continue
             lens,m=q;best_reject=max(best_reject,m["focal_ratio"])
-            if m["focal_ratio"]<1.0005 or m["small"]<min_face or m["fd"]<dot_min or (not single and m["ratio"]<.67):continue
+            flags={"ratio":m["focal_ratio"]<1.0005,"face_height":m["small"]<min_face,"camera_facing":m["fd"]<dot_min,"paired_ratio":not single and m["ratio"]<.67}
+            for k,v in flags.items():reject_counts[k]+=int(v)
+            if any(flags.values()):continue
             ranked.append((aesthetic(pos,aim,roll,lens,policy),pos,aim,roll,policy,lens,m))
     ranked.sort(key=lambda x:x[0])
     buckets={}
@@ -161,7 +189,7 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
     # Keep diverse physical families and test exact all-frame optical bounds.
     finalists=[];families=set()
     for a,pos,aim,roll,policy,lens,_ in ranked:
-        family=tuple(np.round(np.r_[pos,roll],1))+(policy["log_scale_rate_per_second"],policy["truck_nominal_px_per_frame"],policy.get("focal_share",0.))
+        family=tuple(np.round(np.r_[pos,aim,roll],1))+(policy["log_scale_rate_per_second"],policy["truck_nominal_px_per_frame"],policy.get("focal_share",0.))
         if family in families:continue
         families.add(family)
         result=solve(pos,aim,roll,policy,range(n),lens)
@@ -170,16 +198,16 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
         if m["focal_ratio"]<1.0001 or m["small"]<min_face or m["fd"]<dot_min or (not single and m["ratio"]<.67):continue
         lo=.02515-m["lo"];hi=.97485-m["hi"]
         if np.any(lo>hi):continue
-        pref=np.array((seed.get("shift_x",0),seed.get("shift_y",0)))*shift_gain if np.linalg.norm(aim-seedaim)<.05 else np.zeros(2)
-        choices=[np.clip(pref,lo,hi),(lo+hi)/2,np.array(((lo[0]+hi[0])/2,hi[1])),np.array(((lo[0]+hi[0])/2,lo[1]))]
+        pref=np.array((seed.get("shift_x",0),seed.get("shift_y",0)))*shift_gain
+        choices=[np.clip(pref,lo,hi),(lo+hi)/2] if opts.get("round14_targeted_retry") else [np.clip(pref,lo,hi),(lo+hi)/2,np.array(((lo[0]+hi[0])/2,hi[1])),np.array(((lo[0]+hi[0])/2,lo[1]))]
         for delta in choices:
             sx,sy=delta/shift_gain
             if abs(sx)>.45 or abs(sy)>.65:continue
             if single and any(np.all(b0+delta>=.025) and np.all(b1+delta<=.975) and b1[1]-b0[1]>=.08 for b0,b1 in m["others"]):continue
             finalists.append(dict(position=pos.tolist(),target=aim.tolist(),lens=float(lens),azimuth_offset=float(seed["azimuth_offset"]),shift_x=float(sx),shift_y=float(sy),roll_deg=float(roll),path=policy,aesthetic=float(a),analytic_focal_ratio=float(m["focal_ratio"])))
-        if len(finalists)>=144:break
+        if len(finalists)>=(192 if opts.get("round14_targeted_retry") else 144):break
     print("R13_OPTICAL_SEARCH",len(seen),len(ranked),len(finalists),"best_sample_ratio",best_reject,flush=True)
-    archive("round14_retry_optical_summary",[(dict(candidate_count=len(seen),ranked_count=len(ranked),finalist_count=len(finalists)),dict(best_focal_ratio=best_reject))])
+    archive("round14_retry_optical_summary",[(dict(candidate_count=len(seen),ranked_count=len(ranked),finalist_count=len(finalists)),dict(best_focal_ratio=best_reject,rejection_counts=reject_counts))])
     if not finalists and not focal_region and not calibrated:raise RuntimeError("no fresh swept optical candidate")
     def place(c,j):
         p["static_roll_deg"]=c["roll_deg"];spec["camera_path"]=c["path"]
@@ -329,6 +357,9 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
     # Search sample rays first, then exact native rays for best fresh candidates.
     samples=sorted(set(coarse+[n//2]));tested=[]
     for c in finalists:
+        if opts.get("round14_targeted_retry"):
+            early=check(c,[0,n//2,n-1]);archive("r14a3_endpoint_midpoint",[(c,early)])
+            if early["bad"]:tested.append((c,early));continue
         q=check(c,samples);tested.append((c,q));archive("round14_retry_sampled_native",[(c,q)])
     if focal_region:
         archive("bounded_focal_region",tested)
@@ -412,7 +443,7 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
     good=[(c,q) for c,q in tested if not q["bad"] and (not require_well or q["well"]==3)]
     # Prioritize actual landmark eligibility without forcing all non-wide views.
     good.sort(key=lambda x:(x[1]["well"]!=3,x[0]["aesthetic"],-x[1]["well_coverage"]))
-    for c,q in good[:24]:
+    for c,q in good[:(48 if opts.get("round14_targeted_retry") else 24)]:
         exact=check(c,range(n))
         archive("all_frame_native_finalist",[(c,exact)])
         print("R13_NATIVE_FINALIST",c["lens"],c["roll_deg"],c["path"],"bad",len(exact["bad"]),"well",exact["well"],"focal",exact["focal_ratio"],flush=True)
