@@ -1,0 +1,13 @@
+{
+  "failed_run": 47301859345,
+  "failed_job": 144935103680,
+  "source_artifact": 15824090956,
+  "source_run": 47296482575,
+  "observed": "25 original artifacts downloaded successfully; recovered artifact retrieval returned Server Error; assembly skipped",
+  "local_retrieval": {
+    "bytes": 2792978,
+    "sha256": "79a8e17e58126dc5e93fd0e027de88622d05de97fa29c56c930bf0b2a7ee563d",
+    "matches_github": true
+  },
+  "correction": "Direct exact-ID API download with six bounded retries and SHA256 verification before extraction; no native rendering; do not upload a misleading partial pilot artifact after failed assembly."
+}

@@ -1,4 +1,4 @@
-name: Round 14 Attempt 9 assemble all preserved native chunks and audit
+name: Round 14 Attempt 9 assembly with digest verified recovery download
 on:
   push:
     branches: ['production/saying-hi']
@@ -29,12 +29,28 @@ jobs:
           run-id: 47290064369
           github-token: ${{ github.token }}
           path: /tmp/r14-downloads
-      - uses: actions/download-artifact@v4
-        with:
-          name: r14-native-sh30-1978
-          run-id: 47296482575
-          github-token: ${{ github.token }}
-          path: /tmp/r14-recovered
+      - name: Retrieve recovered chunk by immutable artifact ID and verify archive digest
+        timeout-minutes: 12
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          digest=79a8e17e58126dc5e93fd0e027de88622d05de97fa29c56c930bf0b2a7ee563d
+          for attempt in 1 2 3 4 5 6; do
+            rm -f /tmp/r14-recovered.zip
+            echo "Recovered artifact 15824090956 download attempt $attempt"
+            if curl --fail --silent --show-error --location --connect-timeout 20 --max-time 90 --header "Authorization: Bearer $GH_TOKEN" --header "Accept: application/vnd.github+json" --header "X-GitHub-Api-Version: 2022-11-28" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/artifacts/15824090956/zip" -o /tmp/r14-recovered.zip && echo "$digest  /tmp/r14-recovered.zip" | sha256sum -c -; then
+              mkdir -p /tmp/r14-recovered
+              unzip -q /tmp/r14-recovered.zip -d /tmp/r14-recovered
+              test -s /tmp/r14-recovered/clip.mp4
+              test -s /tmp/r14-recovered/source_hashes.json
+              test -s /tmp/r14-recovered/manifest.json
+              exit 0
+            fi
+            sleep $((attempt * 5))
+          done
+          echo "::error::Unable to retrieve exact digest-verified recovered artifact"
+          exit 1
       - name: Assemble all 479 frames and measure actual decoded video
         run: |
           set -euo pipefail
@@ -102,8 +118,9 @@ jobs:
           print("ROUND14_NUMERICAL_GATES",json.dumps(q["calibration_gates"]))
           PY
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: success()
         with:
+          if-no-files-found: error
           name: r14-pilot-and-qc
           path: |
             assets/saying_hi_review/round14_pilot/attempt9/interview.mp4
