@@ -1,0 +1,32 @@
+{
+  "source_run": 47281540114,
+  "source_commit": "6bbc3a125e96e494a49d62339136769206caba0d",
+  "individual": 11,
+  "well": 5,
+  "gate": "well_majority only",
+  "sh30A": {
+    "artifact": 15817556014,
+    "optical_viewpoints": 3747,
+    "ranked": 3765,
+    "native_finalists": 256,
+    "refinements": 360,
+    "accepted": 0
+  },
+  "sh30C": {
+    "artifact": 15816506221,
+    "trials": 480,
+    "sampled_composition_pass": 455,
+    "best_central_fraction": [
+      0.691044776119403,
+      0.6967095851216023,
+      0.691358024691358
+    ],
+    "accepted": 0
+  },
+  "sh27": {
+    "artifact": 15815419564,
+    "trials": 391,
+    "accepted": 0
+  },
+  "decision": "Replace exhausted fixed viewpoint shift-only search with bounded native coordinate optimization; seed from archived diagnostics; prioritize 30C local and broad; preserve all 11 committed fallback cameras, select at most one native and rendered landmark upgrade. No acceptance changes."
+}

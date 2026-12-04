@@ -366,6 +366,97 @@ def fit(scene,cam,actors,spec,frame,sample_pose,n):
         else:projection=None
         if mode=="wide" and well!=3:bad.append((-1,"wide_landmark"))
         return dict(bad=bad,well=well,well_coverage=coverage,min_own=minown,min_face=small,head_envelope=(hi-lo).tolist(),min_required_lens=min_lens,max_safe_lens=max_lens,focal_ratio=focal,details=details,landmarks=landmarks,**({"projected_motion":projection} if calibrated else {}))
+    if direct_replay and opts.get("round14_coordinate_repair"):
+        # A9: jointly optimize physical viewpoint, aim, focal length and shift
+        # using archived native near-passes. No alteration to acceptance.
+        budget=600;count=0;seen_native=set();accepted=None
+        def native_score(q):
+            terms=[]
+            for lm in q["landmarks"]:
+                counts=lm["feature_counts"]
+                d=sum(max(0.,1-v/t) for v,t in ((lm["coverage"],.033),(lm["width"],.26),(lm["height"],.12),(counts["rim"],5),(counts["opening"],4),(counts["shaft"],8)))
+                terms.append(d+max(0.,.725-lm["central_fraction"])*5)
+            return 2*len(q["bad"])+max(terms,default=100.)+sum(terms)*.5+max(0.,own_min-q["min_own"])*5
+        def trial(c):
+            nonlocal count,accepted
+            if count>=budget:return None
+            policy=c["path"];pos=np.asarray(c["position"]);aim=np.asarray(c["target"])
+            ident=tuple(np.round(np.r_[pos,aim,c["roll_deg"],c["lens"],c["shift_x"],c["shift_y"]],6))+(policy["focal_share"],policy["log_scale_rate_per_second"],policy["truck_nominal_px_per_frame"],policy["direction"])
+            if ident in seen_native:return None
+            seen_native.add(ident);count+=1
+            q=check(c,[0,n//2,n-1]);archive("r14a9_native_coordinate",[(c,q)])
+            if count%24==0:print("R14_PROGRESS coordinate native trials",count,"of",budget,flush=True)
+            if not q["bad"] and q["well"]==3:
+                exact=check(c,range(n));archive("all_frame_native_finalist",[(c,exact)])
+                if not exact["bad"] and exact["well"]==3:accepted=(c,exact)
+            return q
+        def proposal(c,pos,aim,roll,policy,lens,shift_delta):
+            if not sector(pos) or abs(roll)>3 or np.linalg.norm(pos-aim)<.3:return None
+            old_m=optical(np.asarray(c["position"]),np.asarray(c["target"]),c["roll_deg"],c["lens"],c["path"],range(n))
+            m=optical(pos,aim,roll,lens,policy,range(n))
+            def valid(mm):
+                return mm is not None and mm["focal_ratio"]>=1.0001 and mm["small"]>=min_face and mm["fd"]>=dot_min and (single or mm["ratio"]>=.67)
+            if not valid(m):
+                r=solve(pos,aim,roll,policy,range(n),lens)
+                if r is None:return None
+                lens,m=r
+            if not valid(m):return None
+            lo,hi=shift_bounds(m)
+            if np.any(lo>hi):return None
+            d=np.array([c["shift_x"],c["shift_y"]])*shift_gain
+            if old_m is not None:d+=(old_m["lo"]+old_m["hi"]-m["lo"]-m["hi"])/2
+            d=np.clip(d+shift_delta,lo,hi)
+            if single and any(np.all(b0+d>=.025) and np.all(b1+d<=.975) and b1[1]-b0[1]>=.08 for b0,b1 in m["others"]):return None
+            sx,sy=d/shift_gain
+            return dict(c,position=pos.tolist(),target=aim.tolist(),roll_deg=float(roll),path=policy,lens=float(lens),shift_x=float(sx),shift_y=float(sy),analytic_focal_ratio=float(m["focal_ratio"]),aesthetic=float(aesthetic(pos,aim,roll,lens,policy)))
+        # Interleave independent starts rather than spending the entire budget
+        # on the first source camera. Each sweep keeps the best measured state.
+        states=[]
+        for source in direct_replay:
+            if source["path"] not in policies:continue
+            q=trial(source)
+            if q is not None:states.append((source,q))
+            if accepted:break
+        sizes=(.13,.065,.028,.012) if opts["round14_targeted_retry"]=="broad" else (.045,.022,.010,.004)
+        for step in sizes:
+            if accepted or count>=budget:break
+            for idx,(c,q) in enumerate(states):
+                if accepted or count>=budget:break
+                pos=np.asarray(c["position"]);aim=np.asarray(c["target"]);roll=c["roll_deg"];pol=c["path"];lens=c["lens"]
+                span=np.linalg.norm(pos-aim);rad=unit(pos-aim);lat=unit(np.cross(z,rad))
+                axes=[rad,-rad,lat,-lat,z,-z]
+                zero=np.zeros(2);cands=[]
+                for d in axes:
+                    pp=pos+d*span*step
+                    ll=lens*np.linalg.norm(pp-aim)/span
+                    cands.append((pp,aim,roll,pol,ll,zero))
+                    cands.append((pp,aim+d*span*step,roll,pol,lens,zero))
+                for d in (lat,-lat,z,-z):
+                    cands.append((pos,aim+d*span*step,roll,pol,lens,zero))
+                for d in (np.array([1.,0]),np.array([-1.,0]),np.array([0.,1]),np.array([0.,-1])):
+                    cands.append((pos,aim,roll,pol,lens,d*step*.5))
+                for sign in (-1,1):
+                    cands.append((pos,aim,float(np.clip(roll+sign*min(3.,step*20),-3,3)),pol,lens,zero))
+                    cands.append((pos,aim,roll,pol,lens*(1+sign*step*.4),zero))
+                for pp in policies:
+                    if pp["direction"]==pol["direction"] and pp["focal_share"]==pol["focal_share"] and pp["log_scale_rate_per_second"]==pol["log_scale_rate_per_second"] and pp!=pol:
+                        cands.append((pos,aim,roll,pp,lens,zero))
+                best=(c,q)
+                for args in cands:
+                    if count>=budget or accepted:break
+                    cand=proposal(c,*args)
+                    if cand is None:continue
+                    v=trial(cand)
+                    if v is not None and native_score(v)<native_score(best[1]):best=(cand,v)
+                states[idx]=best
+                print("R14_PROGRESS coordinate start",idx,"step",step,"score",native_score(best[1]),"well",best[1]["well"],"trials",count,flush=True)
+        if accepted:
+            c,exact=accepted;exact.pop("details",None);place(c,0);sample_pose(0)
+            chosen=dict(c);chosen.pop("path");chosen.pop("aesthetic",None)
+            chosen.update(geometric_feasibility_max_lens_ratio=exact["focal_ratio"],readable_feasibility_max_lens_ratio=exact["focal_ratio"],sequence_samples=list(range(n)),sequence_fit_proof=exact,round13_candidate_count=count,round13_focal_certificate="exact native Round 14 joint viewpoint landmark recovery")
+            return chosen
+        print("R14_PROGRESS coordinate recovery exhausted",count,flush=True)
+        raise RuntimeError("no joint viewpoint passes full native landmark gates")
     if direct_replay:
         count=0;seen_replay=set();budget=480
         for source in direct_replay:
